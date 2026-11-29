@@ -13,6 +13,7 @@ import pathlib
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://ressamim.com'
+APP_STORE = 'https://apps.apple.com/app/id6835733111'
 # Uygulamadaki sıra (ilk ikisi ana diller).
 DILLER = ['tr', 'en', 'zh', 'hi', 'es', 'ar', 'bn', 'fr', 'ru', 'pt', 'ur']
 HTML_DIL = {'zh': 'zh-Hans'}
@@ -114,7 +115,10 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
                         for i, ik, c in [(1, 'reklam', '#E58A93'), (2, 'kilit', '#6E9BC5'), (3, 'saat', '#E9B44C'),
                                          (4, 'grafik', '#8BBF85'), (5, 'aile', '#8E6CB8'), (6, 'kamera', '#C8553D')])
     sss = '\n'.join(f'        <details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in m['sss'])
-    magaza = (f'<span class="yakinda">{e(m["yakinda"])}: <b>{ikon("elma")}App Store</b> <b>{ikon("play")}Google Play</b></span>')
+    app_store = (f'<a class="app-store" href="{APP_STORE}" aria-label="{e(m["as_tam"])}">{ikon("elma")}'
+                 f'<span><small>{e(m["as_ust"])}</small>App Store</span></a>')
+    magaza = (f'<div class="magaza">{app_store}'
+              f'<span class="yakinda"><b>{ikon("play")}Google Play</b>{e(m["yakinda"])}</span></div>')
 
     return f'''<!doctype html>
 <html lang="{hd}" dir="{m["yon"]}" class="js-yok">
@@ -273,7 +277,8 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
         <h2>{e(m["son_h2"])}</h2>
         <p>{e(m["son_metin"])}</p>
         <div class="eylemler">
-          <a class="dugme ana" href="mailto:destek@ressamim.com">{e(m["son_yaz"])}</a>
+          {app_store}
+          <a class="dugme ikinci" href="mailto:destek@ressamim.com">{e(m["son_yaz"])}</a>
         </div>
       </div>
     </div>
