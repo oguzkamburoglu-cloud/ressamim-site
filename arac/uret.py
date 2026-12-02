@@ -14,6 +14,9 @@ import pathlib
 KOK = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://ressamim.com'
 APP_STORE = 'https://apps.apple.com/app/id6835733111'
+# İndirim kampanyası (App Store teklif kodu, App Store Connect'te tanımlı: yıllık üyelik ilk yıl %50, 500 kullanım).
+# Kod bitince ya da kampanya kapanınca KAMPANYA_KODU = '' yapıp yeniden üretin; şerit kalkar.
+KAMPANYA_KODU = 'RESSAM50'
 # Uygulamadaki sıra (ilk ikisi ana diller).
 DILLER = ['tr', 'en', 'zh', 'hi', 'es', 'ar', 'bn', 'fr', 'ru', 'pt', 'ur']
 HTML_DIL = {'zh': 'zh-Hans'}
@@ -72,6 +75,10 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     # Veliler için yazdırılabilir plan sayfası yalnızca Türkçe; bağlantı da yalnızca Türkçe ana sayfada çıkar.
     plan = ('\n      <p style="text-align:center;margin-top:28px"><a href="veliler/7-gunde-7-cizim/">'
             'Veliler için yazdırılabilir plan: 7 günde 7 çizim</a></p>') if dil == 'tr' else ''
+    kampanya = (f'<aside class="kampanya"><div class="kap"><p>{e(m["kampanya_metin"])} '
+                f'<span class="kod">{e(m["kampanya_kod"])}: <b>{KAMPANYA_KODU}</b></span></p>'
+                f'<a class="dugme ana" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6835733111&amp;code={KAMPANYA_KODU}">'
+                f'{e(m["kampanya_dugme"])}</a></div></aside>\n') if KAMPANYA_KODU else ''
     alternatifler = '\n'.join(f'<link rel="alternate" hreflang="{HTML_DIL.get(d, d)}" href="{adres(d)}">' for d in DILLER)
     dil_menu = '\n'.join(
         f'        <li><a href="{r}{"" if d == "tr" else d + "/"}" hreflang="{HTML_DIL.get(d, d)}" lang="{HTML_DIL.get(d, d)}"'
@@ -157,7 +164,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     </details>
   </div>
 </header>
-
+{kampanya}
 <main>
   <section class="hero">
     <div class="kap">
