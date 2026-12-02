@@ -320,6 +320,8 @@ def main() -> None:
         hedef.parent.mkdir(exist_ok=True)
         hedef.write_text(sayfa(d, m, adlar), encoding='utf-8')
         print(hedef.relative_to(KOK))
+    import site_haritasi
+    site_haritasi.main()
 
 
 if __name__ == '__main__':
