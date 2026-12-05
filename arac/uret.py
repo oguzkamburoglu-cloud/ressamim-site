@@ -9,9 +9,12 @@ Gizlilik sayfası (gizlilik/) bu araçla üretilmez ve adresi değişmemelidir.
 """
 import html
 import json
+import sys
 import pathlib
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(KOK / 'arac'))
+import etkinlik_dil as ED  # noqa: E402
 SITE = 'https://ressamim.com'
 APP_STORE = 'https://apps.apple.com/app/id6835733111'
 # İndirim kampanyası (App Store teklif kodu, App Store Connect'te tanımlı: yıllık üyelik ilk yıl %50, 500 kullanım).
@@ -76,7 +79,9 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     plan = ('\n      <p style="text-align:center;margin-top:28px"><a href="veliler/7-gunde-7-cizim/">'
             'Veliler için yazdırılabilir plan: 7 günde 7 çizim</a> · <a href="veliler/yazdirilabilir-cizim-sayfalari/">'
             '10 yazdırılabilir çizim sayfası</a> · <a href="boyama-sayfalari/">'
-            'Ücretsiz boyama sayfaları ve etkinlikler</a></p>') if dil == 'tr' else ''
+            'Ücretsiz boyama sayfaları ve etkinlikler</a></p>') if dil == 'tr' else (
+        f'\n      <p style="text-align:center;margin-top:28px"><a href="/{dil}/{ED.UI[dil]["kok"]}/">'
+        f'{e(ED.UI[dil]["ana_baslik"])}</a></p>' if dil in ED.UI else '')
     kampanya = (f'<aside class="kampanya"><div class="kap"><p>{e(m["kampanya_metin"])} '
                 f'<span class="kod">{e(m["kampanya_kod"])}: <b>{KAMPANYA_KODU}</b></span></p>'
                 f'<a class="dugme ana" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6835733111&amp;code={KAMPANYA_KODU}">'

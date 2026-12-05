@@ -1,4 +1,7 @@
-:root { --kagit:#FAF6EE; --metin:#3A3936; --soluk:#7C7A76; --cizgi:#E3DCCF; --vurgu:#6E9BC5; --sicak:#C8553D; }
+.diller { font-size:14px; line-height:2; } .diller a[aria-current] { font-weight:700; color:var(--metin); }
+  .yonerge { background:#fff; border:1px solid var(--cizgi); border-radius:10px; padding:10px 14px; }
+  [dir=rtl] .dugme.ikinci { margin-left:0; margin-right:8px; }
+  :root { --kagit:#FAF6EE; --metin:#3A3936; --soluk:#7C7A76; --cizgi:#E3DCCF; --vurgu:#6E9BC5; --sicak:#C8553D; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--kagit); color:var(--metin); font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   main { max-width: 860px; margin: 0 auto; padding: 28px 16px 64px; }

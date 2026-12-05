@@ -11,6 +11,7 @@ etkinlik_sayfa.py içinde. Bütün çizimler özgündür.
 """
 import html
 import json
+import re
 import pathlib
 import shutil
 import subprocess
@@ -20,6 +21,7 @@ import tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import etkinlik_sayfa as S  # noqa: E402
 import etkinlik_parti2  # noqa: E402
+import etkinlik_dil as ED  # noqa: E402
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://ressamim.com'
@@ -285,12 +287,15 @@ def kagit_uret(tur, oge) -> str:
     icerik = getattr(S, islev)(arg)
     if S.UYARILAR:
         UYARILAR[f'{tur["slug"]}/{oge[0]}'] = list(S.UYARILAR)
-    return S.kagit(oge_basligi(tur, oge), oge[2], icerik, tur['yas'])
+    return S.kagit(S.isaret(islev), icerik)
 
 
 # ---------------- HTML ----------------
 
 STIL = """
+  .diller { font-size:14px; line-height:2; } .diller a[aria-current] { font-weight:700; color:var(--metin); }
+  .yonerge { background:#fff; border:1px solid var(--cizgi); border-radius:10px; padding:10px 14px; }
+  [dir=rtl] .dugme.ikinci { margin-left:0; margin-right:8px; }
   :root { --kagit:#FAF6EE; --metin:#3A3936; --soluk:#7C7A76; --cizgi:#E3DCCF; --vurgu:#6E9BC5; --sicak:#C8553D; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--kagit); color:var(--metin); font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -331,19 +336,191 @@ STIL = """
 """
 
 
-def bas(baslik, aciklama, adres, resim, jsonld, tur='website'):
+# ---------------- Diller ----------------
+
+DILLER = ['tr'] + ED.DILLER
+HREFLANG = {'zh': 'zh-Hans'}
+RTL = {'ar', 'ur'}
+DIL_ADI = {d: json.loads((KOK / 'arac' / 'metin' / f'{d}.json').read_text(encoding='utf-8'))['ad'] for d in DILLER}
+CEVIRI = {d: json.loads((KOK / 'arac' / 'ceviri' / 'etkinlik' / f'{d}.json').read_text(encoding='utf-8'))
+          for d in ED.DILLER}
+APP_DUGME = {d: json.loads((KOK / 'arac' / 'metin' / f'{d}.json').read_text(encoding='utf-8'))['as_tam'] for d in DILLER}
+EKSIK = []  # QA: eksik çeviriler
+
+UI_TR = {
+    'kok': KLASOR, 'kok_ad': 'Boyama sayfaları',
+    'ana_baslik': 'Boyama sayfaları ve çocuk etkinlikleri: ücretsiz çıktı al',
+    'ana_aciklama': 'Çocuklar için {n} ücretsiz yazdırılabilir sayfa: hayvan, kış, taşıt, meyve, dinozor ve çiçek boyama, '
+                    'mandala, noktaları birleştir, sayılarla boyama, labirent, simetri ve adım adım çizim. A4 PDF.',
+    'ana_giris': 'Evde, sınıfta ya da yolculukta: {n} ücretsiz sayfa. Hepsi tek sayfa A4, kalın çizgili ve siyah beyaz '
+                 'yazıcıya uygun. Bütün çizimler Ressamım için özgün olarak çizildi.',
+    'ana_boyama_h2': 'Boyama sayfaları', 'ana_bulmaca_h2': 'Bulmaca ve çizim etkinlikleri',
+    'ana_bulmaca_p': 'Boyamaktan fazlası: sayı, dikkat ve çizim çalışması.',
+    'yas_h2': 'Hangi etkinlik hangi yaşa?',
+    'yas': ['<b>3–5 yaş:</b> hayvan, meyve ve taşıt boyama, ilk labirentler, kolay noktaları birleştir, balon sayılarla boyama.',
+            '<b>5–7 yaş:</b> dinozor ve çiçek boyama, kolay mandalalar, 20’ye kadar noktaları birleştir, adım adım çizim.',
+            '<b>7–12 yaş:</b> ayrıntılı mandalalar, zor labirentler, simetri tamamlama.'],
+    'sablon_link': 'Çizim şablonları da arıyorsanız: <a href="/veliler/yazdirilabilir-cizim-sayfalari/">haftalık çizim '
+                   'planı, çizgi roman sayfası ve 8 şablon daha</a>.',
+    'app_p': '<b>Kâğıtta bitti mi? Ekranda devam!</b> Ressamım uygulamasında Çizim Öğretmeni hayvanları, taşıtları, '
+             'çiçekleri ve daha fazlasını adım adım, sesli anlatır. 4–12 yaş, reklamsız.',
+    'play': 'Google Play çok yakında', 'app_alt': 'Ressamım uygulama simgesi',
+    'lisans': 'Bütün çizimler Ressamım için özgün olarak hazırlandı. Evde, sınıfta ve atölyede ücretsiz çoğaltıp '
+              'kullanabilirsiniz; satmayın ve başka sitede kendi ürününüz gibi yayımlamayın.',
+    'ana_sayfa': 'Ana sayfa', 'hepsi': 'Bütün etkinlikler', 'gizlilik': 'Gizlilik Politikası',
+    'pdf': 'PDF indir (A4)', 'png': 'PNG indir', 'yazdir': 'Hemen yazdır',
+    'not_oge': 'Ücretsiz, kayıt gerekmez · {yas} · Tek sayfa A4, siyah beyaz yazıcıda da çalışır.',
+    'veli_h2': 'Veliler ve öğretmenler için', 'paket_oge': 'Bu serinin {n} sayfasını tek PDF olarak indir',
+    'baska_h2': 'Benzer sayfalar', 'diger_h2': 'Diğer etkinlikler',
+    'tur_ek': 'Bir sayfaya tıklayın, PDF ya da PNG olarak indirin.', 'tur_paket': 'İlk {n} sayfayı tek PDF olarak indir',
+    'not_tur': 'Ücretsiz, kayıt gerekmez · {yas} · A4', 'nasil_h2': 'Nasıl kullanılır?', 'sss_h2': 'Sık sorulanlar',
+    'sss': [('Sayfalar ücretsiz mi?', 'Evet. Hepsi ücretsizdir; indirmek için kayıt, e-posta ya da uygulama gerekmez.'),
+            ('Nasıl çıktı alırım?', 'Sayfayı açıp "PDF indir"e basın ve yazıcıdan A4 olarak yazdırın. Telefondan da '
+                                     'yazdırabilirsiniz: PDF açılınca paylaş menüsünde "Yazdır"ı seçin.'),
+            ('Siyah beyaz yazıcıda çalışır mı?', 'Evet. Bütün sayfalar siyah beyaz için hazırlandı. Yalnızca sayılarla '
+                                                  'boyamadaki renk kutusu renklidir.'),
+            ('Okulda ya da atölyede kullanabilir miyim?', 'Evet, sınıfta ve atölyede çoğaltıp kullanabilirsiniz. Satmayın '
+                                                           've başka sitede kendi ürününüz gibi yayımlamayın.'),
+            ('Çizimler nereden geliyor?', 'Hepsi Ressamım için özgün olarak çizildi. Çizgi film ya da marka karakteri yoktur.')],
+    'aciklama_oge': '{h1}: ücretsiz çıktı al. {kisa} {yas_b} için tek sayfa A4; PDF ya da PNG olarak indir, yazdır.',
+    'onizleme': '{x} önizlemesi', 'alt_kagit': '{h1}: yazdırılabilir A4 sayfa', 'sayfa_n': '{n} sayfa',
+    'bu_sayfada': 'Ne yapacaksın?',
+}
+
+
+def ui(dil):
+    return UI_TR if dil == 'tr' else ED.UI[dil]
+
+
+def _slug(metin):
+    import unicodedata
+    m = unicodedata.normalize('NFKD', metin.lower()).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z0-9]+', '-', m).strip('-')
+
+
+SEVIYELER = ['En kolay', 'En zor', 'Kolay', 'Orta', 'Zor']  # uzun olan önce
+
+
+def _seviye(kisa):
+    for s in SEVIYELER:
+        if kisa.startswith(s):
+            return s
+    return None
+
+
+def tur_metni(dil, tur):
+    """(ad, h1, yaş, açıklama, giriş, ipucu)"""
+    if dil == 'tr':
+        return tur['ad'], tur['h1'], tur['yas'], tur['aciklama'], tur['giris'], tur['ipucu']
+    return ED.TURLER[dil][tur['slug']]
+
+
+def oge_metni(dil, tur, oge):
+    """Bir öğenin seçilen dildeki adı, kısa açıklaması, başlığı, h1'i, yönergesi ve adres parçası."""
+    s = tur['slug']
+    islev, arg = oge[3]
+    n = None
+    if islev.startswith('noktalar'):
+        n = int(re.search(r'(\d+)’', oge[2].split('den')[-1]).group(1))
+    if dil == 'tr':
+        return {'ad': oge[1], 'kisa': oge[4], 'baslik': oge_basligi(tur, oge), 'h1': sayfa_h1(tur, oge),
+                'yonerge': oge[2], 'slug': oge[0]}
+    c = CEVIRI[dil]
+    U = ED.UI[dil]
+    sb = c['sablon']
+    m = re.fullmatch(r'Mandala (\d+)', oge[1])
+    if m:
+        ad = sb['mandala'].format(n=m.group(1))
+    else:
+        ad = c['ad'].get(oge[1])
+        if ad is None:
+            EKSIK.append(f'{dil}: ad yok: {oge[1]}')
+            ad = CEVIRI['en']['ad'].get(oge[1], oge[1])
+    nokta = sb['adim'][-1]
+    if s == 'noktalari-birlestir':
+        kisa = sb['nokta'].format(n=n)
+    elif s == 'sayilarla-boyama':
+        kisa = sb['sayili'].format(n=int(re.match(r'(\d+)', oge[4]).group(1)))
+    elif s == 'labirent':
+        w, h = re.search(r'(\d+)×(\d+)', oge[4]).groups()
+        kisa = sb['labirent'].format(seviye=sb['seviye'][_seviye(oge[4])], w=w, h=h)
+    elif s == 'adim-adim-cizim':
+        kisa = sb['adim'].format(n=int(re.match(r'(\d+)', oge[4]).group(1)))
+    elif m:
+        kisa = sb['seviye'][_seviye(oge[4])] + nokta
+    else:
+        kisa = c['kisa'].get(f'{s}/{oge[0]}')
+        if kisa is None:
+            EKSIK.append(f'{dil}: kısa açıklama yok: {s}/{oge[0]}')
+            kisa = ''
+    adk = ad[0].lower() + ad[1:] if dil in ED.KUCUK_HARF else ad
+    a = ''
+    if dil == 'en':
+        a = 'an ' if adk[0] in 'aeiou' else 'a '
+        if adk.endswith('s') and adk not in ('cactus', 'bus'):
+            a = ''
+    deg = {'ad': ad, 'adk': adk, 'n': n, 'a': a}
+    if s == 'mandala-boyama':
+        baslik, h1 = ad, U['t_boyama'].format(**deg)
+    elif s.endswith('boyama') and s != 'sayilarla-boyama':
+        baslik = h1 = U['t_boyama'].format(**deg)
+    elif s == 'noktalari-birlestir':
+        baslik, h1 = U['t_nokta'].format(**deg), U['h_nokta'].format(**deg)
+    elif s == 'sayilarla-boyama':
+        baslik = h1 = U['t_sayili'].format(**deg)
+    elif s == 'labirent':
+        baslik = U['t_labirent'].format(**deg)
+        h1 = U['h_labirent'].format(seviye=sb['seviye'][_seviye(oge[4])], **deg)
+    elif s == 'simetri-tamamlama':
+        baslik, h1 = U['t_simetri'].format(**deg), U['h_simetri'].format(**deg)
+    else:
+        baslik, h1 = U['t_adim'].format(**deg), U['h_adim'].format(**deg)
+    yon = {'boyama': 'yon_boyama', 'mandala': 'yon_mandala', 'labirent': 'yon_labirent', 'simetri': 'yon_simetri',
+           'adim_adim': 'yon_adim'}.get(islev) or ('yon_nokta' if islev.startswith('noktalar') else 'yon_sayili')
+    return {'ad': ad, 'kisa': kisa, 'baslik': baslik, 'h1': h1, 'yonerge': U[yon].format(n=n),
+            'slug': _slug(CEVIRI['en']['ad'].get(oge[1], oge[1]) if not m else oge[1])}
+
+
+def kok_yol(tur=None, oge=None, dil='tr'):
+    """Sayfanın sitedeki yolu (/.../). Türkçe: /boyama-sayfalari/<tür>/<öğe>/, diğer diller: /<dil>/<kök>/<tür>/<öğe>/."""
+    if dil == 'tr':
+        y = f'/{KLASOR}/'
+        if tur:
+            y += f'{tur["slug"]}/'
+        if oge:
+            y += f'{oge[0]}/'
+        return y
+    y = f'/{dil}/{ED.UI[dil]["kok"]}/'
+    if tur:
+        y += f'{ED.TUR_SLUG[tur["slug"]]}/'
+    if oge:
+        y += f'{oge_metni(dil, tur, oge)["slug"]}/'
+    return y
+
+
+def dosya_yolu(tur, oge, uzanti):
+    """İndirilen dosyalar dilsizdir; hepsi Türkçe klasörde durur."""
+    return f'/{KLASOR}/{tur["slug"]}/{oge[0]}/{dosya_adi(tur, oge)}{uzanti}'
+
+
+def bas(dil, baslik, aciklama, yol_fn, resim, jsonld, tur='website'):
     e = html.escape
+    adres = SITE + yol_fn(dil)
     lds = ''.join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>\n' for j in jsonld)
+    alt = ''.join(f'<link rel="alternate" hreflang="{HREFLANG.get(d, d)}" href="{SITE + yol_fn(d)}">' for d in DILLER)
+    alt += f'<link rel="alternate" hreflang="x-default" href="{SITE + yol_fn("en")}">'
+    yon = ' dir="rtl"' if dil in RTL else ''
     return f"""<!doctype html>
-<html lang="tr">
+<html lang="{HREFLANG.get(dil, dil)}"{yon}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(baslik)} · Ressamım</title>
 <meta name="description" content="{e(aciklama)}">
 <link rel="canonical" href="{adres}">
+{alt}
 <link rel="icon" href="/simge.png">
-<meta property="og:type" content="{tur}"><meta property="og:site_name" content="Ressamım"><meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(aciklama)}"><meta property="og:url" content="{adres}"><meta property="og:image" content="{resim}">
+<meta property="og:type" content="{tur}"><meta property="og:site_name" content="Ressamım"><meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(aciklama)}"><meta property="og:url" content="{adres}"><meta property="og:image" content="{resim}"><meta property="og:locale" content="{HREFLANG.get(dil, dil).replace('-', '_')}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/{KLASOR}/etkinlik.css">
 {lds}<script src="/ga-onay.js" data-ga="G-V70ME7F98S" data-gizlilik="/gizlilik/" defer></script>
@@ -362,160 +539,180 @@ def yol_izi(parcalar):
     return f'<p class="yol">{gor}</p>', ld
 
 
-UYGULAMA = f"""<aside class="uygulama"><img src="/simge.png" alt="Ressamım uygulama simgesi" width="72" height="72" loading="lazy"><div>
-<p><b>Kâğıtta bitti mi? Ekranda devam!</b> Ressamım uygulamasında Çizim Öğretmeni hayvanları, taşıtları, çiçekleri ve daha fazlasını adım adım, sesli anlatır. 4–12 yaş, reklamsız.</p>
-<a class="dugme ince" href="{APP_STORE}">App Store'dan indir</a> <span class="not">Google Play çok yakında</span>
-</div></aside>"""
+def ana_adres(dil):
+    return '/' if dil == 'tr' else f'/{dil}/'
 
-SON = """<hr>
-<p class="not">Bütün çizimler Ressamım için özgün olarak hazırlandı. Evde, sınıfta ve atölyede ücretsiz çoğaltıp kullanabilirsiniz; satmayın ve başka sitede kendi ürününüz gibi yayımlamayın. · <a href="/">Ana sayfa</a> · <a href="/boyama-sayfalari/">Bütün etkinlikler</a> · <a href="/veliler/yazdirilabilir-cizim-sayfalari/">Yazdırılabilir çizim sayfaları</a> · <a href="/gizlilik/">Gizlilik Politikası</a></p>
+
+def uygulama(dil):
+    U = ui(dil)
+    return (f'<aside class="uygulama"><img src="/simge.png" alt="{html.escape(U["app_alt"])}" width="72" height="72" '
+            f'loading="lazy"><div>\n<p>{U["app_p"]}</p>\n<a class="dugme ince" href="{APP_STORE}">'
+            f'{html.escape(APP_DUGME[dil])}</a> <span class="not">{html.escape(U["play"])}</span>\n</div></aside>')
+
+
+def son(dil, yol_fn):
+    U = ui(dil)
+    e = html.escape
+    diller = ' · '.join(f'<a href="{yol_fn(d)}" hreflang="{HREFLANG.get(d, d)}" lang="{HREFLANG.get(d, d)}"'
+                        f'{" aria-current=\"page\"" if d == dil else ""}>{e(DIL_ADI[d])}</a>' for d in DILLER)
+    sablon = (' · <a href="/veliler/yazdirilabilir-cizim-sayfalari/">Yazdırılabilir çizim sayfaları</a>'
+              if dil == 'tr' else '')
+    gizlilik = '/gizlilik/' if dil == 'tr' else '/gizlilik/#en'
+    return f"""<hr>
+<p class="diller">{diller}</p>
+<p class="not">{e(U['lisans'])} · <a href="{ana_adres(dil)}">{e(U['ana_sayfa'])}</a> · <a href="{kok_yol(dil=dil)}">{e(U['hepsi'])}</a>{sablon} · <a href="{gizlilik}">{e(U['gizlilik'])}</a></p>
 </main>
 </body>
 </html>
 """
 
 
-def kok_yol(tur=None, oge=None):
-    y = f'/{KLASOR}/'
-    if tur:
-        y += f'{tur["slug"]}/'
-    if oge:
-        y += f'{oge[0]}/'
-    return y
-
-
-def oge_sayfasi(tur, oge) -> str:
+def kart(dil, tur, o, href, no=None):
     e = html.escape
-    adres = SITE + kok_yol(tur, oge)
-    da = dosya_adi(tur, oge)
-    h1 = sayfa_h1(tur, oge)
-    aciklama = (f'{h1}: ücretsiz çıktı al. {oge[4]} {tur["yas"].capitalize()} için tek sayfa A4; PDF ya da PNG olarak '
-                f'indir, yazdır.')
-    yi, yld = yol_izi([('Ressamım', '/'), ('Boyama sayfaları', kok_yol()), (tur['ad'], kok_yol(tur)), (oge[1], None)])
+    U = ui(dil)
+    m = oge_metni(dil, tur, o)
+    bas_ = f'{no}. ' if no else ''
+    return (f'<a class="kart" href="{href}"><img src="{dosya_yolu(tur, o, "-kucuk.jpg")}" width="397" height="561" '
+            f'alt="{e(U["onizleme"].format(x=m["h1"]))}" loading="lazy"><h3>{bas_}{e(m["ad"])}</h3>'
+            f'<p>{e(m["kisa"])}</p></a>')
+
+
+KOMSU = 8  # öğe sayfasında gösterilen benzer sayfa sayısı (tür 500 sayfaya çıkınca HTML küçük kalsın)
+
+
+def oge_sayfasi(dil, tur, oge) -> str:
+    e = html.escape
+    U = ui(dil)
+    yol_fn = lambda d: kok_yol(tur, oge, d)  # noqa: E731
+    adres = SITE + yol_fn(dil)
+    m = oge_metni(dil, tur, oge)
+    tad, _, tyas, _, tgiris, tipucu = tur_metni(dil, tur)
+    h1 = m['h1']
+    yas_b = tyas[0].upper() + tyas[1:]
+    aciklama = U['aciklama_oge'].format(h1=h1, kisa=m['kisa'], yas=tyas, yas_b=yas_b)
+    yi, yld = yol_izi([('Ressamım', ana_adres(dil)), (U['kok_ad'], kok_yol(dil=dil)), (tad, kok_yol(tur, dil=dil)),
+                       (m['ad'], None)])
+    png, pdf = SITE + dosya_yolu(tur, oge, '.png'), dosya_yolu(tur, oge, '.pdf')
     ld = {'@context': 'https://schema.org', '@type': 'ImageObject', 'name': h1, 'description': aciklama,
-          'contentUrl': f'{adres}{da}.png', 'thumbnailUrl': f'{adres}{da}-kucuk.jpg', 'inLanguage': 'tr',
+          'contentUrl': png, 'thumbnailUrl': SITE + dosya_yolu(tur, oge, '-kucuk.jpg'), 'inLanguage': HREFLANG.get(dil, dil),
           'isAccessibleForFree': True, 'creator': {'@type': 'Organization', 'name': 'Ressamım', 'url': SITE + '/'},
-          'copyrightNotice': 'Ressamım', 'license': SITE + kok_yol(), 'acquireLicensePage': SITE + kok_yol()}
-    digerleri = [o for o in tur['ogeler'] if o[0] != oge[0]]
-    kartlar = ''.join(
-        f'<li><a class="kart" href="../{o[0]}/"><img src="../{o[0]}/{dosya_adi(tur, o)}-kucuk.jpg" width="397" height="561" '
-        f'alt="{e(sayfa_h1(tur, o))} önizlemesi" loading="lazy"><h3>{e(o[1])}</h3><p>{e(o[4])}</p></a></li>'
-        for o in digerleri)
-    turler = ''.join(f'<a class="etiket" href="{kok_yol(t)}">{e(t["ad"])}</a>' for t in TURLER if t is not tur)
-    return (bas(h1, aciklama, adres, f'{adres}{da}.png', [yld, ld], 'article') + yi + f"""
+          'copyrightNotice': 'Ressamım', 'license': SITE + kok_yol(dil=dil), 'acquireLicensePage': SITE + kok_yol(dil=dil)}
+    ogeler = tur['ogeler']
+    i = next(k for k, o in enumerate(ogeler) if o[0] == oge[0])
+    digerleri = [ogeler[(i + k) % len(ogeler)] for k in range(1, min(KOMSU, len(ogeler) - 1) + 1)]
+    kartlar = ''.join(f'<li>{kart(dil, tur, o, kok_yol(tur, o, dil))}</li>' for o in digerleri)
+    turler = ''.join(f'<a class="etiket" href="{kok_yol(t, dil=dil)}">{e(tur_metni(dil, t)[0])}</a>'
+                     for t in TURLER if t is not tur)
+    giris = tgiris.split('.')[0] if dil == 'tr' else ''
+    return (bas(dil, h1, aciklama, yol_fn, png, [yld, ld], 'article') + yi + f"""
 <div class="ust">
-<div><img class="kagit yazdir" src="{da}.png" width="1240" height="1754" alt="{e(h1)}: yazdırılabilir A4 sayfa"></div>
+<div><img class="kagit yazdir" src="{dosya_yolu(tur, oge, '.png')}" width="1240" height="1754" alt="{e(U['alt_kagit'].format(h1=h1))}"></div>
 <div>
 <h1>{e(h1)}</h1>
-<p>{e(oge[4])} {e(tur['giris'].split('.')[0])}.</p>
-<p><a class="dugme" href="{da}.pdf" download>PDF indir (A4)</a><a class="dugme ikinci" href="{da}.png" download>PNG indir</a></p>
-<p><button class="dugme ikinci ince" type="button" onclick="window.print()">Hemen yazdır</button></p>
-<p class="not">Ücretsiz, kayıt gerekmez · {e(tur['yas'])} · Tek sayfa A4, siyah beyaz yazıcıda da çalışır.</p>
-<h2 style="margin-top:22px">Veliler ve öğretmenler için</h2>
-<p>{e(tur['ipucu'])}</p>
-<p><a href="{kok_yol(tur)}{tur['slug']}-paket.pdf" download>{min(PAKET, len(tur['ogeler']))} {e(tur['ad'].lower())} sayfasını tek PDF olarak indir</a></p>
+<p>{e(m['kisa'])}{(' ' + e(giris) + '.') if giris else ''}</p>
+<p class="yonerge"><b>{e(U['bu_sayfada'])}</b> {e(m['yonerge'])}</p>
+<p><a class="dugme" href="{pdf}" download>{e(U['pdf'])}</a><a class="dugme ikinci" href="{dosya_yolu(tur, oge, '.png')}" download>{e(U['png'])}</a></p>
+<p><button class="dugme ikinci ince" type="button" onclick="window.print()">{e(U['yazdir'])}</button></p>
+<p class="not">{e(U['not_oge'].format(yas=tyas))}</p>
+<h2 style="margin-top:22px">{e(U['veli_h2'])}</h2>
+<p>{e(tipucu)}</p>
+<p><a href="/{KLASOR}/{tur['slug']}/{tur['slug']}-paket.pdf" download>{e(U['paket_oge'].format(n=min(PAKET, len(ogeler))))}</a></p>
 </div>
 </div>
-{UYGULAMA}
-<h2>Başka {e(tur['ad'].lower())} sayfaları</h2>
+{uygulama(dil)}
+<h2>{e(U['baska_h2'])}</h2>
 <ul class="izgara">{kartlar}</ul>
-<h2>Diğer etkinlikler</h2>
+<h2>{e(U['diger_h2'])}</h2>
 <p>{turler}</p>
-""" + SON)
+""" + son(dil, yol_fn))
 
 
-SSS = [
-    ('Sayfalar ücretsiz mi?', 'Evet. Hepsi ücretsizdir; indirmek için kayıt, e-posta ya da uygulama gerekmez.'),
-    ('Nasıl çıktı alırım?', 'Sayfayı açıp "PDF indir"e basın ve yazıcıdan A4 olarak yazdırın. Telefondan da '
-                             'yazdırabilirsiniz: PDF açılınca paylaş menüsünde "Yazdır"ı seçin.'),
-    ('Siyah beyaz yazıcıda çalışır mı?', 'Evet. Bütün sayfalar siyah beyaz için hazırlandı. Yalnızca sayılarla '
-                                          'boyamadaki renk kutusu renklidir; siyah beyaz yazdırırsanız renk adları altında yazar.'),
-    ('Okulda ya da atölyede kullanabilir miyim?', 'Evet, sınıfta ve atölyede çoğaltıp kullanabilirsiniz. Satmayın ve '
-                                                   'başka sitede kendi ürününüz gibi yayımlamayın.'),
-    ('Çizimler nereden geliyor?', 'Hepsi Ressamım için özgün olarak çizildi. Çizgi film ya da marka karakteri yoktur.'),
-]
-
-
-def sss_html_ld():
-    h = ''.join(f'<p><b>{html.escape(s)}</b><br>{html.escape(c)}</p>' for s, c in SSS)
+def sss_html_ld(dil):
+    S = ui(dil)['sss']
+    h = ''.join(f'<p><b>{html.escape(s)}</b><br>{html.escape(c)}</p>' for s, c in S)
     ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
-        {'@type': 'Question', 'name': s, 'acceptedAnswer': {'@type': 'Answer', 'text': c}} for s, c in SSS]}
+        {'@type': 'Question', 'name': s, 'acceptedAnswer': {'@type': 'Answer', 'text': c}} for s, c in S]}
     return h, ld
 
 
-def tur_sayfasi(tur) -> str:
+def tur_sayfasi(dil, tur) -> str:
     e = html.escape
-    adres = SITE + kok_yol(tur)
+    U = ui(dil)
+    yol_fn = lambda d: kok_yol(tur, dil=d)  # noqa: E731
+    adres = SITE + yol_fn(dil)
+    tad, th1, tyas, tacik, tgiris, tipucu = tur_metni(dil, tur)
     ilk = tur['ogeler'][0]
-    yi, yld = yol_izi([('Ressamım', '/'), ('Boyama sayfaları', kok_yol()), (tur['ad'], None)])
-    sh, sld = sss_html_ld()
-    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': tur['h1'], 'description': tur['aciklama'],
-          'url': adres, 'inLanguage': 'tr', 'hasPart': [
-              {'@type': 'ImageObject', 'name': sayfa_h1(tur, o), 'url': adres + f'{o[0]}/',
-               'contentUrl': adres + f'{o[0]}/{dosya_adi(tur, o)}.png'} for o in tur['ogeler']]}
-    kartlar = ''.join(
-        f'<li><a class="kart" href="{o[0]}/"><img src="{o[0]}/{dosya_adi(tur, o)}-kucuk.jpg" width="397" height="561" '
-        f'alt="{e(sayfa_h1(tur, o))} önizlemesi" loading="lazy"><h3>{i}. {e(o[1])}</h3><p>{e(o[4])}</p></a>'
-        f'<a class="dugme ince" href="{o[0]}/{dosya_adi(tur, o)}.pdf" download>PDF</a></li>'
-        for i, o in enumerate(tur['ogeler'], 1))
-    turler = ''.join(f'<a class="etiket" href="{kok_yol(t)}">{e(t["ad"])}</a>' for t in TURLER if t is not tur)
-    return (bas(tur['h1'], tur['aciklama'], adres, adres + f'{ilk[0]}/{dosya_adi(tur, ilk)}.png', [yld, ld, sld])
+    yi, yld = yol_izi([('Ressamım', ana_adres(dil)), (U['kok_ad'], kok_yol(dil=dil)), (tad, None)])
+    sh, sld = sss_html_ld(dil)
+    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': th1, 'description': tacik,
+          'url': adres, 'inLanguage': HREFLANG.get(dil, dil), 'hasPart': [
+              {'@type': 'ImageObject', 'name': oge_metni(dil, tur, o)['h1'], 'url': SITE + kok_yol(tur, o, dil),
+               'contentUrl': SITE + dosya_yolu(tur, o, '.png')} for o in tur['ogeler']]}
+    kartlar = ''.join(f'<li>{kart(dil, tur, o, kok_yol(tur, o, dil), i)}'
+                      f'<a class="dugme ince" href="{dosya_yolu(tur, o, ".pdf")}" download>PDF</a></li>'
+                      for i, o in enumerate(tur['ogeler'], 1))
+    turler = ''.join(f'<a class="etiket" href="{kok_yol(t, dil=dil)}">{e(tur_metni(dil, t)[0])}</a>'
+                     for t in TURLER if t is not tur)
+    n = min(PAKET, len(tur['ogeler']))
+    return (bas(dil, th1, tacik, yol_fn, SITE + dosya_yolu(tur, ilk, '.png'), [yld, ld, sld])
             + yi + f"""
-<h1>{e(tur['h1'])}</h1>
-<p>{e(tur['giris'])} Bir sayfaya tıklayın, PDF ya da PNG olarak indirin.</p>
-<p><a class="dugme" href="{tur['slug']}-paket.pdf" download>İlk {min(PAKET, len(tur['ogeler']))} sayfayı tek PDF olarak indir</a></p>
-<p class="not">Ücretsiz, kayıt gerekmez · {e(tur['yas'])} · A4</p>
+<h1>{e(th1)}</h1>
+<p>{e(tgiris)} {e(U['tur_ek'])}</p>
+<p><a class="dugme" href="/{KLASOR}/{tur['slug']}/{tur['slug']}-paket.pdf" download>{e(U['tur_paket'].format(n=n))}</a></p>
+<p class="not">{e(U['not_tur'].format(yas=tyas))}</p>
 <ul class="izgara">{kartlar}</ul>
-<h2>Nasıl kullanılır?</h2>
-<p>{e(tur['ipucu'])}</p>
-{UYGULAMA}
-<h2>Diğer etkinlikler</h2>
+<h2>{e(U['nasil_h2'])}</h2>
+<p>{e(tipucu)}</p>
+{uygulama(dil)}
+<h2>{e(U['diger_h2'])}</h2>
 <p>{turler}</p>
-<h2>Sık sorulanlar</h2>
+<h2>{e(U['sss_h2'])}</h2>
 {sh}
-""" + SON)
+""" + son(dil, yol_fn))
 
 
-def ana_sayfa() -> str:
+def ana_sayfa(dil) -> str:
     e = html.escape
-    adres = SITE + kok_yol()
-    baslik = 'Boyama sayfaları ve çocuk etkinlikleri: ücretsiz çıktı al'
+    U = ui(dil)
+    yol_fn = lambda d: kok_yol(dil=d)  # noqa: E731
+    adres = SITE + yol_fn(dil)
     toplam = sum(len(t['ogeler']) for t in TURLER)
-    aciklama = (f'Çocuklar için {toplam} ücretsiz yazdırılabilir sayfa: hayvan, kış, taşıt, meyve, dinozor ve çiçek '
-                'boyama, mandala, noktaları birleştir, sayılarla boyama, labirent, simetri ve adım adım çizim. A4 PDF.')
-    yi, yld = yol_izi([('Ressamım', '/'), ('Boyama sayfaları', None)])
-    sh, sld = sss_html_ld()
+    baslik = U['ana_baslik']
+    aciklama = U['ana_aciklama'].format(n=toplam)
+    yi, yld = yol_izi([('Ressamım', ana_adres(dil)), (U['kok_ad'], None)])
+    sh, sld = sss_html_ld(dil)
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': baslik, 'description': aciklama,
-          'url': adres, 'inLanguage': 'tr',
-          'hasPart': [{'@type': 'CollectionPage', 'name': t['h1'], 'url': SITE + kok_yol(t)} for t in TURLER]}
+          'url': adres, 'inLanguage': HREFLANG.get(dil, dil),
+          'hasPart': [{'@type': 'CollectionPage', 'name': tur_metni(dil, t)[1], 'url': SITE + kok_yol(t, dil=dil)}
+                      for t in TURLER]}
     boyama = [t for t in TURLER if t['slug'].endswith('boyama') and t['slug'] != 'sayilarla-boyama']
     bulmaca = [t for t in TURLER if t not in boyama]
 
-    def kart(t):
+    def tkart(t):
         o = t['ogeler'][0]
-        return (f'<li><a class="kart" href="{t["slug"]}/"><img src="{t["slug"]}/{o[0]}/{dosya_adi(t, o)}-kucuk.jpg" '
-                f'width="397" height="561" alt="{e(t["ad"])} sayfaları önizlemesi" loading="lazy">'
-                f'<h3>{e(t["ad"])}</h3><p>{len(t["ogeler"])} sayfa · {e(t["yas"])}</p></a></li>')
-    return (bas(baslik, aciklama, adres, adres + 'hayvan-boyama/kedi/kedi-boyama-sayfasi.png', [yld, ld, sld])
+        tad, _, tyas = tur_metni(dil, t)[:3]
+        return (f'<li><a class="kart" href="{kok_yol(t, dil=dil)}"><img src="{dosya_yolu(t, o, "-kucuk.jpg")}" '
+                f'width="397" height="561" alt="{e(U["onizleme"].format(x=tad))}" loading="lazy">'
+                f'<h3>{e(tad)}</h3><p>{e(U["sayfa_n"].format(n=len(t["ogeler"])))} · {e(tyas)}</p></a></li>')
+    yaslar = ''.join(f'<li>{y}</li>' for y in U['yas'])
+    sablon = f'<p>{U["sablon_link"]}</p>\n' if 'sablon_link' in U else ''
+    return (bas(dil, baslik, aciklama, yol_fn, SITE + f'/{KLASOR}/hayvan-boyama/kedi/kedi-boyama-sayfasi.png', [yld, ld, sld])
             + yi + f"""
 <h1>{e(baslik)}</h1>
-<p>Evde, sınıfta ya da yolculukta: {toplam} ücretsiz sayfa. Hepsi tek sayfa A4, kalın çizgili ve siyah beyaz yazıcıya uygun. Bütün çizimler Ressamım için özgün olarak çizildi.</p>
-<h2>Boyama sayfaları</h2>
-<ul class="izgara">{''.join(kart(t) for t in boyama)}</ul>
-<h2>Bulmaca ve çizim etkinlikleri</h2>
-<p>Boyamaktan fazlası: sayı, dikkat ve çizim çalışması.</p>
-<ul class="izgara">{''.join(kart(t) for t in bulmaca)}</ul>
-<h2>Hangi etkinlik hangi yaşa?</h2>
+<p>{e(U['ana_giris'].format(n=toplam))}</p>
+<h2>{e(U['ana_boyama_h2'])}</h2>
+<ul class="izgara">{''.join(tkart(t) for t in boyama)}</ul>
+<h2>{e(U['ana_bulmaca_h2'])}</h2>
+<p>{e(U['ana_bulmaca_p'])}</p>
+<ul class="izgara">{''.join(tkart(t) for t in bulmaca)}</ul>
+<h2>{e(U['yas_h2'])}</h2>
 <ul>
-<li><b>3–5 yaş:</b> hayvan, meyve ve taşıt boyama, ilk iki labirent, yıldız ve ev noktaları, balon sayılarla boyama.</li>
-<li><b>5–7 yaş:</b> dinozor ve çiçek boyama, kolay mandalalar, 20’ye kadar noktaları birleştir, adım adım çizim.</li>
-<li><b>7–12 yaş:</b> ayrıntılı mandalalar, zor labirentler, simetri tamamlama.</li>
+{yaslar}
 </ul>
-<p>Çizim şablonları da arıyorsanız: <a href="/veliler/yazdirilabilir-cizim-sayfalari/">haftalık çizim planı, çizgi roman sayfası ve 8 şablon daha</a>.</p>
-{UYGULAMA}
-<h2>Sık sorulanlar</h2>
+{sablon}{uygulama(dil)}
+<h2>{e(U['sss_h2'])}</h2>
 {sh}
-""" + SON)
+""" + son(dil, yol_fn))
 
 
 def kucult(pngler):
@@ -540,6 +737,26 @@ def pdf_kucult(pdfler):
             icerik = sayfa['/Contents'].get_object()
             icerik.set_data(sayi.sub(yuvarla, icerik.get_data()))
         w.write(str(yol))
+
+
+def diller_yaz(dil):
+    """Bir dilin bütün sayfalarını /<dil>/<kök>/ altına yazar; artık olmayan klasörleri siler."""
+    kok = KOK / dil / ED.UI[dil]['kok']
+    yazilan = set()
+
+    def yaz(yol, icerik):
+        d = KOK / yol.strip('/')
+        d.mkdir(parents=True, exist_ok=True)
+        (d / 'index.html').write_text(icerik, encoding='utf-8')
+        yazilan.add(d)
+    yaz(kok_yol(dil=dil), ana_sayfa(dil))
+    for tur in TURLER:
+        yaz(kok_yol(tur, dil=dil), tur_sayfasi(dil, tur))
+        for oge in tur['ogeler']:
+            yaz(kok_yol(tur, oge, dil), oge_sayfasi(dil, tur, oge))
+    for d in sorted(kok.rglob('*'), reverse=True):
+        if d.is_dir() and d not in yazilan and not any(y.is_relative_to(d) for y in yazilan):
+            shutil.rmtree(d)
 
 
 URETIM = KOK / 'arac' / 'etkinlik_uretim.json'  # kâğıt özetleri: değişmeyen dosya yeniden çizilmez (git geçmişi şişmesin)
@@ -577,7 +794,7 @@ def main():
             for eski in ok.iterdir():
                 if eski.is_file() and eski.name != 'index.html' and eski not in dosyalar:
                     eski.unlink()
-            (ok / 'index.html').write_text(oge_sayfasi(tur, oge), encoding='utf-8')
+            (ok / 'index.html').write_text(oge_sayfasi('tr', tur, oge), encoding='utf-8')
         pk = f'{tur["slug"]}/paket'
         yeni_ozet[pk] = hashlib.sha1(''.join(paket_ozet).encode()).hexdigest()[:16]
         paket = tk / f'{tur["slug"]}-paket.pdf'
@@ -588,11 +805,13 @@ def main():
                 shutil.rmtree(eski)
             elif eski.is_file() and eski.name not in ('index.html', paket.name):
                 eski.unlink()
-        (tk / 'index.html').write_text(tur_sayfasi(tur), encoding='utf-8')
+        (tk / 'index.html').write_text(tur_sayfasi('tr', tur), encoding='utf-8')
     for eski in hedef.iterdir():
         if eski.is_dir() and eski not in gecerli:
             shutil.rmtree(eski)
-    (hedef / 'index.html').write_text(ana_sayfa(), encoding='utf-8')
+    (hedef / 'index.html').write_text(ana_sayfa('tr'), encoding='utf-8')
+    for dil in ED.DILLER:
+        diller_yaz(dil)
     (hedef / 'etkinlik.css').write_text(STIL.strip() + '\n', encoding='utf-8')
     if isler or toplu:
         liste = gecici / 'isler.json'
@@ -605,7 +824,7 @@ def main():
     subprocess.run([sys.executable, str(KOK / 'arac' / 'site_haritasi.py')], check=True)
     print(f'{sum(len(t["ogeler"]) for t in TURLER)} etkinlik, {len(TURLER)} tür; {len(isler)} kâğıt yeniden çizildi')
     import etkinlik_qa
-    sys.exit(etkinlik_qa.denetle(TURLER, UYARILAR, dosya_adi, kok_yol))
+    sys.exit(etkinlik_qa.denetle(TURLER, UYARILAR, dosya_adi, kok_yol, DILLER, EKSIK))
 
 
 if __name__ == '__main__':

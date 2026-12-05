@@ -26,22 +26,97 @@ def yazilari_yola_cevir(svg: str) -> str:
     return re.sub(r'<text ([^>]*)>([^<]*)</text>', _metin_yola, svg)
 
 
-def kagit(baslik: str, yonerge: str, icerik: str, yas: str = '') -> str:
-    return yazilari_yola_cevir(_kagit(baslik, yonerge, icerik, yas))
+SON_NOKTA = [0]  # son nokta kâğıdındaki nokta sayısı (dilsiz başlıkta "1 → 2 → … N" için)
 
 
-def _kagit(baslik: str, yonerge: str, icerik: str, yas: str = '') -> str:
-    b = html.escape(baslik)
-    y = html.escape(yonerge)
+def kagit(isaret: str, icerik: str) -> str:
+    """Dilsiz A4 kâğıt: başlıkta yazı yok, ne yapılacağını küçük bir resim anlatır.
+    Böylece aynı PDF/PNG 11 dilin hepsinde kullanılır."""
+    return yazilari_yola_cevir(_kagit(isaret, icerik))
+
+
+def kalem(x, y, s=1.0, renk='#C8553D', aci=-35):
+    """Sağa yatık küçük kurşun kalem (x, y: uç noktası)."""
+    return (f'<g transform="translate({f(x)} {f(y)}) scale({s}) rotate({aci})" stroke="{KOYU}" stroke-width="0.6" '
+            f'stroke-linejoin="round"><path d="M0,0 L4,-1.6 L22,-1.6 L22,1.6 L4,1.6 Z" fill="{renk}"/>'
+            f'<path d="M0,0 L4,-1.6 L4,1.6 Z" fill="#f3d9b1"/><path d="M0,0 L1.4,-0.55 L1.4,0.55 Z" fill="{KOYU}"/>'
+            f'<rect x="22" y="-1.6" width="3.2" height="3.2" fill="#f2a7b5"/></g>')
+
+
+def _ok(x, y, w=7):
+    return (f'<path d="M{f(x)},{f(y)} l{w},0 m-2.2,-2 l2.2,2 l-2.2,2" fill="none" stroke="#888" stroke-width="0.8" '
+            f'stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def isaret(islev: str) -> str:
+    """Kâğıdın üstündeki dilsiz yönerge resmi (y ≈ 10–32 arası, ortada)."""
+    Y = 21
+    if islev in ('boyama', 'mandala'):
+        renkler = ['#E5484D', '#F5C518', '#3D7FE0', '#3BA55C', '#8E5BD0']
+        noktalar = ''.join(f'<circle cx="{f(84 + i * 9)}" cy="{Y}" r="3.6" fill="{r_}" stroke="{KOYU}" '
+                           f'stroke-width="0.4"/>' for i, r_ in enumerate(renkler))
+        return noktalar + kalem(131, Y + 4, 0.9)
+    if islev.startswith('noktalar'):
+        n = SON_NOKTA[0]
+        out = []
+        xs = [72, 88, 104, 128]
+        etiket = ['1', '2', '3', str(n)]
+        for i, (x, t) in enumerate(zip(xs, etiket)):
+            out.append(f'<circle cx="{x}" cy="{Y + 2}" r="1.4" fill="{KOYU}"/>'
+                       f'<text x="{x}" y="{Y - 2}" text-anchor="middle" {YAZI} font-weight="800" font-size="6" '
+                       f'fill="{"#C8553D" if i == 0 else "#333"}">{t}</text>')
+        for x0, x1 in ((72, 88), (88, 104)):
+            out.append(f'<path d="M{x0 + 2},{Y + 2} L{x1 - 2},{Y + 2}" stroke="#C8553D" stroke-width="0.9" '
+                       f'stroke-dasharray="1.6 1.2"/>')
+        out.append(f'<text x="116" y="{Y + 3}" text-anchor="middle" {YAZI} font-weight="800" font-size="6" '
+                   f'fill="#999">…</text>')
+        return ''.join(out) + kalem(140, Y + 4, 0.8)
+    if islev.startswith('sayili'):
+        out = []
+        for i, (no, renk) in enumerate(((1, '#E5484D'), (2, '#F5C518'), (3, '#3D7FE0'))):
+            x = 66 + i * 30
+            out.append(f'<circle cx="{x}" cy="{Y}" r="3.8" fill="#fff" stroke="{KOYU}" stroke-width="0.5"/>'
+                       f'<text x="{x}" y="{Y + 1.9}" text-anchor="middle" {YAZI} font-weight="800" font-size="5.2" '
+                       f'fill="#222">{no}</text>' + _ok(x + 5.5, Y) +
+                       f'<rect x="{x + 13.5}" y="{Y - 3.6}" width="7.2" height="7.2" rx="1.6" fill="{renk}" '
+                       f'stroke="{KOYU}" stroke-width="0.4"/>')
+        return ''.join(out)
+    if islev == 'labirent':
+        return (f'<circle cx="80" cy="{Y}" r="3.4" fill="#3BA55C"/>'
+                f'<path d="M85,{Y} q6,-7 12,0 t12,0 t12,0" fill="none" stroke="#C8553D" stroke-width="1" '
+                f'stroke-dasharray="1.8 1.3" stroke-linecap="round"/>'
+                + '<path d="M' + ' L'.join(f'{f(x)},{f(y)}' for x, y in yildiz(128, Y, 5, 2.2)) +
+                'Z" fill="#F5C518" stroke="#222" stroke-width="0.5" stroke-linejoin="round"/>')
+    if islev == 'simetri':
+        kalp = 'M0,-2 C-1.5,-6 -8,-5 -7,0 C-6,4 -2,6 0,9'
+        return (f'<path d="M105,{Y - 9} L105,{Y + 11}" stroke="#C8553D" stroke-width="0.8" stroke-dasharray="2 1.4"/>'
+                f'<g transform="translate(105 {Y - 1}) scale(1.05)"><path d="{kalp} Z" fill="#E5484D" stroke="{KOYU}" '
+                f'stroke-width="0.6" stroke-linejoin="round"/><path d="{kalp}" transform="scale(-1 1)" fill="none" '
+                f'stroke="#888" stroke-width="0.6" stroke-dasharray="1.2 1"/></g>'
+                + kalem(122, Y + 4, 0.8))
+    if islev == 'adim_adim':
+        out = []
+        for i in range(3):
+            x = 70 + i * 20
+            out.append(f'<rect x="{x}" y="{Y - 6}" width="12" height="12" rx="2" fill="#fff" stroke="#bbb" '
+                       f'stroke-width="0.5"/><circle cx="{x + 2.8}" cy="{Y - 3.2}" r="2.2" fill="#C8553D"/>'
+                       f'<text x="{x + 2.8}" y="{Y - 2.1}" text-anchor="middle" {YAZI} font-weight="800" '
+                       f'font-size="3" fill="#fff">{i + 1}</text>'
+                       f'<circle cx="{x + 7}" cy="{Y + 1.5}" r="{1 + i}" fill="none" stroke="{KOYU}" stroke-width="0.6"/>')
+            if i < 2:
+                out.append(_ok(x + 13.5, Y, 5))
+        return ''.join(out) + kalem(134, Y + 4, 0.8)
+    return ''
+
+
+def _kagit(isaret_svg: str, icerik: str) -> str:
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm">'
         '<rect width="210" height="297" fill="#fff"/>'
-        f'<text x="105" y="21" text-anchor="middle" {YAZI} font-weight="800" font-size="11" fill="{KOYU}">{b}</text>'
-        f'<text x="105" y="30" text-anchor="middle" {YAZI} font-weight="500" font-size="5.4" fill="#444">{y}</text>'
-        f'{icerik}'
-        f'<text x="15" y="287" {YAZI} font-weight="600" font-size="4.6" fill="#444">Adım: ..............................</text>'
-        f'<text x="195" y="287" text-anchor="end" {YAZI} font-weight="600" font-size="4" fill="#888">'
-        f'ressamim.com{(" · " + html.escape(yas)) if yas else ""}</text>'
+        f'<g transform="translate(105 20) scale(1.35) translate(-105 -21)">{isaret_svg}</g>{icerik}'
+        + kalem(15, 286.5, 0.55, aci=0) +
+        '<path d="M32,287.5 L110,287.5" stroke="#999" stroke-width="0.5" stroke-dasharray="0.8 1.4"/>'
+        f'<text x="195" y="287" text-anchor="end" {YAZI} font-weight="600" font-size="4" fill="#888">ressamim.com</text>'
         '</svg>')
 
 
@@ -263,6 +338,7 @@ def nokta_kagidi(pts, ek, olcek=0.86, y0=52):
             if math.dist(P[i], P[j]) < 3.2:
                 UYARILAR.append(f'nokta {i + 1} ve {j + 1} birbirine çok yakın')
     kutular = [(x - 1.6, y - 1.6, x + 1.6, y + 1.6) for x, y in P]
+    SON_NOKTA[0] = len(P)
     yerler = _etiket_yerlestir(P, merkez, kutular)
     parcalar = []
     for i, ((X, Y), (TX, TY)) in enumerate(zip(P, yerler), 1):
@@ -398,8 +474,7 @@ def _sayili_kagit(bolgeler, nolar, yazilar, kalinlik=2.6):
                        f'<circle cx="{f(x)}" cy="226" r="4.3" fill="#fff" stroke="none"/>'
                        f'<text x="{f(x)}" y="228.1" text-anchor="middle" {YAZI} font-weight="800" font-size="6" '
                        f'fill="#222">{no}</text>'
-                       f'<text x="{f(x)}" y="242" text-anchor="middle" {YAZI} font-weight="700" font-size="4.6" '
-                       f'fill="#333">{html.escape(ad_)}</text>')
+                       '')
     kutu = '<rect x="15" y="212" width="180" height="38" rx="6" fill="#fafafa" stroke="#cfcfcf" stroke-width="0.6"/>'
     return cerceve(12, 36, 186, 172) + g + kutu + ''.join(anahtar)
 
@@ -526,8 +601,7 @@ def simetri(cizim: str) -> str:
     resim = f'<g clip-path="url(#sol)">{svg_cizim(cizim, x0, y0, olcek, kalinlik=3)}</g>'
     eksen = (f'<path d="M105,{f(y0 - 6)} L105,{f(y0 + W + 6)}" stroke="#C8553D" stroke-width="0.9" '
              f'stroke-dasharray="3 2" fill="none"/>')
-    ipucu = (f'<text x="105" y="{f(y0 + W + 16)}" text-anchor="middle" {YAZI} font-weight="600" font-size="5" '
-             f'fill="#555">İpucu: Kareleri say. Çizgiye aynı uzaklıkta çiz.</text>')
+    ipucu = ''  # dilsiz kâğıt: ipucu sayfa metninde
     return f'<defs>{kirp}</defs>' + iz + resim + eksen + ipucu
 
 
@@ -560,6 +634,5 @@ def adim_adim(cizim: str) -> str:
             out.append(svg_cizim(cizim, cx, cy, olc, kalinlik=4.2, renk=renk, parcalar=[i]))
     by = 38 + 2 * (h + ara) + 2
     out.append(f'<rect x="15" y="{by}" width="180" height="{276 - by}" rx="6" fill="#fff" stroke="#cfcfcf" '
-               f'stroke-width="0.6" stroke-dasharray="2.5 2"/>'
-               f'<text x="21" y="{by + 9}" {YAZI} font-weight="800" font-size="6" fill="#C8553D">Şimdi sen çiz!</text>')
+               f'stroke-width="0.6" stroke-dasharray="2.5 2"/>' + kalem(22, by + 12, 1.1))
     return ''.join(out)
