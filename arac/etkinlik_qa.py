@@ -49,7 +49,7 @@ def _kagit_denetle(yol, en_az=0.004):
     return sorun
 
 
-def denetle(turler, uyarilar, dosya_adi, kok_yol) -> int:
+def denetle(turler, uyarilar, dosya_adi, kok_yol, diller=('tr',), eksik=()) -> int:
     import etkinlik_sayfa as S
     hatalar, notlar = [], []
     sayac = 0
@@ -57,6 +57,22 @@ def denetle(turler, uyarilar, dosya_adi, kok_yol) -> int:
     for k, v in sorted(uyarilar.items()):
         for u in v:
             hatalar.append(f'{k}: {u}')
+    # 1b) eksik çeviriler
+    for x in sorted(set(eksik)):
+        hatalar.append(f'çeviri eksik: {x}')
+    # 1c) her dilde her sayfa var mı, adresler benzersiz mi
+    bolumler = {'boyama-sayfalari'}
+    for dil in diller:
+        if dil == 'tr':
+            continue
+        bolumler.add(kok_yol(dil=dil).strip('/'))
+        for tur in turler:
+            yollar = [kok_yol(tur, o, dil) for o in tur['ogeler']]
+            if len(set(yollar)) != len(yollar):
+                hatalar.append(f'{dil}/{tur["slug"]}: iki sayfanın adresi aynı')
+            for y in yollar + [kok_yol(tur, dil=dil)]:
+                if not (KOK / y.strip('/') / 'index.html').exists():
+                    hatalar.append(f'{dil}: sayfa yok {y}')
     # 2) sayfa başına
     boyama_cizimleri = {}
     for tur in turler:
@@ -128,13 +144,17 @@ def denetle(turler, uyarilar, dosya_adi, kok_yol) -> int:
             basliklar.setdefault(html.unescape(t.group(1)), []).append(str(goreli))
         if d:
             aciklamalar.setdefault(html.unescape(d.group(1)), []).append(str(goreli))
-        if goreli.parts[0] != 'boyama-sayfalari':
+        bolum = next((b for b in bolumler if str(goreli).startswith(b + '/')), None)
+        if bolum is None:
             continue
+        if len(diller) > 1 and metin.count('rel="alternate" hreflang=') != len(diller) + 1:
+            hatalar.append(f'{goreli}: dil bağlantıları eksik')
         if metin.count('<h1') != 1:
             hatalar.append(f'{goreli}: {metin.count("<h1")} adet h1')
         if t and len(html.unescape(t.group(1))) > 90:
             notlar.append(f'{goreli}: başlık uzun ({len(t.group(1))})')
-        if not d or not 50 <= len(html.unescape(d.group(1))) <= 230:
+        cjk = bolum.startswith('zh/')
+        if not d or not (25 if cjk else 50) <= len(html.unescape(d.group(1))) <= 230:
             hatalar.append(f'{goreli}: açıklama yok ya da uzunluğu uygun değil')
         for hedef in re.findall(r'(?:href|src)="([^"#]+)"', metin):
             if hedef.startswith(('http://', 'https://', 'mailto:', 'data:')):
@@ -145,10 +165,10 @@ def denetle(turler, uyarilar, dosya_adi, kok_yol) -> int:
             if not yol.resolve().exists():
                 hatalar.append(f'{goreli}: kırık bağlantı {hedef}')
     for b, liste in basliklar.items():
-        if len(liste) > 1 and any(x.startswith('boyama-sayfalari') for x in liste):
+        if len(liste) > 1 and any(x.startswith(tuple(bolumler)) for x in liste):
             hatalar.append(f'aynı başlık: "{b}" → {", ".join(liste)}')
     for a, liste in aciklamalar.items():
-        if len(liste) > 1 and any(x.startswith('boyama-sayfalari') for x in liste):
+        if len(liste) > 1 and any(x.startswith(tuple(bolumler)) for x in liste):
             hatalar.append(f'aynı açıklama: {", ".join(liste)}')
     rapor = [f'# Etkinlik QA', f'{sayac} etkinlik denetlendi.', '']
     rapor += ['## Hatalar'] + ([f'- {h}' for h in hatalar] or ['- yok'])
@@ -163,4 +183,5 @@ if __name__ == '__main__':
     import sys
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
     import etkinlik as E
-    sys.exit(denetle(E.TURLER, {}, E.dosya_adi, E.kok_yol))
+    E.diller_yaz  # noqa: B018
+    sys.exit(denetle(E.TURLER, {}, E.dosya_adi, E.kok_yol, E.DILLER, E.EKSIK))
