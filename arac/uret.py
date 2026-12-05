@@ -74,7 +74,9 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     gizlilik = f'{r}gizlilik/{m["gizlilik_capa"]}'
     # Veliler için yazdırılabilir plan sayfası yalnızca Türkçe; bağlantı da yalnızca Türkçe ana sayfada çıkar.
     plan = ('\n      <p style="text-align:center;margin-top:28px"><a href="veliler/7-gunde-7-cizim/">'
-            'Veliler için yazdırılabilir plan: 7 günde 7 çizim</a></p>') if dil == 'tr' else ''
+            'Veliler için yazdırılabilir plan: 7 günde 7 çizim</a> · <a href="veliler/yazdirilabilir-cizim-sayfalari/">'
+            '10 yazdırılabilir çizim sayfası</a> · <a href="boyama-sayfalari/">'
+            'Ücretsiz boyama sayfaları ve etkinlikler</a></p>') if dil == 'tr' else ''
     kampanya = (f'<aside class="kampanya"><div class="kap"><p>{e(m["kampanya_metin"])} '
                 f'<span class="kod">{e(m["kampanya_kod"])}: <b>{KAMPANYA_KODU}</b></span></p>'
                 f'<a class="dugme ana" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6835733111&amp;code={KAMPANYA_KODU}">'
@@ -148,6 +150,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
 <meta property="og:url" content="{adres(dil)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{r}stil.css">
+<script src="/ga-onay.js" data-ga="G-V70ME7F98S" data-gizlilik="/gizlilik/" defer></script>
 </head>
 <body>
 <header class="cubuk">
