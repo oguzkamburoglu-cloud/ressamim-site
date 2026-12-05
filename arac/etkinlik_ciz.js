@@ -25,7 +25,7 @@ svg:last-child{page-break-after:auto}</style></head><body>${svgler.join('')}</bo
     for (const [pg, yol, tur] of [[buyuk, is.png, 'png'], [kucuk, is.jpg, 'jpeg']]) {
       await pg.setContent(html);
       await pg.evaluate(() => document.fonts.ready);
-      await pg.screenshot({ path: yol, type: tur, ...(tur === 'jpeg' ? { quality: 82 } : {}), clip: { x: 0, y: 0, width: 794, height: 1123 } });
+      await pg.screenshot({ path: yol, type: tur, ...(tur === 'jpeg' ? { quality: 72 } : {}), clip: { x: 0, y: 0, width: 794, height: 1123 } });
     }
   }
   for (const t of liste.toplu || []) {

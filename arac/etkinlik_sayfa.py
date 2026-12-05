@@ -6,6 +6,9 @@ import html
 import math
 import random
 
+import re
+
+from etkinlik_yazi import yazi as yazi_yolu
 from etkinlik_cizim import CIZIMLER, svg_cizim, f, yildiz, c, e, r, p, cizgi, nokta, cokgen
 
 KOYU = '#222'
@@ -13,7 +16,21 @@ GRI = '#9a9a9a'
 YAZI = "font-family=\"'Baloo 2', sans-serif\""
 
 
+def _metin_yola(m):
+    nit = dict(re.findall(r'([\w-]+)="([^"]*)"', m.group(1)))
+    return yazi_yolu(html.unescape(m.group(2)), float(nit['x']), float(nit['y']), float(nit.get('font-size', 5)),
+                     int(nit.get('font-weight', 700)), nit.get('text-anchor', 'start'), nit.get('fill', KOYU))
+
+
+def yazilari_yola_cevir(svg: str) -> str:
+    return re.sub(r'<text ([^>]*)>([^<]*)</text>', _metin_yola, svg)
+
+
 def kagit(baslik: str, yonerge: str, icerik: str, yas: str = '') -> str:
+    return yazilari_yola_cevir(_kagit(baslik, yonerge, icerik, yas))
+
+
+def _kagit(baslik: str, yonerge: str, icerik: str, yas: str = '') -> str:
     b = html.escape(baslik)
     y = html.escape(yonerge)
     return (
@@ -109,8 +126,52 @@ MANDALALAR = {
 }
 
 
-def mandala(ad: str) -> str:
-    ic = ''.join(_halka(s) for s in MANDALALAR[ad])
+def mandala_uret(tohum: int, zorluk: int):
+    """Tohumdan özgün bir mandala halka listesi üretir. zorluk 1 (az parça) … 3 (çok parça)."""
+    rnd = random.Random(tohum * 7919 + zorluk)
+    halkalar = []
+    R = 86
+    adet = {1: 3, 2: 4, 3: 6}[zorluk]
+    n_taban = rnd.choice([6, 8, 10, 12] if zorluk < 3 else [8, 12, 16])
+    dis = rnd.choice(['dalga', 'c', 'yildiz', 'damla_dis'])
+    if dis == 'dalga':
+        halkalar.append(('dalga', R - 8, n_taban + rnd.choice([0, 2, 4]), rnd.choice([4, 6, 8])))
+        R -= 10
+    elif dis == 'yildiz':
+        halkalar.append(('yildiz', R, R - rnd.choice([14, 20, 26]), n_taban, 0))
+        R -= 26
+    elif dis == 'damla_dis':
+        halkalar.append(('c', R - 28))
+        halkalar.append(('damla', R - 28, n_taban * 2, 26, rnd.choice([6, 8]), 0))
+        halkalar = [halkalar[1], halkalar[0]]
+        R -= 30
+    else:
+        halkalar.append(('c', R))
+    adim = R / (adet + 1)
+    for k in range(adet):
+        r_ = R - k * adim
+        n = n_taban * rnd.choice([1, 1, 2]) if zorluk > 1 else n_taban
+        tur = rnd.choice(['yaprak', 'damla', 'nokta', 'kalp', 'c', 'yaprak'])
+        faz = rnd.choice([0, 180 / n])
+        if tur == 'yaprak':
+            ry = adim * 0.45
+            rx = min(ry * 0.6, math.pi * (r_ - ry) / n * 0.8)
+            halkalar.append(('yaprak', r_ - ry - 1, n, max(2.5, rx), max(4, ry), faz))
+        elif tur == 'damla':
+            halkalar.append(('damla', r_ - adim * 0.9, n, adim * 0.85, max(2.5, min(adim * 0.35, math.pi * r_ / n * 0.6)), faz))
+        elif tur == 'nokta':
+            halkalar.append(('nokta', r_ - adim * 0.5, n, max(1.8, min(adim * 0.3, math.pi * r_ / n * 0.35)), faz))
+        elif tur == 'kalp':
+            halkalar.append(('kalp', r_ - adim * 0.55, n, max(5, min(adim * 0.8, math.pi * r_ / n * 0.9)), faz))
+        else:
+            halkalar.append(('c', r_ - adim * 0.1))
+    halkalar.append(('c', max(6, adim * 0.5)))
+    return halkalar
+
+
+def mandala(ad) -> str:
+    spec = MANDALALAR[ad] if isinstance(ad, str) else mandala_uret(*ad)
+    ic = ''.join(_halka(s) for s in spec)
     return (cerceve() + f'<g fill="#fff" stroke="{KOYU}" stroke-width="0.9" stroke-linejoin="round">{ic}</g>')
 
 
@@ -158,26 +219,81 @@ NOKTALAR = {
 }
 
 
-def noktalar(ad: str) -> str:
-    pts, ek = NOKTALAR[ad]
-    olcek = 0.86
-    x0, y0 = 105 - 100 * olcek, 52
-    cx = sum(x for x, _ in pts) / len(pts)
-    cy = sum(y for _, y in pts) / len(pts)
-    parcalar = []
+UYARILAR = []  # üretim sırasında çözülemeyen sorunlar (QA raporuna girer)
+
+
+def _etiket_yerlestir(pts, merkez, kutular):
+    """Her nokta için çakışmayan bir sayı konumu seçer (mm). kutular: engel listesi (x0,y0,x1,y1)."""
+    cx, cy = merkez
+    yerler = []
     for i, (x, y) in enumerate(pts, 1):
         dx, dy = x - cx, y - cy
         L = math.hypot(dx, dy) or 1
-        tx, ty = x + dx / L * 9, y + dy / L * 9 + 3
-        X, Y = x0 + x * olcek, y0 + y * olcek
-        TX, TY = x0 + tx * olcek, y0 + ty * olcek
+        taban = math.atan2(dy / L, dx / L)
+        w = 2.5 * len(str(i)) + 0.6
+        h = 3.6
+        en_iyi, en_az = None, None
+        for uz in (4.4, 5.6, 7.0):
+            for da in (0, 30, -30, 60, -60, 90, -90, 125, -125, 180):
+                a = taban + math.radians(da)
+                tx, ty = x + uz * math.cos(a), y + uz * math.sin(a)
+                kutu = (tx - w / 2, ty - h / 2, tx + w / 2, ty + h / 2)
+                cakisma = sum(1 for k in kutular if not (kutu[2] < k[0] or kutu[0] > k[2] or kutu[3] < k[1] or kutu[1] > k[3]))
+                if cakisma == 0:
+                    en_iyi, en_az = (tx, ty, kutu), 0
+                    break
+                if en_az is None or cakisma < en_az:
+                    en_iyi, en_az = (tx, ty, kutu), cakisma
+            if en_az == 0:
+                break
+        if en_az:
+            UYARILAR.append(f'nokta {i}: sayı etiketi çakışıyor')
+        kutular.append(en_iyi[2])
+        yerler.append(en_iyi[:2])
+    return yerler
+
+
+def nokta_kagidi(pts, ek, olcek=0.86, y0=52):
+    """pts: çizim birimindeki noktalar (sıralı); ek: önceden çizili iç ayrıntılar (svg, çizim birimi)."""
+    x0 = 105 - 100 * olcek
+    P = [(x0 + x * olcek, y0 + y * olcek) for x, y in pts]
+    merkez = (sum(x for x, _ in P) / len(P), sum(y for _, y in P) / len(P))
+    for i in range(len(P)):
+        for j in range(i + 1, len(P)):
+            if math.dist(P[i], P[j]) < 3.2:
+                UYARILAR.append(f'nokta {i + 1} ve {j + 1} birbirine çok yakın')
+    kutular = [(x - 1.6, y - 1.6, x + 1.6, y + 1.6) for x, y in P]
+    yerler = _etiket_yerlestir(P, merkez, kutular)
+    parcalar = []
+    for i, ((X, Y), (TX, TY)) in enumerate(zip(P, yerler), 1):
         ilk = i == 1
         parcalar.append(f'<circle cx="{f(X)}" cy="{f(Y)}" r="{1.6 if ilk else 1.3}" fill="{KOYU}"/>')
-        parcalar.append(f'<text x="{f(TX)}" y="{f(TY)}" text-anchor="middle" {YAZI} font-weight="700" '
-                        f'font-size="{5.2 if ilk else 4.4}" fill="{"#C8553D" if ilk else "#333"}">{i}</text>')
+        parcalar.append(f'<text x="{f(TX)}" y="{f(TY + 1.55)}" text-anchor="middle" {YAZI} font-weight="700" '
+                        f'font-size="{5.0 if ilk else 4.4}" fill="{"#C8553D" if ilk else "#333"}">{i}</text>')
     ekler = (f'<g transform="translate({f(x0)} {f(y0)}) scale({olcek})" fill="#fff" stroke="{KOYU}" color="{KOYU}" '
              f'stroke-width="3" stroke-linejoin="round" stroke-linecap="round">{ek}</g>') if ek else ''
     return cerceve() + ekler + ''.join(parcalar)
+
+
+def noktalar(ad: str) -> str:
+    pts, ek = NOKTALAR[ad]
+    return nokta_kagidi(pts, ek)
+
+
+def noktalar_oto(arg) -> str:
+    """arg: (çizim, nokta sayısı) — dış hat otomatik çıkarılır, iç ayrıntılar kırpılarak çizilir."""
+    import etkinlik_otomatik as O
+    cz = arg[0]
+    v = O.noktalar_cikar({cz: tuple(arg)})[cz]
+    if len(arg) > 3:  # iç ayrıntılar açıkça verilmiş: olduğu gibi çiz
+        ek = ''.join(CIZIMLER[cz]['parcalar'][i] for i in arg[3])
+    else:
+        kid = f'k-{cz}'
+        kirp = ('<clipPath id="' + kid + '"><path d="M' + ' L'.join(f'{x},{y}' for x, y in v['kirp']) + ' Z"/></clipPath>'
+                if v['kirp'] else '')
+        ic = ''.join(CIZIMLER[cz]['parcalar'])
+        ek = f'<defs>{kirp}</defs><g clip-path="url(#{kid})">{ic}</g>' if kirp else ''
+    return nokta_kagidi([tuple(q) for q in v['noktalar']], ek)
 
 
 # ---------------- Sayılarla boyama ----------------
@@ -256,33 +372,50 @@ SAYILI = {
 
 
 def sayili(ad: str) -> str:
-    olcek = 0.8
-    x0, y0 = 105 - 100 * olcek, 42
-    sekil, yazi = [], []
+    yazi = []
     kullanilan = []
     for svg, no, etiketler in SAYILI[ad]:
-        sekil.append(svg)
         if no:
             kullanilan.append(no)
         for lx, ly in etiketler:
             yazi.append(f'<text x="{f(lx)}" y="{f(ly + 3)}" text-anchor="middle" {YAZI} font-weight="700" '
                         f'font-size="9" fill="#555" stroke="none">{no}</text>')
+    return _sayili_kagit(SAYILI[ad], sorted(set(kullanilan)), ''.join(yazi))
+
+
+def _sayili_kagit(bolgeler, nolar, yazilar, kalinlik=2.6):
+    olcek = 0.8
+    x0, y0 = 105 - 100 * olcek, 42
+    sekil = ''.join(b[0] for b in bolgeler)
     g = (f'<g transform="translate({f(x0)} {f(y0)}) scale({olcek})" fill="#fff" stroke="{KOYU}" color="{KOYU}" '
-         f'stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">{"".join(sekil)}{"".join(yazi)}</g>')
-    # Renk anahtarı
-    nolar = sorted(set(kullanilan))
-    gen = 180 / len(nolar)
+         f'stroke-width="{kalinlik}" stroke-linejoin="round" stroke-linecap="round">{sekil}{yazilar}</g>')
+    gen = 180 / max(1, len(nolar))
     anahtar = []
     for i, no in enumerate(nolar):
         ad_, renk = RENKLER[no]
         x = 15 + gen * i + gen / 2
-        anahtar.append(f'<circle cx="{f(x)}" cy="226" r="7" fill="{renk}" stroke="{KOYU}" stroke-width="0.5"/>'
-                       f'<text x="{f(x)}" y="228.6" text-anchor="middle" {YAZI} font-weight="800" font-size="7" '
-                       f'fill="#fff" stroke="#222" stroke-width="0.25" paint-order="stroke">{no}</text>'
+        anahtar.append(f'<circle cx="{f(x)}" cy="226" r="7.5" fill="{renk}" stroke="{KOYU}" stroke-width="0.5"/>'
+                       f'<circle cx="{f(x)}" cy="226" r="4.3" fill="#fff" stroke="none"/>'
+                       f'<text x="{f(x)}" y="228.1" text-anchor="middle" {YAZI} font-weight="800" font-size="6" '
+                       f'fill="#222">{no}</text>'
                        f'<text x="{f(x)}" y="242" text-anchor="middle" {YAZI} font-weight="700" font-size="4.6" '
                        f'fill="#333">{html.escape(ad_)}</text>')
-    kutu = (f'<rect x="15" y="212" width="180" height="38" rx="6" fill="#fafafa" stroke="#cfcfcf" stroke-width="0.6"/>')
+    kutu = '<rect x="15" y="212" width="180" height="38" rx="6" fill="#fafafa" stroke="#cfcfcf" stroke-width="0.6"/>'
     return cerceve(12, 36, 186, 172) + g + kutu + ''.join(anahtar)
+
+
+def sayili_oto(arg) -> str:
+    """arg: (çizim, [parça başına renk no]) — bölgeler ve etiket yerleri otomatik bulunur."""
+    import etkinlik_otomatik as O
+    cz, renkler = arg
+    etiketler = O.bolgeler_cikar({cz: (cz, renkler)})[cz]
+    for i, no in enumerate(renkler):
+        if no and not any(e_['parca'] == i for e_ in etiketler):
+            UYARILAR.append(f'parça {i} (renk {no}) için sayı yazacak yer bulunamadı')
+    bolgeler = [(CIZIMLER[cz]['parcalar'][i], None, []) for i in range(len(renkler))]
+    yazilar = ''.join(f'<text x="{e_["x"]}" y="{f(e_["y"] + e_["boy"] * 0.36)}" text-anchor="middle" {YAZI} '
+                      f'font-weight="700" font-size="{e_["boy"]}" fill="#555">{e_["no"]}</text>' for e_ in etiketler)
+    return _sayili_kagit(bolgeler, sorted({e_['no'] for e_ in etiketler}), yazilar, kalinlik=3.0)
 
 
 # ---------------- Labirent ----------------
@@ -321,9 +454,31 @@ LABIRENTLER = {
 }
 
 
-def labirent(ad: str) -> str:
-    bas, son, sutun, satir, tohum = LABIRENTLER[ad]
+def labirent_coz(duvar):
+    """Girişten çıkışa yol var mı? (hücre duvarları üzerinden BFS) — yol uzunluğunu döndürür, yoksa None."""
+    satir, sutun = len(duvar), len(duvar[0])
+    if duvar[0][0][0] or duvar[satir - 1][sutun - 1][2]:
+        return None
+    from collections import deque as _dq
+    q = _dq([(0, 0, 1)])
+    gor = {(0, 0)}
+    yon = [(-1, 0, 0), (0, 1, 1), (1, 0, 2), (0, -1, 3)]
+    while q:
+        y, x, d = q.popleft()
+        if (y, x) == (satir - 1, sutun - 1):
+            return d
+        for dy, dx, k in yon:
+            if not duvar[y][x][k] and 0 <= y + dy < satir and 0 <= x + dx < sutun and (y + dy, x + dx) not in gor:
+                gor.add((y + dy, x + dx))
+                q.append((y + dy, x + dx, d + 1))
+    return None
+
+
+def labirent(ad) -> str:
+    bas, son, sutun, satir, tohum = LABIRENTLER[ad] if isinstance(ad, str) else ad
     duvar = _labirent(sutun, satir, tohum)
+    if labirent_coz(duvar) is None:
+        UYARILAR.append('labirentin çıkışa giden yolu yok')
     hucre = min(170 / sutun, 176 / satir)
     W, H = hucre * sutun, hucre * satir
     x0, y0 = 105 - W / 2, 72

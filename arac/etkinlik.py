@@ -19,10 +19,12 @@ import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import etkinlik_sayfa as S  # noqa: E402
+import etkinlik_parti2  # noqa: E402
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://ressamim.com'
 KLASOR = 'boyama-sayfalari'
+PAKET = 10  # türün ilk kaç sayfası tek PDF pakette toplanır (depo boyutu için hepsi değil)
 APP_STORE = 'https://apps.apple.com/app/id6835733111'
 
 # Her tür: slug, kısa ad, sayfa başlığı (h1), meta açıklama, giriş, yaş, ipucu, öğeler.
@@ -232,6 +234,12 @@ TURLER = [
 ]
 
 
+PARTILER = [etkinlik_parti2]
+for _parti in PARTILER:
+    for _tur in TURLER:
+        _tur['ogeler'] = _tur['ogeler'] + _parti.PARTI.get(_tur['slug'], [])
+
+
 def oge_basligi(tur, oge) -> str:
     """Kâğıttaki ve sayfadaki ana başlık."""
     ad = oge[1]
@@ -268,9 +276,15 @@ def dosya_adi(tur, oge) -> str:
     return f'{oge[0]}-{s}'
 
 
+UYARILAR = {}
+
+
 def kagit_uret(tur, oge) -> str:
     islev, arg = oge[3]
+    S.UYARILAR.clear()
     icerik = getattr(S, islev)(arg)
+    if S.UYARILAR:
+        UYARILAR[f'{tur["slug"]}/{oge[0]}'] = list(S.UYARILAR)
     return S.kagit(oge_basligi(tur, oge), oge[2], icerik, tur['yas'])
 
 
@@ -331,7 +345,7 @@ def bas(baslik, aciklama, adres, resim, jsonld, tur='website'):
 <link rel="icon" href="/simge.png">
 <meta property="og:type" content="{tur}"><meta property="og:site_name" content="Ressamım"><meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(aciklama)}"><meta property="og:url" content="{adres}"><meta property="og:image" content="{resim}">
 <meta name="twitter:card" content="summary_large_image">
-<style>{STIL}</style>
+<link rel="stylesheet" href="/{KLASOR}/etkinlik.css">
 {lds}<script src="/ga-onay.js" data-ga="G-V70ME7F98S" data-gizlilik="/gizlilik/" defer></script>
 </head>
 <body>
@@ -399,7 +413,7 @@ def oge_sayfasi(tur, oge) -> str:
 <p class="not">Ücretsiz, kayıt gerekmez · {e(tur['yas'])} · Tek sayfa A4, siyah beyaz yazıcıda da çalışır.</p>
 <h2 style="margin-top:22px">Veliler ve öğretmenler için</h2>
 <p>{e(tur['ipucu'])}</p>
-<p><a href="{kok_yol(tur)}{tur['slug']}-hepsi.pdf" download>Bütün {e(tur['ad'].lower())} sayfalarını tek PDF olarak indir</a></p>
+<p><a href="{kok_yol(tur)}{tur['slug']}-paket.pdf" download>{min(PAKET, len(tur['ogeler']))} {e(tur['ad'].lower())} sayfasını tek PDF olarak indir</a></p>
 </div>
 </div>
 {UYGULAMA}
@@ -449,7 +463,7 @@ def tur_sayfasi(tur) -> str:
             + yi + f"""
 <h1>{e(tur['h1'])}</h1>
 <p>{e(tur['giris'])} Bir sayfaya tıklayın, PDF ya da PNG olarak indirin.</p>
-<p><a class="dugme" href="{tur['slug']}-hepsi.pdf" download>Hepsini tek PDF olarak indir ({len(tur['ogeler'])} sayfa)</a></p>
+<p><a class="dugme" href="{tur['slug']}-paket.pdf" download>İlk {min(PAKET, len(tur['ogeler']))} sayfayı tek PDF olarak indir</a></p>
 <p class="not">Ücretsiz, kayıt gerekmez · {e(tur['yas'])} · A4</p>
 <ul class="izgara">{kartlar}</ul>
 <h2>Nasıl kullanılır?</h2>
@@ -512,35 +526,86 @@ def kucult(pngler):
         im.quantize(colors=48, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(yol, optimize=True)
 
 
+def pdf_kucult(pdfler):
+    """Chromium PDF'lerindeki 8-9 haneli sayıları 2 haneye yuvarlar (0,01 mm; dosya ~%25 küçülür)."""
+    import re
+    from pypdf import PdfReader, PdfWriter
+    sayi = re.compile(rb'-?\d*\.\d+')
+
+    def yuvarla(m):
+        return (('%.2f' % float(m.group())).rstrip('0').rstrip('.') or '0').encode()
+    for yol in pdfler:
+        w = PdfWriter(clone_from=PdfReader(str(yol)))
+        for sayfa in w.pages:
+            icerik = sayfa['/Contents'].get_object()
+            icerik.set_data(sayi.sub(yuvarla, icerik.get_data()))
+        w.write(str(yol))
+
+
+URETIM = KOK / 'arac' / 'etkinlik_uretim.json'  # kâğıt özetleri: değişmeyen dosya yeniden çizilmez (git geçmişi şişmesin)
+
+
 def main():
+    import hashlib
     hedef = KOK / KLASOR
-    if hedef.exists():
-        shutil.rmtree(hedef)
+    hedef.mkdir(exist_ok=True)
+    ozet = json.loads(URETIM.read_text()) if URETIM.exists() else {}
+    yeni_ozet = {}
     gecici = pathlib.Path(tempfile.mkdtemp(prefix='etkinlik-'))
-    isler, toplu = [], []
+    isler, toplu, gecerli = [], [], set()
     for tur in TURLER:
         tk = hedef / tur['slug']
-        svgler = []
+        svgler, paket_ozet = [], []
+        gecerli.add(tk)
         for oge in tur['ogeler']:
             ok = tk / oge[0]
+            gecerli.add(ok)
             ok.mkdir(parents=True, exist_ok=True)
             da = dosya_adi(tur, oge)
+            icerik = kagit_uret(tur, oge)
+            h = hashlib.sha1(icerik.encode()).hexdigest()[:16]
+            anahtar = f'{tur["slug"]}/{oge[0]}/{da}'
+            yeni_ozet[anahtar] = h
             svg = gecici / f'{tur["slug"]}-{oge[0]}.svg'
-            svg.write_text(kagit_uret(tur, oge), encoding='utf-8')
-            svgler.append(str(svg))
-            isler.append({'svg': str(svg), 'pdf': str(ok / f'{da}.pdf'), 'png': str(ok / f'{da}.png'),
-                          'jpg': str(ok / f'{da}-kucuk.jpg')})
+            svg.write_text(icerik, encoding='utf-8')
+            if len(svgler) < PAKET:
+                svgler.append(str(svg))
+                paket_ozet.append(h)
+            dosyalar = [ok / f'{da}.pdf', ok / f'{da}.png', ok / f'{da}-kucuk.jpg']
+            if ozet.get(anahtar) != h or not all(d.exists() for d in dosyalar):
+                isler.append({'svg': str(svg), 'pdf': str(dosyalar[0]), 'png': str(dosyalar[1]), 'jpg': str(dosyalar[2])})
+            for eski in ok.iterdir():
+                if eski.is_file() and eski.name != 'index.html' and eski not in dosyalar:
+                    eski.unlink()
             (ok / 'index.html').write_text(oge_sayfasi(tur, oge), encoding='utf-8')
-        toplu.append({'svgler': svgler, 'pdf': str(tk / f'{tur["slug"]}-hepsi.pdf')})
+        pk = f'{tur["slug"]}/paket'
+        yeni_ozet[pk] = hashlib.sha1(''.join(paket_ozet).encode()).hexdigest()[:16]
+        paket = tk / f'{tur["slug"]}-paket.pdf'
+        if ozet.get(pk) != yeni_ozet[pk] or not paket.exists():
+            toplu.append({'svgler': svgler, 'pdf': str(paket)})
+        for eski in tk.iterdir():
+            if eski.is_dir() and eski not in gecerli:
+                shutil.rmtree(eski)
+            elif eski.is_file() and eski.name not in ('index.html', paket.name):
+                eski.unlink()
         (tk / 'index.html').write_text(tur_sayfasi(tur), encoding='utf-8')
+    for eski in hedef.iterdir():
+        if eski.is_dir() and eski not in gecerli:
+            shutil.rmtree(eski)
     (hedef / 'index.html').write_text(ana_sayfa(), encoding='utf-8')
-    liste = gecici / 'isler.json'
-    liste.write_text(json.dumps({'yazi': str(KOK / 'yazi'), 'isler': isler, 'toplu': toplu}), encoding='utf-8')
-    subprocess.run(['node', str(KOK / 'arac' / 'etkinlik_ciz.js'), str(liste)], check=True)
-    kucult([pathlib.Path(i['png']) for i in isler])
+    (hedef / 'etkinlik.css').write_text(STIL.strip() + '\n', encoding='utf-8')
+    if isler or toplu:
+        liste = gecici / 'isler.json'
+        liste.write_text(json.dumps({'yazi': str(KOK / 'yazi'), 'isler': isler, 'toplu': toplu}), encoding='utf-8')
+        subprocess.run(['node', str(KOK / 'arac' / 'etkinlik_ciz.js'), str(liste)], check=True)
+        kucult([pathlib.Path(i['png']) for i in isler])
+        pdf_kucult([pathlib.Path(i['pdf']) for i in isler] + [pathlib.Path(t['pdf']) for t in toplu])
     shutil.rmtree(gecici)
+    URETIM.write_text(json.dumps(yeni_ozet, indent=0, sort_keys=True) + '\n', encoding='utf-8')
     subprocess.run([sys.executable, str(KOK / 'arac' / 'site_haritasi.py')], check=True)
-    print(f'{len(isler)} etkinlik, {len(TURLER)} tür')
+    print(f'{sum(len(t["ogeler"]) for t in TURLER)} etkinlik, {len(TURLER)} tür; {len(isler)} kâğıt yeniden çizildi')
+    import etkinlik_qa
+    sys.exit(etkinlik_qa.denetle(TURLER, UYARILAR, dosya_adi, kok_yol))
 
 
 if __name__ == '__main__':
