@@ -21,6 +21,7 @@ import tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import etkinlik_sayfa as S  # noqa: E402
 import etkinlik_parti2  # noqa: E402
+import etkinlik_parti3  # noqa: E402
 import etkinlik_dil as ED  # noqa: E402
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
@@ -236,7 +237,7 @@ TURLER = [
 ]
 
 
-PARTILER = [etkinlik_parti2]
+PARTILER = [etkinlik_parti2, etkinlik_parti3]
 for _parti in PARTILER:
     for _tur in TURLER:
         _tur['ogeler'] = _tur['ogeler'] + _parti.PARTI.get(_tur['slug'], [])
