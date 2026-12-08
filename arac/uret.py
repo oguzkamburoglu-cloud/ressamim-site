@@ -184,7 +184,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
 <body>
 <header class="cubuk">
   <div class="kap">
-    <a class="marka" href="{r}{"" if dil == "tr" else dil + "/"}"><span class="maskot"><img src="{r}gorsel/ogretmen.webp" alt="" width="200" height="200"></span>Ressamım</a>
+    <a class="marka" href="{r}{"" if dil == "tr" else dil + "/"}"><img src="{r}simge.png" alt="" width="38" height="38">Ressamım</a>
     <nav class="menu">
       <a href="#ucretsiz">{e(m["menu_ucretsiz"])}</a><a href="#nasil">{e(m["menu_nasil"])}</a><a href="#uyelik">{e(m["menu_uyelik"])}</a><a href="#ebeveyn">{e(m["menu_ebeveyn"])}</a><a href="#sss">{e(m["menu_sss"])}</a>
     </nav>
