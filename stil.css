@@ -43,8 +43,7 @@ img, video, svg { display: block; max-width: 100%; }
 .cubuk.kaydi { border-bottom-color: var(--cizgi); }
 .cubuk .kap { display: flex; align-items: center; gap: 18px; height: 68px; }
 .marka { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--grafit); font: 800 1.35rem/1 "Baloo 2", "Nunito", sans-serif; margin-inline-end: auto; }
-.marka .maskot { width: 46px; height: 46px; flex: none; border-radius: 50%; border: 3px solid #fff; box-shadow: var(--golge-1); background: #F6E2B3; overflow: hidden; }
-.marka .maskot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.marka img { width: 38px; height: 38px; border-radius: 11px; box-shadow: var(--golge-1); }
 .menu { display: flex; gap: 4px; }
 .menu a { text-decoration: none; color: var(--grafit-2); font-weight: 700; font-size: .96rem; padding: 8px 12px; border-radius: 10px; }
 .menu a:hover { background: var(--kagit-2); }
