@@ -160,7 +160,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
 <body>
 <header class="cubuk">
   <div class="kap">
-    <a class="marka" href="{r}{"" if dil == "tr" else dil + "/"}"><img src="{r}simge.png" alt="" width="38" height="38">Ressamım</a>
+    <a class="marka" href="{r}{"" if dil == "tr" else dil + "/"}"><span class="maskot"><img src="{r}gorsel/ogretmen.webp" alt="" width="200" height="200"></span>Ressamım</a>
     <nav class="menu">
       <a href="#ucretsiz">{e(m["menu_ucretsiz"])}</a><a href="#nasil">{e(m["menu_nasil"])}</a><a href="#uyelik">{e(m["menu_uyelik"])}</a><a href="#ebeveyn">{e(m["menu_ebeveyn"])}</a><a href="#sss">{e(m["menu_sss"])}</a>
     </nav>
@@ -195,7 +195,6 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
           <p class="hero-ad" aria-live="polite">{e(DERS_ADLARI[HERO_DERSLER[0][1]][dil])}</p>
           <div class="noktalar">{hero_noktalar}</div>
         </div>
-        <span class="ogretmen"><img src="{r}gorsel/ogretmen.webp" alt="" width="200" height="200"></span>
         <button class="ses" type="button" data-ses="v-hero" data-acik="{e(m["ses_ac"])}" data-kapali="{e(m["ses_kapat"])}" aria-pressed="false"><span class="halka">{ikon("ses")}</span><span class="yazi">{e(m["ses_ac"])}</span></button>
       </div>
     </div>
