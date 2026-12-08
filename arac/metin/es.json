@@ -102,5 +102,14 @@
   "gizlilik_capa": "#en",
   "kampanya_metin": "Para las primeras 500 familias: ¡50% de descuento el primer año del plan anual!",
   "kampanya_kod": "Código",
-  "kampanya_dugme": "Usar el código"
+  "kampanya_dugme": "Usar el código",
+  "menu_etkinlik": "Actividades gratis",
+  "indir": "Descargar",
+  "menu_ac": "Menú",
+  "etk_ust": "Gratis · Sin registro",
+  "etk_h2": "Dibuja también en papel",
+  "etk_p": "Dibujos para colorear, mandalas, laberintos, unir puntos y más: {n} páginas para imprimir. Cada una es un PDF A4, dibujado solo para Ressamım.",
+  "etk_dugme": "Todas las actividades",
+  "yeni_etk": "Nuevo: {n} dibujos para colorear gratis",
+  "alt_uygulama": "La app"
 }

@@ -102,5 +102,14 @@
   "gizlilik_capa": "",
   "kampanya_metin": "İlk 500 aileye özel: yıllık üyelik ilk yıl %50 indirimli!",
   "kampanya_kod": "Kod",
-  "kampanya_dugme": "Kodu kullan"
+  "kampanya_dugme": "Kodu kullan",
+  "menu_etkinlik": "Ücretsiz etkinlikler",
+  "indir": "İndir",
+  "menu_ac": "Menü",
+  "etk_ust": "Ücretsiz · Kayıt yok",
+  "etk_h2": "Kâğıtta da çizelim",
+  "etk_p": "Boyama sayfaları, mandala, labirent, noktaları birleştir ve daha fazlası: {n} yazdırılabilir sayfa. Hepsi tek sayfa A4 PDF, hepsi Ressamım için özgün çizildi.",
+  "etk_dugme": "Bütün etkinlikler",
+  "yeni_etk": "Yeni: {n} ücretsiz boyama sayfası",
+  "alt_uygulama": "Uygulama"
 }
