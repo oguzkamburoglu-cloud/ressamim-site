@@ -10,6 +10,14 @@
   var kaydir = function () { if (cubuk) cubuk.classList.toggle('kaydi', window.scrollY > 8); };
   window.addEventListener('scroll', kaydir, { passive: true }); kaydir();
 
+  // Dar ekran menüsü ve dil listesi: bir bağlantıya basınca ya da dışarı tıklayınca kapanır.
+  d.querySelectorAll('.mobil-menu a, .dil a').forEach(function (a) {
+    a.addEventListener('click', function () { var m = a.closest('details'); if (m) m.open = false; });
+  });
+  d.addEventListener('click', function (o) {
+    d.querySelectorAll('.mobil-menu[open], .dil[open]').forEach(function (m) { if (!m.contains(o.target)) m.open = false; });
+  });
+
   // Videolar: görünürken sessiz oynar.
   function oynat(v) { if (!v.hidden && !azHareket) { var p = v.play(); if (p) p.catch(function () { v.controls = true; }); } }
   var videolar = d.querySelectorAll('video[data-oto]');

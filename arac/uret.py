@@ -75,48 +75,44 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     e = html.escape
     r = yol(dil)
     hd = HTML_DIL.get(dil, dil)
-    gizlilik = f'{r}gizlilik/{m["gizlilik_capa"]}'
-    # Veliler için yazdırılabilir plan sayfası yalnızca Türkçe; bağlantı da yalnızca Türkçe ana sayfada çıkar.
-    plan = ('\n      <p style="text-align:center;margin-top:28px"><a href="veliler/7-gunde-7-cizim/">'
-            'Veliler için yazdırılabilir plan: 7 günde 7 çizim</a> · <a href="veliler/yazdirilabilir-cizim-sayfalari/">'
-            '10 yazdırılabilir çizim sayfası</a> · <a href="boyama-sayfalari/">'
-            'Ücretsiz boyama sayfaları ve etkinlikler</a></p>') if dil == 'tr' else (
-        f'\n      <p style="text-align:center;margin-top:28px"><a href="/{dil}/{ED.UI[dil]["kok"]}/">'
-        f'{e(ED.UI[dil]["ana_baslik"])}</a></p>' if dil in ED.UI else '')
+    # Ebeveyn bölümünün altında veliler yazılarına tek bağlantı (yalnız Türkçe; yazılar Türkçe).
+    plan = ('\n      <p class="bolum-alt"><a href="/veliler/">Veliler için yazılar ve yazdırılabilir planlar'
+            f'<span class="ok">{ikon("ok")}</span></a></p>') if dil == 'tr' else ''
     kampanya = (f'<aside class="kampanya"><div class="kap"><p>{e(m["kampanya_metin"])} '
                 f'<span class="kod">{e(m["kampanya_kod"])}: <b>{KAMPANYA_KODU}</b></span></p>'
                 f'<a class="dugme ana" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6835733111&amp;code={KAMPANYA_KODU}">'
                 f'{e(m["kampanya_dugme"])}</a></div></aside>\n') if KAMPANYA_KODU else ''
-    # Boyama sayfaları: başlıkta her ekranda görünen düğme + girişin hemen altında 12 türlük vitrin.
+    # Ücretsiz etkinlikler: menüde her sayfada, girişte küçük bir duyuru, sayfanın ortasında tek bir bant.
     import etkinlik as ETK
-    U = ETK.ui(dil)
+    import ortak
     bkok = ETK.kok_yol(dil=dil)
     btoplam = sum(len(t['ogeler']) for t in ETK.TURLER)
-    boyama_dugme = (f'<a class="boyama-git" href="{bkok}">{ikon("kalem")}<span>{e(U["kok_ad"])}</span></a>')
-    bkartlar = ''.join(
-        f'<li><a href="{ETK.kok_yol(t, dil=dil)}"><img src="{ETK.dosya_yolu(t, t["ogeler"][0], "-kucuk.jpg")}" '
-        f'width="397" height="561" alt="" loading="lazy"><b>{e(ETK.tur_metni(dil, t)[0])}</b>'
-        f'<span>{e(U["sayfa_n"].format(n=len(t["ogeler"])))}</span></a></li>' for t in ETK.TURLER)
-    boyama_bolum = f'''
-  <section class="boyama-vitrin" id="boyama">
+    turler = [(ETK.tur_metni(dil, t)[0], ETK.kok_yol(t, dil=dil)) for t in ETK.TURLER]
+    duyuru = (f'<a class="duyuru" href="{bkok}"><b>{e(m["menu_etkinlik"])}</b><span>{e(m["yeni_etk"].format(n=btoplam))}</span>'
+              f'{ikon("ok")}</a>')
+    ETK_ONE = ['hayvan-boyama', 'mandala-boyama', 'dinozor-boyama', 'noktalari-birlestir', 'labirent', 'sayilarla-boyama']
+    tmap = {t['slug']: t for t in ETK.TURLER}
+    cipler = ''.join(f'<a href="{ETK.kok_yol(tmap[s], dil=dil)}">{e(ETK.tur_metni(dil, tmap[s])[0])}</a>' for s in ETK_ONE)
+    yelpaze = ''.join(
+        f'<img src="{ETK.dosya_yolu(tmap[s], tmap[s]["ogeler"][i], "-kucuk.jpg")}" width="397" height="561" alt="" loading="lazy">'
+        for s, i in [('labirent', 2), ('hayvan-boyama', 0), ('mandala-boyama', 1)])
+    etk_bant = f'''
+  <section class="etk-bant" id="etkinlikler">
     <div class="kap">
-      <div class="bolum-basi orta">
-        <span class="ust-baslik">{e(U["sayfa_n"].format(n=btoplam))} · PDF</span>
-        <h2>{e(U["ana_baslik"])}</h2>
-        <p>{e(U["ana_aciklama"].format(n=btoplam))}</p>
+      <div class="kart belir">
+        <div class="metin">
+          <span class="ust-baslik">{e(m["etk_ust"])}</span>
+          <h2>{e(m["etk_h2"])}</h2>
+          <p>{e(m["etk_p"].format(n=btoplam))}</p>
+          <div class="cipler">{cipler}</div>
+          <a class="dugme ana" href="{bkok}">{e(m["etk_dugme"])}<span class="ok">{ikon("ok")}</span></a>
+        </div>
+        <a class="yelpaze" href="{bkok}" aria-hidden="true" tabindex="-1">{yelpaze}</a>
       </div>
-      <ul class="tur-izgara">{bkartlar}</ul>
-      <p class="hepsi"><a class="dugme ana" href="{bkok}">{e(U["hepsi"])}<span class="ok">{ikon("ok")}</span></a></p>
     </div>
   </section>
 '''
     alternatifler = '\n'.join(f'<link rel="alternate" hreflang="{HTML_DIL.get(d, d)}" href="{adres(d)}">' for d in DILLER)
-    dil_menu = '\n'.join(
-        f'        <li><a href="{r}{"" if d == "tr" else d + "/"}" hreflang="{HTML_DIL.get(d, d)}" lang="{HTML_DIL.get(d, d)}"'
-        f'{" aria-current=\"page\"" if d == dil else ""}>{e(adlar[d])}<small>{d.upper()}</small></a></li>' for d in DILLER)
-    alt_diller = ' '.join(
-        f'<a href="{r}{"" if d == "tr" else d + "/"}" lang="{HTML_DIL.get(d, d)}"{" aria-current=\"page\"" if d == dil else ""}>{e(adlar[d])}</a>'
-        for d in DILLER)
 
     def vid(sahne, kimlik, gizli=False, oto=True):
         v = video(dil, sahne)
@@ -182,26 +178,13 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
 <script src="/ga-onay.js" data-ga="G-V70ME7F98S" data-gizlilik="/gizlilik/" defer></script>
 </head>
 <body>
-<header class="cubuk">
-  <div class="kap">
-    <a class="marka" href="{r}{"" if dil == "tr" else dil + "/"}"><img src="{r}simge.png" alt="" width="38" height="38">Ressamım</a>
-    <nav class="menu">
-      <a href="#ucretsiz">{e(m["menu_ucretsiz"])}</a><a href="#nasil">{e(m["menu_nasil"])}</a><a href="#uyelik">{e(m["menu_uyelik"])}</a><a href="#ebeveyn">{e(m["menu_ebeveyn"])}</a><a href="#sss">{e(m["menu_sss"])}</a>
-    </nav>
-    {boyama_dugme}
-    <details class="dil">
-      <summary aria-label="{e(m["dil_etiket"])}">{ikon("dunya")}{dil.upper()}</summary>
-      <ul>
-{dil_menu}
-      </ul>
-    </details>
-  </div>
-</header>
+{ortak.ust_cubuk(dil)}
 {kampanya}
 <main>
   <section class="hero">
     <div class="kap">
       <div>
+        {duyuru}
         <h1>{m["hero_h1"]}</h1>
         <p class="giris-metni">{e(m["hero_metin"])}</p>
         <ul class="rozetler">
@@ -225,7 +208,6 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     </div>
   </section>
 
-{boyama_bolum}
   <div class="rakamlar">
     <ul class="kap">
       <li><b>4–12</b><span>{e(m["rakam_yas"])}</span></li><li><b>11</b><span>{e(m["rakam_dil"])}</span></li><li><b>200</b><span>{e(m["rakam_ders"])}</span></li><li><b>0</b><span>{e(m["rakam_reklam"])}</span></li>
@@ -266,6 +248,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     </div>
   </section>
 
+{etk_bant}
   <section class="uyelik" id="uyelik">
     <div class="kap">
       <div class="kart belir">
@@ -325,15 +308,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
   </section>
 </main>
 
-<footer>
-  <div class="kap">
-    <div class="ust">
-      <span>© 2026 Ressamım</span>
-      <nav><a href="{gizlilik}">{e(m["alt_gizlilik"])}</a><a href="mailto:destek@ressamim.com">{e(m["alt_destek"])}: destek@ressamim.com</a></nav>
-    </div>
-    <nav class="diller" aria-label="{e(m["dil_etiket"])}">{alt_diller}</nav>
-  </div>
-</footer>
+{ortak.alt_bilgi(dil, turler)}
 <script src="{r}site.js" defer></script>
 </body>
 </html>
@@ -353,6 +328,8 @@ def main() -> None:
         hedef.parent.mkdir(exist_ok=True)
         hedef.write_text(sayfa(d, m, adlar), encoding='utf-8')
         print(hedef.relative_to(KOK))
+    import ortak
+    ortak.ikon_dosyasi_yaz()
     import site_haritasi
     site_haritasi.main()
 

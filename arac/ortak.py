@@ -1,0 +1,130 @@
+"""Sitenin bütün sayfalarında ortak üst çubuk ve alt bilgi (ana sayfa, etkinlikler, veliler yazıları).
+
+Tek yerden gelir; böylece her sayfada aynı menü, aynı logo, aynı alt bilgi görünür.
+Metinler arac/metin/<dil>.json içinde (menu_etkinlik, indir, menu_ac, alt_uygulama ...).
+Bütün bağlantılar köke göre mutlaktır (/...), sayfanın klasörü fark etmez.
+"""
+import html
+import json
+import pathlib
+
+KOK = pathlib.Path(__file__).resolve().parent.parent
+APP_STORE = 'https://apps.apple.com/app/id6835733111'
+DILLER = ['tr', 'en', 'zh', 'hi', 'es', 'ar', 'bn', 'fr', 'ru', 'pt', 'ur']
+HTML_DIL = {'zh': 'zh-Hans'}
+METIN = {d: json.loads((KOK / 'arac' / 'metin' / f'{d}.json').read_text(encoding='utf-8')) for d in DILLER}
+
+_IKON = {
+    'dunya': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
+    'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    'kapat': '<path d="M6 6l12 12M18 6L6 18"/>',
+    'elma': '<path d="M16.4 12.6c0-2 1.6-3 1.7-3.1-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7A3.9 3.9 0 0 0 6.3 10c-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2s1.4-.6 2.6-.6 1.5.6 2.6.6 1.7-1 2.4-2c.8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3.1zM14.5 6.4c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.3 1.2-.5.6-1 1.5-.8 2.4.9.1 1.8-.4 2.3-1.1z" fill="currentColor" stroke="none"/>',
+    'ok': '<path d="M5 12h14M13 6l6 6-6 6"/>',
+}
+
+
+def ikon(ad):
+    """Simgeler tek dosyada (/ikon.svg, ikon_dosyasi_yaz() yazar): her sayfada yol verisi tekrar etmesin."""
+    return f'<svg aria-hidden="true"><use href="/ikon.svg#{ad}"/></svg>'
+
+
+def ikon_dosyasi_yaz():
+    semboller = ''.join(
+        f'<symbol id="{ad}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" '
+        f'stroke-linecap="round" stroke-linejoin="round">{yol}</symbol>' for ad, yol in _IKON.items())
+    (KOK / 'ikon.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg">{semboller}</svg>\n', encoding='utf-8')
+
+
+def ana(dil):
+    return '/' if dil == 'tr' else f'/{dil}/'
+
+
+def etkinlik_kok(dil):
+    if dil == 'tr':
+        return '/boyama-sayfalari/'
+    import etkinlik_dil as ED
+    return f'/{dil}/{ED.UI[dil]["kok"]}/'
+
+
+def menu_ogeleri(dil):
+    """(anahtar, metin, adres) — her sayfada aynı sıra."""
+    m = METIN[dil]
+    a = ana(dil)
+    veliler = '/veliler/' if dil == 'tr' else f'{a}#ebeveyn'
+    return [('nasil', m['menu_nasil'], f'{a}#nasil'), ('uyelik', m['menu_uyelik'], f'{a}#uyelik'),
+            ('etkinlik', m['menu_etkinlik'], etkinlik_kok(dil)), ('veliler', m['menu_ebeveyn'], veliler),
+            ('sss', m['menu_sss'], f'{a}#sss')]
+
+
+def app_store_dugme(dil, sinif='app-store'):
+    m = METIN[dil]
+    e = html.escape
+    return (f'<a class="{sinif}" href="{APP_STORE}" aria-label="{e(m["as_tam"])}">{ikon("elma")}'
+            f'<span><small>{e(m["as_ust"])}</small>App Store</span></a>')
+
+
+def ust_cubuk(dil, aktif=None, dil_adresi=None):
+    """Üst çubuk. aktif: menu_ogeleri anahtarı. dil_adresi(d): o dilde aynı sayfanın adresi (yoksa ana sayfa)."""
+    e = html.escape
+    m = METIN[dil]
+    dil_adresi = dil_adresi or ana
+
+    def baglanti(k, metin, adres):
+        cur = ' aria-current="page"' if k == aktif else ''
+        return f'<a href="{adres}"{cur}>{e(metin)}</a>'
+    menu = ''.join(baglanti(*o) for o in menu_ogeleri(dil))
+    diller = ''.join(
+        f'<li><a href="{dil_adresi(d)}" lang="{HTML_DIL.get(d, d)}"'
+        f'{" aria-current=\"page\"" if d == dil else ""}>{e(METIN[d]["ad"])}<small>{d.upper()}</small></a></li>'
+        for d in DILLER)
+    return f'''<header class="cubuk">
+  <div class="kap">
+    <a class="marka" href="{ana(dil)}"><img src="/simge.png" alt="" width="38" height="38">Ressamım</a>
+    <nav class="menu" aria-label="{e(m["menu_ac"])}">{menu}</nav>
+    <details class="dil">
+      <summary aria-label="{e(m["dil_etiket"])}">{ikon("dunya")}{dil.upper()}</summary>
+      <ul>{diller}</ul>
+    </details>
+    <a class="indir" href="{APP_STORE}">{ikon("elma")}<span>{e(m["indir"])}</span></a>
+    <details class="mobil-menu">
+      <summary aria-label="{e(m["menu_ac"])}"><span class="ac">{ikon("menu")}</span><span class="kapa">{ikon("kapat")}</span></summary>
+      <nav class="panel" aria-label="{e(m["menu_ac"])}">{menu}{app_store_dugme(dil)}</nav>
+    </details>
+  </div>
+</header>'''
+
+
+def alt_bilgi(dil, turler, dil_adresi=None, dil_satiri=True):
+    """Alt bilgi. turler: [(ad, adres)] etkinlik türleri (etkinlik.py verir)."""
+    e = html.escape
+    m = METIN[dil]
+    dil_adresi = dil_adresi or ana
+    a = ana(dil)
+    gizlilik = '/gizlilik/' + m['gizlilik_capa']
+    etk = ''.join(f'<li><a href="{h}">{e(ad)}</a></li>' for ad, h in turler)
+    uyg = [(m['menu_nasil'], f'{a}#nasil'), (m['menu_ucretsiz'], f'{a}#ucretsiz'), (m['menu_uyelik'], f'{a}#uyelik'),
+           (m['menu_sss'], f'{a}#sss')]
+    if dil == 'tr':
+        uyg.append(('Veliler için yazılar', '/veliler/'))
+    uyg = ''.join(f'<li><a href="{h}">{e(t)}</a></li>' for t, h in uyg)
+    diller = ' '.join(
+        f'<a href="{dil_adresi(d)}" lang="{HTML_DIL.get(d, d)}"{" aria-current=\"page\"" if d == dil else ""}>{e(METIN[d]["ad"])}</a>'
+        for d in DILLER)
+    return f'''<footer class="alt">
+  <div class="kap">
+    <div class="sutunlar">
+      <div class="tanit">
+        <a class="marka" href="{a}"><img src="/simge.png" alt="" width="38" height="38" loading="lazy">Ressamım</a>
+        <p>{e(m["og_aciklama"])}</p>
+        {app_store_dugme(dil)}
+      </div>
+      <nav class="etk-sutun" aria-label="{e(m["menu_etkinlik"])}"><h2><a href="{etkinlik_kok(dil)}">{e(m["menu_etkinlik"])}</a></h2><ul class="iki">{etk}</ul></nav>
+      <nav aria-label="{e(m["alt_uygulama"])}"><h2>{e(m["alt_uygulama"])}</h2><ul>{uyg}</ul></nav>
+      <nav aria-label="{e(m["alt_destek"])}"><h2>{e(m["alt_destek"])}</h2><ul><li><a href="mailto:destek@ressamim.com">destek@ressamim.com</a></li><li><a href="{gizlilik}">{e(m["alt_gizlilik"])}</a></li></ul></nav>
+    </div>
+    <div class="taban">
+      <span>© 2026 Ressamım</span>
+      {f'<nav class="diller" aria-label="{e(m["dil_etiket"])}">{diller}</nav>' if dil_satiri else ''}
+    </div>
+  </div>
+</footer>'''

@@ -25,6 +25,7 @@ import etkinlik_parti3  # noqa: E402
 import etkinlik_parti4  # noqa: E402
 import etkinlik_parti5  # noqa: E402
 import etkinlik_dil as ED  # noqa: E402
+import ortak  # noqa: E402
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://ressamim.com'
@@ -296,46 +297,144 @@ def kagit_uret(tur, oge) -> str:
 # ---------------- HTML ----------------
 
 STIL = """
-  .diller { font-size:14px; line-height:2; } .diller a[aria-current] { font-weight:700; color:var(--metin); }
-  .yonerge { background:#fff; border:1px solid var(--cizgi); border-radius:10px; padding:10px 14px; }
-  [dir=rtl] .dugme.ikinci { margin-left:0; margin-right:8px; }
-  :root { --kagit:#FAF6EE; --metin:#3A3936; --soluk:#7C7A76; --cizgi:#E3DCCF; --vurgu:#6E9BC5; --sicak:#C8553D; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--kagit); color:var(--metin); font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 860px; margin: 0 auto; padding: 28px 16px 64px; }
-  h1 { font-size: 1.8rem; line-height:1.25; margin: 10px 0 8px; }
-  h2 { font-size: 1.25rem; margin: 34px 0 10px; }
-  h3 { font-size: 1.02rem; margin: 8px 0 2px; }
-  p, li { margin: 0 0 10px; }
-  a { color: var(--vurgu); }
-  .yol { font-size:.9rem; color:var(--soluk); }
-  .yol a { color:var(--soluk); }
-  .yol a:first-child { font-weight:700; color:var(--sicak); text-decoration:none; }
-  .dugme { display:inline-block; background:var(--sicak); color:#fff; font-weight:700; text-decoration:none; padding:11px 20px; border-radius:999px; margin:6px 8px 4px 0; border:0; font-size:1rem; cursor:pointer; font-family:inherit; }
-  .dugme.ikinci { background:#fff; color:var(--sicak); box-shadow: inset 0 0 0 2px var(--sicak); }
-  .dugme.ince { padding:7px 14px; font-size:.9rem; }
-  .not { color:var(--soluk); font-size:.92rem; }
-  .ust { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:28px; align-items:start; }
-  .kagit { width:100%; height:auto; background:#fff; border:1px solid var(--cizgi); border-radius:10px; box-shadow:0 6px 24px rgba(60,50,30,.08); display:block; }
-  .izgara { display:grid; grid-template-columns: repeat(auto-fill, minmax(170px,1fr)); gap:18px; padding:0; list-style:none; margin:0; }
-  .izgara li { margin:0; }
-  .izgara a.kart { display:block; text-decoration:none; color:inherit; }
-  .izgara img { width:100%; height:auto; background:#fff; border:1px solid var(--cizgi); border-radius:8px; display:block; }
-  .izgara h3 { margin:8px 0 0; font-size:.98rem; }
-  .izgara p { margin:0; font-size:.88rem; color:var(--soluk); }
-  .uygulama { background:#fff; border:1px solid var(--cizgi); border-radius:14px; padding:18px 20px; margin:34px 0 0; display:flex; gap:16px; align-items:center; }
-  .uygulama img { width:72px; height:72px; border-radius:16px; flex:none; }
-  .uygulama p { margin:0 0 6px; }
-  .etiket { display:inline-block; background:#fff; border:1px solid var(--cizgi); border-radius:999px; padding:2px 10px; font-size:.85rem; margin:0 6px 6px 0; color:var(--metin); text-decoration:none; }
-  hr { border:0; border-top:1px solid var(--cizgi); margin:40px 0 20px; }
-  @media (max-width: 640px) { .ust { grid-template-columns: 1fr; } .uygulama { flex-direction:column; align-items:flex-start; } }
-  @media print {
-    @page { size: A4; margin: 0; }
-    body { background:#fff; }
-    body * { visibility:hidden; }
-    .yazdir, .yazdir * { visibility:visible; }
-    .yazdir { position:fixed; left:0; top:0; width:210mm; height:297mm; border:0; box-shadow:none; border-radius:0; }
-  }
+/* Ücretsiz etkinlik sayfaları (arac/etkinlik.py üretir). Renkler, yazı tipleri, üst çubuk ve alt bilgi /stil.css'ten gelir. */
+.etk { padding: 22px 0 40px; }
+.etk section { padding: 0; }
+.etk h1 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); margin: 6px 0 12px; }
+.etk h2 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); }
+.etk .giris-metni { font-size: 1.1rem; }
+.ara-baslik { margin: 56px 0 18px; }
+.yol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: .9rem; font-weight: 600; color: var(--soluk); margin-bottom: 14px; }
+.yol a { color: var(--soluk); text-decoration: none; }
+.yol a:hover { color: var(--sulu-koyu); text-decoration: underline; }
+.yol [aria-current] { color: var(--grafit-2); }
+:lang(ar) .yol > span[aria-hidden], :lang(ur) .yol > span[aria-hidden] { display: inline-block; transform: scaleX(-1); }
+
+/* başlık bölümü */
+.etk-bas { max-width: 760px; margin-bottom: 30px; }
+.etk-bas.merkez { max-width: 820px; margin: 18px auto 40px; text-align: center; }
+.etk-bas.merkez .giris-metni { margin-inline: auto; }
+.olcu { list-style: none; padding: 0; margin: 18px 0 20px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.olcu li { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .93rem; color: var(--soluk); box-shadow: var(--golge-1); }
+.olcu b { color: var(--grafit); }
+.atla { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; font-weight: 800; }
+.atla a { text-decoration: none; }
+.atla a:hover { text-decoration: underline; }
+.kucuk-not { color: var(--soluk); font-size: .92rem; margin: 6px 0 0; }
+.indirme { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 4px; }
+.indirme .dugme { padding: 13px 20px; font-size: .97rem; }
+
+/* tür çipleri: türler arasında hızlı geçiş */
+.tur-cipler { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; padding: 2px 2px 12px; margin: 0 0 22px; -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); mask-image: linear-gradient(90deg, #000 92%, transparent); }
+:lang(ar) .tur-cipler, :lang(ur) .tur-cipler { -webkit-mask-image: linear-gradient(270deg, #000 92%, transparent); mask-image: linear-gradient(270deg, #000 92%, transparent); }
+.tur-cipler a { flex: none; white-space: nowrap; text-decoration: none; color: var(--grafit-2); background: var(--kart); border: 1px solid var(--cizgi); border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: .92rem; transition: border-color .15s; }
+.tur-cipler a:hover { border-color: var(--sulu); }
+.tur-cipler a[aria-current] { background: var(--grafit); border-color: var(--grafit); color: #fff; }
+
+/* merkez: tür kartları */
+.tur-grup { margin-top: 48px; }
+.tur-grup > p { color: var(--soluk); margin-top: -4px; }
+.tur-izgara { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.tur-kart { position: relative; display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--grafit); background: var(--kart); border: 1px solid var(--cizgi); border-radius: var(--yaricap); overflow: hidden; box-shadow: var(--golge-1); transition: transform .18s, box-shadow .18s; }
+.tur-kart:hover { transform: translateY(-3px); box-shadow: var(--golge-2); }
+.tur-kart .resim { display: flex; justify-content: center; align-items: center; background: var(--z, var(--kagit-2)); padding: 16px; height: 220px; overflow: hidden; }
+.tur-kart img { height: 100%; width: auto; border-radius: 8px; box-shadow: 0 8px 22px -8px rgba(60, 45, 20, .35); transition: transform .3s; }
+.tur-kart:hover img { transform: translateY(-4px); }
+.tur-kart .yazi { display: grid; gap: 2px; padding: 14px 52px 16px 18px; }
+:lang(ar) .tur-kart .yazi, :lang(ur) .tur-kart .yazi { padding: 14px 18px 16px 52px; }
+.tur-kart b { font: 800 1.12rem/1.25 var(--baslik); }
+.tur-kart small { color: var(--soluk); font-weight: 600; font-size: .9rem; }
+.tur-kart > svg { position: absolute; inset-inline-end: 16px; bottom: 22px; width: 22px; height: 22px; color: var(--soluk); transition: transform .18s, color .18s; }
+.tur-kart:hover > svg { color: var(--grafit); transform: translateX(3px); }
+:lang(ar) .tur-kart > svg, :lang(ur) .tur-kart > svg { transform: scaleX(-1); }
+.yas-kart { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.yas-kart li { background: var(--kart); border: 1px solid var(--cizgi); border-top: 4px solid var(--r); border-radius: 18px; padding: 18px 20px; color: var(--soluk); margin: 0; }
+.yas-kart b { display: block; color: var(--grafit); font: 800 1.1rem/1.3 var(--baslik); margin-bottom: 4px; }
+.sablon { margin-top: 18px; color: var(--soluk); }
+
+/* tür ve öğe sayfaları: sayfa kartları */
+.sayfa-izgara { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 22px 18px; }
+.sayfa-izgara li { position: relative; margin: 0; }
+.sayfa-izgara .kart { display: block; text-decoration: none; color: inherit; }
+.sayfa-izgara .resim { position: relative; display: block; background: #fff; border: 1px solid var(--cizgi); border-radius: 14px; overflow: hidden; box-shadow: var(--golge-1); transition: transform .18s, box-shadow .18s; }
+.sayfa-izgara .kart:hover .resim { transform: translateY(-3px); box-shadow: var(--golge-2); }
+.sayfa-izgara img { width: 100%; height: auto; }
+.sayfa-izgara .no { position: absolute; top: 8px; inset-inline-start: 8px; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px; background: rgba(47, 48, 54, .78); color: #fff; font: 800 .78rem/26px var(--govde); text-align: center; }
+.sayfa-izgara h3 { font-size: 1.02rem; margin: 10px 0 2px; }
+.sayfa-izgara p { margin: 0; font-size: .88rem; line-height: 1.45; color: var(--soluk); }
+.sayfa-izgara .pdf { display: inline-block; margin-top: 8px; background: var(--kart); color: var(--grafit); border: 1px solid var(--cizgi); border-radius: 999px; font: 800 .75rem/1 var(--govde); padding: 7px 12px; text-decoration: none; }
+.sayfa-izgara .pdf:hover { background: var(--grafit); color: #fff; }
+.hepsi { text-align: center; margin: 26px 0 0; }
+
+/* öğe sayfası */
+.oge-ust { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 44px; align-items: start; }
+.kagit { width: 100%; height: auto; background: #fff; border: 1px solid var(--cizgi); border-radius: 14px; box-shadow: var(--golge-2); display: block; }
+.kagit-kutu { position: sticky; top: 92px; }
+.oge-giris { color: var(--soluk); font-size: 1.08rem; }
+.yonerge { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 12px 16px; }
+.veli { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--cizgi); }
+.veli h2 { font-size: 1.2rem; margin-bottom: 8px; }
+.veli p { color: var(--soluk); }
+
+/* uygulamaya yönlendirme */
+.uyg-bant, .uyg-mini { display: flex; gap: 20px; align-items: center; background: var(--grafit); color: #D9D6CF; border-radius: 26px; box-shadow: var(--golge-2); position: relative; overflow: hidden; }
+.uyg-bant { margin: 56px 0 0; padding: clamp(24px, 4vw, 40px); }
+.uyg-bant::after { content: ""; position: absolute; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(233, 180, 76, .3), transparent 70%); inset-inline-end: -110px; top: -140px; pointer-events: none; }
+.uyg-bant img, .uyg-mini img { flex: none; border-radius: 22%; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+.uyg-bant img { width: 96px; height: 96px; }
+.uyg-bant p, .uyg-mini p { margin: 0 0 14px; }
+.uyg-bant p { font-size: 1.08rem; max-width: 40em; }
+.uyg-bant b, .uyg-mini b { color: #fff; font-family: var(--baslik); }
+.uyg-bant b { display: block; font-size: 1.45rem; margin-bottom: 4px; }
+.uyg-bant .eylem, .uyg-mini .eylem { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; position: relative; z-index: 1; }
+.uyg-bant .play, .uyg-mini .play { font-size: .88rem; color: #A9A69F; font-weight: 600; }
+.uyg-bant .app-store, .uyg-mini .app-store { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+.uyg-mini { margin-top: 22px; padding: 18px 20px; border-radius: 20px; align-items: flex-start; }
+.uyg-mini img { width: 56px; height: 56px; }
+.uyg-mini p { font-size: .95rem; line-height: 1.5; }
+.uyg-mini .app-store { padding: 6px 14px 6px 11px; }
+.uyg-mini .app-store span { font-size: 1.1rem; }
+.uyg-mini .app-store svg { width: 22px; height: 22px; }
+
+.ipucu { margin-top: 48px; background: var(--kart); border: 1px solid var(--cizgi); border-radius: var(--yaricap); padding: 22px 26px; }
+.ipucu h2 { font-size: 1.25rem; margin-bottom: 6px; }
+.ipucu p { margin: 0; color: var(--soluk); }
+
+/* sık sorulanlar */
+.etk-sss { background: var(--kart); border: 1px solid var(--cizgi); border-radius: var(--yaricap); padding: 4px 24px; }
+.etk-sss details { border-bottom: 1px solid var(--cizgi); }
+.etk-sss details:last-child { border-bottom: 0; }
+.etk-sss summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 16px 0; font: 700 1.05rem/1.4 var(--baslik); color: var(--grafit); }
+.etk-sss summary::-webkit-details-marker { display: none; }
+.etk-sss summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--kagit-2); font: 700 1.2rem/1 var(--govde); transition: transform .2s; }
+.etk-sss details[open] summary::after { transform: rotate(45deg); }
+.etk-sss details p { color: var(--soluk); margin: 0; padding-bottom: 16px; }
+.lisans { margin: 48px 0 0; color: var(--soluk); font-size: .88rem; }
+
+@media (max-width: 860px) {
+  .oge-ust { grid-template-columns: 1fr; gap: 22px; }
+  .kagit-kutu { position: static; max-width: 460px; }
+  .yas-kart { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .tur-izgara { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tur-kart .resim { height: 170px; padding: 12px; }
+  .tur-kart .yazi { padding: 10px 12px 12px; }
+  .tur-kart b { font-size: 1rem; }
+  .tur-kart > svg { display: none; }
+  .sayfa-izgara { grid-template-columns: 1fr 1fr; gap: 18px 12px; }
+  .uyg-bant { flex-direction: column; align-items: flex-start; }
+  .uyg-bant img { width: 72px; height: 72px; }
+  .indirme .dugme { flex: 1 1 auto; }
+}
+@media print {
+  @page { size: A4; margin: 0; }
+  body { background: #fff; }
+  body * { visibility: hidden; }
+  .cubuk { position: static; }
+  .yazdir, .yazdir * { visibility: visible; }
+  .yazdir { position: fixed; left: 0; top: 0; width: 210mm; height: 297mm; border: 0; box-shadow: none; border-radius: 0; }
+}
 """
 
 
@@ -520,51 +619,67 @@ def bas(dil, baslik, aciklama, yol_fn, resim, jsonld, tur='website'):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(baslik)} · Ressamım</title>
 <meta name="description" content="{e(aciklama)}">
+<meta name="theme-color" content="#FAF6EE">
 <link rel="canonical" href="{adres}">
 {alt}
 <link rel="icon" href="/simge.png">
 <meta property="og:type" content="{tur}"><meta property="og:site_name" content="Ressamım"><meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(aciklama)}"><meta property="og:url" content="{adres}"><meta property="og:image" content="{resim}"><meta property="og:locale" content="{HREFLANG.get(dil, dil).replace('-', '_')}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/stil.css">
 <link rel="stylesheet" href="/{KLASOR}/etkinlik.css">
 {lds}<script src="/ga-onay.js" data-ga="G-V70ME7F98S" data-gizlilik="/gizlilik/" defer></script>
 </head>
-<body>
-<main>
+<body class="etk-sayfa">
+{ortak.ust_cubuk(dil, 'etkinlik', yol_fn)}
+<main class="etk kap">
 """
 
 
 def yol_izi(parcalar):
     """[(ad, adres|None)] → görünür yol izi ve BreadcrumbList."""
-    gor = ' › '.join(f'<a href="{a}">{html.escape(ad)}</a>' if a else html.escape(ad) for ad, a in parcalar)
+    gor = '<span aria-hidden="true">›</span>'.join(
+        f'<a href="{a}">{html.escape(ad)}</a>' if a else f'<span aria-current="page">{html.escape(ad)}</span>'
+        for ad, a in parcalar)
     ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'name': ad, **({'item': SITE + a} if a else {})}
         for i, (ad, a) in enumerate(parcalar)]}
-    return f'<p class="yol">{gor}</p>', ld
+    return f'<nav class="yol" aria-label="breadcrumb">{gor}</nav>', ld
 
 
 def ana_adres(dil):
     return '/' if dil == 'tr' else f'/{dil}/'
 
 
-def uygulama(dil):
+def uygulama(dil, mini=False):
+    """Uygulamaya yönlendiren kart: tür ve ana sayfalarda geniş bant, öğe sayfasında indirme düğmelerinin altında küçük kart."""
     U = ui(dil)
-    return (f'<aside class="uygulama"><img src="/simge.png" alt="{html.escape(U["app_alt"])}" width="72" height="72" '
-            f'loading="lazy"><div>\n<p>{U["app_p"]}</p>\n<a class="dugme ince" href="{APP_STORE}">'
-            f'{html.escape(APP_DUGME[dil])}</a> <span class="not">{html.escape(U["play"])}</span>\n</div></aside>')
+    sinif = 'uyg-mini' if mini else 'uyg-bant'
+    return (f'<aside class="{sinif}"><img src="/simge.png" alt="{html.escape(U["app_alt"])}" width="72" height="72" '
+            f'loading="lazy"><div class="metin"><p>{U["app_p"]}</p><div class="eylem">{ortak.app_store_dugme(dil)}'
+            f'<span class="play">{html.escape(U["play"])}</span></div></div></aside>')
+
+
+def tur_baglantilari(dil):
+    return [(tur_metni(dil, t)[0], kok_yol(t, dil=dil)) for t in TURLER]
+
+
+def tur_cipleri(dil, secili=None):
+    """Bütün türler yan yana: bir türden ötekine tek dokunuşla geçiş."""
+    e = html.escape
+    return '<nav class="tur-cipler">' + ''.join(
+        f'<a href="{kok_yol(t, dil=dil)}"{" aria-current=\"page\"" if t is secili else ""}>{e(tur_metni(dil, t)[0])}</a>'
+        for t in TURLER) + '</nav>'
 
 
 def son(dil, yol_fn):
     U = ui(dil)
     e = html.escape
-    diller = ' · '.join(f'<a href="{yol_fn(d)}" hreflang="{HREFLANG.get(d, d)}" lang="{HREFLANG.get(d, d)}"'
-                        f'{" aria-current=\"page\"" if d == dil else ""}>{e(DIL_ADI[d])}</a>' for d in DILLER)
     sablon = (' · <a href="/veliler/yazdirilabilir-cizim-sayfalari/">Yazdırılabilir çizim sayfaları</a>'
               if dil == 'tr' else '')
-    gizlilik = '/gizlilik/' if dil == 'tr' else '/gizlilik/#en'
-    return f"""<hr>
-<p class="diller">{diller}</p>
-<p class="not">{e(U['lisans'])} · <a href="{ana_adres(dil)}">{e(U['ana_sayfa'])}</a> · <a href="{kok_yol(dil=dil)}">{e(U['hepsi'])}</a>{sablon} · <a href="{gizlilik}">{e(U['gizlilik'])}</a></p>
+    return f"""<p class="lisans">{e(U['lisans'])}{sablon}</p>
 </main>
+{ortak.alt_bilgi(dil, tur_baglantilari(dil), yol_fn, dil_satiri=False)}
+<script src="/site.js" defer></script>
 </body>
 </html>
 """
@@ -574,9 +689,9 @@ def kart(dil, tur, o, href, no=None):
     e = html.escape
     U = ui(dil)
     m = oge_metni(dil, tur, o)
-    bas_ = f'{no}. ' if no else ''
-    return (f'<a class="kart" href="{href}"><img src="{dosya_yolu(tur, o, "-kucuk.jpg")}" width="397" height="561" '
-            f'alt="{e(U["onizleme"].format(x=m["h1"]))}" loading="lazy"><h3>{bas_}{e(m["ad"])}</h3>'
+    bas_ = f'<span class="no">{no}</span>' if no else ''
+    return (f'<a class="kart" href="{href}"><span class="resim"><img src="{dosya_yolu(tur, o, "-kucuk.jpg")}" width="397" height="561" '
+            f'alt="{e(U["onizleme"].format(x=m["h1"]))}" loading="lazy">{bas_}</span><h3>{e(m["ad"])}</h3>'
             f'<p>{e(m["kisa"])}</p></a>')
 
 
@@ -587,7 +702,6 @@ def oge_sayfasi(dil, tur, oge) -> str:
     e = html.escape
     U = ui(dil)
     yol_fn = lambda d: kok_yol(tur, oge, d)  # noqa: E731
-    adres = SITE + yol_fn(dil)
     m = oge_metni(dil, tur, oge)
     tad, _, tyas, _, tgiris, tipucu = tur_metni(dil, tur)
     h1 = m['h1']
@@ -604,35 +718,36 @@ def oge_sayfasi(dil, tur, oge) -> str:
     i = next(k for k, o in enumerate(ogeler) if o[0] == oge[0])
     digerleri = [ogeler[(i + k) % len(ogeler)] for k in range(1, min(KOMSU, len(ogeler) - 1) + 1)]
     kartlar = ''.join(f'<li>{kart(dil, tur, o, kok_yol(tur, o, dil))}</li>' for o in digerleri)
-    turler = ''.join(f'<a class="etiket" href="{kok_yol(t, dil=dil)}">{e(tur_metni(dil, t)[0])}</a>'
-                     for t in TURLER if t is not tur)
     giris = tgiris.split('.')[0] if dil == 'tr' else ''
     return (bas(dil, h1, aciklama, yol_fn, png, [yld, ld], 'article') + yi + f"""
-<div class="ust">
-<div><img class="kagit yazdir" src="{dosya_yolu(tur, oge, '.png')}" width="1240" height="1754" alt="{e(U['alt_kagit'].format(h1=h1))}"></div>
-<div>
+<div class="oge-ust">
+<div class="kagit-kutu"><img class="kagit yazdir" src="{dosya_yolu(tur, oge, '.png')}" width="1240" height="1754" alt="{e(U['alt_kagit'].format(h1=h1))}"></div>
+<div class="oge-yan">
 <h1>{e(h1)}</h1>
-<p>{e(m['kisa'])}{(' ' + e(giris) + '.') if giris else ''}</p>
+<p class="oge-giris">{e(m['kisa'])}{(' ' + e(giris) + '.') if giris else ''}</p>
 <p class="yonerge"><b>{e(U['bu_sayfada'])}</b> {e(m['yonerge'])}</p>
-<p><a class="dugme" href="{pdf}" download>{e(U['pdf'])}</a><a class="dugme ikinci" href="{dosya_yolu(tur, oge, '.png')}" download>{e(U['png'])}</a></p>
-<p><button class="dugme ikinci ince" type="button" onclick="window.print()">{e(U['yazdir'])}</button></p>
-<p class="not">{e(U['not_oge'].format(yas=tyas))}</p>
-<h2 style="margin-top:22px">{e(U['veli_h2'])}</h2>
+<div class="indirme"><a class="dugme ana" href="{pdf}" download>{e(U['pdf'])}</a><a class="dugme ikinci" href="{dosya_yolu(tur, oge, '.png')}" download>{e(U['png'])}</a><button class="dugme ikinci" type="button" onclick="window.print()">{e(U['yazdir'])}</button></div>
+<p class="kucuk-not">{e(U['not_oge'].format(yas=tyas))}</p>
+{uygulama(dil, mini=True)}
+<div class="veli">
+<h2>{e(U['veli_h2'])}</h2>
 <p>{e(tipucu)}</p>
 <p><a href="/{KLASOR}/{tur['slug']}/{tur['slug']}-paket.pdf" download>{e(U['paket_oge'].format(n=min(PAKET, len(ogeler))))}</a></p>
 </div>
 </div>
-{uygulama(dil)}
-<h2>{e(U['baska_h2'])}</h2>
-<ul class="izgara">{kartlar}</ul>
-<h2>{e(U['diger_h2'])}</h2>
-<p>{turler}</p>
+</div>
+<h2 class="ara-baslik">{e(U['baska_h2'])}</h2>
+<ul class="sayfa-izgara">{kartlar}</ul>
+<p class="hepsi"><a class="dugme ikinci" href="{kok_yol(tur, dil=dil)}">{e(tad)} · {e(U['sayfa_n'].format(n=len(ogeler)))}</a></p>
+<h2 class="ara-baslik">{e(U['diger_h2'])}</h2>
+{tur_cipleri(dil, tur)}
 """ + son(dil, yol_fn))
 
 
 def sss_html_ld(dil):
     S = ui(dil)['sss']
-    h = ''.join(f'<p><b>{html.escape(s)}</b><br>{html.escape(c)}</p>' for s, c in S)
+    h = '<div class="etk-sss">' + ''.join(
+        f'<details><summary>{html.escape(s)}</summary><p>{html.escape(c)}</p></details>' for s, c in S) + '</div>'
     ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
         {'@type': 'Question', 'name': s, 'acceptedAnswer': {'@type': 'Answer', 'text': c}} for s, c in S]}
     return h, ld
@@ -652,24 +767,22 @@ def tur_sayfasi(dil, tur) -> str:
               {'@type': 'ImageObject', 'name': oge_metni(dil, tur, o)['h1'], 'url': SITE + kok_yol(tur, o, dil),
                'contentUrl': SITE + dosya_yolu(tur, o, '.png')} for o in tur['ogeler']]}
     kartlar = ''.join(f'<li>{kart(dil, tur, o, kok_yol(tur, o, dil), i)}'
-                      f'<a class="dugme ince" href="{dosya_yolu(tur, o, ".pdf")}" download>PDF</a></li>'
+                      f'<a class="pdf" href="{dosya_yolu(tur, o, ".pdf")}" download>PDF</a></li>'
                       for i, o in enumerate(tur['ogeler'], 1))
-    turler = ''.join(f'<a class="etiket" href="{kok_yol(t, dil=dil)}">{e(tur_metni(dil, t)[0])}</a>'
-                     for t in TURLER if t is not tur)
     n = min(PAKET, len(tur['ogeler']))
     return (bas(dil, th1, tacik, yol_fn, SITE + dosya_yolu(tur, ilk, '.png'), [yld, ld, sld])
             + yi + f"""
+{tur_cipleri(dil, tur)}
+<header class="etk-bas">
 <h1>{e(th1)}</h1>
-<p>{e(tgiris)} {e(U['tur_ek'])}</p>
-<p><a class="dugme" href="/{KLASOR}/{tur['slug']}/{tur['slug']}-paket.pdf" download>{e(U['tur_paket'].format(n=n))}</a></p>
-<p class="not">{e(U['not_tur'].format(yas=tyas))}</p>
-<ul class="izgara">{kartlar}</ul>
-<h2>{e(U['nasil_h2'])}</h2>
-<p>{e(tipucu)}</p>
+<p class="giris-metni">{e(tgiris)} {e(U['tur_ek'])}</p>
+<div class="indirme"><a class="dugme ana" href="/{KLASOR}/{tur['slug']}/{tur['slug']}-paket.pdf" download>{e(U['tur_paket'].format(n=n))}</a></div>
+<p class="kucuk-not">{e(U['not_tur'].format(yas=tyas))} · {e(U['sayfa_n'].format(n=len(tur['ogeler'])))}</p>
+</header>
+<ul class="sayfa-izgara">{kartlar}</ul>
+<section class="ipucu"><h2>{e(U['nasil_h2'])}</h2><p>{e(tipucu)}</p></section>
 {uygulama(dil)}
-<h2>{e(U['diger_h2'])}</h2>
-<p>{turler}</p>
-<h2>{e(U['sss_h2'])}</h2>
+<h2 class="ara-baslik">{e(U['sss_h2'])}</h2>
 {sh}
 """ + son(dil, yol_fn))
 
@@ -677,6 +790,7 @@ def tur_sayfasi(dil, tur) -> str:
 def ana_sayfa(dil) -> str:
     e = html.escape
     U = ui(dil)
+    M = ortak.METIN[dil]
     yol_fn = lambda d: kok_yol(dil=d)  # noqa: E731
     adres = SITE + yol_fn(dil)
     toplam = sum(len(t['ogeler']) for t in TURLER)
@@ -690,30 +804,35 @@ def ana_sayfa(dil) -> str:
                       for t in TURLER]}
     boyama = [t for t in TURLER if t['slug'].endswith('boyama') and t['slug'] != 'sayilarla-boyama']
     bulmaca = [t for t in TURLER if t not in boyama]
+    renkler = ['#F6E2B3', '#DCE8F4', '#F8D9DC', '#DDEBD9', '#E9E0F3', '#FBE3CF']
 
-    def tkart(t):
+    def tkart(i, t):
         o = t['ogeler'][0]
         tad, _, tyas = tur_metni(dil, t)[:3]
-        return (f'<li><a class="kart" href="{kok_yol(t, dil=dil)}"><img src="{dosya_yolu(t, o, "-kucuk.jpg")}" '
-                f'width="397" height="561" alt="{e(U["onizleme"].format(x=tad))}" loading="lazy">'
-                f'<h3>{e(tad)}</h3><p>{e(U["sayfa_n"].format(n=len(t["ogeler"])))} · {e(tyas)}</p></a></li>')
-    yaslar = ''.join(f'<li>{y}</li>' for y in U['yas'])
-    sablon = f'<p>{U["sablon_link"]}</p>\n' if 'sablon_link' in U else ''
+        return (f'<li><a class="tur-kart" href="{kok_yol(t, dil=dil)}" style="--z: {renkler[i % len(renkler)]}">'
+                f'<span class="resim"><img src="{dosya_yolu(t, o, "-kucuk.jpg")}" width="397" height="561" '
+                f'alt="{e(U["onizleme"].format(x=tad))}" loading="lazy"></span>'
+                f'<span class="yazi"><b>{e(tad)}</b><small>{e(U["sayfa_n"].format(n=len(t["ogeler"])))} · {e(tyas)}</small></span>'
+                f'{ortak.ikon("ok")}</a></li>')
+    yaslar = ''.join(f'<li style="--r: {c}">{y}</li>' for y, c in zip(U['yas'], ['var(--sulu)', 'var(--okr)', 'var(--gul)']))
+    sablon = f'<p class="sablon">{U["sablon_link"]}</p>\n' if 'sablon_link' in U else ''
     return (bas(dil, baslik, aciklama, yol_fn, SITE + f'/{KLASOR}/hayvan-boyama/kedi/kedi-boyama-sayfasi.png', [yld, ld, sld])
             + yi + f"""
+<header class="etk-bas merkez">
 <h1>{e(baslik)}</h1>
-<p>{e(U['ana_giris'].format(n=toplam))}</p>
-<h2>{e(U['ana_boyama_h2'])}</h2>
-<ul class="izgara">{''.join(tkart(t) for t in boyama)}</ul>
-<h2>{e(U['ana_bulmaca_h2'])}</h2>
-<p>{e(U['ana_bulmaca_p'])}</p>
-<ul class="izgara">{''.join(tkart(t) for t in bulmaca)}</ul>
-<h2>{e(U['yas_h2'])}</h2>
-<ul>
-{yaslar}
-</ul>
-{sablon}{uygulama(dil)}
-<h2>{e(U['sss_h2'])}</h2>
+<p class="giris-metni">{e(U['ana_giris'].format(n=toplam))}</p>
+<ul class="olcu"><li><b>{e(U['sayfa_n'].format(n=toplam))}</b></li><li><b>A4 · PDF</b></li><li>{e(M['etk_ust'])}</li></ul>
+<nav class="atla"><a href="#boyama">{e(U['ana_boyama_h2'])}</a><a href="#bulmaca">{e(U['ana_bulmaca_h2'])}</a><a href="#yas">{e(U['yas_h2'])}</a></nav>
+</header>
+<section id="boyama" class="tur-grup"><h2>{e(U['ana_boyama_h2'])}</h2>
+<ul class="tur-izgara">{''.join(tkart(i, t) for i, t in enumerate(boyama))}</ul></section>
+<section id="bulmaca" class="tur-grup"><h2>{e(U['ana_bulmaca_h2'])}</h2><p>{e(U['ana_bulmaca_p'])}</p>
+<ul class="tur-izgara">{''.join(tkart(i + 3, t) for i, t in enumerate(bulmaca))}</ul></section>
+{uygulama(dil)}
+<section id="yas" class="tur-grup"><h2>{e(U['yas_h2'])}</h2>
+<ul class="yas-kart">{yaslar}</ul>
+{sablon}</section>
+<h2 class="ara-baslik">{e(U['sss_h2'])}</h2>
 {sh}
 """ + son(dil, yol_fn))
 
@@ -824,7 +943,9 @@ def main():
         pdf_kucult([pathlib.Path(i['pdf']) for i in isler] + [pathlib.Path(t['pdf']) for t in toplu])
     shutil.rmtree(gecici)
     URETIM.write_text(json.dumps(yeni_ozet, indent=0, sort_keys=True) + '\n', encoding='utf-8')
-    subprocess.run([sys.executable, str(KOK / 'arac' / 'site_haritasi.py')], check=True)
+    # Ana sayfa ve veliler yazıları da sayfa sayısını ve tür listesini gösterir: onlar da yenilenir (site haritasını da yazarlar).
+    subprocess.run([sys.executable, str(KOK / 'arac' / 'uret.py')], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([sys.executable, str(KOK / 'arac' / 'veliler.py')], check=True, stdout=subprocess.DEVNULL)
     print(f'{sum(len(t["ogeler"]) for t in TURLER)} etkinlik, {len(TURLER)} tür; {len(isler)} kâğıt yeniden çizildi')
     import etkinlik_qa
     sys.exit(etkinlik_qa.denetle(TURLER, UYARILAR, dosya_adi, kok_yol, DILLER, EKSIK))

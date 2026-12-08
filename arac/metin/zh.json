@@ -102,5 +102,14 @@
   "gizlilik_capa": "#en",
   "kampanya_metin": "前500个家庭专享：年度会员首年五折！",
   "kampanya_kod": "优惠码",
-  "kampanya_dugme": "使用优惠码"
+  "kampanya_dugme": "使用优惠码",
+  "menu_etkinlik": "免费活动",
+  "indir": "下载",
+  "menu_ac": "菜单",
+  "etk_ust": "免费 · 无需注册",
+  "etk_h2": "也在纸上画画",
+  "etk_p": "涂色页、曼陀罗、迷宫、连点成画等：共 {n} 页可打印。每页都是一张 A4 PDF，专为 Ressamım 原创绘制。",
+  "etk_dugme": "全部活动",
+  "yeni_etk": "新增：{n} 张免费涂色页",
+  "alt_uygulama": "应用"
 }
