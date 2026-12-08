@@ -241,3 +241,22 @@ footer .diller a[aria-current] { color: var(--grafit); }
 .kampanya .kod { white-space: nowrap; margin-inline-start: 6px; color: var(--metin); }
 .kampanya .kod b { letter-spacing: .08em; background: #fff; border: 1.5px dashed #E07A3F; border-radius: 8px; padding: 1px 8px; }
 .kampanya .dugme { padding: 8px 18px; font-size: .95rem; }
+
+/* Boyama sayfaları: başlık düğmesi ve girişin altındaki vitrin */
+.boyama-git { display: inline-flex; align-items: center; gap: 8px; flex: none; text-decoration: none; white-space: nowrap; font: 800 .95rem/1 var(--govde); color: #fff; background: var(--gul); padding: 10px 16px; border-radius: 999px; box-shadow: var(--golge-1); }
+.boyama-git:hover { filter: brightness(.94); }
+.boyama-git svg { width: 18px; height: 18px; }
+.boyama-vitrin { background: #FFF6EA; padding: 72px 0; }
+.tur-izgara { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 18px; }
+.tur-izgara a { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--grafit); background: #fff; border-radius: 18px; padding: 10px 10px 14px; box-shadow: var(--golge-1); transition: transform .15s; }
+.tur-izgara a:hover { transform: translateY(-3px); }
+.tur-izgara img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 45%; border-radius: 12px; }
+.tur-izgara b { font: 800 1.05rem/1.25 var(--baslik); margin-top: 10px; }
+.tur-izgara span { color: var(--soluk); font-size: .9rem; margin-top: 2px; }
+.boyama-vitrin .hepsi { text-align: center; margin: 36px 0 0; }
+@media (max-width: 560px) {
+  .boyama-vitrin { padding: 56px 0; }
+  .tur-izgara { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cubuk .kap:has(.boyama-git) { flex-wrap: wrap; height: auto; padding-block: 10px; row-gap: 8px; }
+  .boyama-git { order: 3; flex-basis: 100%; justify-content: center; padding: 10px 14px; }
+}

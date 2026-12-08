@@ -40,6 +40,7 @@ IKON = {
     'ok': '<path d="M5 12h14M13 6l6 6-6 6"/>',
     'tik': '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.7"/>',
     'elma': '<path d="M16.4 12.6c0-2 1.6-3 1.7-3.1-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7A3.9 3.9 0 0 0 6.3 10c-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2s1.4-.6 2.6-.6 1.5.6 2.6.6 1.7-1 2.4-2c.8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3.1zM14.5 6.4c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.3 1.2-.5.6-1 1.5-.8 2.4.9.1 1.8-.4 2.3-1.1z" fill="currentColor" stroke="none"/>',
+    'kalem': '<path d="M4 20l1.2-4.6L15.6 5a2.1 2.1 0 0 1 3 3L8.2 18.4 4 20z"/><path d="M13.8 6.8l3 3"/>',
     'play': '<path d="M5 3.8l11.2 8.2L5 20.2V3.8z" fill="currentColor" stroke="none"/><path d="M5 3.8l9.2 9.5M5 20.2l9.2-6.9" stroke="#fff" stroke-width="1"/>',
 }
 
@@ -86,6 +87,29 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
                 f'<span class="kod">{e(m["kampanya_kod"])}: <b>{KAMPANYA_KODU}</b></span></p>'
                 f'<a class="dugme ana" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6835733111&amp;code={KAMPANYA_KODU}">'
                 f'{e(m["kampanya_dugme"])}</a></div></aside>\n') if KAMPANYA_KODU else ''
+    # Boyama sayfaları: başlıkta her ekranda görünen düğme + girişin hemen altında 12 türlük vitrin.
+    import etkinlik as ETK
+    U = ETK.ui(dil)
+    bkok = ETK.kok_yol(dil=dil)
+    btoplam = sum(len(t['ogeler']) for t in ETK.TURLER)
+    boyama_dugme = (f'<a class="boyama-git" href="{bkok}">{ikon("kalem")}<span>{e(U["kok_ad"])}</span></a>')
+    bkartlar = ''.join(
+        f'<li><a href="{ETK.kok_yol(t, dil=dil)}"><img src="{ETK.dosya_yolu(t, t["ogeler"][0], "-kucuk.jpg")}" '
+        f'width="397" height="561" alt="" loading="lazy"><b>{e(ETK.tur_metni(dil, t)[0])}</b>'
+        f'<span>{e(U["sayfa_n"].format(n=len(t["ogeler"])))}</span></a></li>' for t in ETK.TURLER)
+    boyama_bolum = f'''
+  <section class="boyama-vitrin" id="boyama">
+    <div class="kap">
+      <div class="bolum-basi orta">
+        <span class="ust-baslik">{e(U["sayfa_n"].format(n=btoplam))} · PDF</span>
+        <h2>{e(U["ana_baslik"])}</h2>
+        <p>{e(U["ana_aciklama"].format(n=btoplam))}</p>
+      </div>
+      <ul class="tur-izgara">{bkartlar}</ul>
+      <p class="hepsi"><a class="dugme ana" href="{bkok}">{e(U["hepsi"])}<span class="ok">{ikon("ok")}</span></a></p>
+    </div>
+  </section>
+'''
     alternatifler = '\n'.join(f'<link rel="alternate" hreflang="{HTML_DIL.get(d, d)}" href="{adres(d)}">' for d in DILLER)
     dil_menu = '\n'.join(
         f'        <li><a href="{r}{"" if d == "tr" else d + "/"}" hreflang="{HTML_DIL.get(d, d)}" lang="{HTML_DIL.get(d, d)}"'
@@ -164,6 +188,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     <nav class="menu">
       <a href="#ucretsiz">{e(m["menu_ucretsiz"])}</a><a href="#nasil">{e(m["menu_nasil"])}</a><a href="#uyelik">{e(m["menu_uyelik"])}</a><a href="#ebeveyn">{e(m["menu_ebeveyn"])}</a><a href="#sss">{e(m["menu_sss"])}</a>
     </nav>
+    {boyama_dugme}
     <details class="dil">
       <summary aria-label="{e(m["dil_etiket"])}">{ikon("dunya")}{dil.upper()}</summary>
       <ul>
@@ -200,6 +225,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     </div>
   </section>
 
+{boyama_bolum}
   <div class="rakamlar">
     <ul class="kap">
       <li><b>4–12</b><span>{e(m["rakam_yas"])}</span></li><li><b>11</b><span>{e(m["rakam_dil"])}</span></li><li><b>200</b><span>{e(m["rakam_ders"])}</span></li><li><b>0</b><span>{e(m["rakam_reklam"])}</span></li>
