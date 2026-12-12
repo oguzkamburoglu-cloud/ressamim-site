@@ -82,7 +82,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
                 f'<span class="kod">{e(m["kampanya_kod"])}: <b>{KAMPANYA_KODU}</b></span></p>'
                 f'<a class="dugme ana" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6835733111&amp;code={KAMPANYA_KODU}">'
                 f'{e(m["kampanya_dugme"])}</a></div></aside>\n') if KAMPANYA_KODU else ''
-    # Ücretsiz etkinlikler: menüde her sayfada, girişte küçük bir duyuru, sayfanın ortasında tek bir bant.
+    # Ücretsiz etkinlikler: menüde her sayfada en önde, girişte duyuru, girişin hemen altında tek bir bant.
     import etkinlik as ETK
     import ortak
     bkok = ETK.kok_yol(dil=dil)
@@ -214,6 +214,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     </ul>
   </div>
 
+{etk_bant}
   <section id="nasil">
     <div class="kap">
       <div class="bolum-basi orta belir">
@@ -248,7 +249,6 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     </div>
   </section>
 
-{etk_bant}
   <section class="uyelik" id="uyelik">
     <div class="kap">
       <div class="kart belir">
