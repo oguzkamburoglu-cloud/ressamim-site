@@ -164,6 +164,13 @@ section { padding: 96px 0; }
 .uyelik li b { display: block; font: 800 2.1rem/1 "Baloo 2", "Nunito", sans-serif; color: var(--okr); margin-bottom: 6px; }
 .uyelik li span { font-weight: 600; font-size: .97rem; }
 .uyelik .kucuk { font-size: .92rem; color: #A9A69F; margin: 18px 0 0; }
+.uyelik .fiyatlar { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 0; position: relative; z-index: 1; }
+.uyelik .fiyat { flex: 1 1 140px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(233, 180, 76, .45); border-radius: 18px; padding: 16px 18px; }
+.uyelik .fiyat span { display: block; font-weight: 700; font-size: .9rem; color: #C9C6BF; margin-bottom: 4px; }
+.uyelik .fiyat b { font: 800 1.9rem/1.1 "Baloo 2", "Nunito", sans-serif; color: #fff; }
+.uyelik .fiyat small { font-weight: 600; font-size: .95rem; color: #C9C6BF; margin-inline-start: 4px; white-space: nowrap; }
+.uyelik .deneme { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; font-weight: 700; color: var(--okr); }
+.uyelik .deneme svg { width: 20px; height: 20px; flex: none; }
 
 /* ---------- ebeveynler ---------- */
 .izgara { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }

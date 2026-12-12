@@ -20,6 +20,13 @@ APP_STORE = 'https://apps.apple.com/app/id6835733111'
 # İndirim kampanyası (App Store teklif kodu, App Store Connect'te tanımlı: yıllık üyelik ilk yıl %50, 500 kullanım).
 # Kod bitince ya da kampanya kapanınca KAMPANYA_KODU = '' yapıp yeniden üretin; şerit kalkar.
 KAMPANYA_KODU = 'RESSAM50'
+# Üyelik fiyatları (App Store mağaza sayfasından doğrulandı, 12 Aralık 2026). Fiyat ülkeye göre değişir:
+# Türkçe sayfa Türkiye fiyatını, diğer diller ABD fiyatını gösterir (metin fiyat_not bunu söyler).
+# App Store Connect'te fiyat değişirse burayı güncelleyip yeniden üretin.
+FIYAT = {'tr': ('₺99,90', '₺900'), '*': ('$9.90', '$59.90')}
+# Ziyaretçinin ülkesine göre fiyat: arac/fiyatlar.json (ülke → [aylık, yıllık], App Store'un kendi yazımıyla;
+# AB ülkeleri yok çünkü uygulama orada satışta değil) ve arac/saat_dilimi.json (saat dilimi → ülke).
+# uret.py bunlardan /fiyat.js yazar; tarayıcı saat diliminden (yoksa dil bölgesinden) ülkeyi bulup fiyatı değiştirir.
 # Uygulamadaki sıra (ilk ikisi ana diller).
 DILLER = ['tr', 'en', 'zh', 'hi', 'es', 'ar', 'bn', 'fr', 'ru', 'pt', 'ur']
 HTML_DIL = {'zh': 'zh-Hans'}
@@ -78,6 +85,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     # Ebeveyn bölümünün altında veliler yazılarına tek bağlantı (yalnız Türkçe; yazılar Türkçe).
     plan = ('\n      <p class="bolum-alt"><a href="/veliler/">Veliler için yazılar ve yazdırılabilir planlar'
             f'<span class="ok">{ikon("ok")}</span></a></p>') if dil == 'tr' else ''
+    fiyat = FIYAT.get(dil, FIYAT["*"])
     kampanya = (f'<aside class="kampanya"><div class="kap"><p>{e(m["kampanya_metin"])} '
                 f'<span class="kod">{e(m["kampanya_kod"])}: <b>{KAMPANYA_KODU}</b></span></p>'
                 f'<a class="dugme ana" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6835733111&amp;code={KAMPANYA_KODU}">'
@@ -256,7 +264,12 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
           <span class="ust-baslik">{e(m["uyelik_ust"])}</span>
           <h2>{e(m["uyelik_h2"])}</h2>
           <p>{e(m["uyelik_metin"])}</p>
-          <p class="kucuk">{e(m["uyelik_kucuk"])}</p>
+          <div class="fiyatlar">
+            <div class="fiyat"><span>{e(m["fiyat_aylik"])}</span><b><bdi data-fiyat="0">{fiyat[0]}</bdi></b><small>/ {e(m["fiyat_ay"])}</small></div>
+            <div class="fiyat"><span>{e(m["fiyat_yillik"])}</span><b><bdi data-fiyat="1">{fiyat[1]}</bdi></b><small>/ {e(m["fiyat_yil"])}</small></div>
+          </div>
+          <p class="deneme">{ikon("tik")}<span>{e(m["fiyat_deneme"])}</span></p>
+          <p class="kucuk">{e(m["fiyat_not"])} {e(m["uyelik_kucuk"])}</p>
         </div>
         <ul>
           <li><b>200</b><span>{e(m["uyelik_ders"])}</span></li>
@@ -310,9 +323,25 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
 
 {ortak.alt_bilgi(dil, turler)}
 <script src="{r}site.js" defer></script>
+<script src="{r}fiyat.js" defer></script>
 </body>
 </html>
 '''
+
+
+def fiyat_js_yaz() -> None:
+    f = json.loads((KOK / 'arac' / 'fiyatlar.json').read_text(encoding='utf-8'))
+    tz = {k: v for k, v in json.loads((KOK / 'arac' / 'saat_dilimi.json').read_text(encoding='utf-8')).items() if v in f}
+    j = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))  # noqa: E731
+    (KOK / 'fiyat.js').write_text(
+        '// arac/uret.py üretir; elle düzenlemeyin. Fiyatı ziyaretçinin ülkesine göre gösterir.\n'
+        f'(function () {{\n  var F = {j(f)};\n  var T = {j(tz)};\n'
+        '  var u = null;\n'
+        '  try { u = T[Intl.DateTimeFormat().resolvedOptions().timeZone]; } catch (e) {}\n'
+        '  if (!u) { var b = /[-_]([A-Za-z]{2})\\b/.exec(navigator.language || \'\'); if (b && F[b[1].toLowerCase()]) u = b[1].toLowerCase(); }\n'
+        '  if (!u || !F[u]) return;\n'
+        '  document.querySelectorAll(\'[data-fiyat]\').forEach(function (el) { el.textContent = F[u][+el.getAttribute(\'data-fiyat\')]; });\n'
+        '})();\n', encoding='utf-8')
 
 
 def main() -> None:
@@ -330,6 +359,7 @@ def main() -> None:
         print(hedef.relative_to(KOK))
     import ortak
     ortak.ikon_dosyasi_yaz()
+    fiyat_js_yaz()
     import site_haritasi
     site_haritasi.main()
 
