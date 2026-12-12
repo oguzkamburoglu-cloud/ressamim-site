@@ -29,6 +29,7 @@ import etkinlik_parti7  # noqa: E402
 import etkinlik_parti8  # noqa: E402
 import etkinlik_parti9  # noqa: E402
 import etkinlik_dil as ED  # noqa: E402
+import etkinlik_grup as EG  # noqa: E402
 import ortak  # noqa: E402
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
@@ -356,15 +357,45 @@ STIL = """
 .yas-kart b { display: block; color: var(--grafit); font: 800 1.1rem/1.3 var(--baslik); margin-bottom: 4px; }
 .sablon { margin-top: 18px; color: var(--soluk); }
 
+/* büyük görselli kartlar: etkinlik ana sayfasında türler, tür sayfasında gruplar (aynı biçim) */
+.buyuk-izgara { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+.buyuk-kart { position: relative; margin: 0; display: flex; flex-direction: column; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 26px; overflow: hidden; box-shadow: var(--golge-1); transition: transform .18s, box-shadow .18s; }
+.buyuk-kart:hover { transform: translateY(-4px); box-shadow: var(--golge-2); }
+.buyuk-kart .kapla { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.buyuk-kart .resim { display: flex; justify-content: center; align-items: flex-end; height: 290px; padding: 26px 20px 0; background: var(--z, var(--kagit-2)); overflow: hidden; }
+.yelpaze { position: relative; display: block; width: 100%; height: 100%; }
+.yelpaze img { position: absolute; bottom: -14px; left: 50%; height: 250px; width: auto; border-radius: 10px; background: #fff; box-shadow: 0 10px 26px -10px rgba(60, 45, 20, .45); transition: transform .3s; }
+.yelpaze img:nth-child(1) { transform: translateX(-50%); z-index: 3; }
+.yelpaze img:nth-child(2) { transform: translateX(-102%) rotate(-9deg); transform-origin: bottom center; height: 220px; z-index: 2; }
+.yelpaze img:nth-child(3) { transform: translateX(2%) rotate(9deg); transform-origin: bottom center; height: 220px; z-index: 1; }
+.buyuk-kart:hover .yelpaze img:nth-child(1) { transform: translateX(-50%) translateY(-6px); }
+.buyuk-kart .yazi { display: grid; gap: 6px; padding: 20px 24px 22px; }
+.buyuk-kart b { font: 800 clamp(1.3rem, 2.4vw, 1.6rem)/1.2 var(--baslik); color: var(--grafit); }
+.buyuk-kart small { color: var(--soluk); font-weight: 700; font-size: .95rem; }
+.buyuk-kart .acik { color: var(--grafit-2); font-size: 1rem; line-height: 1.5; }
+.buyuk-kart .cipler { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.buyuk-kart .cipler a { background: var(--kagit-2); border: 1px solid var(--cizgi); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: .88rem; color: var(--grafit); text-decoration: none; }
+.buyuk-kart .cipler a:hover { background: var(--grafit); color: #fff; }
+.buyuk-kart .ac-dugme { justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; background: var(--grafit); color: #fff; border-radius: 999px; padding: 10px 18px; font: 800 .98rem/1 var(--baslik); }
+.buyuk-kart .ac-dugme svg { width: 18px; height: 18px; }
+:lang(ar) .buyuk-kart .ac-dugme svg, :lang(ur) .buyuk-kart .ac-dugme svg { transform: scaleX(-1); }
+.grup-izgara { margin-bottom: 20px; }
+.grup-izgara .buyuk-kart .resim { height: 240px; }
+.grup-izgara .yelpaze img { height: 210px; }
+.grup-izgara .yelpaze img:nth-child(n+2) { height: 185px; }
+.grup-bolum { margin-top: 56px; scroll-margin-top: 120px; }
+.grup-bolum h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 2px solid var(--cizgi); }
+.grup-bolum h2 small { font: 700 1rem/1 var(--govde); color: var(--soluk); }
+
 /* tür ve öğe sayfaları: sayfa kartları */
-.sayfa-izgara { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 22px 18px; }
+.sayfa-izgara { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 28px 22px; }
 .sayfa-izgara li { position: relative; margin: 0; }
 .sayfa-izgara .kart { display: block; text-decoration: none; color: inherit; }
 .sayfa-izgara .resim { position: relative; display: block; background: #fff; border: 1px solid var(--cizgi); border-radius: 14px; overflow: hidden; box-shadow: var(--golge-1); transition: transform .18s, box-shadow .18s; }
 .sayfa-izgara .kart:hover .resim { transform: translateY(-3px); box-shadow: var(--golge-2); }
 .sayfa-izgara img { width: 100%; height: auto; }
 .sayfa-izgara .no { position: absolute; top: 8px; inset-inline-start: 8px; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px; background: rgba(47, 48, 54, .78); color: #fff; font: 800 .78rem/26px var(--govde); text-align: center; }
-.sayfa-izgara h3 { font-size: 1.02rem; margin: 10px 0 2px; }
+.sayfa-izgara h3 { font-size: 1.15rem; margin: 12px 0 2px; }
 .sayfa-izgara p { margin: 0; font-size: .88rem; line-height: 1.45; color: var(--soluk); }
 .sayfa-izgara .pdf { display: inline-block; margin-top: 8px; background: var(--kart); color: var(--grafit); border: 1px solid var(--cizgi); border-radius: 999px; font: 800 .75rem/1 var(--govde); padding: 7px 12px; text-decoration: none; }
 .sayfa-izgara .pdf:hover { background: var(--grafit); color: #fff; }
@@ -426,7 +457,20 @@ STIL = """
   .tur-kart .yazi { padding: 10px 12px 12px; }
   .tur-kart b { font-size: 1rem; }
   .tur-kart > svg { display: none; }
-  .sayfa-izgara { grid-template-columns: 1fr 1fr; gap: 18px 12px; }
+  .sayfa-izgara { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  .buyuk-izgara { grid-template-columns: 1fr; gap: 18px; }
+  .buyuk-kart .resim { height: 250px; }
+  .yelpaze img { height: 215px; }
+  .yelpaze img:nth-child(n+2) { height: 190px; }
+  .grup-izgara { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grup-izgara .buyuk-kart { border-radius: 18px; }
+  .grup-izgara .buyuk-kart .resim { height: 150px; padding: 14px 8px 0; }
+  .grup-izgara .yelpaze img { height: 130px; bottom: -10px; }
+  .grup-izgara .yelpaze img:nth-child(n+2) { height: 112px; }
+  .grup-izgara .buyuk-kart .yazi { padding: 12px 12px 14px; gap: 2px; }
+  .grup-izgara .buyuk-kart b { font-size: 1.02rem; }
+  .grup-izgara .buyuk-kart small { display: none; }
+  .grup-izgara .ac-dugme { padding: 7px 12px; font-size: .82rem; }
   .uyg-bant { flex-direction: column; align-items: flex-start; }
   .uyg-bant img { width: 72px; height: 72px; }
   .indirme .dugme { flex: 1 1 auto; }
@@ -699,6 +743,29 @@ def kart(dil, tur, o, href, no=None):
             f'<p>{e(m["kisa"])}</p></a>')
 
 
+def yelpaze(tur, ogeler):
+    """Büyük kartlardaki üç kâğıtlık yelpaze (ilk, ortadaki, son öğe)."""
+    sec = [ogeler[0]] + ([ogeler[len(ogeler) // 2]] if len(ogeler) > 2 else []) + ([ogeler[-1]] if len(ogeler) > 1 else [])
+    return '<span class="yelpaze">' + ''.join(
+        f'<img src="{dosya_yolu(tur, o, "-kucuk.jpg")}" width="397" height="561" alt="" loading="lazy">' for o in sec) + '</span>'
+
+
+RENKLER = ['#F6E2B3', '#DCE8F4', '#F8D9DC', '#DDEBD9', '#E9E0F3', '#FBE3CF']
+
+
+def buyuk_kart(dil, tur, ogeler, href, baslik, alt_satir, aciklama='', cipler='', renk=0):
+    """Etkinlik ana sayfasında tür, tür sayfasında grup için aynı biçimde büyük görselli kart."""
+    e = html.escape
+    U = ui(dil)
+    cip = f'<span class="cipler">{cipler}</span>' if cipler else ''
+    ac = f'<span class="acik">{e(aciklama)}</span>' if aciklama else ''
+    return (f'<li class="buyuk-kart" style="--z: {RENKLER[renk % len(RENKLER)]}">'
+            f'<a class="kapla" href="{href}" aria-label="{e(baslik)}"></a>'
+            f'<span class="resim">{yelpaze(tur, ogeler)}</span>'
+            f'<span class="yazi"><b>{e(baslik)}</b><small>{e(alt_satir)}</small>{ac}{cip}'
+            f'<span class="ac-dugme">{e(U["sayfa_n"].format(n=len(ogeler)))}{ortak.ikon("ok")}</span></span></li>')
+
+
 KOMSU = 8  # öğe sayfasında gösterilen benzer sayfa sayısı (tür 500 sayfaya çıkınca HTML küçük kalsın)
 
 
@@ -770,9 +837,17 @@ def tur_sayfasi(dil, tur) -> str:
           'url': adres, 'inLanguage': HREFLANG.get(dil, dil), 'hasPart': [
               {'@type': 'ImageObject', 'name': oge_metni(dil, tur, o)['h1'], 'url': SITE + kok_yol(tur, o, dil),
                'contentUrl': SITE + dosya_yolu(tur, o, '.png')} for o in tur['ogeler']]}
-    kartlar = ''.join(f'<li>{kart(dil, tur, o, kok_yol(tur, o, dil), i)}'
-                      f'<a class="pdf" href="{dosya_yolu(tur, o, ".pdf")}" download>PDF</a></li>'
-                      for i, o in enumerate(tur['ogeler'], 1))
+    no = {o[0]: i for i, o in enumerate(tur['ogeler'], 1)}
+    gruplar = EG.gruplar(tur, TURLER)
+    grup_kartlari = ''.join(
+        buyuk_kart(dil, tur, og, f'#g-{g}', EG.ad(g, dil), U['sayfa_n'].format(n=len(og)), renk=i)
+        for i, (g, og) in enumerate(gruplar))
+    bolumler = ''.join(
+        f'<section class="grup-bolum" id="g-{g}"><h2>{e(EG.ad(g, dil))} <small>{e(U["sayfa_n"].format(n=len(og)))}</small></h2>'
+        '<ul class="sayfa-izgara">' + ''.join(
+            f'<li>{kart(dil, tur, o, kok_yol(tur, o, dil), no[o[0]])}'
+            f'<a class="pdf" href="{dosya_yolu(tur, o, ".pdf")}" download>PDF</a></li>' for o in og) + '</ul></section>'
+        for g, og in gruplar)
     n = min(PAKET, len(tur['ogeler']))
     return (bas(dil, th1, tacik, yol_fn, SITE + dosya_yolu(tur, ilk, '.png'), [yld, ld, sld])
             + yi + f"""
@@ -783,7 +858,8 @@ def tur_sayfasi(dil, tur) -> str:
 <div class="indirme"><a class="dugme ana" href="/{KLASOR}/{tur['slug']}/{tur['slug']}-paket.pdf" download>{e(U['tur_paket'].format(n=n))}</a></div>
 <p class="kucuk-not">{e(U['not_tur'].format(yas=tyas))} · {e(U['sayfa_n'].format(n=len(tur['ogeler'])))}</p>
 </header>
-<ul class="sayfa-izgara">{kartlar}</ul>
+<ul class="buyuk-izgara grup-izgara">{grup_kartlari}</ul>
+{bolumler}
 <section class="ipucu"><h2>{e(U['nasil_h2'])}</h2><p>{e(tipucu)}</p></section>
 {uygulama(dil)}
 <h2 class="ara-baslik">{e(U['sss_h2'])}</h2>
@@ -808,16 +884,12 @@ def ana_sayfa(dil) -> str:
                       for t in TURLER]}
     boyama = [t for t in TURLER if t['slug'].endswith('boyama') and t['slug'] != 'sayilarla-boyama']
     bulmaca = [t for t in TURLER if t not in boyama]
-    renkler = ['#F6E2B3', '#DCE8F4', '#F8D9DC', '#DDEBD9', '#E9E0F3', '#FBE3CF']
-
     def tkart(i, t):
-        o = t['ogeler'][0]
-        tad, _, tyas = tur_metni(dil, t)[:3]
-        return (f'<li><a class="tur-kart" href="{kok_yol(t, dil=dil)}" style="--z: {renkler[i % len(renkler)]}">'
-                f'<span class="resim"><img src="{dosya_yolu(t, o, "-kucuk.jpg")}" width="397" height="561" '
-                f'alt="{e(U["onizleme"].format(x=tad))}" loading="lazy"></span>'
-                f'<span class="yazi"><b>{e(tad)}</b><small>{e(U["sayfa_n"].format(n=len(t["ogeler"])))} · {e(tyas)}</small></span>'
-                f'{ortak.ikon("ok")}</a></li>')
+        tad, _, tyas, _, tgiris, _ = tur_metni(dil, t)
+        gs = EG.gruplar(t, TURLER)
+        cipler = ''.join(f'<a href="{kok_yol(t, dil=dil)}#g-{g}">{e(EG.ad(g, dil))}</a>' for g, _ in gs)
+        giris = re.split(r'(?<=[.!?。।۔])\s*', tgiris.strip())[0]
+        return buyuk_kart(dil, t, t['ogeler'], kok_yol(t, dil=dil), tad, tyas, giris, cipler, i)
     yaslar = ''.join(f'<li style="--r: {c}">{y}</li>' for y, c in zip(U['yas'], ['var(--sulu)', 'var(--okr)', 'var(--gul)']))
     sablon = f'<p class="sablon">{U["sablon_link"]}</p>\n' if 'sablon_link' in U else ''
     return (bas(dil, baslik, aciklama, yol_fn, SITE + f'/{KLASOR}/hayvan-boyama/kedi/kedi-boyama-sayfasi.png', [yld, ld, sld])
@@ -829,9 +901,9 @@ def ana_sayfa(dil) -> str:
 <nav class="atla"><a href="#boyama">{e(U['ana_boyama_h2'])}</a><a href="#bulmaca">{e(U['ana_bulmaca_h2'])}</a><a href="#yas">{e(U['yas_h2'])}</a></nav>
 </header>
 <section id="boyama" class="tur-grup"><h2>{e(U['ana_boyama_h2'])}</h2>
-<ul class="tur-izgara">{''.join(tkart(i, t) for i, t in enumerate(boyama))}</ul></section>
+<ul class="buyuk-izgara">{''.join(tkart(i, t) for i, t in enumerate(boyama))}</ul></section>
 <section id="bulmaca" class="tur-grup"><h2>{e(U['ana_bulmaca_h2'])}</h2><p>{e(U['ana_bulmaca_p'])}</p>
-<ul class="tur-izgara">{''.join(tkart(i + 3, t) for i, t in enumerate(bulmaca))}</ul></section>
+<ul class="buyuk-izgara">{''.join(tkart(i + 3, t) for i, t in enumerate(bulmaca))}</ul></section>
 {uygulama(dil)}
 <section id="yas" class="tur-grup"><h2>{e(U['yas_h2'])}</h2>
 <ul class="yas-kart">{yaslar}</ul>

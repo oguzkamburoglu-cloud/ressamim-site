@@ -1,0 +1,188 @@
+"""Etkinlik türlerinin alt grupları (tür sayfasında büyük görselli grup kartları ve bölümler).
+
+Boyama türlerinde gruplar elle listelenir: YENİ ÖĞE EKLENİNCE buradaki listeye de ekle, yoksa QA hata verir
+(dinozor ve çiçekte listede olmayan öğe varsayılan gruba düşer). Bulmaca türlerinde (noktalar, sayılı,
+simetri, adım adım, labirent) grup, çizimin hangi boyama türünde olduğuna göre kendiliğinden bulunur;
+mandala ve labirentte zorluk da kullanılır.
+"""
+
+# ---- Grup adları, 11 dilde: tr en es fr pt ru zh hi bn ar ur ----
+_DILLER = ['tr', 'en', 'es', 'fr', 'pt', 'ru', 'zh', 'hi', 'bn', 'ar', 'ur']
+_ADLAR = {
+    'evcil': 'Evcil ve çiftlik hayvanları|Pets and farm animals|Mascotas y animales de granja|Animaux domestiques et de la ferme|Animais de estimação e da fazenda|Домашние животные и ферма|宠物和农场动物|पालतू और खेत के जानवर|পোষা ও খামারের প্রাণী|الحيوانات الأليفة وحيوانات المزرعة|پالتو اور فارم کے جانور',
+    'vahsi': 'Orman ve vahşi doğa|Forest and wild animals|Bosque y animales salvajes|Forêt et animaux sauvages|Floresta e animais selvagens|Лес и дикие животные|森林和野生动物|जंगल और जंगली जानवर|বন ও বন্য প্রাণী|الغابة والحيوانات البرية|جنگل اور جنگلی جانور',
+    'deniz': 'Deniz ve su|Sea and water|Mar y agua|Mer et eau|Mar e água|Море и вода|海洋和水边|समुद्र और पानी|সমুদ্র ও পানি|البحر والماء|سمندر اور پانی',
+    'kuslar': 'Kuşlar|Birds|Aves|Oiseaux|Aves|Птицы|鸟类|पक्षी|পাখি|الطيور|پرندے',
+    'bocekler': 'Böcekler ve sürüngenler|Bugs and reptiles|Insectos y reptiles|Insectes et reptiles|Insetos e répteis|Насекомые и рептилии|昆虫和爬行动物|कीड़े और सरीसृप|পোকামাকড় ও সরীসৃপ|الحشرات والزواحف|کیڑے اور رینگنے والے جانور',
+    'kar': 'Kar ve kış oyunları|Snow and winter fun|Nieve y juegos de invierno|Neige et jeux d’hiver|Neve e brincadeiras de inverno|Снег и зимние забавы|雪和冬季游戏|बर्फ़ और सर्दियों के खेल|তুষার ও শীতের খেলা|الثلج وألعاب الشتاء|برف اور سردیوں کے کھیل',
+    'yilbasi': 'Yılbaşı|New Year and holidays|Año Nuevo y fiestas|Nouvel An et fêtes|Ano-Novo e festas|Новый год и праздники|新年和节日|नया साल और त्योहार|নববর্ষ ও উৎসব|رأس السنة والأعياد|نیا سال اور تہوار',
+    'sicak': 'Sıcacık ev|Cosy at home|Calentitos en casa|Bien au chaud à la maison|Quentinho em casa|Уютный дом|温暖的家|घर की गर्माहट|উষ্ণ ঘর|دفء البيت|گھر کی گرمی',
+    'giysi': 'Kış giysileri|Winter clothes|Ropa de invierno|Vêtements d’hiver|Roupas de inverno|Зимняя одежда|冬季衣物|सर्दियों के कपड़े|শীতের পোশাক|ملابس الشتاء|سردیوں کے کپڑے',
+    'kis-doga': 'Kış hayvanları ve doğa|Winter animals and nature|Animales y naturaleza en invierno|Animaux et nature en hiver|Animais e natureza no inverno|Зимние животные и природа|冬天的动物和自然|सर्दियों के जानवर और प्रकृति|শীতের প্রাণী ও প্রকৃতি|حيوانات الشتاء والطبيعة|سردیوں کے جانور اور فطرت',
+    'karada': 'Karada|On the road|Por carretera|Sur la route|Na estrada|На дороге|路上的车|सड़क पर|রাস্তায়|على الطريق|سڑک پر',
+    'is': 'Yardım ve iş araçları|Helpers and work vehicles|Vehículos de ayuda y de trabajo|Véhicules de secours et de travail|Veículos de ajuda e de trabalho|Спасатели и рабочие машины|救援和工程车|मदद और काम की गाड़ियाँ|সাহায্য ও কাজের গাড়ি|مركبات الإنقاذ والعمل|مدد اور کام کی گاڑیاں',
+    'rayli': 'Raylı ve kablolu|Trains and cable cars|Trenes y teleféricos|Trains et téléphériques|Trens e teleféricos|Поезда и канатные дороги|火车和缆车|रेलगाड़ी और रोपवे|ট্রেন ও কেবল কার|القطارات والتلفريك|ریل گاڑیاں اور کیبل کار',
+    'denizde': 'Denizde|On the water|En el agua|Sur l’eau|Na água|На воде|水上|पानी पर|পানিতে|على الماء|پانی پر',
+    'havada': 'Havada ve uzayda|In the air and space|En el aire y el espacio|Dans les airs et l’espace|No ar e no espaço|В воздухе и в космосе|天空和太空|हवा और अंतरिक्ष में|আকাশে ও মহাকাশে|في الجو والفضاء|ہوا اور خلا میں',
+    'meyveler': 'Meyveler|Fruits|Frutas|Fruits|Frutas|Фрукты|水果|फल|ফল|الفواكه|پھل',
+    'sebzeler': 'Sebzeler ve yeşillikler|Vegetables and herbs|Verduras y hierbas|Légumes et herbes|Legumes e ervas|Овощи и зелень|蔬菜和香草|सब्ज़ियाँ और हरी पत्तियाँ|সবজি ও শাক|الخضروات والأعشاب|سبزیاں اور ہری پتیاں',
+    'kuruyemis': 'Kuruyemiş ve tabaklar|Nuts and dishes|Frutos secos y platos|Fruits secs et assiettes|Castanhas e pratos|Орехи и блюда|坚果和小食|मेवे और व्यंजन|বাদাম ও খাবার|المكسرات والأطباق|میوے اور پکوان',
+    'dino-tur': 'Dinozor türleri|Kinds of dinosaurs|Tipos de dinosaurios|Espèces de dinosaures|Tipos de dinossauros|Виды динозавров|恐龙种类|डायनासोर के प्रकार|ডাইনোসরের ধরন|أنواع الديناصورات|ڈائنوسار کی قسمیں',
+    'dino-dunya': 'Dinozor dünyası|Dinosaur world|El mundo de los dinosaurios|Le monde des dinosaures|O mundo dos dinossauros|Мир динозавров|恐龙世界|डायनासोर की दुनिया|ডাইনোসরের জগৎ|عالم الديناصورات|ڈائنوسار کی دنیا',
+    'dino-meslek': 'Meslekli dinozorlar|Dinosaurs at work|Dinosaurios con oficio|Dinosaures et métiers|Dinossauros e profissões|Динозавры и профессии|有职业的恐龙|काम करते डायनासोर|পেশাজীবী ডাইনোসর|ديناصورات في العمل|کام کرتے ڈائنوسار',
+    'dino-oyun': 'Oyun, müzik ve spor|Play, music and sports|Juego, música y deporte|Jeux, musique et sport|Brincadeiras, música e esporte|Игры, музыка и спорт|游戏、音乐和运动|खेल, संगीत और कसरत|খেলা, গান ও খেলাধুলা|اللعب والموسيقى والرياضة|کھیل، موسیقی اور ورزش',
+    'cicekler': 'Çiçekler|Flowers|Flores|Fleurs|Flores|Цветы|花朵|फूल|ফুল|الأزهار|پھول',
+    'bahce': 'Bahçe, saksı ve buket|Garden, pots and bouquets|Jardín, macetas y ramos|Jardin, pots et bouquets|Jardim, vasos e buquês|Сад, горшки и букеты|花园、花盆和花束|बगीचा, गमले और गुलदस्ते|বাগান, টব ও তোড়া|الحديقة والأصص والباقات|باغ، گملے اور گلدستے',
+    'cicekli': 'Çiçekli eşyalar|Things with flowers|Cosas con flores|Objets fleuris|Coisas com flores|Вещи с цветами|带花的物品|फूलों वाली चीज़ें|ফুলের জিনিস|أشياء مزينة بالزهور|پھولوں والی چیزیں',
+    'kolay': 'Kolay|Easy|Fácil|Facile|Fácil|Легко|简单|आसान|সহজ|سهل|آسان',
+    'orta': 'Orta|Medium|Medio|Moyen|Médio|Средне|中等|मध्यम|মাঝারি|متوسط|درمیانہ',
+    'zor': 'Zor|Hard|Difícil|Difficile|Difícil|Сложно|困难|कठिन|কঠিন|صعب|مشکل',
+    'en-zor': 'En zor|Hardest|Muy difícil|Très difficile|Muito difícil|Очень сложно|最难|सबसे कठिन|সবচেয়ে কঠিন|الأصعب|سب سے مشکل',
+    't-hayvan': 'Hayvanlar|Animals|Animales|Animaux|Animais|Животные|动物|जानवर|প্রাণী|الحيوانات|جانور',
+    't-kis': 'Kış|Winter|Invierno|Hiver|Inverno|Зима|冬天|सर्दी|শীত|الشتاء|سردی',
+    't-tasit': 'Taşıtlar|Vehicles|Vehículos|Véhicules|Veículos|Транспорт|交通工具|गाड़ियाँ|যানবাহন|المركبات|گاڑیاں',
+    't-meyve': 'Meyve ve sebze|Fruits and vegetables|Frutas y verduras|Fruits et légumes|Frutas e legumes|Фрукты и овощи|水果和蔬菜|फल और सब्ज़ियाँ|ফল ও সবজি|الفواكه والخضروات|پھل اور سبزیاں',
+    't-dinozor': 'Dinozorlar|Dinosaurs|Dinosaurios|Dinosaures|Dinossauros|Динозавры|恐龙|डायनासोर|ডাইনোসর|الديناصورات|ڈائنوسار',
+    't-cicek': 'Çiçekler|Flowers|Flores|Fleurs|Flores|Цветы|花朵|फूल|ফুল|الأزهار|پھول',
+    't-diger': 'Şekiller ve eşyalar|Shapes and things|Formas y objetos|Formes et objets|Formas e objetos|Фигуры и предметы|形状和物品|आकृतियाँ और चीज़ें|আকার ও জিনিস|أشكال وأشياء|شکلیں اور چیزیں',
+}
+ADLAR = {k: dict(zip(_DILLER, v.split('|'))) for k, v in _ADLAR.items()}
+assert all(len(v) == 11 for v in ADLAR.values())
+
+# ---- Boyama türlerinde elle gruplama: grup -> öğe slug'ları (sıra = sayfadaki sıra) ----
+_E = str.split
+BOYAMA = {
+    'hayvan-boyama': [
+        ('evcil', _E('kedi kopek tavsan domuz inek fare tavuk koyun ordek keci at horoz hamster kaz lama')),
+        ('vahsi', _E('fil aslan ayi zurafa maymun tilki kirpi sincap zebra panda kanguru deve su-aygiri gergedan kaplan '
+                     'kunduz koala geyik kurt tembel-hayvan goril rakun kostebek armadillo kizil-panda porsuk ceylan yarasa')),
+        ('deniz', _E('kurbaga balina ahtapot yengec yunus kopek-baligi denizanasi deniz-yildizi denizati istakoz vatoz '
+                     'balon-baligi deniz-kaplumbagasi')),
+        ('kuslar', _E('baykus kus papagan flamingo tavus-kusu kartal devekusu pelikan tukan muhabbet-kusu kugu kakadu '
+                      'sinek-kusu leylek karga kanarya agackakan')),
+        ('bocekler', _E('ari salyangoz kaplumbaga timsah ugur-bocegi yilan karinca bukalemun kertenkele tirtil solucan '
+                        'yusufcuk cekirge orumcek')),
+    ],
+    'kis-boyama': [
+        ('kar', _E('kardan-adam kar-tanesi kizak paten kayak kartopu kar-kuregi kardan-kale kardan-adam-ailesi kayakci-ayi '
+                   'kar-motosikleti kar-ayakkabisi penguen-paten kayak-gozlugu kardan-kedi buz-hokeyi kizakta-penguen '
+                   'kayakci-tilki kartopu-atan-ayi kayak-teleferigi kardan-penguen kardan-tavsan buz-balikcisi')),
+        ('yilbasi', _E('yilbasi-agaci hediye kar-kuresi zencefilli-kurabiye ziller havai-fisek kurabiye-tabagi '
+                       'yilbasi-susu kis-cucesi fener mum')),
+        ('sicak', _E('sicak-kakao karli-ev somine kis-kulubesi sicak-corba termos karli-pencere soba buz-sarkitli-ev '
+                     'sicak-su-torbasi battaniye odun-yigini termometre caydanlik kestane-arabasi battaniyeli-kedi '
+                     'cay-bardagi iglo karli-sokak-lambasi karli-araba')),
+        ('giysi', _E('eldiven bere atki kar-botu kis-kulakligi yun-corap kazak mont terlik kurklu-sapka')),
+        ('kis-doga', _E('penguen kutup-ayisi fok kutup-tilkisi penguen-ailesi ren-geyigi karda-kus kar-baykusu mors '
+                        'kar-tavsani husky kus-yemligi buzdagi kardinal-kusu kis-uykusu kis-sincabi karli-cam kis-agaci '
+                        'kozalak karli-dag karli-orman')),
+    ],
+    'tasit-boyama': [
+        ('karada', _E('araba otobus bisiklet motosiklet karavan kaykay yaris-arabasi scooter fayton taksi '
+                      'uc-tekerlekli-bisiklet cift-katli-otobus jip elektrikli-araba okul-otobusu golf-arabasi '
+                      'tandem-bisiklet minibus tuk-tuk kurye-motoru atv klasik-araba sepetli-motor bebek-arabasi '
+                      'dondurma-arabasi kamyonet')),
+        ('is', _E('itfaiye kamyon traktor kepce polis-arabasi ambulans cop-kamyonu forklift beton-mikseri vinc cekici '
+                  'buldozer silindir tir kar-kureme-araci posta-arabasi damperli-kamyon bicerdover su-tankeri '
+                  'cim-bicme-makinesi yol-supurgesi oto-tasiyici')),
+        ('rayli', _E('tren tramvay teleferik metro hizli-tren monoray dizel-lokomotif gezi-treni')),
+        ('denizde', _E('yelkenli denizalti vapur yelkenli-gemi kano balikci-teknesi jet-ski kargo-gemisi kayik yat gondol '
+                       'sal surat-teknesi hava-yastikli-tekne su-bisikleti buzkiran-gemi romorkor carkli-vapur '
+                       'itfaiye-botu katamaran')),
+        ('havada', _E('ucak roket helikopter sicak-hava-balonu uzay-mekigi zeplin deniz-ucagi ay-araci planor yangin-ucagi')),
+    ],
+    'meyve-sebze-boyama': [
+        ('meyveler', _E('elma armut cilek karpuz kiraz muz uzum ananas portakal limon nar avokado seftali kivi incir mango '
+                        'ahududu ayva yaban-mersini erik kayisi dut ejder-meyvesi kavun hurma papaya karambola mandalina '
+                        'bogurtlen lici greyfurt misket-limonu kizilcik trabzon-hurmasi guava kumkat carkifelek '
+                        'frenk-uzumu musmula hindistan-cevizi')),
+        ('sebzeler', _E('havuc domates mantar patlican misir brokoli kabak biber salatalik sogan patates bezelye turp lahana '
+                        'sarimsak fasulye karnabahar pancar enginar pirasa bamya kuskonmaz kereviz ispanak marul zencefil '
+                        'tatli-patates brukselahanasi yesil-sogan maydanoz aci-biber nane rezene pazi kiraz-domates zeytin')),
+        ('kuruyemis', _E('kestane findik ceviz yer-fistigi badem antep-fistigi meyve-salatasi sebze-sepeti nohut limonata')),
+    ],
+    'dinozor-boyama': [
+        ('dino-tur', _E('uzun-boyunlu-dinozor buyuk-dinozor boynuzlu-dinozor sirti-dikenli-dinozor ucan-dinozor '
+                        'tepeli-dinozor zirhli-dinozor deniz-dinozoru yelken-sirtli-dinozor kask-kafali-dinozor '
+                        'ordek-gagali-dinozor')),
+        ('dino-dunya', _E('dinozor-yumurtasi dinozor-yavrusu yanardag dinozor-yuvasi fosil dinozor-ve-palmiye gulen-dinozor '
+                          'yumurtadan-cikan-dinozor dinozor-ayak-izi uyuyan-dinozor kosan-dinozor dinozor-ailesi '
+                          'dinozor-iskeleti')),
+        ('dino-meslek', _E('astronot-dinozor bahcivan-dinozor itfaiyeci-dinozor pilot-dinozor doktor-dinozor '
+                           'postaci-dinozor dalgic-dinozor bilim-insani-dinozor polis-dinozor ciftci-dinozor '
+                           'fotografci-dinozor garson-dinozor marangoz-dinozor kaptan-dinozor ogretmen-dinozor '
+                           'firinci-dinozor insaatci-dinozor cicekci-dinozor asci-dinozor dedektif-dinozor')),
+        ('dino-oyun', []),  # varsayılan: listede olmayan dinozorlar
+    ],
+    'cicek-boyama': [
+        ('cicekler', []),  # varsayılan: listede olmayan çiçekler
+        ('bahce', _E('saksida-cicek cicek-bahcesi buket cicekli-dal cicekli-vazo cicek-sepeti sulama-kabi kir-cicekleri '
+                     'cicek-taci kaktus cicekli-kaktus sukulent filiz yonca')),
+        ('cicekli', _E('kelebek arili-cicek kelebekli-cicek kovanli-cicek cicek-saati')),  # + cicekli-* hepsi
+    ],
+}
+VARSAYILAN = {'dinozor-boyama': 'dino-oyun', 'cicek-boyama': 'cicekler'}
+
+TEMALAR = [('hayvan-boyama', 't-hayvan'), ('kis-boyama', 't-kis'), ('tasit-boyama', 't-tasit'),
+           ('meyve-sebze-boyama', 't-meyve'), ('dinozor-boyama', 't-dinozor'), ('cicek-boyama', 't-cicek')]
+
+
+def _seviye_grubu(kisa, dort=False):
+    for on, g in [('En kolay', 'kolay'), ('En zor', 'en-zor' if dort else 'zor'), ('Kolay', 'kolay'),
+                  ('Orta', 'orta'), ('Zor', 'zor')]:
+        if kisa.startswith(on):
+            return g
+    return 'kolay'
+
+
+def _cizim(oge):
+    islev, arg = oge[3]
+    if islev == 'boyama':
+        return arg
+    if islev in ('noktalar_oto', 'sayili_oto', 'labirent'):
+        return arg[0]
+    if islev in ('simetri', 'adim_adim'):
+        return arg
+    return arg[0] if isinstance(arg, (tuple, list)) and arg and isinstance(arg[0], str) else None
+
+
+def gruplar(tur, turler):
+    """[(anahtar, [öğeler])] — boş gruplar atlanır. turler: bütün türler (tema bulmak için)."""
+    s = tur['slug']
+    ogeler = tur['ogeler']
+    if s in BOYAMA:
+        sira = BOYAMA[s]
+        yer = {o: g for g, liste in sira for o in liste}
+        out = {g: [] for g, _ in sira}
+        for o in ogeler:
+            g = yer.get(o[0])
+            if g is None and s == 'cicek-boyama' and o[0].startswith('cicekli'):
+                g = 'cicekli'
+            g = g or VARSAYILAN.get(s)
+            if g is None:
+                raise KeyError(f'{s}/{o[0]}: grubu yok; arac/etkinlik_grup.py BOYAMA listesine ekle')
+            out[g].append(o)
+        return [(g, out[g]) for g, _ in sira if out[g]]
+    if s == 'mandala-boyama' or s == 'labirent':
+        dort = s == 'labirent'
+        anahtarlar = ['kolay', 'orta', 'zor', 'en-zor'] if dort else ['kolay', 'orta', 'zor']
+        out = {g: [] for g in anahtarlar}
+        for o in ogeler:
+            out[_seviye_grubu(o[4], dort)].append(o)
+        return [(g, out[g]) for g in anahtarlar if out[g]]
+    # bulmaca türleri: çizimin teması
+    tema = {}
+    for bs, tk in TEMALAR:
+        for t in turler:
+            if t['slug'] == bs:
+                for o in t['ogeler']:
+                    tema.setdefault(o[3][1], tk)
+    anahtarlar = [tk for _, tk in TEMALAR] + ['t-diger']
+    out = {g: [] for g in anahtarlar}
+    for o in ogeler:
+        out[tema.get(_cizim(o), 't-diger')].append(o)
+    return [(g, out[g]) for g in anahtarlar if out[g]]
+
+
+def ad(anahtar, dil):
+    return ADLAR[anahtar][dil]

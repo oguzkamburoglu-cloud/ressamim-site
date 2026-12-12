@@ -93,14 +93,12 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
                 f'<span class="kod">{e(m["kampanya_kod"])}: <b>{KAMPANYA_KODU}</b></span></p>'
                 f'<a class="dugme ana" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6835733111&amp;code={KAMPANYA_KODU}">'
                 f'{e(m["kampanya_dugme"])}</a></div></aside>\n') if KAMPANYA_KODU else ''
-    # Ücretsiz etkinlikler: menüde her sayfada en önde, girişte duyuru, girişin hemen altında tek bir bant.
+    # Ana sayfa uygulama tanıtımı: ücretsiz etkinlikler menüde (her sayfada en önde) ve sayfanın sonunda tek bant.
     import etkinlik as ETK
     import ortak
     bkok = ETK.kok_yol(dil=dil)
     btoplam = sum(len(t['ogeler']) for t in ETK.TURLER)
     turler = [(ETK.tur_metni(dil, t)[0], ETK.kok_yol(t, dil=dil)) for t in ETK.TURLER]
-    duyuru = (f'<a class="duyuru" href="{bkok}"><b>{e(m["menu_etkinlik"])}</b><span>{e(m["yeni_etk"].format(n=btoplam))}</span>'
-              f'{ikon("ok")}</a>')
     ETK_ONE = ['hayvan-boyama', 'mandala-boyama', 'dinozor-boyama', 'noktalari-birlestir', 'labirent', 'sayilarla-boyama']
     tmap = {t['slug']: t for t in ETK.TURLER}
     cipler = ''.join(f'<a href="{ETK.kok_yol(tmap[s], dil=dil)}">{e(ETK.tur_metni(dil, tmap[s])[0])}</a>' for s in ETK_ONE)
@@ -190,13 +188,12 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
 <script src="/ga-onay.js" data-ga="G-V70ME7F98S" data-gizlilik="/gizlilik/" defer></script>
 </head>
 <body>
-{ortak.ust_cubuk(dil)}
+{ortak.ust_cubuk(dil, serit=False)}
 {kampanya}
 <main>
   <section class="hero">
     <div class="kap">
       <div>
-        {duyuru}
         <h1>{m["hero_h1"]}</h1>
         <p class="giris-metni">{e(m["hero_metin"])}</p>
         <ul class="rozetler">
@@ -226,7 +223,6 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     </ul>
   </div>
 
-{etk_bant}
   <section id="nasil">
     <div class="kap">
       <div class="bolum-basi orta belir">
@@ -311,6 +307,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     </div>
   </section>
 
+{etk_bant}
   <section class="kapanis" id="destek">
     <div class="kap">
       <div class="kart belir">

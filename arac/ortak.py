@@ -75,7 +75,7 @@ def app_store_dugme(dil, sinif='app-store'):
             f'<span><small>{e(m["as_ust"])}</small>App Store</span></a>')
 
 
-def ust_cubuk(dil, aktif=None, dil_adresi=None):
+def ust_cubuk(dil, aktif=None, dil_adresi=None, serit=True):
     """Üst çubuk. aktif: menu_ogeleri anahtarı. dil_adresi(d): o dilde aynı sayfanın adresi (yoksa ana sayfa)."""
     e = html.escape
     m = METIN[dil]
@@ -91,8 +91,8 @@ def ust_cubuk(dil, aktif=None, dil_adresi=None):
         f'<li><a href="{dil_adresi(d)}" lang="{HTML_DIL.get(d, d)}"'
         f'{" aria-current=\"page\"" if d == dil else ""}>{e(METIN[d]["ad"])}<small>{d.upper()}</small></a></li>'
         for d in DILLER)
-    # Telefonda menü kapalıyken de görünsün: üst çubuğun altında ince bir şerit (etkinlik sayfalarında gerekmez).
-    serit = ('' if aktif == 'etkinlik' else
+    # Telefonda menü kapalıyken de görünsün: üst çubuğun altında ince bir şerit (ana sayfada ve etkinlik sayfalarında yok).
+    serit = ('' if aktif == 'etkinlik' or not serit else
              f'<a class="etk-serit" href="{etkinlik_kok(dil)}">{ikon("kalem")}'
              f'<span>{e(m["yeni_etk"].format(n=etkinlik_sayisi()))}</span>{ikon("ok")}</a>')
     return f'''<header class="cubuk">
