@@ -355,7 +355,7 @@ STIL = """
 .yas-kart { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .yas-kart li { background: var(--kart); border: 1px solid var(--cizgi); border-top: 4px solid var(--r); border-radius: 18px; padding: 18px 20px; color: var(--soluk); margin: 0; }
 .yas-kart b { display: block; color: var(--grafit); font: 800 1.1rem/1.3 var(--baslik); margin-bottom: 4px; }
-.sablon { margin-top: 18px; color: var(--soluk); }
+.sablon-izgara { margin-top: 28px; }
 
 /* büyük görselli kartlar: etkinlik ana sayfasında türler, tür sayfasında gruplar (aynı biçim) */
 .buyuk-izgara { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
@@ -743,17 +743,69 @@ def kart(dil, tur, o, href, no=None):
             f'<p>{e(m["kisa"])}</p></a>')
 
 
-def yelpaze(tur, ogeler):
-    """Büyük kartlardaki üç kâğıtlık yelpaze (ilk, ortadaki, son öğe)."""
-    sec = [ogeler[0]] + ([ogeler[len(ogeler) // 2]] if len(ogeler) > 2 else []) + ([ogeler[-1]] if len(ogeler) > 1 else [])
+def yelpaze(tur, ogeler, resimler=None):
+    """Büyük kartlardaki üç kâğıtlık yelpaze (ilk, ortadaki, son öğe) ya da verilen resimler."""
+    if resimler is None:
+        sec = [ogeler[0]] + ([ogeler[len(ogeler) // 2]] if len(ogeler) > 2 else []) + ([ogeler[-1]] if len(ogeler) > 1 else [])
+        resimler = [dosya_yolu(tur, o, "-kucuk.jpg") for o in sec]
     return '<span class="yelpaze">' + ''.join(
-        f'<img src="{dosya_yolu(tur, o, "-kucuk.jpg")}" width="397" height="561" alt="" loading="lazy">' for o in sec) + '</span>'
+        f'<img src="{r}" width="397" height="561" alt="" loading="lazy">' for r in resimler) + '</span>'
+
+
+# "Hangi etkinlik hangi yaşa?" kartları: (tür, grup ya da None); sıra metindeki listeyle aynı.
+YAS_TURLER = [
+    [('hayvan-boyama', None), ('meyve-sebze-boyama', None), ('tasit-boyama', None), ('kis-boyama', None), ('labirent', 'kolay'),
+     ('noktalari-birlestir', None), ('sayilarla-boyama', None)],
+    [('dinozor-boyama', None), ('cicek-boyama', None), ('mandala-boyama', 'kolay'), ('noktalari-birlestir', None),
+     ('adim-adim-cizim', None)],
+    [('mandala-boyama', 'zor'), ('labirent', 'zor'), ('simetri-tamamlama', None)],
+]
+
+# Çizim şablonları (yalnız Türkçe; /veliler/yazdirilabilir-cizim-sayfalari/)
+SABLON_YOL = '/veliler/yazdirilabilir-cizim-sayfalari/'
+SABLONLAR = [('01-haftalik-cizim-plani', 'Haftalık çizim planı', 'Her gün için küçük bir çizim fikri.'),
+             ('02-bugun-ne-cizdim', 'Bugün ne çizdim?', 'Günün resmi ve tarihi için bir sayfa.'),
+             ('03-sekli-tamamla', 'Şekli tamamla', 'Yarım şekilleri hayal gücüyle bitir.'),
+             ('04-cizgi-isinmasi', 'Çizgi ısınması', 'Düz, eğri ve zikzak çizgi alıştırması.'),
+             ('05-yuz-ifadeleri', 'Yüz ifadeleri', 'Mutlu, üzgün, şaşkın yüzler çiz.'),
+             ('06-cizgi-roman-sayfasi', 'Kendi çizgi romanın', 'Kutulara kendi hikâyeni çiz.'),
+             ('07-doga-gozlem-sayfasi', 'Doğa gözlem sayfası', 'Dışarıda gördüğünü çiz ve not al.'),
+             ('08-sergi-etiketleri', 'Sergi etiketleri', 'Evde resim sergisi için etiketler.'),
+             ('09-renk-karistirma-tablosu', 'Renk karıştırma tablosu', 'İki renk karışınca ne olur?'),
+             ('10-kis-cizim-kartlari', 'Kış çizim kartları', 'Kesip çek, kartta ne çıkarsa çiz.')]
+
+
+def _sablon_resim(k):
+    return f'{SABLON_YOL}{k}.jpg'
+
+
+def sablon_karti(renk=4):
+    resim = _sablon_resim
+    return buyuk_kart('tr', None, [], SABLON_YOL, 'Çizim defteri sayfaları', '4–12 yaş',
+                       'Plan, çizgi roman, renk tablosu: çizime başlamak için hazır sayfalar.',
+                       f'<a href="{SABLON_YOL}ressamim-10-cizim-sayfasi.pdf">Hepsi tek PDF</a>'
+                       f'<a href="#sablon">10 sayfayı gör</a>', renk,
+                       [resim(SABLONLAR[0][0]), resim(SABLONLAR[5][0]), resim(SABLONLAR[8][0])], len(SABLONLAR))
+
+
+def sablon_bolumu():
+    e = html.escape
+    resim = _sablon_resim
+    kartlar = ''.join(
+        f'<li><a class="kart" href="{SABLON_YOL}{k}.pdf"><span class="resim"><img src="{resim(k)}" width="397" height="561" '
+        f'alt="{e(ad)} yazdırılabilir sayfa önizlemesi" loading="lazy"><span class="no">{i}</span></span>'
+        f'<h3>{e(ad)}</h3><p>{e(kisa)}</p></a><a class="pdf" href="{SABLON_YOL}{k}.pdf" download>PDF</a></li>'
+        for i, (k, ad, kisa) in enumerate(SABLONLAR, 1))
+    return (f'<section id="sablon" class="tur-grup"><h2>Çizim defteri sayfaları</h2>\n'
+            f'<p>Plan, çizgi roman, renk tablosu: çizime başlamak için 10 hazır sayfa. '
+            f'<a href="{SABLON_YOL}">Nasıl kullanılır?</a></p>\n'
+            f'<ul class="sayfa-izgara sablon-izgara">{kartlar}</ul></section>\n')
 
 
 RENKLER = ['#F6E2B3', '#DCE8F4', '#F8D9DC', '#DDEBD9', '#E9E0F3', '#FBE3CF']
 
 
-def buyuk_kart(dil, tur, ogeler, href, baslik, alt_satir, aciklama='', cipler='', renk=0):
+def buyuk_kart(dil, tur, ogeler, href, baslik, alt_satir, aciklama='', cipler='', renk=0, resimler=None, n=None):
     """Etkinlik ana sayfasında tür, tür sayfasında grup için aynı biçimde büyük görselli kart."""
     e = html.escape
     U = ui(dil)
@@ -761,9 +813,9 @@ def buyuk_kart(dil, tur, ogeler, href, baslik, alt_satir, aciklama='', cipler=''
     ac = f'<span class="acik">{e(aciklama)}</span>' if aciklama else ''
     return (f'<li class="buyuk-kart" style="--z: {RENKLER[renk % len(RENKLER)]}">'
             f'<a class="kapla" href="{href}" aria-label="{e(baslik)}"></a>'
-            f'<span class="resim">{yelpaze(tur, ogeler)}</span>'
-            f'<span class="yazi"><b>{e(baslik)}</b><small>{e(alt_satir)}</small>{ac}{cip}'
-            f'<span class="ac-dugme">{e(U["sayfa_n"].format(n=len(ogeler)))}{ortak.ikon("ok")}</span></span></li>')
+            f'<span class="resim">{yelpaze(tur, ogeler, resimler)}</span>'
+            f'<span class="yazi"><b>{e(baslik)}</b>{f"<small>{e(alt_satir)}</small>" if alt_satir else ""}{ac}{cip}'
+            f'<span class="ac-dugme">{e(U["sayfa_n"].format(n=len(ogeler) if n is None else n))}{ortak.ikon("ok")}</span></span></li>')
 
 
 KOMSU = 8  # öğe sayfasında gösterilen benzer sayfa sayısı (tür 500 sayfaya çıkınca HTML küçük kalsın)
@@ -882,32 +934,58 @@ def ana_sayfa(dil) -> str:
           'url': adres, 'inLanguage': HREFLANG.get(dil, dil),
           'hasPart': [{'@type': 'CollectionPage', 'name': tur_metni(dil, t)[1], 'url': SITE + kok_yol(t, dil=dil)}
                       for t in TURLER]}
-    boyama = [t for t in TURLER if t['slug'].endswith('boyama') and t['slug'] != 'sayilarla-boyama']
-    bulmaca = [t for t in TURLER if t not in boyama]
-    def tkart(i, t):
+    tur_bul = {t['slug']: t for t in TURLER}
+
+    def tkart(i, t, g=None):
         tad, _, tyas, _, tgiris, _ = tur_metni(dil, t)
-        gs = EG.gruplar(t, TURLER)
-        cipler = ''.join(f'<a href="{kok_yol(t, dil=dil)}#g-{g}">{e(EG.ad(g, dil))}</a>' for g, _ in gs)
         giris = re.split(r'(?<=[.!?。।۔])\s*', tgiris.strip())[0]
+        if g:
+            ogs = dict(EG.gruplar(t, TURLER))[g]
+            return buyuk_kart(dil, t, ogs, f'{kok_yol(t, dil=dil)}#g-{g}', f'{tad} · {EG.ad(g, dil)}', tyas, giris, '', i)
+        cipler = ''.join(f'<a href="{kok_yol(t, dil=dil)}#g-{k}">{e(EG.ad(k, dil))}</a>' for k, _ in EG.gruplar(t, TURLER))
         return buyuk_kart(dil, t, t['ogeler'], kok_yol(t, dil=dil), tad, tyas, giris, cipler, i)
-    yaslar = ''.join(f'<li style="--r: {c}">{y}</li>' for y, c in zip(U['yas'], ['var(--sulu)', 'var(--okr)', 'var(--gul)']))
-    sablon = f'<p class="sablon">{U["sablon_link"]}</p>\n' if 'sablon_link' in U else ''
+
+    def yas_metni(metin):
+        m_ = re.match(r'<b>(.*?)</b>\s*(.*)', metin, re.S)
+        yb = re.sub(r'\s*[:：]\s*$', '', m_.group(1)) if m_ else ''
+        acik = html.unescape(m_.group(2) if m_ else re.sub('<[^>]+>', '', metin)).strip()
+        return yb, acik[:1].upper() + acik[1:]
+
+    def ykart(i, metin, liste):
+        yb, yacik = yas_metni(metin)
+        resimler, cipler, n = [], '', 0
+        for slug, g in liste:
+            t = tur_bul[slug]
+            ogs = dict(EG.gruplar(t, TURLER))[g] if g else t['ogeler']
+            ad_ = tur_metni(dil, t)[0] + (f' · {EG.ad(g, dil)}' if g else '')
+            cipler += f'<a href="{kok_yol(t, dil=dil)}{f"#g-{g}" if g else ""}">{e(ad_)}</a>'
+            n += len(ogs)
+            if len(resimler) < 3:
+                resimler.append(dosya_yolu(t, ogs[len(ogs) // 3], '-kucuk.jpg'))
+        return buyuk_kart(dil, None, [], f'#yas-{i + 1}', yb, '', yacik, cipler, i, resimler, n)
+
+    tr = dil == 'tr'
+    yas_kartlari = ''.join(ykart(i, y, YAS_TURLER[i]) for i, y in enumerate(U['yas'][:3]))
+    bolumler = ''
+    for i, metin in enumerate(U['yas'][:3]):
+        yb, yacik = yas_metni(metin)
+        kartlar = ''.join(tkart(j, tur_bul[sl], g) for j, (sl, g) in enumerate(YAS_TURLER[i]))
+        if tr:
+            kartlar += sablon_karti(len(YAS_TURLER[i]))
+        bolumler += (f'<section id="yas-{i + 1}" class="tur-grup yas-bolum"><h2>{e(yb)}</h2><p>{e(yacik)}</p>\n'
+                     f'<ul class="buyuk-izgara">{kartlar}</ul></section>\n')
+    sablon = sablon_bolumu() if tr else ''
     return (bas(dil, baslik, aciklama, yol_fn, SITE + f'/{KLASOR}/hayvan-boyama/kedi/kedi-boyama-sayfasi.png', [yld, ld, sld])
             + yi + f"""
 <header class="etk-bas merkez">
 <h1>{e(baslik)}</h1>
 <p class="giris-metni">{e(U['ana_giris'].format(n=toplam))}</p>
 <ul class="olcu"><li><b>{e(U['sayfa_n'].format(n=toplam))}</b></li><li><b>A4 · PDF</b></li><li>{e(M['etk_ust'])}</li></ul>
-<nav class="atla"><a href="#boyama">{e(U['ana_boyama_h2'])}</a><a href="#bulmaca">{e(U['ana_bulmaca_h2'])}</a><a href="#yas">{e(U['yas_h2'])}</a></nav>
 </header>
-<section id="boyama" class="tur-grup"><h2>{e(U['ana_boyama_h2'])}</h2>
-<ul class="buyuk-izgara">{''.join(tkart(i, t) for i, t in enumerate(boyama))}</ul></section>
-<section id="bulmaca" class="tur-grup"><h2>{e(U['ana_bulmaca_h2'])}</h2><p>{e(U['ana_bulmaca_p'])}</p>
-<ul class="buyuk-izgara">{''.join(tkart(i + 3, t) for i, t in enumerate(bulmaca))}</ul></section>
-{uygulama(dil)}
 <section id="yas" class="tur-grup"><h2>{e(U['yas_h2'])}</h2>
-<ul class="yas-kart">{yaslar}</ul>
-{sablon}</section>
+<ul class="buyuk-izgara">{yas_kartlari}</ul>
+{tur_cipleri(dil)}</section>
+{bolumler}{sablon}{uygulama(dil)}
 <h2 class="ara-baslik">{e(U['sss_h2'])}</h2>
 {sh}
 """ + son(dil, yol_fn))

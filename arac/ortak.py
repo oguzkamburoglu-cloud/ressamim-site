@@ -52,8 +52,8 @@ def menu_ogeleri(dil):
     m = METIN[dil]
     a = ana(dil)
     veliler = '/veliler/' if dil == 'tr' else f'{a}#ebeveyn'
-    return [('etkinlik', m['menu_etkinlik'], etkinlik_kok(dil)), ('nasil', m['menu_nasil'], f'{a}#nasil'),
-            ('uyelik', m['menu_uyelik'], f'{a}#uyelik'), ('veliler', m['menu_ebeveyn'], veliler),
+    return [('nasil', m['menu_nasil'], f'{a}#nasil'), ('uyelik', m['menu_uyelik'], f'{a}#uyelik'),
+            ('veliler', m['menu_ebeveyn'], veliler), ('etkinlik', m['menu_etkinlik'], etkinlik_kok(dil)),
             ('sss', m['menu_sss'], f'{a}#sss')]
 
 
@@ -83,18 +83,14 @@ def ust_cubuk(dil, aktif=None, dil_adresi=None, serit=True):
 
     def baglanti(k, metin, adres):
         cur = ' aria-current="page"' if k == aktif else ''
-        if k == 'etkinlik':  # yazdırılabilir sayfalar her sayfada en önde ve belirgin
-            return f'<a class="etk-link" href="{adres}"{cur}>{ikon("kalem")}{e(metin)}</a>'
         return f'<a href="{adres}"{cur}>{e(metin)}</a>'
     menu = ''.join(baglanti(*o) for o in menu_ogeleri(dil))
     diller = ''.join(
         f'<li><a href="{dil_adresi(d)}" lang="{HTML_DIL.get(d, d)}"'
         f'{" aria-current=\"page\"" if d == dil else ""}>{e(METIN[d]["ad"])}<small>{d.upper()}</small></a></li>'
         for d in DILLER)
-    # Telefonda menü kapalıyken de görünsün: üst çubuğun altında ince bir şerit (ana sayfada ve etkinlik sayfalarında yok).
-    serit = ('' if aktif == 'etkinlik' or not serit else
-             f'<a class="etk-serit" href="{etkinlik_kok(dil)}">{ikon("kalem")}'
-             f'<span>{e(m["yeni_etk"].format(n=etkinlik_sayisi()))}</span>{ikon("ok")}</a>')
+    # Sitenin ana teması uygulama (Oguz, 12 Ara): Hazır Şablonlar menüde sıradan bir bağlantı, üstte şerit yok.
+    serit = ''
     return f'''<header class="cubuk">
   <div class="kap">
     <a class="marka" href="{ana(dil)}"><img src="/simge.png" alt="" width="38" height="38">Ressamım</a>
@@ -109,7 +105,6 @@ def ust_cubuk(dil, aktif=None, dil_adresi=None, serit=True):
       <nav class="panel" aria-label="{e(m["menu_ac"])}">{menu}{app_store_dugme(dil)}</nav>
     </details>
   </div>
-  {serit}
 </header>'''
 
 
