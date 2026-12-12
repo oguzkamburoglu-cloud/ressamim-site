@@ -6,6 +6,9 @@
 .yazi p, .yazi li { font-size: 1.07rem; line-height: 1.75; margin: 0 0 12px; }
 .yazi ol, .yazi ul { padding-inline-start: 24px; }
 .yazi img { max-width: 100%; height: auto; border: 1px solid var(--cizgi); border-radius: 14px; margin: 18px 0 0; box-shadow: var(--golge-1); }
+.yazi figure.kapak, .yazi figure.gorsel { margin: 22px 0 26px; }
+.yazi figure.kapak img, .yazi figure.gorsel img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: 0; background: #F3EDE2; }
+.yazi figure.kapak { margin-top: 8px; }
 .yazi .dugme { background: var(--grafit); color: #fff; padding: 13px 22px; margin: 8px 0 4px; }
 .yazi .not { color: var(--soluk); font-size: .95rem; }
 .yazi table { font-size: 1rem; }
@@ -24,9 +27,11 @@
 .dizin { max-width: 1120px; }
 .dizin .giris-metni { margin-bottom: 30px; }
 .dizin ul.liste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-.dizin .liste a { display: block; height: 100%; text-decoration: none; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 20px; padding: 20px 22px; box-shadow: var(--golge-1); transition: transform .18s, box-shadow .18s; }
+.dizin .liste a { display: block; height: 100%; text-decoration: none; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 20px; padding: 0 0 20px; overflow: hidden; box-shadow: var(--golge-1); transition: transform .18s, box-shadow .18s; }
 .dizin .liste a:hover { transform: translateY(-3px); box-shadow: var(--golge-2); }
+.dizin .liste img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: 0 0 16px; border: 0; border-radius: 0; box-shadow: none; background: #F3EDE2; }
+.dizin .liste b, .dizin .liste span { margin-inline: 22px; }
 .dizin .liste b { display: block; font: 800 1.12rem/1.3 var(--baslik); color: var(--grafit); margin-bottom: 6px; }
-.dizin .liste span { color: var(--soluk); font-size: .95rem; line-height: 1.5; }
+.dizin .liste span { display: block; color: var(--soluk); font-size: .95rem; line-height: 1.5; }
 .dizin h2 { margin: 44px 0 16px; }
 @media (max-width: 560px) { .yazi-son .uyg { flex-direction: column; align-items: flex-start; } }

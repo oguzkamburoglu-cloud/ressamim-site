@@ -30,6 +30,9 @@ YAZI_CSS = """/* Veliler yazıları (arac/veliler.py). Renkler, yazı tipleri, �
 .yazi p, .yazi li { font-size: 1.07rem; line-height: 1.75; margin: 0 0 12px; }
 .yazi ol, .yazi ul { padding-inline-start: 24px; }
 .yazi img { max-width: 100%; height: auto; border: 1px solid var(--cizgi); border-radius: 14px; margin: 18px 0 0; box-shadow: var(--golge-1); }
+.yazi figure.kapak, .yazi figure.gorsel { margin: 22px 0 26px; }
+.yazi figure.kapak img, .yazi figure.gorsel img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: 0; background: #F3EDE2; }
+.yazi figure.kapak { margin-top: 8px; }
 .yazi .dugme { background: var(--grafit); color: #fff; padding: 13px 22px; margin: 8px 0 4px; }
 .yazi .not { color: var(--soluk); font-size: .95rem; }
 .yazi table { font-size: 1rem; }
@@ -48,10 +51,12 @@ YAZI_CSS = """/* Veliler yazıları (arac/veliler.py). Renkler, yazı tipleri, �
 .dizin { max-width: 1120px; }
 .dizin .giris-metni { margin-bottom: 30px; }
 .dizin ul.liste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-.dizin .liste a { display: block; height: 100%; text-decoration: none; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 20px; padding: 20px 22px; box-shadow: var(--golge-1); transition: transform .18s, box-shadow .18s; }
+.dizin .liste a { display: block; height: 100%; text-decoration: none; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 20px; padding: 0 0 20px; overflow: hidden; box-shadow: var(--golge-1); transition: transform .18s, box-shadow .18s; }
 .dizin .liste a:hover { transform: translateY(-3px); box-shadow: var(--golge-2); }
+.dizin .liste img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: 0 0 16px; border: 0; border-radius: 0; box-shadow: none; background: #F3EDE2; }
+.dizin .liste b, .dizin .liste span { margin-inline: 22px; }
 .dizin .liste b { display: block; font: 800 1.12rem/1.3 var(--baslik); color: var(--grafit); margin-bottom: 6px; }
-.dizin .liste span { color: var(--soluk); font-size: .95rem; line-height: 1.5; }
+.dizin .liste span { display: block; color: var(--soluk); font-size: .95rem; line-height: 1.5; }
 .dizin h2 { margin: 44px 0 16px; }
 @media (max-width: 560px) { .yazi-son .uyg { flex-direction: column; align-items: flex-start; } }
 """
@@ -110,9 +115,22 @@ def sorular(s):
     return cift
 
 
+def kapak_var(slug):
+    return (KLASOR / slug / 'kapak.webp').exists()
+
+
+def kapak_resmi(slug, s):
+    """Yazının kapak resmi (veliler/<slug>/kapak.webp) varsa tam adresi ve gövdedeki alt metni."""
+    if not kapak_var(slug):
+        return None, None
+    m = re.search(r'<figure class="kapak"><img [^>]*alt="([^"]*)"', s)
+    return f'{SITE}/veliler/{slug}/kapak.webp', (html.unescape(m.group(1)) if m else '')
+
+
 def ld_blok(slug, s, baslik):
     url = f'{SITE}/veliler/{slug}/'
     _, aciklama = bilgi(s)
+    resim, resim_alt = kapak_resmi(slug, s)
     parcalar = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Ressamım', 'item': SITE + '/'},
         {'@type': 'ListItem', 'position': 2, 'name': 'Veliler için', 'item': SITE + '/veliler/'},
@@ -123,14 +141,38 @@ def ld_blok(slug, s, baslik):
                          'description': aciklama, 'inLanguage': 'tr',
                          'author': {'@type': 'Organization', 'name': 'Ressamım', 'url': SITE + '/'},
                          'publisher': {'@type': 'Organization', 'name': 'Ressamım', 'logo': SITE + '/simge.png'},
-                         'mainEntityOfPage': url})
+                         'mainEntityOfPage': url, **({'image': resim} if resim else {})})
     sss = sorular(s)
     if len(sss) >= 2 and 'FAQPage' not in disari:
         parcalar.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in sss]})
-    return '<!-- ortak-ld -->\n' + '\n'.join(
+    meta = ''
+    if resim and 'og:image' not in disari:
+        # Paylaşım önizlemesi (WhatsApp, Facebook, X) için kapak resmi
+        meta = (f'<meta property="og:image" content="{resim}"><meta property="og:image:width" content="1200">'
+                f'<meta property="og:image:height" content="675"><meta property="og:image:alt" content="{html.escape(resim_alt)}">'
+                f'<meta name="twitter:card" content="summary_large_image">\n')
+    return '<!-- ortak-ld -->\n' + meta + '\n'.join(
         f'<script type="application/ld+json">{json.dumps(p, ensure_ascii=False)}</script>' for p in parcalar
     ) + '\n<!-- /ortak-ld -->'
+
+
+def makale_resmi(s, resim):
+    """Elle yazılmış Article verisine (ortak-ld dışında) kapak resmini ekler; zaten varsa dokunmaz."""
+    if not resim:
+        return s
+    def degistir(m):
+        try:
+            veri = json.loads(m.group(1))
+        except ValueError:
+            return m.group(0)
+        if veri.get('@type') != 'Article' or veri.get('image') == resim:
+            return m.group(0)
+        veri['image'] = resim
+        return f'<script type="application/ld+json">{json.dumps(veri, ensure_ascii=False, separators=(",", ":"))}</script>'
+    bas, ayrac, kalan = s.partition('<!-- ortak-ld -->')
+    bas = re.sub(r'<script type="application/ld\+json">(.*?)</script>', degistir, bas, flags=re.S)
+    return bas + ayrac + kalan
 
 
 def llms(yazilar):
@@ -170,6 +212,7 @@ def yazi_duzenle(dosya):
         s = re.sub(r'<hr>\s*<p class="not">Ressamım, 4–12 yaş.*?</p>\s*</main>', lambda _: son(), s, count=1, flags=re.S)
     # 4) yapılandırılmış veri (Article + BreadcrumbList + varsa soru başlıklarından FAQPage): yapay zekâ
     #    asistanları ve arama motorları sayfayı bununla özetler. Yalnız sayfada görünen metinden üretilir.
+    s = makale_resmi(s, kapak_resmi(dosya.parent.name, s)[0])
     blok = ld_blok(dosya.parent.name, s, t)
     if '<!-- ortak-ld -->' in s:
         s = re.sub(r'<!-- ortak-ld -->.*?<!-- /ortak-ld -->', lambda _: blok, s, flags=re.S)
@@ -194,7 +237,10 @@ def dizin(yazilar):
         kalan = [y for y in kalan if y not in secilen]
         if secilen:
             bolumler += f'<h2>{ad}</h2>\n<ul class="liste">' + ''.join(
-                f'<li><a href="/veliler/{slug}/"><b>{html.escape(t)}</b><span>{html.escape(d)}</span></a></li>'
+                f'<li><a href="/veliler/{slug}/">'
+                + (f'<img src="/veliler/{slug}/kapak-kucuk.webp" alt="" width="480" height="270" loading="lazy" decoding="async">'
+                   if (KLASOR / slug / 'kapak-kucuk.webp').exists() else '')
+                + f'<b>{html.escape(t)}</b><span>{html.escape(d)}</span></a></li>'
                 for slug, t, d in secilen) + '</ul>\n'
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': baslik, 'description': aciklama,
           'url': SITE + '/veliler/', 'inLanguage': 'tr',
