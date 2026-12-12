@@ -267,17 +267,16 @@ section { padding: 96px 0; }
 }
 
 /* ---------- yazdırılabilir sayfalar: menüde belirgin bağlantı + telefonda şerit ---------- */
-.menu a.etk-link { display: inline-flex; align-items: center; gap: 6px; background: #FBEACB; color: #7A4B06; }
-.menu a.etk-link:hover, .menu a.etk-link[aria-current] { background: #F7DDA9; color: #5E3A04; }
+.menu a.etk-link { display: inline-flex; align-items: center; gap: 7px; background: #FBEACB; color: #111; font-size: 1.06rem; font-weight: 800; }
+.menu a.etk-link:hover, .menu a.etk-link[aria-current] { background: #F7DDA9; color: #000; }
 .menu a.etk-link svg, .mobil-menu .panel a.etk-link svg { width: 16px; height: 16px; flex: none; }
-.mobil-menu .panel a.etk-link { display: flex; align-items: center; gap: 8px; background: #FBEACB; color: #7A4B06; }
+.mobil-menu .panel a.etk-link { display: flex; align-items: center; gap: 8px; background: #FBEACB; color: #111; font-size: 1.12rem; }
 .etk-serit { display: none; }
 @media (max-width: 960px) {
   .etk-serit { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; background: #FBEACB; color: #7A4B06; text-decoration: none; font: 800 .95rem/1.2 var(--baslik); border-top: 1px solid #F2D9A6; }
   .etk-serit span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .etk-serit svg { width: 18px; height: 18px; flex: none; }
   :lang(ar) .etk-serit svg:last-child, :lang(ur) .etk-serit svg:last-child { transform: scaleX(-1); }
-  .hero .duyuru { display: none; }  /* şerit aynı bağlantıyı zaten veriyor */
 }
 
 /* ---------- girişteki duyuru: ücretsiz etkinlikler ---------- */
