@@ -20,6 +20,7 @@ _IKON = {
     'kapat': '<path d="M6 6l12 12M18 6L6 18"/>',
     'elma': '<path d="M16.4 12.6c0-2 1.6-3 1.7-3.1-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7A3.9 3.9 0 0 0 6.3 10c-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2s1.4-.6 2.6-.6 1.5.6 2.6.6 1.7-1 2.4-2c.8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3.1zM14.5 6.4c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.3 1.2-.5.6-1 1.5-.8 2.4.9.1 1.8-.4 2.3-1.1z" fill="currentColor" stroke="none"/>',
     'ok': '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    'kalem': '<path d="M15 4l5 5L9 20H4v-5L15 4zM13 6l5 5"/>',
 }
 
 
@@ -51,9 +52,20 @@ def menu_ogeleri(dil):
     m = METIN[dil]
     a = ana(dil)
     veliler = '/veliler/' if dil == 'tr' else f'{a}#ebeveyn'
-    return [('nasil', m['menu_nasil'], f'{a}#nasil'), ('uyelik', m['menu_uyelik'], f'{a}#uyelik'),
-            ('etkinlik', m['menu_etkinlik'], etkinlik_kok(dil)), ('veliler', m['menu_ebeveyn'], veliler),
+    return [('etkinlik', m['menu_etkinlik'], etkinlik_kok(dil)), ('nasil', m['menu_nasil'], f'{a}#nasil'),
+            ('uyelik', m['menu_uyelik'], f'{a}#uyelik'), ('veliler', m['menu_ebeveyn'], veliler),
             ('sss', m['menu_sss'], f'{a}#sss')]
+
+
+_ETK_SAYI = []
+
+
+def etkinlik_sayisi():
+    """Yazdırılabilir sayfa sayısı (bir kez hesaplanır)."""
+    if not _ETK_SAYI:
+        import etkinlik as ETK
+        _ETK_SAYI.append(sum(len(t['ogeler']) for t in ETK.TURLER))
+    return _ETK_SAYI[0]
 
 
 def app_store_dugme(dil, sinif='app-store'):
@@ -71,12 +83,18 @@ def ust_cubuk(dil, aktif=None, dil_adresi=None):
 
     def baglanti(k, metin, adres):
         cur = ' aria-current="page"' if k == aktif else ''
+        if k == 'etkinlik':  # yazdırılabilir sayfalar her sayfada en önde ve belirgin
+            return f'<a class="etk-link" href="{adres}"{cur}>{ikon("kalem")}{e(metin)}</a>'
         return f'<a href="{adres}"{cur}>{e(metin)}</a>'
     menu = ''.join(baglanti(*o) for o in menu_ogeleri(dil))
     diller = ''.join(
         f'<li><a href="{dil_adresi(d)}" lang="{HTML_DIL.get(d, d)}"'
         f'{" aria-current=\"page\"" if d == dil else ""}>{e(METIN[d]["ad"])}<small>{d.upper()}</small></a></li>'
         for d in DILLER)
+    # Telefonda menü kapalıyken de görünsün: üst çubuğun altında ince bir şerit (etkinlik sayfalarında gerekmez).
+    serit = ('' if aktif == 'etkinlik' else
+             f'<a class="etk-serit" href="{etkinlik_kok(dil)}">{ikon("kalem")}'
+             f'<span>{e(m["yeni_etk"].format(n=etkinlik_sayisi()))}</span>{ikon("ok")}</a>')
     return f'''<header class="cubuk">
   <div class="kap">
     <a class="marka" href="{ana(dil)}"><img src="/simge.png" alt="" width="38" height="38">Ressamım</a>
@@ -91,6 +109,7 @@ def ust_cubuk(dil, aktif=None, dil_adresi=None):
       <nav class="panel" aria-label="{e(m["menu_ac"])}">{menu}{app_store_dugme(dil)}</nav>
     </details>
   </div>
+  {serit}
 </header>'''
 
 
