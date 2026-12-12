@@ -86,6 +86,67 @@ def son():
 <!-- /ortak-son -->'''
 
 
+def duz(parca):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', parca))).strip()
+
+
+def sorular(s):
+    """Soru biçimindeki h2/h3 başlıkları ve hemen altındaki ilk paragraf ya da liste (sayfada görünen metin)."""
+    govde = s.split('<!-- /ortak-ust -->', 1)[-1].split('<!-- ortak-son -->', 1)[0]
+    cift = []
+    for m in re.finditer(r'<h([23])[^>]*>(.*?)</h\1>(.*?)(?=<h[23][^>]*>|$)', govde, re.S):
+        soru = duz(m.group(2))
+        if not soru.endswith('?'):
+            continue
+        ilk = re.search(r'<(p|ul|ol)[^>]*>(.*?)</\1>', m.group(3), re.S)
+        if not ilk:
+            continue
+        if ilk.group(1) == 'p':
+            cevap = duz(ilk.group(2))
+        else:
+            cevap = ' '.join(duz(li) for li in re.findall(r'<li[^>]*>(.*?)</li>', ilk.group(2), re.S))
+        if len(cevap) > 40:
+            cift.append((soru, cevap[:900]))
+    return cift
+
+
+def ld_blok(slug, s, baslik):
+    url = f'{SITE}/veliler/{slug}/'
+    _, aciklama = bilgi(s)
+    parcalar = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Ressamım', 'item': SITE + '/'},
+        {'@type': 'ListItem', 'position': 2, 'name': 'Veliler için', 'item': SITE + '/veliler/'},
+        {'@type': 'ListItem', 'position': 3, 'name': baslik, 'item': url}]}]
+    disari = re.sub(r'<!-- ortak-ld -->.*?<!-- /ortak-ld -->', '', s, flags=re.S)
+    if '"@type":"Article"' not in disari.replace(' ', ''):
+        parcalar.append({'@context': 'https://schema.org', '@type': 'Article', 'headline': baslik,
+                         'description': aciklama, 'inLanguage': 'tr',
+                         'author': {'@type': 'Organization', 'name': 'Ressamım', 'url': SITE + '/'},
+                         'publisher': {'@type': 'Organization', 'name': 'Ressamım', 'logo': SITE + '/simge.png'},
+                         'mainEntityOfPage': url})
+    sss = sorular(s)
+    if len(sss) >= 2 and 'FAQPage' not in disari:
+        parcalar.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in sss]})
+    return '<!-- ortak-ld -->\n' + '\n'.join(
+        f'<script type="application/ld+json">{json.dumps(p, ensure_ascii=False)}</script>' for p in parcalar
+    ) + '\n<!-- /ortak-ld -->'
+
+
+def llms(yazilar):
+    """/llms.txt: yapay zekâ asistanlarının siteyi tek dosyadan tanıması için kısa özet ve bağlantılar."""
+    satirlar = ['# Ressamım', '',
+                '> Ressamım, 4–12 yaş çocuklar için adım adım resim dersleri veren bir iOS uygulamasıdır: sesli öğretmen, '
+                'reklamsız, kişisel veri toplamaz. Bu site veliler için ücretsiz rehberler ve yazdırılabilir boyama sayfaları sunar.',
+                '', f'- Uygulama (App Store): https://apps.apple.com/app/id6835733111',
+                f'- Ana sayfa: {SITE}/', f'- Ücretsiz boyama sayfaları ve etkinlikler: {SITE}/boyama-sayfalari/',
+                '', '## Veliler için rehberler (Türkçe)', '']
+    satirlar += [f'- [{t}]({SITE}/veliler/{slug}/): {d}' for slug, t, d in yazilar]
+    satirlar += ['', '## Diğer diller', '']
+    satirlar += [f'- {SITE}/{k}/' for k in ('en', 'es', 'fr', 'pt', 'ru', 'ar', 'zh', 'hi', 'bn', 'ur')]
+    return '\n'.join(satirlar) + '\n'
+
+
 def yazi_duzenle(dosya):
     s = dosya.read_text(encoding='utf-8')
     t, _ = bilgi(s)
@@ -107,6 +168,13 @@ def yazi_duzenle(dosya):
         s = re.sub(r'<!-- ortak-son -->.*?<!-- /ortak-son -->', lambda _: son(), s, flags=re.S)
     else:
         s = re.sub(r'<hr>\s*<p class="not">Ressamım, 4–12 yaş.*?</p>\s*</main>', lambda _: son(), s, count=1, flags=re.S)
+    # 4) yapılandırılmış veri (Article + BreadcrumbList + varsa soru başlıklarından FAQPage): yapay zekâ
+    #    asistanları ve arama motorları sayfayı bununla özetler. Yalnız sayfada görünen metinden üretilir.
+    blok = ld_blok(dosya.parent.name, s, t)
+    if '<!-- ortak-ld -->' in s:
+        s = re.sub(r'<!-- ortak-ld -->.*?<!-- /ortak-ld -->', lambda _: blok, s, flags=re.S)
+    else:
+        s = s.replace('</head>', blok + '\n</head>', 1)
     if '<!-- ortak-ust -->' not in s or '<!-- ortak-son -->' not in s:
         raise SystemExit(f'{dosya}: üst ya da son bölüm bulunamadı (biçim değişmiş olabilir)')
     dosya.write_text(s, encoding='utf-8')
@@ -164,6 +232,7 @@ def main():
         yazilar.append((d.name, t, bilgi((d / 'index.html').read_text(encoding='utf-8'))[1]))
     (KLASOR / 'yazi.css').write_text(YAZI_CSS, encoding='utf-8')
     (KLASOR / 'index.html').write_text(dizin(yazilar), encoding='utf-8')
+    (KOK / 'llms.txt').write_text(llms(yazilar), encoding='utf-8')
     print(f'{len(yazilar)} yazı düzenlendi, /veliler/ dizini yazıldı')
     import site_haritasi
     site_haritasi.main()
