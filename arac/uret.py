@@ -3,7 +3,7 @@
 
 Çalıştır (depo kökünde): python3 arac/uret.py
 Metni değiştirmek için ilgili JSON'u düzenleyip yeniden çalıştırın; HTML'i elle düzenlemeyin.
-Videolar: video/<dil>/{ders,atolye,oyun,dergi}.mp4 ve girişte dönen ders-*.mp4 (+ .jpg kapak).
+Videolar: video/<dil>/{ders,atolye,oyun,dergi}.mp4, girişte dönen ders-*.mp4 ve vitrindeki ders-ara.mp4 (+ .jpg kapak).
 Bir dilin videosu yoksa İngilizcesi (o da yoksa Türkçesi) kullanılır. Ders adları: arac/ders_adlari.json.
 Gizlilik sayfası (gizlilik/) bu araçla üretilmez ve adresi değişmemelidir.
 """
@@ -72,6 +72,9 @@ def video(dil: str, sahne: str) -> str:
     raise FileNotFoundError(f'video/{dil}/{sahne}.mp4')
 
 
+# Vitrin (Ücretsiz neler var?) sekmelerinin videoları, sekme adından farklıysa.
+VITRIN_VIDEO = {'ders': 'ders-ara'}
+
 # Girişteki telefonda sırayla dönen ders videoları: (sahne, uygulamadaki ders adı anahtarı).
 HERO_DERSLER = [('ders', 'd_gunes'), ('ders-balonlar', 'd_ana'), ('ders-gokkusagi', 'd_firca'),
                 ('ders-elma', 'd_elma'), ('ders-kedi', 'd_kedi')]
@@ -125,7 +128,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     def vid(sahne, kimlik, gizli=False, oto=True):
         v = video(dil, sahne)
         return (f'<video id="{kimlik}"{" data-oto" if oto else ""} loop muted playsinline preload="{"none" if gizli else "metadata"}"'
-                f'{" hidden" if gizli else ""} poster="{r}video/{v}/{sahne}.jpg" aria-label="{e(m["video_" + sahne])}">'
+                f'{" hidden" if gizli else ""} poster="{r}video/{v}/{sahne}.jpg" aria-label="{e(m["video_" + sahne.replace("-", "_")])}">'
                 f'<source src="{r}video/{v}/{sahne}.mp4" type="video/mp4"></video>')
 
     renk = {'ders': 'var(--sulu)', 'atolye': 'var(--gul)', 'oyun': 'var(--okr)', 'dergi': 'var(--sogut)'}
@@ -141,7 +144,8 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
           <div class="ayrinti"><ul>{lis}</ul><p class="kilit">{ikon("kilit")}<span>{e(m[s + "_kilit"])}</span></p></div>
         </div>''')
     sekmeler = '\n'.join(sekmeler)
-    vitrin_videolar = '\n          '.join(vid(s, f'v-{s}', gizli=(s != 'ders')) for s in ['ders', 'atolye', 'oyun', 'dergi'])
+    # Vitrinde her sekmenin kendi videosu; ders sekmesi girişte dönen 5 dersten farklı bir dersi gösterir.
+    vitrin_videolar = '\n          '.join(vid(VITRIN_VIDEO.get(s, s), f'v-{s}', gizli=(s != 'ders')) for s in ['ders', 'atolye', 'oyun', 'dergi'])
 
     v0 = video(dil, 'ders')
     hero_video = (f'<video id="v-hero" data-oto data-liste muted playsinline preload="metadata" poster="{r}video/{v0}/ders.jpg" '
@@ -252,6 +256,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
           <div class="telefon">
           {vitrin_videolar}
           </div>
+          <button class="ses" type="button" data-ses="vitrin" data-acik="{e(m["ses_ac_vitrin"])}" data-kapali="{e(m["ses_kapat"])}" aria-pressed="false"><span class="halka">{ikon("ses")}</span><span class="yazi">{e(m["ses_ac_vitrin"])}</span></button>
         </div>
       </div>
     </div>

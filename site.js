@@ -1,4 +1,4 @@
-// Ressamım · küçük etkileşimler: sessiz otomatik oynatma, öğretmen sesi, vitrin sekmeleri, beliren bölümler.
+// Ressamım · küçük etkileşimler: sessiz otomatik oynatma, ses düğmeleri, vitrin sekmeleri, beliren bölümler.
 (function () {
   var d = document, kok = d.documentElement;
   kok.classList.remove('js-yok');
@@ -53,18 +53,31 @@
     noktalar.forEach(function (n, i) { n.addEventListener('click', function () { gecis(i); }); });
   }
 
-  // Öğretmen sesi: dersi baştan sesli oynatır.
-  d.querySelectorAll('[data-ses]').forEach(function (b) {
-    var v = d.getElementById(b.getAttribute('data-ses'));
-    var yazi = b.querySelector('.yazi');
+  // Ses düğmeleri: girişteki telefon (öğretmenin sesi) ve vitrindeki telefon (seçili sekmenin videosu).
+  // Tarayıcılar sesli videoyu kendiliğinden başlatmaz; ses ancak ziyaretçi düğmeye basınca açılır.
+  // Bir yerde ses açılınca öbüründeki kapanır: iki ses üst üste binmesin.
+  var sesDugmeleri = Array.prototype.slice.call(d.querySelectorAll('[data-ses]'));
+  function sesHedefi(b) {
+    var k = b.getAttribute('data-ses');
+    return k === 'vitrin' ? d.querySelector('.vitrin video:not([hidden])') : d.getElementById(k);
+  }
+  function sesDurumu(b, acik) {
+    b.querySelector('.yazi').textContent = b.getAttribute(acik ? 'data-kapali' : 'data-acik');
+    b.setAttribute('aria-pressed', acik ? 'true' : 'false');
+  }
+  sesDugmeleri.forEach(function (b) {
     b.addEventListener('click', function () {
-      var ac = v.muted;
-      v.muted = !ac;
-      if (ac) { v.currentTime = 0; var p = v.play(); if (p) p.catch(function () {}); }
-      yazi.textContent = b.getAttribute(ac ? 'data-kapali' : 'data-acik');
-      b.setAttribute('aria-pressed', ac ? 'true' : 'false');
+      var ac = b.getAttribute('aria-pressed') !== 'true';
+      d.querySelectorAll('video').forEach(function (v) { v.muted = true; });
+      sesDugmeleri.forEach(function (x) { sesDurumu(x, false); });
+      if (ac) {
+        var v = sesHedefi(b);
+        if (v) { v.muted = false; v.currentTime = 0; var p = v.play(); if (p) p.catch(function () {}); }
+        sesDurumu(b, true);
+      }
     });
   });
+  var vitrinSesi = d.querySelector('[data-ses="vitrin"]');
 
   // Vitrin: sekme seçilince yanındaki telefonda o bölümün videosu oynar.
   var sekmeler = Array.prototype.slice.call(d.querySelectorAll('.sekme'));
@@ -76,6 +89,8 @@
       x.tabIndex = secili ? 0 : -1;
       var v = d.getElementById(x.getAttribute('aria-controls'));
       v.hidden = !secili;
+      // Vitrinin sesi açıksa yeni sekmenin videosu da sesli başlar.
+      v.muted = !(secili && vitrinSesi && vitrinSesi.getAttribute('aria-pressed') === 'true');
       if (secili) { v.currentTime = 0; oynat(v); } else { v.pause(); }
     });
     if (odak) s.focus();
