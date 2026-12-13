@@ -303,6 +303,17 @@ def kagit_uret(tur, oge) -> str:
 # ---------------- HTML ----------------
 
 STIL = """
+.ara { position: relative; max-width: 560px; margin: 22px auto 0; }
+.etk-bas:not(.merkez) .ara { margin-inline: 0; }
+.ara svg { position: absolute; inset-inline-start: 18px; top: 50%; width: 22px; height: 22px; margin-top: -11px; color: var(--soluk); pointer-events: none; }
+.ara input { width: 100%; box-sizing: border-box; font: 600 1.05rem var(--govde); color: var(--metin); background: #fff; border: 2px solid var(--cizgi); border-radius: 999px; padding: 15px 22px; padding-inline-start: 52px; box-shadow: var(--golge-1); outline: none; transition: border-color .15s, box-shadow .15s; -webkit-appearance: none; appearance: none; }
+.ara input:focus { border-color: var(--sulu); box-shadow: 0 0 0 4px rgba(110, 155, 197, .2); }
+.gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ara-sonuc { margin: -8px 0 48px; padding-bottom: 36px; border-bottom: 1px solid var(--cizgi); }
+.ara-sonuc .ara-sayi { font-weight: 800; color: var(--grafit-2); margin: 0 0 16px; }
+.ara-sonuc .sayfa-izgara h3 { font-size: 1.05rem; }
+.ara-sonuc .daha { display: block; margin: 26px auto 0; }
+
 /* Ücretsiz etkinlik sayfaları (arac/etkinlik.py üretir). Renkler, yazı tipleri, üst çubuk ve alt bilgi /stil.css'ten gelir. */
 .etk { padding: 22px 0 40px; }
 .etk section { padding: 0; }
@@ -720,6 +731,48 @@ def tur_cipleri(dil, secili=None):
         for t in TURLER) + '</nav>'
 
 
+# Arama kutusu: hub ve tür sayfalarında; dizin /boyama-sayfalari/ara/<dil>.json, betik /boyama-sayfalari/ara.js
+ARA_METIN = {
+    'tr': ('Sayfalarda ara', 'Ara: kedi, dinozor, kar, mandala…', '{n} sonuç', 'Sonuç bulunamadı. Başka bir kelime deneyin.', 'Daha fazla göster'),
+    'en': ('Search the pages', 'Search: cat, dinosaur, snow, mandala…', '{n} results', 'No results. Try another word.', 'Show more'),
+    'es': ('Buscar en las páginas', 'Buscar: gato, dinosaurio, nieve, mandala…', '{n} resultados', 'Sin resultados. Prueba otra palabra.', 'Ver más'),
+    'fr': ('Rechercher', 'Rechercher : chat, dinosaure, neige, mandala…', '{n} résultats', 'Aucun résultat. Essayez un autre mot.', 'Voir plus'),
+    'pt': ('Pesquisar nas páginas', 'Pesquisar: gato, dinossauro, neve, mandala…', '{n} resultados', 'Nenhum resultado. Tente outra palavra.', 'Ver mais'),
+    'ru': ('Поиск по страницам', 'Поиск: кошка, динозавр, снег, мандала…', 'Найдено: {n}', 'Ничего не найдено. Попробуйте другое слово.', 'Показать ещё'),
+    'zh': ('搜索页面', '搜索：猫、恐龙、雪、曼陀罗…', '{n} 个结果', '没有结果。换个词试试。', '显示更多'),
+    'hi': ('पेज खोजें', 'खोजें: बिल्ली, डायनासोर, बर्फ, मंडला…', '{n} परिणाम', 'कोई परिणाम नहीं। कोई और शब्द आज़माएँ।', 'और दिखाएँ'),
+    'bn': ('পাতা খুঁজুন', 'খুঁজুন: বিড়াল, ডাইনোসর, বরফ, মন্ডালা…', '{n}টি ফলাফল', 'কোনো ফলাফল নেই। অন্য শব্দ দিয়ে চেষ্টা করুন।', 'আরও দেখুন'),
+    'ar': ('ابحث في الصفحات', 'ابحث: قطة، ديناصور، ثلج، ماندالا…', '{n} نتيجة', 'لا توجد نتائج. جرّب كلمة أخرى.', 'عرض المزيد'),
+    'ur': ('صفحات میں تلاش کریں', 'تلاش: بلی، ڈائنوسار، برف، منڈلا…', '{n} نتائج', 'کوئی نتیجہ نہیں۔ کوئی اور لفظ آزمائیں۔', 'مزید دکھائیں'),
+}
+
+
+def ara_kutusu(dil):
+    """Bütün etkinlik sayfalarında (11 dilde ayrı dizin) arama. JS yoksa form hub sayfasına ?q= ile gider."""
+    e = html.escape
+    etiket, ipucu, sonuc, yok, daha = ARA_METIN[dil]
+    return (f'<form class="ara" role="search" action="{kok_yol(dil=dil)}" data-dizin="/{KLASOR}/ara/{dil}.json" '
+            f'data-sonuc="{e(sonuc)}" data-yok="{e(yok)}" data-daha="{e(daha)}">'
+            f'<label class="gizli" for="ara-q">{e(etiket)}</label>{ortak.ikon("ara")}'
+            f'<input id="ara-q" type="search" name="q" placeholder="{e(ipucu)}" autocomplete="off" enterkeyhint="search">'
+            f'</form>')
+
+
+ARA_SONUC = '<div class="ara-sonuc" aria-live="polite" hidden></div>'
+
+
+def ara_dizini(dil):
+    """[ad, tür, grup, adres, küçük resim] — istemcide aranır."""
+    out = []
+    for t in TURLER:
+        tad = tur_metni(dil, t)[0]
+        for g, og in EG.gruplar(t, TURLER):
+            gad = EG.ad(g, dil)
+            for o in og:
+                out.append([oge_metni(dil, t, o)['ad'], tad, gad, kok_yol(t, o, dil), dosya_yolu(t, o, '-kucuk.jpg')])
+    return out
+
+
 def son(dil, yol_fn):
     U = ui(dil)
     e = html.escape
@@ -729,6 +782,7 @@ def son(dil, yol_fn):
 </main>
 {ortak.alt_bilgi(dil, tur_baglantilari(dil), yol_fn, dil_satiri=False)}
 <script src="/site.js" defer></script>
+<script src="/{KLASOR}/ara.js" defer></script>
 </body>
 </html>
 """
@@ -910,7 +964,9 @@ def tur_sayfasi(dil, tur) -> str:
 <p class="giris-metni">{e(tgiris)} {e(U['tur_ek'])}</p>
 <div class="indirme"><a class="dugme ana" href="/{KLASOR}/{tur['slug']}/{tur['slug']}-paket.pdf" download>{e(U['tur_paket'].format(n=n))}</a></div>
 <p class="kucuk-not">{e(U['not_tur'].format(yas=tyas))} · {e(U['sayfa_n'].format(n=len(tur['ogeler'])))}</p>
+{ara_kutusu(dil)}
 </header>
+{ARA_SONUC}
 <ul class="buyuk-izgara grup-izgara">{grup_kartlari}</ul>
 {bolumler}
 <section class="ipucu"><h2>{e(U['nasil_h2'])}</h2><p>{e(tipucu)}</p></section>
@@ -982,7 +1038,9 @@ def ana_sayfa(dil) -> str:
 <h1>{e(baslik)}</h1>
 <p class="giris-metni">{e(U['ana_giris'].format(n=toplam))}</p>
 <ul class="olcu"><li><b>{e(U['sayfa_n'].format(n=toplam))}</b></li><li><b>A4 · PDF</b></li><li>{e(M['etk_ust'])}</li></ul>
+{ara_kutusu(dil)}
 </header>
+{ARA_SONUC}
 <section id="yas" class="tur-grup"><h2>{e(U['yas_h2'])}</h2>
 <ul class="buyuk-izgara">{yas_kartlari}</ul>
 {tur_cipleri(dil)}</section>
@@ -1084,12 +1142,15 @@ def main():
                 eski.unlink()
         (tk / 'index.html').write_text(tur_sayfasi('tr', tur), encoding='utf-8')
     for eski in hedef.iterdir():
-        if eski.is_dir() and eski not in gecerli:
+        if eski.is_dir() and eski not in gecerli and eski.name != 'ara':
             shutil.rmtree(eski)
     (hedef / 'index.html').write_text(ana_sayfa('tr'), encoding='utf-8')
     for dil in ED.DILLER:
         diller_yaz(dil)
     (hedef / 'etkinlik.css').write_text(STIL.strip() + '\n', encoding='utf-8')
+    (hedef / 'ara').mkdir(exist_ok=True)
+    for dil in DILLER:
+        (hedef / 'ara' / f'{dil}.json').write_text(json.dumps(ara_dizini(dil), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     if isler or toplu:
         liste = gecici / 'isler.json'
         liste.write_text(json.dumps({'yazi': str(KOK / 'yazi'), 'isler': isler, 'toplu': toplu}), encoding='utf-8')
