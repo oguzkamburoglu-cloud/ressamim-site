@@ -55,51 +55,52 @@ BOYAMA = {
     'hayvan-boyama': [
         ('evcil', _E('kedi kopek tavsan domuz inek fare tavuk koyun ordek keci at horoz hamster kaz lama')),
         ('vahsi', _E('fil aslan ayi zurafa maymun tilki kirpi sincap zebra panda kanguru deve su-aygiri gergedan kaplan '
-                     'kunduz koala geyik kurt tembel-hayvan goril rakun kostebek armadillo kizil-panda porsuk ceylan yarasa')),
+                     'kunduz koala geyik kurt tembel-hayvan goril rakun kostebek armadillo kizil-panda porsuk ceylan yarasa yaban-domuzu tapir karincayiyen')),
         ('deniz', _E('kurbaga balina ahtapot yengec yunus kopek-baligi denizanasi deniz-yildizi denizati istakoz vatoz '
-                     'balon-baligi deniz-kaplumbagasi')),
+                     'balon-baligi deniz-kaplumbagasi murekkep-baligi su-samuru karides japon-baligi')),
         ('kuslar', _E('baykus kus papagan flamingo tavus-kusu kartal devekusu pelikan tukan muhabbet-kusu kugu kakadu '
-                      'sinek-kusu leylek karga kanarya agackakan')),
+                      'sinek-kusu leylek karga kanarya agackakan serce marti')),
         ('bocekler', _E('ari salyangoz kaplumbaga timsah ugur-bocegi yilan karinca bukalemun kertenkele tirtil solucan '
-                        'yusufcuk cekirge orumcek')),
+                        'yusufcuk cekirge orumcek ates-bocegi')),
     ],
     'kis-boyama': [
         ('kar', _E('kardan-adam kar-tanesi kizak paten kayak kartopu kar-kuregi kardan-kale kardan-adam-ailesi kayakci-ayi '
                    'kar-motosikleti kar-ayakkabisi penguen-paten kayak-gozlugu kardan-kedi buz-hokeyi kizakta-penguen '
-                   'kayakci-tilki kartopu-atan-ayi kayak-teleferigi kardan-penguen kardan-tavsan buz-balikcisi')),
+                   'kayakci-tilki kartopu-atan-ayi kayak-teleferigi kardan-penguen kardan-tavsan buz-balikcisi '
+                   'kar-melegi kardan-ayi kar-kaykayi kardan-baykus')),
         ('yilbasi', _E('yilbasi-agaci hediye kar-kuresi zencefilli-kurabiye ziller havai-fisek kurabiye-tabagi '
-                       'yilbasi-susu kis-cucesi fener mum')),
+                       'yilbasi-susu kis-cucesi fener mum yilbasi-corabi zencefilli-ev yilbasi-celengi yilbasi-yildizi')),
         ('sicak', _E('sicak-kakao karli-ev somine kis-kulubesi sicak-corba termos karli-pencere soba buz-sarkitli-ev '
                      'sicak-su-torbasi battaniye odun-yigini termometre caydanlik kestane-arabasi battaniyeli-kedi '
                      'cay-bardagi iglo karli-sokak-lambasi karli-araba')),
         ('giysi', _E('eldiven bere atki kar-botu kis-kulakligi yun-corap kazak mont terlik kurklu-sapka')),
         ('kis-doga', _E('penguen kutup-ayisi fok kutup-tilkisi penguen-ailesi ren-geyigi karda-kus kar-baykusu mors '
                         'kar-tavsani husky kus-yemligi buzdagi kardinal-kusu kis-uykusu kis-sincabi karli-cam kis-agaci '
-                        'kozalak karli-dag karli-orman')),
+                        'kozalak karli-dag karli-orman kar-leopari uyuyan-kirpi')),
     ],
     'tasit-boyama': [
         ('karada', _E('araba otobus bisiklet motosiklet karavan kaykay yaris-arabasi scooter fayton taksi '
                       'uc-tekerlekli-bisiklet cift-katli-otobus jip elektrikli-araba okul-otobusu golf-arabasi '
                       'tandem-bisiklet minibus tuk-tuk kurye-motoru atv klasik-araba sepetli-motor bebek-arabasi '
-                      'dondurma-arabasi kamyonet')),
+                      'dondurma-arabasi kamyonet limuzin karting pedalli-araba')),
         ('is', _E('itfaiye kamyon traktor kepce polis-arabasi ambulans cop-kamyonu forklift beton-mikseri vinc cekici '
                   'buldozer silindir tir kar-kureme-araci posta-arabasi damperli-kamyon bicerdover su-tankeri '
-                  'cim-bicme-makinesi yol-supurgesi oto-tasiyici')),
-        ('rayli', _E('tren tramvay teleferik metro hizli-tren monoray dizel-lokomotif gezi-treni')),
+                  'cim-bicme-makinesi yol-supurgesi oto-tasiyici kitap-otobusu ambulans-helikopteri')),
+        ('rayli', _E('tren tramvay teleferik metro hizli-tren monoray dizel-lokomotif gezi-treni yuk-treni')),
         ('denizde', _E('yelkenli denizalti vapur yelkenli-gemi kano balikci-teknesi jet-ski kargo-gemisi kayik yat gondol '
                        'sal surat-teknesi hava-yastikli-tekne su-bisikleti buzkiran-gemi romorkor carkli-vapur '
-                       'itfaiye-botu katamaran')),
-        ('havada', _E('ucak roket helikopter sicak-hava-balonu uzay-mekigi zeplin deniz-ucagi ay-araci planor yangin-ucagi')),
+                       'itfaiye-botu katamaran feribot')),
+        ('havada', _E('ucak roket helikopter sicak-hava-balonu uzay-mekigi zeplin deniz-ucagi ay-araci planor yangin-ucagi uzay-istasyonu cift-kanatli-ucak drone')),
     ],
     'meyve-sebze-boyama': [
         ('meyveler', _E('elma armut cilek karpuz kiraz muz uzum ananas portakal limon nar avokado seftali kivi incir mango '
                         'ahududu ayva yaban-mersini erik kayisi dut ejder-meyvesi kavun hurma papaya karambola mandalina '
                         'bogurtlen lici greyfurt misket-limonu kizilcik trabzon-hurmasi guava kumkat carkifelek '
-                        'frenk-uzumu musmula hindistan-cevizi')),
+                        'frenk-uzumu musmula hindistan-cevizi meyve-agaci kusburnu')),
         ('sebzeler', _E('havuc domates mantar patlican misir brokoli kabak biber salatalik sogan patates bezelye turp lahana '
                         'sarimsak fasulye karnabahar pancar enginar pirasa bamya kuskonmaz kereviz ispanak marul zencefil '
-                        'tatli-patates brukselahanasi yesil-sogan maydanoz aci-biber nane rezene pazi kiraz-domates zeytin')),
-        ('kuruyemis', _E('kestane findik ceviz yer-fistigi badem antep-fistigi meyve-salatasi sebze-sepeti nohut limonata')),
+                        'tatli-patates brukselahanasi yesil-sogan maydanoz aci-biber nane rezene pazi kiraz-domates zeytin roka dereotu bakla salgam yer-elmasi tere')),
+        ('kuruyemis', _E('kestane findik ceviz yer-fistigi badem antep-fistigi meyve-salatasi sebze-sepeti nohut limonata kaju portakal-suyu')),
     ],
     'dinozor-boyama': [
         ('dino-tur', _E('uzun-boyunlu-dinozor buyuk-dinozor boynuzlu-dinozor sirti-dikenli-dinozor ucan-dinozor '
@@ -111,13 +112,14 @@ BOYAMA = {
         ('dino-meslek', _E('astronot-dinozor bahcivan-dinozor itfaiyeci-dinozor pilot-dinozor doktor-dinozor '
                            'postaci-dinozor dalgic-dinozor bilim-insani-dinozor polis-dinozor ciftci-dinozor '
                            'fotografci-dinozor garson-dinozor marangoz-dinozor kaptan-dinozor ogretmen-dinozor '
-                           'firinci-dinozor insaatci-dinozor cicekci-dinozor asci-dinozor dedektif-dinozor')),
+                           'firinci-dinozor insaatci-dinozor cicekci-dinozor asci-dinozor dedektif-dinozor berber-dinozor veteriner-dinozor '
+                           'kutuphaneci-dinozor terzi-dinozor kasif-dinozor arkeolog-dinozor dondurmaci-dinozor')),
         ('dino-oyun', []),  # varsayılan: listede olmayan dinozorlar
     ],
     'cicek-boyama': [
         ('cicekler', []),  # varsayılan: listede olmayan çiçekler
         ('bahce', _E('saksida-cicek cicek-bahcesi buket cicekli-dal cicekli-vazo cicek-sepeti sulama-kabi kir-cicekleri '
-                     'cicek-taci kaktus cicekli-kaktus sukulent filiz yonca')),
+                     'cicek-taci kaktus cicekli-kaktus sukulent filiz yonca pamuk erguvan')),
         ('cicekli', _E('kelebek arili-cicek kelebekli-cicek kovanli-cicek cicek-saati')),  # + cicekli-* hepsi
     ],
 }
