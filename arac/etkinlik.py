@@ -28,6 +28,7 @@ import etkinlik_parti6  # noqa: E402
 import etkinlik_parti7  # noqa: E402
 import etkinlik_parti8  # noqa: E402
 import etkinlik_parti9  # noqa: E402
+import etkinlik_parti10  # noqa: E402
 import etkinlik_dil as ED  # noqa: E402
 import etkinlik_grup as EG  # noqa: E402
 import ortak  # noqa: E402
@@ -245,7 +246,7 @@ TURLER = [
 ]
 
 
-PARTILER = [etkinlik_parti2, etkinlik_parti3, etkinlik_parti4, etkinlik_parti5, etkinlik_parti6, etkinlik_parti7, etkinlik_parti8, etkinlik_parti9]
+PARTILER = [etkinlik_parti2, etkinlik_parti3, etkinlik_parti4, etkinlik_parti5, etkinlik_parti6, etkinlik_parti7, etkinlik_parti8, etkinlik_parti9, etkinlik_parti10]
 for _parti in PARTILER:
     for _tur in TURLER:
         _tur['ogeler'] = _tur['ogeler'] + _parti.PARTI.get(_tur['slug'], [])
