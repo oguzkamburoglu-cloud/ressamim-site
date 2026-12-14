@@ -34,8 +34,6 @@ STIL = """
 .ozel-kagitlar .indirme { display: flex; flex-wrap: wrap; gap: 8px; }
 .ozel-tarih { display: inline-block; background: var(--kagit-2); border: 1px solid var(--cizgi); border-radius: 999px; padding: 6px 14px; font-weight: 800; }
 .ozel-fikir { margin: 10px 0 0; padding-inline-start: 22px; display: grid; gap: 8px; font-size: 1.05rem; }
-.ozel-bant { margin-top: 40px; }
-.ozel-bant h2 a { color: inherit; }
 """.strip() + '\n'
 
 
@@ -72,7 +70,7 @@ def bas(dil, baslik, aciklama, yol_fn, diller, resim, jsonld, tur='website'):
 {lds}<script src="/ga-onay.js" data-ga="G-V70ME7F98S" data-gizlilik="/gizlilik/" defer></script>
 </head>
 <body class="etk-sayfa">
-{ortak.ust_cubuk(dil, 'etkinlik', menu_fn)}
+{ortak.ust_cubuk(dil, 'ozel', menu_fn)}
 <main class="etk kap">
 """
 
@@ -143,17 +141,7 @@ def hub_sayfasi(dil) -> str:
           'url': SITE + yol_fn(dil), 'inLanguage': HREFLANG.get(dil, dil),
           'hasPart': [{'@type': 'CollectionPage', 'name': g['metin'][dil]['h1'], 'url': SITE + V.gun_yol(g, dil)}
                       for g in gunler]}
-    kartlar = ''
-    for i, g in enumerate(gunler):
-        m = g['metin'][dil]
-        resimler = [V.dosya_yolu(g, t, '-kucuk.jpg') for t in ('boyama', 'kolaj', 'afis')]
-        yel = '<span class="yelpaze">' + ''.join(f'<img src="{r}" alt="" width="397" height="561" loading="lazy">'
-                                                   for r in resimler) + '</span>'
-        kartlar += (f'<li class="buyuk-kart" style="--z: {E.RENKLER[i % len(E.RENKLER)]}">'
-                    f'<a class="kapla" href="{V.gun_yol(g, dil)}" aria-label="{e(m["ad"])}"></a>'
-                    f'<span class="resim">{yel}</span><span class="yazi"><b>{e(m["ad"])}</b>'
-                    f'<small>{e(m["tarih_metni"])}</small><span class="acik">{e(m["giris"].split(". ")[0].rstrip(".") + ".")}</span>'
-                    f'<span class="ac-dugme">{e(U["kart_dugme"])}{ortak.ikon("ok")}</span></span></li>')
+    kartlar = V.kartlar(dil)
     return (bas(dil, U['h1'], U['aciklama'], yol_fn, diller,
                 SITE + V.dosya_yolu(gunler[0], 'boyama', '.png'), [yld, ld]) + yi + f"""
 <header class="etk-bas merkez">

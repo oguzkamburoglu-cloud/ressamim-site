@@ -1046,7 +1046,7 @@ def ana_sayfa(dil) -> str:
 <section id="yas" class="tur-grup"><h2>{e(U['yas_h2'])}</h2>
 <ul class="buyuk-izgara">{yas_kartlari}</ul>
 {tur_cipleri(dil)}</section>
-{bolumler}{sablon}{OV.bant(dil)}{uygulama(dil)}
+{OV.bant(dil)}{bolumler}{sablon}{uygulama(dil)}
 <h2 class="ara-baslik">{e(U['sss_h2'])}</h2>
 {sh}
 """ + son(dil, yol_fn))

@@ -53,9 +53,20 @@ def menu_ogeleri(dil):
     m = METIN[dil]
     a = ana(dil)
     veliler = '/veliler/' if dil == 'tr' else f'{a}#ebeveyn'
-    return [('nasil', m['menu_nasil'], f'{a}#nasil'), ('uyelik', m['menu_uyelik'], f'{a}#uyelik'),
+    return _ozel_ekle(dil, [
+            ('nasil', m['menu_nasil'], f'{a}#nasil'), ('uyelik', m['menu_uyelik'], f'{a}#uyelik'),
             ('veliler', m['menu_ebeveyn'], veliler), ('etkinlik', m['menu_etkinlik'], etkinlik_kok(dil)),
-            ('sss', m['menu_sss'], f'{a}#sss')]
+            ('sss', m['menu_sss'], f'{a}#sss')])
+
+
+def _ozel_ekle(dil, ogeler):
+    """Özel Günler (Oguz, 14 Ara 2026: ayrı sayfa, menüden ulaşılsın): o dilde özel gün sayfası varsa
+    Hazır Şablonlar'ın hemen arkasına eklenir."""
+    import ozel_gun_veri as OV
+    if dil in OV.tum_diller():
+        i = next(k for k, o in enumerate(ogeler) if o[0] == 'etkinlik') + 1
+        ogeler.insert(i, ('ozel', OV.UI[dil]['menu'], OV.hub_yol(dil)))
+    return ogeler
 
 
 _ETK_SAYI = []
