@@ -14,7 +14,7 @@ KOK = {'tr': KLASOR, 'en': 'special-days', 'es': 'dias-especiales', 'fr': 'jours
 TURLER = ['boyama', 'afis', 'kolaj']
 
 UI = {
-    'tr': {'kok_ad': 'Özel günler',
+    'tr': {'menu': 'Özel Günler', 'kok_ad': 'Özel günler',
            'h1': 'Özel gün etkinlikleri: ücretsiz kolaj, afiş ve boyama',
            'aciklama': 'Ülkelerin özel günleri için okul ödevi kâğıtları: boyama sayfası, afiş şablonu ve kesip '
                        'yapıştırmalık renkli kolaj parçaları. Ücretsiz A4 PDF.',
@@ -26,7 +26,7 @@ UI = {
            'kagit': {'boyama': ('Boyama sayfası', 'Siyah beyaz yazdır, boya.'),
                      'afis': ('Afiş şablonu', 'Üst şeride başlığı yaz, ortaya resmini çiz.'),
                      'kolaj': ('Kolaj parçaları', 'Renkli yazdır, kes, kartona yapıştır.')}},
-    'en': {'kok_ad': 'Special days',
+    'en': {'menu': 'Special Days', 'kok_ad': 'Special days',
            'h1': 'Special day activities: free collage, poster and coloring pages',
            'aciklama': 'School project printables for national and cultural days around the world: coloring page, '
                        'poster template and cut-and-glue color collage pieces. Free A4 PDF.',
@@ -38,7 +38,7 @@ UI = {
            'kagit': {'boyama': ('Coloring page', 'Print in black and white and color it in.'),
                      'afis': ('Poster template', 'Write the title on the ribbon and draw in the middle.'),
                      'kolaj': ('Collage pieces', 'Print in color, cut out and glue onto card.')}},
-    'es': {'kok_ad': 'Días especiales',
+    'es': {'menu': 'Días Especiales', 'kok_ad': 'Días especiales',
            'h1': 'Actividades para días especiales: collage, cartel y dibujos para colorear gratis',
            'aciklama': 'Hojas para tareas escolares de días especiales: dibujo para colorear, plantilla de cartel y '
                        'piezas de collage a color para recortar y pegar. PDF A4 gratis.',
@@ -50,7 +50,7 @@ UI = {
            'kagit': {'boyama': ('Dibujo para colorear', 'Imprime en blanco y negro y colorea.'),
                      'afis': ('Plantilla de cartel', 'Escribe el título en la cinta y dibuja en el centro.'),
                      'kolaj': ('Piezas de collage', 'Imprime en color, recorta y pega en cartulina.')}},
-    'hi': {'kok_ad': 'विशेष दिन',
+    'hi': {'menu': 'विशेष दिन', 'kok_ad': 'विशेष दिन',
            'h1': 'विशेष दिनों की गतिविधियाँ: मुफ़्त कोलाज, पोस्टर और रंग भरने के पन्ने',
            'aciklama': 'विशेष दिनों के स्कूल प्रोजेक्ट के लिए पन्ने: रंग भरने का पन्ना, पोस्टर टेम्पलेट और काटकर '
                        'चिपकाने वाले रंगीन कोलाज के टुकड़े। मुफ़्त A4 PDF।',
@@ -62,7 +62,7 @@ UI = {
            'kagit': {'boyama': ('रंग भरने का पन्ना', 'काले-सफ़ेद में छापो और रंग भरो।'),
                      'afis': ('पोस्टर टेम्पलेट', 'ऊपर की पट्टी पर शीर्षक लिखो, बीच में चित्र बनाओ।'),
                      'kolaj': ('कोलाज के टुकड़े', 'रंगीन छापो, काटो और कार्ड पर चिपकाओ।')}},
-    'ur': {'kok_ad': 'خاص دن',
+    'ur': {'menu': 'خاص دن', 'kok_ad': 'خاص دن',
            'h1': 'خاص دنوں کی سرگرمیاں: مفت کولاژ، پوسٹر اور رنگ بھرنے کے صفحات',
            'aciklama': 'خاص دنوں کے اسکول پروجیکٹ کے لیے صفحات: رنگ بھرنے کا صفحہ، پوسٹر ٹیمپلیٹ اور کاٹ کر '
                        'چپکانے والے رنگین کولاژ کے ٹکڑے۔ مفت A4 PDF۔',
@@ -232,13 +232,33 @@ def sirali(bugun=None):
     return sorted(GUNLER, key=lambda g: (g['tarih'] < bugun, g['tarih']))
 
 
+def kartlar(dil, renk0=0):
+    """Özel günlerin büyük görselli kartları (Hazır Şablonlar'daki buyuk-kart biçimi). Hem özel günler sayfası
+    hem Hazır Şablonlar ana sayfası bunu kullanır: iki yerde aynı görünüm."""
+    import html
+    import ortak
+    renkler = ['#F6E2B3', '#DCE8F4', '#F8D9DC', '#DDEBD9', '#E9E0F3', '#FBE3CF']
+    U = UI[dil]
+    e = html.escape
+    out = ''
+    for i, g in enumerate(gn for gn in sirali() if dil in gn['metin']):
+        m = g['metin'][dil]
+        yel = '<span class="yelpaze">' + ''.join(
+            f'<img src="{dosya_yolu(g, t, "-kucuk.jpg")}" alt="" width="397" height="561" loading="lazy">'
+            for t in ('boyama', 'kolaj', 'afis')) + '</span>'
+        out += (f'<li class="buyuk-kart" style="--z: {renkler[(i + renk0) % len(renkler)]}">'
+                f'<a class="kapla" href="{gun_yol(g, dil)}" aria-label="{e(m["ad"])}"></a>'
+                f'<span class="resim">{yel}</span><span class="yazi"><b>{e(m["ad"])}</b>'
+                f'<small>{e(m["tarih_metni"])}</small><span class="acik">{e(m["giris"].split(". ")[0].rstrip(".") + ".")}</span>'
+                f'<span class="ac-dugme">{e(U["kart_dugme"])}{ortak.ikon("ok")}</span></span></li>')
+    return out
+
+
 def bant(dil):
-    """Hazır Şablonlar ana sayfasında özel günlere giden küçük bant (o dilde gün yoksa boş)."""
+    """Hazır Şablonlar ana sayfasında Özel Günler bölümü: başlık, kısa açıklama ve aynı büyük kartlar."""
     import html
     if dil not in tum_diller():
         return ''
     U = UI[dil]
-    gunler = [g for g in sirali() if dil in g['metin']][:4]
-    cip = ''.join(f'<a href="{gun_yol(g, dil)}">{html.escape(g["metin"][dil]["ad"])}</a>' for g in gunler)
-    return (f'<section class="tur-grup ozel-bant"><h2><a href="{hub_yol(dil)}">{html.escape(U["bant_h2"])}</a></h2>'
-            f'<p>{html.escape(U["bant_p"])}</p><nav class="tur-cipler">{cip}</nav></section>\n')
+    return (f'<section id="ozel-gunler" class="tur-grup"><h2>{html.escape(U["menu"])}</h2>'
+            f'<p>{html.escape(U["bant_p"])}</p>\n<ul class="buyuk-izgara">{kartlar(dil)}</ul></section>\n')
