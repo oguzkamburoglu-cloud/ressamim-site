@@ -33,6 +33,7 @@ import etkinlik_parti11  # noqa: E402
 import etkinlik_dil as ED  # noqa: E402
 import etkinlik_grup as EG  # noqa: E402
 import ortak  # noqa: E402
+import ozel_gun_veri as OV  # noqa: E402
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://ressamim.com'
@@ -1045,7 +1046,7 @@ def ana_sayfa(dil) -> str:
 <section id="yas" class="tur-grup"><h2>{e(U['yas_h2'])}</h2>
 <ul class="buyuk-izgara">{yas_kartlari}</ul>
 {tur_cipleri(dil)}</section>
-{bolumler}{sablon}{uygulama(dil)}
+{bolumler}{sablon}{OV.bant(dil)}{uygulama(dil)}
 <h2 class="ara-baslik">{e(U['sss_h2'])}</h2>
 {sh}
 """ + son(dil, yol_fn))
@@ -1160,6 +1161,8 @@ def main():
         pdf_kucult([pathlib.Path(i['pdf']) for i in isler] + [pathlib.Path(t['pdf']) for t in toplu])
     shutil.rmtree(gecici)
     URETIM.write_text(json.dumps(yeni_ozet, indent=0, sort_keys=True) + '\n', encoding='utf-8')
+    # Özel günler bölümü de ortak üst çubuğu ve tür listesini kullanır: o da yenilenir.
+    subprocess.run([sys.executable, str(KOK / 'arac' / 'ozel_gun.py')], check=True, stdout=subprocess.DEVNULL)
     # Ana sayfa ve veliler yazıları da sayfa sayısını ve tür listesini gösterir: onlar da yenilenir (site haritasını da yazarlar).
     subprocess.run([sys.executable, str(KOK / 'arac' / 'uret.py')], check=True, stdout=subprocess.DEVNULL)
     subprocess.run([sys.executable, str(KOK / 'arac' / 'veliler.py')], check=True, stdout=subprocess.DEVNULL)
