@@ -30,6 +30,7 @@ import etkinlik_parti8  # noqa: E402
 import etkinlik_parti9  # noqa: E402
 import etkinlik_parti10  # noqa: E402
 import etkinlik_parti11  # noqa: E402
+import etkinlik_turler_yeni as YT  # noqa: E402
 import etkinlik_dil as ED  # noqa: E402
 import etkinlik_grup as EG  # noqa: E402
 import ortak  # noqa: E402
@@ -247,11 +248,13 @@ TURLER = [
     },
 ]
 
+YT.uygula(TURLER, ED, EG)  # 15 Aralık: uzay, masal, yiyecek ve tatlı, müzik aletleri
 
 PARTILER = [etkinlik_parti2, etkinlik_parti3, etkinlik_parti4, etkinlik_parti5, etkinlik_parti6, etkinlik_parti7, etkinlik_parti8, etkinlik_parti9, etkinlik_parti10, etkinlik_parti11]
 for _parti in PARTILER:
     for _tur in TURLER:
         _tur['ogeler'] = _tur['ogeler'] + _parti.PARTI.get(_tur['slug'], [])
+YT.bulmaca_ekle(TURLER)
 
 
 def oge_basligi(tur, oge) -> str:
@@ -508,6 +511,7 @@ RTL = {'ar', 'ur'}
 DIL_ADI = {d: json.loads((KOK / 'arac' / 'metin' / f'{d}.json').read_text(encoding='utf-8'))['ad'] for d in DILLER}
 CEVIRI = {d: json.loads((KOK / 'arac' / 'ceviri' / 'etkinlik' / f'{d}.json').read_text(encoding='utf-8'))
           for d in ED.DILLER}
+YT.ceviri_ekle(CEVIRI)
 APP_DUGME = {d: json.loads((KOK / 'arac' / 'metin' / f'{d}.json').read_text(encoding='utf-8'))['as_tam'] for d in DILLER}
 EKSIK = []  # QA: eksik çeviriler
 
@@ -811,10 +815,10 @@ def yelpaze(tur, ogeler, resimler=None):
 
 # "Hangi etkinlik hangi yaşa?" kartları: (tür, grup ya da None); sıra metindeki listeyle aynı.
 YAS_TURLER = [
-    [('hayvan-boyama', None), ('meyve-sebze-boyama', None), ('tasit-boyama', None), ('kis-boyama', None), ('labirent', 'kolay'),
-     ('noktalari-birlestir', None), ('sayilarla-boyama', None)],
-    [('dinozor-boyama', None), ('cicek-boyama', None), ('mandala-boyama', 'kolay'), ('noktalari-birlestir', None),
-     ('adim-adim-cizim', None)],
+    [('hayvan-boyama', None), ('meyve-sebze-boyama', None), ('tasit-boyama', None), ('kis-boyama', None),
+     ('yiyecek-boyama', None), ('labirent', 'kolay'), ('noktalari-birlestir', None), ('sayilarla-boyama', None)],
+    [('dinozor-boyama', None), ('cicek-boyama', None), ('masal-boyama', None), ('uzay-boyama', None),
+     ('muzik-aletleri-boyama', None), ('mandala-boyama', 'kolay'), ('noktalari-birlestir', None), ('adim-adim-cizim', None)],
     [('mandala-boyama', 'zor'), ('labirent', 'zor'), ('simetri-tamamlama', None)],
 ]
 
