@@ -66,6 +66,10 @@ def _ozel_ekle(dil, ogeler):
     if dil in OV.tum_diller():
         i = next(k for k, o in enumerate(ogeler) if o[0] == 'etkinlik') + 1
         ogeler.insert(i, ('ozel', OV.UI[dil]['menu'], OV.hub_yol(dil)))
+    # Sınıf Paketleri (Oguz, 17 Ara 2026: "sınıf paketlerini sen hazırla ve siteye ekle"): bütün dillerde, Özel Günler'in arkasında
+    import sinif_paketi_veri as SPV
+    i = max(k for k, o in enumerate(ogeler) if o[0] in ('etkinlik', 'ozel')) + 1
+    ogeler.insert(i, ('paket', SPV.UI[dil]['menu'], SPV.hub_yol(dil)))
     return ogeler
 
 
