@@ -1,0 +1,19 @@
+name: IndexNow
+# main'e gelen her değişiklikten sonra değişen sayfaları Bing/Yandex/Naver/Seznam'a bildirir.
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  bildir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: GitHub Pages yayınını bekle
+        run: sleep 180
+      - name: Değişen sayfaları bildir
+        run: python3 arac/indexnow.py "${{ github.event.before }}" "${{ github.sha }}"

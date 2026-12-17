@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""sitemap.xml ve robots.txt üretir.
+"""sitemap.xml (dizin), dile göre sitemap-<dil>.xml ve robots.txt üretir.
 
 Sitedeki bütün index.html sayfalarını tarar (noindex olanlar hariç).
 Dil sayfaları (kök + /<dil>/) birbirine hreflang ile bağlanır.
@@ -46,12 +46,17 @@ def sayfalar() -> list[tuple[str, Path]]:
     return sonuc
 
 
-def harita() -> str:
+def adres_dili(adres: str) -> str:
+    ilk = adres[len(SITE):].split('/', 1)[0]
+    return ilk if ilk in DILLER and ilk != 'tr' else 'tr'
+
+
+def harita(adresler: list[tuple[str, Path]]) -> str:
     dil_sayfalari = {dil_adresi(d) for d in DILLER}
     satirlar = ['<?xml version="1.0" encoding="UTF-8"?>',
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
                 '        xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for adres, dosya in sayfalar():
+    for adres, dosya in adresler:
         satirlar.append('  <url>')
         satirlar.append(f'    <loc>{escape(adres)}</loc>')
         tarih = son_degisiklik(dosya)
@@ -67,11 +72,30 @@ def harita() -> str:
     return '\n'.join(satirlar) + '\n'
 
 
+def dizin(adlar: list[str]) -> str:
+    satirlar = ['<?xml version="1.0" encoding="UTF-8"?>',
+                '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    satirlar += [f'  <sitemap><loc>{SITE}{ad}</loc></sitemap>' for ad in adlar]
+    satirlar.append('</sitemapindex>')
+    return '\n'.join(satirlar) + '\n'
+
+
 def main() -> None:
-    (KOK / 'sitemap.xml').write_text(harita(), encoding='utf-8')
+    # Dile göre ayrı site haritaları + sitemap.xml dizini. Tek dosya 50.000 adreste dolardı;
+    # dile göre bölmek Search Console'da her dilin dizine girme oranını ayrı gösterir.
+    gruplar: dict[str, list] = {d: [] for d in DILLER}
+    for adres, dosya in sayfalar():
+        gruplar[adres_dili(adres)].append((adres, dosya))
+    adlar = []
+    for d in DILLER:
+        if gruplar[d]:
+            ad = f'sitemap-{d}.xml'
+            (KOK / ad).write_text(harita(gruplar[d]), encoding='utf-8')
+            adlar.append(ad)
+    (KOK / 'sitemap.xml').write_text(dizin(adlar), encoding='utf-8')
     (KOK / 'robots.txt').write_text(
         f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n', encoding='utf-8')
-    print('sitemap.xml, robots.txt')
+    print('sitemap.xml (dizin) + ' + ', '.join(adlar) + ', robots.txt')
 
 
 if __name__ == '__main__':
