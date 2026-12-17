@@ -20,6 +20,7 @@ import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import etkinlik_sayfa as S  # noqa: E402
+import etkinlik_ogretici as OG  # noqa: E402
 import etkinlik_parti2  # noqa: E402
 import etkinlik_parti3  # noqa: E402
 import etkinlik_parti4  # noqa: E402
@@ -906,7 +907,8 @@ def oge_sayfasi(dil, tur, oge) -> str:
     digerleri = [ogeler[(i + k) % len(ogeler)] for k in range(1, min(KOMSU, len(ogeler) - 1) + 1)]
     kartlar = ''.join(f'<li>{kart(dil, tur, o, kok_yol(tur, o, dil))}</li>' for o in digerleri)
     giris = tgiris.split('.')[0] if dil == 'tr' else ''
-    return (bas(dil, h1, aciklama, yol_fn, png, [yld, ld], 'article') + yi + f"""
+    old = OG.ld(dil, oge, h1, SITE + kok_yol(tur, oge, dil), png, tyas, HREFLANG.get(dil, dil))
+    return (bas(dil, h1, aciklama, yol_fn, png, [yld, ld, old], 'article') + yi + f"""
 <div class="oge-ust">
 <div class="kagit-kutu"><img class="kagit yazdir" src="{dosya_yolu(tur, oge, '.png')}" width="1240" height="1754" alt="{e(U['alt_kagit'].format(h1=h1))}"></div>
 <div class="oge-yan">
@@ -921,6 +923,7 @@ def oge_sayfasi(dil, tur, oge) -> str:
 <p>{e(tipucu)}</p>
 <p><a href="/{KLASOR}/{tur['slug']}/{tur['slug']}-paket.pdf" download>{e(U['paket_oge'].format(n=min(PAKET, len(ogeler))))}</a></p>
 </div>
+{OG.html_blok(dil, oge)}
 </div>
 </div>
 <h2 class="ara-baslik">{e(U['baska_h2'])}</h2>
@@ -1175,6 +1178,7 @@ def main():
     subprocess.run([sys.executable, str(KOK / 'arac' / 'veliler.py')], check=True, stdout=subprocess.DEVNULL)
     print(f'{sum(len(t["ogeler"]) for t in TURLER)} etkinlik, {len(TURLER)} tür; {len(isler)} kâğıt yeniden çizildi')
     import etkinlik_qa
+    EKSIK.extend(OG.eksikler())
     sys.exit(etkinlik_qa.denetle(TURLER, UYARILAR, dosya_adi, kok_yol, DILLER, EKSIK))
 
 
