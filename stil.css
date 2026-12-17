@@ -253,8 +253,11 @@ section { padding: 96px 0; }
 .mobil-menu .panel a[aria-current] { background: var(--kagit-2); }
 .mobil-menu .panel .app-store { justify-self: start; margin: 8px 6px 4px; }
 .cubuk .kap { position: relative; }
-@media (max-width: 1080px) { .menu a { padding: 8px 9px; font-size: .92rem; } }
-@media (max-width: 960px) {
+/* 7 menü öğesi (Sınıf Paketleri eklendi, 17 Ara 2026): tek satır kalsın, sığmazsa telefon menüsüne geç */
+.menu { gap: 2px; }
+.menu a { white-space: nowrap; padding: 8px 9px; }
+@media (max-width: 1280px) { .menu a { padding: 8px 8px; font-size: .92rem; } }
+@media (max-width: 1180px) {
   .menu { display: none; }
   .mobil-menu { display: block; }
   .indir { padding: 9px 13px 9px 11px; }
