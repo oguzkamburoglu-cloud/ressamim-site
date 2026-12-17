@@ -398,7 +398,11 @@ def in_kolaj():
 
 
 def kagit(tur, icerik):
-    isaret = {'boyama': S.isaret('boyama'), 'afis': isaret_afis(), 'kolaj': isaret_kolaj()}[tur]
+    if tur == 'odev':
+        from ozel_gun_cizim2 import isaret_odev
+        isaret = isaret_odev()
+    else:
+        isaret = {'boyama': S.isaret('boyama'), 'afis': isaret_afis(), 'kolaj': isaret_kolaj()}[tur]
     return S.kagit(isaret, icerik)
 
 
