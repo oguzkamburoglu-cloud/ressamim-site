@@ -2,7 +2,7 @@
 
 Plan ve takvim: https://claude.ai/artifact/TuE4WzqgN6eKjhGfF8FyQn (14 Aralık 2026).
 Kural (Oguz): siyasi ya da dinî kişilerin portresi yok; bayrak, anıt, çiçek ve simgeler. Dinî bayramlar burada yok.
-Yeni gün eklemek: GUNLER'e bir sözlük ekle, ozel_gun_cizim.KAGITLAR'a üç kâğıt işlevini yaz, `python3 arac/ozel_gun.py`.
+Yeni gün eklemek: GUNLER'e bir sözlük ekle, ozel_gun_cizim2.kayit içinde KAGITLAR'a dört kâğıt işlevini yaz, `python3 arac/ozel_gun.py`.
 Sayfa yalnız gunun 'diller' listesindeki dillerde açılır (tr her zaman var). Çeviriler yapay zekâ işi.
 """
 import datetime
@@ -11,69 +11,74 @@ KLASOR = 'ozel-gunler'
 KOK = {'tr': KLASOR, 'en': 'special-days', 'es': 'dias-especiales', 'fr': 'jours-speciaux',
        'pt': 'datas-comemorativas', 'ru': 'special-days', 'zh': 'special-days', 'hi': 'special-days',
        'bn': 'special-days', 'ar': 'special-days', 'ur': 'special-days'}
-TURLER = ['boyama', 'afis', 'kolaj']
+TURLER = ['boyama', 'afis', 'kolaj', 'odev']
 
 UI = {
     'tr': {'menu': 'Özel Günler', 'kok_ad': 'Özel günler',
-           'h1': 'Özel gün etkinlikleri: ücretsiz kolaj, afiş ve boyama',
-           'aciklama': 'Ülkelerin özel günleri için okul ödevi kâğıtları: boyama sayfası, afiş şablonu ve kesip '
-                       'yapıştırmalık renkli kolaj parçaları. Ücretsiz A4 PDF.',
-           'giris': 'Okulun özel gün ödevi için hazır kâğıtlar. Her gün için üç sayfa: boyama sayfası, afiş şablonu ve '
-                    'kesip yapıştırmalık renkli kolaj parçaları. Ücretsiz, kayıt yok.',
-           'tarih': 'Tarih', 'odev_h2': 'Ödev fikirleri', 'kagitlar_h2': 'Bu gün için 3 kâğıt',
-           'diger_h2': 'Diğer özel günler', 'kart_dugme': '3 kâğıt', 'hepsi_pdf': 'Üç kâğıdı tek PDF olarak indir',
-           'bant_h2': 'Özel gün ödevleri', 'bant_p': 'Ülkelerin özel günleri için kolaj, afiş ve boyama kâğıtları.',
+           'h1': 'Özel gün ödevleri: ücretsiz kolaj, afiş, boyama ve ödev kâğıdı',
+           'aciklama': 'Özel günler için okul ödevi kâğıtları: boyama sayfası, afiş şablonu, kesip yapıştırmalık '
+                       'renkli kolaj parçaları ve çiz-yaz ödev kâğıdı. Ücretsiz A4 PDF.',
+           'giris': 'Okulun özel gün ödevi için hazır kâğıtlar. Her gün için dört sayfa: boyama sayfası, afiş şablonu, '
+                    'kesip yapıştırmalık renkli kolaj parçaları ve çiz-yaz ödev kâğıdı. Ücretsiz, kayıt yok.',
+           'tarih': 'Tarih', 'odev_h2': 'Ödev fikirleri', 'kagitlar_h2': 'Bu gün için 4 kâğıt',
+           'diger_h2': 'Diğer özel günler', 'kart_dugme': '4 kâğıt', 'hepsi_pdf': 'Dört kâğıdı tek PDF olarak indir',
+           'bant_h2': 'Özel gün ödevleri', 'bant_p': 'Özel günler için kolaj, afiş, boyama ve çiz-yaz ödev kâğıtları.',
            'kagit': {'boyama': ('Boyama sayfası', 'Siyah beyaz yazdır, boya.'),
                      'afis': ('Afiş şablonu', 'Üst şeride başlığı yaz, ortaya resmini çiz.'),
-                     'kolaj': ('Kolaj parçaları', 'Renkli yazdır, kes, kartona yapıştır.')}},
+                     'kolaj': ('Kolaj parçaları', 'Renkli yazdır, kes, kartona yapıştır.'),
+                     'odev': ('Ödev kâğıdı', 'Üstteki çerçeveye resmini çiz, alttaki çizgilere birkaç cümle yaz.')}},
     'en': {'menu': 'Special Days', 'kok_ad': 'Special days',
-           'h1': 'Special day activities: free collage, poster and coloring pages',
+           'h1': 'Special day activities: free collage, poster, coloring and homework pages',
            'aciklama': 'School project printables for national and cultural days around the world: coloring page, '
-                       'poster template and cut-and-glue color collage pieces. Free A4 PDF.',
-           'giris': 'Ready-made printables for school special-day projects. Three pages for each day: a coloring page, '
-                    'a poster template and color collage pieces to cut and glue. Free, no sign-up.',
-           'tarih': 'Date', 'odev_h2': 'Project ideas', 'kagitlar_h2': '3 printables for this day',
-           'diger_h2': 'Other special days', 'kart_dugme': '3 printables', 'hepsi_pdf': 'Download all three as one PDF',
-           'bant_h2': 'Special day projects', 'bant_p': 'Collage, poster and coloring printables for special days.',
+                       'poster template, cut-and-glue color collage pieces and a draw-and-write homework page. Free A4 PDF.',
+           'giris': 'Ready-made printables for school special-day projects. Four pages for each day: a coloring page, '
+                    'a poster template, color collage pieces to cut and glue, and a draw-and-write homework page. Free, no sign-up.',
+           'tarih': 'Date', 'odev_h2': 'Project ideas', 'kagitlar_h2': '4 printables for this day',
+           'diger_h2': 'Other special days', 'kart_dugme': '4 printables', 'hepsi_pdf': 'Download all four as one PDF',
+           'bant_h2': 'Special day projects', 'bant_p': 'Collage, poster, coloring and homework printables for special days.',
            'kagit': {'boyama': ('Coloring page', 'Print in black and white and color it in.'),
                      'afis': ('Poster template', 'Write the title on the ribbon and draw in the middle.'),
-                     'kolaj': ('Collage pieces', 'Print in color, cut out and glue onto card.')}},
+                     'kolaj': ('Collage pieces', 'Print in color, cut out and glue onto card.'),
+                     'odev': ('Homework page', 'Draw your picture in the frame and write a few sentences on the lines.')}},
     'es': {'menu': 'Días Especiales', 'kok_ad': 'Días especiales',
-           'h1': 'Actividades para días especiales: collage, cartel y dibujos para colorear gratis',
+           'h1': 'Actividades para días especiales: collage, cartel, dibujos para colorear y hoja de tarea gratis',
            'aciklama': 'Hojas para tareas escolares de días especiales: dibujo para colorear, plantilla de cartel y '
-                       'piezas de collage a color para recortar y pegar. PDF A4 gratis.',
-           'giris': 'Hojas listas para la tarea escolar de días especiales. Tres páginas por día: dibujo para colorear, '
-                    'plantilla de cartel y piezas de collage a color para recortar y pegar. Gratis, sin registro.',
-           'tarih': 'Fecha', 'odev_h2': 'Ideas para la tarea', 'kagitlar_h2': '3 hojas para este día',
-           'diger_h2': 'Otros días especiales', 'kart_dugme': '3 hojas', 'hepsi_pdf': 'Descarga las tres en un PDF',
-           'bant_h2': 'Tareas de días especiales', 'bant_p': 'Collage, cartel y dibujos para días especiales.',
+                       'piezas de collage a color para recortar y pegar, y hoja de tarea para dibujar y escribir. PDF A4 gratis.',
+           'giris': 'Hojas listas para la tarea escolar de días especiales. Cuatro páginas por día: dibujo para colorear, '
+                    'plantilla de cartel, piezas de collage a color y hoja para dibujar y escribir. Gratis, sin registro.',
+           'tarih': 'Fecha', 'odev_h2': 'Ideas para la tarea', 'kagitlar_h2': '4 hojas para este día',
+           'diger_h2': 'Otros días especiales', 'kart_dugme': '4 hojas', 'hepsi_pdf': 'Descarga las cuatro en un PDF',
+           'bant_h2': 'Tareas de días especiales', 'bant_p': 'Collage, cartel, dibujos y hojas de tarea para días especiales.',
            'kagit': {'boyama': ('Dibujo para colorear', 'Imprime en blanco y negro y colorea.'),
                      'afis': ('Plantilla de cartel', 'Escribe el título en la cinta y dibuja en el centro.'),
-                     'kolaj': ('Piezas de collage', 'Imprime en color, recorta y pega en cartulina.')}},
+                     'kolaj': ('Piezas de collage', 'Imprime en color, recorta y pega en cartulina.'),
+                     'odev': ('Hoja de tarea', 'Dibuja en el marco y escribe unas frases en las líneas.')}},
     'hi': {'menu': 'विशेष दिन', 'kok_ad': 'विशेष दिन',
-           'h1': 'विशेष दिनों की गतिविधियाँ: मुफ़्त कोलाज, पोस्टर और रंग भरने के पन्ने',
+           'h1': 'विशेष दिनों की गतिविधियाँ: मुफ़्त कोलाज, पोस्टर, रंग भरने और होमवर्क के पन्ने',
            'aciklama': 'विशेष दिनों के स्कूल प्रोजेक्ट के लिए पन्ने: रंग भरने का पन्ना, पोस्टर टेम्पलेट और काटकर '
-                       'चिपकाने वाले रंगीन कोलाज के टुकड़े। मुफ़्त A4 PDF।',
-           'giris': 'स्कूल के विशेष दिन के प्रोजेक्ट के लिए तैयार पन्ने। हर दिन के लिए तीन पन्ने: रंग भरने का पन्ना, '
-                    'पोस्टर टेम्पलेट और काटकर चिपकाने वाले रंगीन कोलाज के टुकड़े। मुफ़्त, बिना साइन-अप।',
-           'tarih': 'तारीख़', 'odev_h2': 'प्रोजेक्ट के विचार', 'kagitlar_h2': 'इस दिन के लिए 3 पन्ने',
-           'diger_h2': 'दूसरे विशेष दिन', 'kart_dugme': '3 पन्ने', 'hepsi_pdf': 'तीनों पन्ने एक PDF में डाउनलोड करें',
-           'bant_h2': 'विशेष दिनों के प्रोजेक्ट', 'bant_p': 'विशेष दिनों के लिए कोलाज, पोस्टर और रंग भरने के पन्ने।',
+                       'चिपकाने वाले रंगीन कोलाज के टुकड़े और चित्र बनाकर लिखने वाला होमवर्क पन्ना। मुफ़्त A4 PDF।',
+           'giris': 'स्कूल के विशेष दिन के प्रोजेक्ट के लिए तैयार पन्ने। हर दिन के लिए चार पन्ने: रंग भरने का पन्ना, '
+                    'पोस्टर टेम्पलेट, रंगीन कोलाज के टुकड़े और चित्र बनाकर लिखने वाला पन्ना। मुफ़्त, बिना साइन-अप।',
+           'tarih': 'तारीख़', 'odev_h2': 'प्रोजेक्ट के विचार', 'kagitlar_h2': 'इस दिन के लिए 4 पन्ने',
+           'diger_h2': 'दूसरे विशेष दिन', 'kart_dugme': '4 पन्ने', 'hepsi_pdf': 'चारों पन्ने एक PDF में डाउनलोड करें',
+           'bant_h2': 'विशेष दिनों के प्रोजेक्ट', 'bant_p': 'विशेष दिनों के लिए कोलाज, पोस्टर, रंग भरने और होमवर्क के पन्ने।',
            'kagit': {'boyama': ('रंग भरने का पन्ना', 'काले-सफ़ेद में छापो और रंग भरो।'),
                      'afis': ('पोस्टर टेम्पलेट', 'ऊपर की पट्टी पर शीर्षक लिखो, बीच में चित्र बनाओ।'),
-                     'kolaj': ('कोलाज के टुकड़े', 'रंगीन छापो, काटो और कार्ड पर चिपकाओ।')}},
+                     'kolaj': ('कोलाज के टुकड़े', 'रंगीन छापो, काटो और कार्ड पर चिपकाओ।'),
+                     'odev': ('होमवर्क पन्ना', 'फ़्रेम में चित्र बनाओ और लाइनों पर कुछ वाक्य लिखो।')}},
     'ur': {'menu': 'خاص دن', 'kok_ad': 'خاص دن',
-           'h1': 'خاص دنوں کی سرگرمیاں: مفت کولاژ، پوسٹر اور رنگ بھرنے کے صفحات',
+           'h1': 'خاص دنوں کی سرگرمیاں: مفت کولاژ، پوسٹر، رنگ بھرنے اور ہوم ورک کے صفحات',
            'aciklama': 'خاص دنوں کے اسکول پروجیکٹ کے لیے صفحات: رنگ بھرنے کا صفحہ، پوسٹر ٹیمپلیٹ اور کاٹ کر '
-                       'چپکانے والے رنگین کولاژ کے ٹکڑے۔ مفت A4 PDF۔',
-           'giris': 'اسکول کے خاص دن کے پروجیکٹ کے لیے تیار صفحات۔ ہر دن کے لیے تین صفحات: رنگ بھرنے کا صفحہ، '
-                    'پوسٹر ٹیمپلیٹ اور کاٹ کر چپکانے والے رنگین کولاژ کے ٹکڑے۔ مفت، بغیر رجسٹریشن۔',
-           'tarih': 'تاریخ', 'odev_h2': 'پروجیکٹ کے خیالات', 'kagitlar_h2': 'اس دن کے لیے 3 صفحات',
-           'diger_h2': 'دوسرے خاص دن', 'kart_dugme': '3 صفحات', 'hepsi_pdf': 'تینوں صفحات ایک PDF میں ڈاؤن لوڈ کریں',
-           'bant_h2': 'خاص دنوں کے پروجیکٹ', 'bant_p': 'خاص دنوں کے لیے کولاژ، پوسٹر اور رنگ بھرنے کے صفحات۔',
+                       'چپکانے والے رنگین کولاژ کے ٹکڑے اور تصویر بنا کر لکھنے والا ہوم ورک صفحہ۔ مفت A4 PDF۔',
+           'giris': 'اسکول کے خاص دن کے پروجیکٹ کے لیے تیار صفحات۔ ہر دن کے لیے چار صفحات: رنگ بھرنے کا صفحہ، '
+                    'پوسٹر ٹیمپلیٹ، رنگین کولاژ کے ٹکڑے اور تصویر بنا کر لکھنے والا صفحہ۔ مفت، بغیر رجسٹریشن۔',
+           'tarih': 'تاریخ', 'odev_h2': 'پروجیکٹ کے خیالات', 'kagitlar_h2': 'اس دن کے لیے 4 صفحات',
+           'diger_h2': 'دوسرے خاص دن', 'kart_dugme': '4 صفحات', 'hepsi_pdf': 'چاروں صفحات ایک PDF میں ڈاؤن لوڈ کریں',
+           'bant_h2': 'خاص دنوں کے پروجیکٹ', 'bant_p': 'خاص دنوں کے لیے کولاژ، پوسٹر، رنگ بھرنے اور ہوم ورک کے صفحات۔',
            'kagit': {'boyama': ('رنگ بھرنے کا صفحہ', 'بلیک اینڈ وائٹ پرنٹ کریں اور رنگ بھریں۔'),
                      'afis': ('پوسٹر ٹیمپلیٹ', 'اوپر کی پٹی پر عنوان لکھیں، درمیان میں تصویر بنائیں۔'),
-                     'kolaj': ('کولاژ کے ٹکڑے', 'رنگین پرنٹ کریں، کاٹیں اور کارڈ پر چپکائیں۔')}},
+                     'kolaj': ('کولاژ کے ٹکڑے', 'رنگین پرنٹ کریں، کاٹیں اور کارڈ پر چپکائیں۔'),
+                     'odev': ('ہوم ورک صفحہ', 'فریم میں تصویر بنائیں اور لکیروں پر چند جملے لکھیں۔')}},
 }
 
 # Her gün: slug (Türkçe, dosyalar burada), tarih (sıradaki kutlama, ISO), ülke kodları (App Store etkinliği için),
@@ -197,7 +202,104 @@ GUNLER = [
                             'कोलाज के टुकड़े रंगीन छापें।'},
         },
     },
+    {
+        'slug': 'istiklal-marsinin-kabulu', 'tarih': '2027-03-12', 'ulkeler': ['TR'],
+        'metin': {
+            'tr': {'slug': 'istiklal-marsinin-kabulu', 'ad': "12 Mart: İstiklal Marşı'nın Kabulü",
+                   'h1': "12 Mart İstiklal Marşı'nın Kabulü: kolaj, afiş, boyama ve ödev kâğıdı (ücretsiz)",
+                   'tarih_metni': '12 Mart',
+                   'aciklama': "12 Mart İstiklal Marşı'nın Kabulü ve Mehmet Akif Ersoy'u Anma Günü ödevi için ücretsiz "
+                               'kâğıtlar: bayraklı boyama sayfası, afiş şablonu, kolaj parçaları ve çiz-yaz ödev kâğıdı.',
+                   'giris': "12 Mart 1921'de İstiklal Marşı Meclis'te kabul edildi. Okullarda bu hafta marş okunur, "
+                            'bayraklı panolar ve şiir köşeleri hazırlanır.',
+                   'fikirler': ['Kolaj: Bayrakları, yıldızları ve lâleleri kesin, kartona bir sınıf panosu gibi yapıştırın.',
+                                'Afiş: Üst şeride günün adını yazın, ortaya marşı dinlerken aklınıza gelen resmi çizin.',
+                                'Boyama: Bayrağı, açık kitabı ve tüy kalemi boyayın.',
+                                "Ödev kâğıdı: Marşın sevdiğiniz bir dizesini çizin, alt çizgilere neden sevdiğinizi yazın."],
+                   'ipucu': 'Kâğıtlarda kişi portresi yok; bayrak, kitap ve tüy kalem gibi simgeler var. Kolaj parçalarını '
+                            'renkli yazıcıdan alın; siyah beyaz alırsanız çocuk önce boyayıp sonra kessin.'},
+        },
+    },
+    {
+        'slug': '23-nisan-cocuk-bayrami', 'tarih': '2027-04-23', 'ulkeler': ['TR'],
+        'metin': {
+            'tr': {'slug': '23-nisan-cocuk-bayrami', 'ad': '23 Nisan Ulusal Egemenlik ve Çocuk Bayramı',
+                   'h1': '23 Nisan Çocuk Bayramı: kolaj, afiş, boyama ve ödev kâğıdı (ücretsiz)', 'tarih_metni': '23 Nisan',
+                   'aciklama': '23 Nisan Ulusal Egemenlik ve Çocuk Bayramı ödevi için ücretsiz kâğıtlar: ilk Meclis binalı '
+                               'boyama sayfası, afiş şablonu, çocuk ve balon kolaj parçaları, çiz-yaz ödev kâğıdı.',
+                   'giris': "23 Nisan 1920'de Ankara'da Meclis açıldı. Bu gün dünyada çocuklara armağan edilen ilk bayramdır; "
+                            'okullarda gösteriler, panolar ve el işleri hazırlanır.',
+                   'fikirler': ['Kolaj: El ele tutuşan çocukları kesip kartona dizin, üstüne balon ve flamaları yapıştırın.',
+                                'Afiş: Üst şeride "23 Nisan" yazın, ortaya bayramda yapmak istediğiniz şeyi çizin.',
+                                "Boyama: Ankara'daki ilk Meclis binasını, çocukları, uçurtmayı ve balonları boyayın.",
+                                'Ödev kâğıdı: Bayramda en çok sevdiğiniz anı çizin, alt çizgilere birkaç cümleyle anlatın.'],
+                   'ipucu': 'Kâğıtlarda kişi portresi yok; bayrak, ilk Meclis binası, çocuklar ve balonlar var. Kolaj '
+                            'parçalarını renkli yazıcıdan alın; siyah beyaz alırsanız çocuk önce boyayıp sonra kessin.'},
+            'en': {'slug': 'national-sovereignty-and-childrens-day', 'ad': "National Sovereignty and Children's Day (Türkiye)",
+                   'h1': "Children's Day in Türkiye (23 April): free collage, poster, coloring and homework pages",
+                   'tarih_metni': '23 April',
+                   'aciklama': "Free printables for 23 April, Türkiye's National Sovereignty and Children's Day: coloring page "
+                               'with the first parliament building, poster template, children and balloon collage pieces, '
+                               'and a draw-and-write homework page.',
+                   'giris': "On 23 April 1920 Türkiye's parliament first met in Ankara. The day was given to children and "
+                            'is celebrated with school shows, posters and crafts, often with children from other countries.',
+                   'fikirler': ['Collage: Cut out the children holding hands, line them up on card and add balloons and bunting.',
+                                'Poster: Write "23 April" on the ribbon and draw what you would like to do on the day.',
+                                'Coloring: Color the first parliament building in Ankara, the children, the kite and the balloons.',
+                                'Homework page: Draw your favorite moment of the day and write a few sentences about it.'],
+                   'ipucu': 'There are no portraits on these pages, only the flag, the first parliament building, children '
+                            'and balloons. Print the collage pieces in color; in black and white, color them first and then cut.'},
+        },
+    },
+    {
+        'slug': '29-ekim-cumhuriyet-bayrami', 'tarih': '2027-10-29', 'ulkeler': ['TR'],
+        'metin': {
+            'tr': {'slug': '29-ekim-cumhuriyet-bayrami', 'ad': '29 Ekim Cumhuriyet Bayramı',
+                   'h1': '29 Ekim Cumhuriyet Bayramı: kolaj, afiş, boyama ve ödev kâğıdı (ücretsiz)', 'tarih_metni': '29 Ekim',
+                   'aciklama': '29 Ekim Cumhuriyet Bayramı ödevi için ücretsiz kâğıtlar: bayraklı ve fenerli boyama sayfası, '
+                               'afiş şablonu, bayrak, fener ve havai fişek kolaj parçaları, çiz-yaz ödev kâğıdı.',
+                   'giris': "29 Ekim 1923'te Cumhuriyet ilan edildi. Okullarda bayrak panoları, fener alayı fenerleri "
+                            've kutlama afişleri hazırlanır.',
+                   'fikirler': ['Kolaj: Bayrakları, fenerleri ve havai fişeği kesin, kartona bir kutlama gecesi gibi yapıştırın.',
+                                'Afiş: Üst şeride "Cumhuriyet Bayramımız kutlu olsun" yazın, ortaya kutlamayı çizin.',
+                                'Boyama: Bayrağı, flamaları, fener alayını ve havai fişekleri boyayın.',
+                                'Ödev kâğıdı: Fener alayını ya da okuldaki töreni çizin, alt çizgilere neler yaptığınızı yazın.'],
+                   'ipucu': 'Kâğıtlarda kişi portresi yok; bayrak, fener ve havai fişek gibi simgeler var. Kolaj parçalarını '
+                            'renkli yazıcıdan alın; siyah beyaz alırsanız çocuk önce boyayıp sonra kessin.'},
+        },
+    },
+    {
+        'slug': 'ogretmenler-gunu', 'tarih': '2027-11-24', 'ulkeler': ['TR'],
+        'metin': {
+            'tr': {'slug': 'ogretmenler-gunu', 'ad': '24 Kasım Öğretmenler Günü',
+                   'h1': '24 Kasım Öğretmenler Günü: kolaj, afiş, boyama ve ödev kâğıdı (ücretsiz)', 'tarih_metni': '24 Kasım',
+                   'aciklama': '24 Kasım Öğretmenler Günü için ücretsiz kâğıtlar: kara tahtalı boyama sayfası, afiş şablonu, '
+                               'elma, kitap ve çiçek kolaj parçaları, öğretmene çiz-yaz kartı.',
+                   'giris': "Türkiye'de 24 Kasım Öğretmenler Günü'dür. Çocuklar öğretmenlerine resim, kart ve kendi "
+                            'yaptıkları küçük hediyeler verir.',
+                   'fikirler': ['Kolaj: Kara tahtayı, elmaları ve çiçekleri kesin, kartona yapıştırıp öğretmeninize kart yapın.',
+                                'Afiş: Üst şeride "Öğretmenim, iyi ki varsın" yazın, ortaya sınıfınızı çizin.',
+                                'Boyama: Kara tahtayı, kitapları, elmayı ve çiçek buketini boyayın.',
+                                'Ödev kâğıdı: Öğretmeninizle bir anınızı çizin, alt çizgilere ona teşekkür mektubu yazın.'],
+                   'ipucu': 'Ödev kâğıdı katlanıp kart olarak verilebilir. Kolaj parçalarını renkli yazıcıdan alın; siyah '
+                            'beyaz alırsanız çocuk önce boyayıp sonra kessin.'},
+        },
+    },
 ]
+
+# Eski günlere ödev kâğıdı fikri (4. kâğıt)
+_ODEV_FIKRI = {
+    'tr': 'Ödev kâğıdı: Üstteki çerçeveye günün resmini çizin, alt çizgilere bu günü birkaç cümleyle anlatın.',
+    'en': 'Homework page: Draw the day in the frame and write a few sentences about it on the lines.',
+    'es': 'Hoja de tarea: Dibuja el día en el marco y escribe unas frases sobre él en las líneas.',
+    'hi': 'होमवर्क पन्ना: फ़्रेम में इस दिन का चित्र बनाओ और लाइनों पर इसके बारे में कुछ वाक्य लिखो।',
+    'ur': 'ہوم ورک صفحہ: فریم میں اس دن کی تصویر بنائیں اور لکیروں پر اس کے بارے میں چند جملے لکھیں۔',
+}
+for _g in GUNLER:
+    for _d, _m in _g['metin'].items():
+        if len(_m['fikirler']) == 3:
+            _m['fikirler'].append(_ODEV_FIKRI[_d])
+
 
 
 def diller(gun):
