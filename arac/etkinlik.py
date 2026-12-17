@@ -1176,6 +1176,7 @@ def main():
     # Ana sayfa ve veliler yazıları da sayfa sayısını ve tür listesini gösterir: onlar da yenilenir (site haritasını da yazarlar).
     subprocess.run([sys.executable, str(KOK / 'arac' / 'uret.py')], check=True, stdout=subprocess.DEVNULL)
     subprocess.run([sys.executable, str(KOK / 'arac' / 'veliler.py')], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([sys.executable, str(KOK / 'arac' / 'sayfa_404.py')], check=True, stdout=subprocess.DEVNULL)
     print(f'{sum(len(t["ogeler"]) for t in TURLER)} etkinlik, {len(TURLER)} tür; {len(isler)} kâğıt yeniden çizildi')
     import etkinlik_qa
     EKSIK.extend(OG.eksikler())
