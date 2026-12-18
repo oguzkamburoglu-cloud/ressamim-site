@@ -70,6 +70,7 @@ SLUG = {
     'ayicik-cizmek': 'drawing-a-teddy-bear',
     'bakarak-cizen-cocuk': 'child-who-always-copies',
     'ne-cizeyim-diyen-cocuk': 'child-who-asks-what-to-draw',
+    'aile-resmi': 'childs-family-drawing',
 }
 
 UI = {
