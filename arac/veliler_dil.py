@@ -67,6 +67,7 @@ SLUG = {
     'ceviz-boyama': 'walnut-coloring-page',
     'meyve-cizmek': 'drawing-fruit-with-children',
     'silgiyi-birakmayan-cocuk': 'child-who-keeps-erasing',
+    'ayicik-cizmek': 'drawing-a-teddy-bear',
 }
 
 UI = {
