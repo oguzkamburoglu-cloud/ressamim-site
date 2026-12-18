@@ -53,6 +53,7 @@ SLUG = {
     'kardesler-birlikte-cizerken': 'siblings-drawing-together',
     'evde-cizim-sergisi': 'drawing-exhibition-at-home',
     'yilbasi-karti-fikirleri': 'new-year-card-ideas',
+    'kis-temali-cizim-fikirleri': 'winter-drawing-ideas',
 }
 
 UI = {
