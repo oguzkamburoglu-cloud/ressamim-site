@@ -64,6 +64,7 @@ SLUG = {
     'ayva-boyama': 'quince-coloring-page',
     'mandala-boyama-10-yas': 'mandala-coloring-for-10-year-olds',
     'dut-boyama': 'mulberry-coloring-page',
+    'ceviz-boyama': 'walnut-coloring-page',
 }
 
 UI = {
