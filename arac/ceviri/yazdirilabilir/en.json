@@ -1,0 +1,22 @@
+{"adim":"My name:","sayfa":"Page {n}/10","marka":"Ressamım · free printable page","adres":"ressamim.com/en/parents/printable-drawing-pages",
+
+"sayfalar":[
+{"baslik":"Weekly drawing plan","alt":"10 minutes a day. When you finish a drawing, tick the box yourself.",
+ "gunler":[["Monday","Something you see from the window"],["Tuesday","Your favourite food"],["Wednesday","Something that made you laugh today"],["Thursday","A made-up animal"],["Friday","An object at home"],["Saturday","Today's weather"],["Sunday","Someone in your family"]],
+ "not":"There is no right or wrong drawing. If you skip a day, just carry on the next day."},
+{"baslik":"What did I draw today?","alt":"Draw in the big frame, then tell about your drawing on the lines below, or ask a grown-up to write it for you.","tarih":"Date:"},
+{"baslik":"Finish the shape","alt":"Each box has a starting shape. You decide what it becomes: an animal, a car, a face…"},
+{"baslik":"Line warm-up","alt":"Trace over the dashed lines. No rush; it's fine if your line wobbles.",
+ "satirlar":["Straight line: left to right, slowly","Zigzag: like mountain tops","Wave: like the sea","Loops: like a spring","Stairs and roofs","Circles: try to keep them the same size"]},
+{"baslik":"Facial expressions","alt":"Draw eyes, eyebrows and a mouth on each face. Which one was the hardest?",
+ "duygular":["happy","surprised","sleepy","angry","shy","proud","scared","curious","tired from laughing"]},
+{"baslik":"Your own comic","alt":"A short story in six panels: a hero, a problem, a solution. Add the speech bubbles yourself.","etiket":"Title:"},
+{"baslik":"Nature observation page","alt":"Pick a leaf, a stone, a bug or a cloud. Look first, then draw.",
+ "sorular":["What did I see?","Where did I find it?","What are its colour and texture like?","What am I most curious about?"]},
+{"baslik":"Exhibition labels","alt":"Cut out, fill in and stick next to your drawing. Your home exhibition is ready.",
+ "alanlar":["Title:","Artist:","Age:","Materials:","Date:"]},
+{"baslik":"Colour mixing chart","alt":"Mix two colours with paint or pastels, put the result in the empty circle and write its name.",
+ "renkler":{"sari":"yellow","mavi":"blue","kirmizi":"red","beyaz":"white","siyah":"black"}},
+{"baslik":"Winter drawing cards","alt":"Cut out the cards and put them in a box. Pick one card each day and draw it.",
+ "kartlar":["A city made of snow","An animal drinking hot chocolate","Fog on the window glass","A hibernating bear's dream","A robot knitting a scarf","Penguins sliding on ice","A snowflake, magnified","Your favourite place in winter","A room with a wood stove","A snowman's holiday","Snow falling at night","A made-up invention for winter"]}
+]}

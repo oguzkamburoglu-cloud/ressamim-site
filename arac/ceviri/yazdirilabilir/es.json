@@ -1,0 +1,134 @@
+{
+ "adim": "Me llamo:",
+ "sayfa": "Página {n}/10",
+ "marka": "Ressamım · página imprimible gratis",
+ "adres": "ressamim.com/es/familias/printable-drawing-pages",
+ "sayfalar": [
+  {
+   "baslik": "Plan semanal de dibujo",
+   "alt": "10 minutos al día. Cuando termines un dibujo, marca tú la casilla.",
+   "gunler": [
+    [
+     "Lunes",
+     "Algo que ves por la ventana"
+    ],
+    [
+     "Martes",
+     "Tu comida favorita"
+    ],
+    [
+     "Miércoles",
+     "Algo que hoy te hizo reír"
+    ],
+    [
+     "Jueves",
+     "Un animal inventado"
+    ],
+    [
+     "Viernes",
+     "Un objeto de casa"
+    ],
+    [
+     "Sábado",
+     "El tiempo que hace hoy"
+    ],
+    [
+     "Domingo",
+     "Alguien de tu familia"
+    ]
+   ],
+   "not": "No hay dibujos buenos ni malos. Si te saltas un día, sigue al día siguiente."
+  },
+  {
+   "baslik": "¿Qué dibujé hoy?",
+   "alt": "Dibuja en el marco grande y cuenta tu dibujo en las líneas de abajo, o pide a un adulto que lo escriba.",
+   "tarih": "Fecha:"
+  },
+  {
+   "baslik": "Completa la forma",
+   "alt": "Cada caja tiene un comienzo. Tú decides en qué se convierte: un animal, un coche, una cara…"
+  },
+  {
+   "baslik": "Calentamiento de líneas",
+   "alt": "Repasa las líneas discontinuas. Sin prisa; no pasa nada si la línea tiembla.",
+   "satirlar": [
+    "Línea recta: de izquierda a derecha, despacio",
+    "Zigzag: como cimas de montañas",
+    "Ola: como el mar",
+    "Bucles: como un muelle",
+    "Escaleras y tejados",
+    "Círculos: intenta que sean del mismo tamaño"
+   ]
+  },
+  {
+   "baslik": "Expresiones de la cara",
+   "alt": "Dibuja ojos, cejas y boca en cada cara. ¿Cuál fue la más difícil?",
+   "duygular": [
+    "feliz",
+    "sorprendido",
+    "con sueño",
+    "enfadado",
+    "tímido",
+    "orgulloso",
+    "asustado",
+    "curioso",
+    "cansado de reír"
+   ]
+  },
+  {
+   "baslik": "Tu propio cómic",
+   "alt": "Una historia corta en seis viñetas: un héroe, un problema, una solución. Añade tú los bocadillos.",
+   "etiket": "Título:"
+  },
+  {
+   "baslik": "Página de observación de la naturaleza",
+   "alt": "Elige una hoja, una piedra, un bicho o una nube. Primero mira, luego dibuja.",
+   "sorular": [
+    "¿Qué vi?",
+    "¿Dónde lo encontré?",
+    "¿Cómo son su color y su textura?",
+    "¿Qué es lo que más curiosidad me da?"
+   ]
+  },
+  {
+   "baslik": "Etiquetas de exposición",
+   "alt": "Recorta, rellena y pega junto a tu dibujo. Tu exposición en casa está lista.",
+   "alanlar": [
+    "Título:",
+    "Artista:",
+    "Edad:",
+    "Materiales:",
+    "Fecha:"
+   ]
+  },
+  {
+   "baslik": "Tabla para mezclar colores",
+   "alt": "Mezcla dos colores con pintura o pastel, pon el resultado en el círculo vacío y escribe su nombre.",
+   "renkler": {
+    "sari": "amarillo",
+    "mavi": "azul",
+    "kirmizi": "rojo",
+    "beyaz": "blanco",
+    "siyah": "negro"
+   }
+  },
+  {
+   "baslik": "Tarjetas de dibujo de invierno",
+   "alt": "Recorta las tarjetas y guárdalas en una caja. Saca una cada día y dibújala.",
+   "kartlar": [
+    "Una ciudad de nieve",
+    "Un animal tomando chocolate caliente",
+    "Vaho en el cristal de la ventana",
+    "El sueño de un oso que hiberna",
+    "Un robot tejiendo una bufanda",
+    "Pingüinos deslizándose en el hielo",
+    "Un copo de nieve muy ampliado",
+    "Tu lugar favorito en invierno",
+    "Una habitación con estufa de leña",
+    "Las vacaciones de un muñeco de nieve",
+    "Nieve cayendo de noche",
+    "Un invento inventado para el invierno"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "adim": "Meu nome:",
+ "sayfa": "Página {n}/10",
+ "marka": "Ressamım · página grátis para imprimir",
+ "adres": "ressamim.com/pt/pais/printable-drawing-pages",
+ "sayfalar": [
+  {
+   "baslik": "Plano semanal de desenho",
+   "alt": "10 minutos por dia. Quando terminar o desenho, marque você mesmo o quadradinho.",
+   "gunler": [
+    [
+     "Segunda",
+     "Algo que você vê pela janela"
+    ],
+    [
+     "Terça",
+     "Sua comida favorita"
+    ],
+    [
+     "Quarta",
+     "Algo que fez você rir hoje"
+    ],
+    [
+     "Quinta",
+     "Um animal inventado"
+    ],
+    [
+     "Sexta",
+     "Um objeto da casa"
+    ],
+    [
+     "Sábado",
+     "O tempo de hoje"
+    ],
+    [
+     "Domingo",
+     "Alguém da sua família"
+    ]
+   ],
+   "not": "Não existe desenho certo ou errado. Se pular um dia, continue no dia seguinte."
+  },
+  {
+   "baslik": "O que eu desenhei hoje?",
+   "alt": "Desenhe no quadro grande e conte sobre o desenho nas linhas de baixo, ou peça a um adulto para escrever.",
+   "tarih": "Data:"
+  },
+  {
+   "baslik": "Complete a forma",
+   "alt": "Cada caixa tem um começo. Você decide no que ele vai virar: um animal, um carro, um rosto…"
+  },
+  {
+   "baslik": "Aquecimento de linhas",
+   "alt": "Passe por cima das linhas tracejadas. Sem pressa; tudo bem se a linha tremer.",
+   "satirlar": [
+    "Linha reta: da esquerda para a direita, devagar",
+    "Zigue-zague: como picos de montanha",
+    "Onda: como o mar",
+    "Voltinhas: como uma mola",
+    "Escadas e telhados",
+    "Círculos: tente manter o mesmo tamanho"
+   ]
+  },
+  {
+   "baslik": "Expressões do rosto",
+   "alt": "Desenhe olhos, sobrancelhas e boca em cada rosto. Qual foi o mais difícil?",
+   "duygular": [
+    "feliz",
+    "surpreso",
+    "com sono",
+    "bravo",
+    "tímido",
+    "orgulhoso",
+    "com medo",
+    "curioso",
+    "cansado de rir"
+   ]
+  },
+  {
+   "baslik": "Sua própria história em quadrinhos",
+   "alt": "Uma história curta em seis quadros: um herói, um problema, uma solução. Coloque você os balões de fala.",
+   "etiket": "Título:"
+  },
+  {
+   "baslik": "Página de observação da natureza",
+   "alt": "Escolha uma folha, uma pedra, um bichinho ou uma nuvem. Primeiro olhe, depois desenhe.",
+   "sorular": [
+    "O que eu vi?",
+    "Onde encontrei?",
+    "Como são a cor e a textura?",
+    "O que mais me deixou curioso?"
+   ]
+  },
+  {
+   "baslik": "Etiquetas de exposição",
+   "alt": "Recorte, preencha e cole ao lado do desenho. Sua exposição em casa está pronta.",
+   "alanlar": [
+    "Título:",
+    "Artista:",
+    "Idade:",
+    "Material:",
+    "Data:"
+   ]
+  },
+  {
+   "baslik": "Tabela de mistura de cores",
+   "alt": "Misture duas cores com tinta ou giz pastel, pinte o resultado no círculo vazio e escreva o nome.",
+   "renkler": {
+    "sari": "amarelo",
+    "mavi": "azul",
+    "kirmizi": "vermelho",
+    "beyaz": "branco",
+    "siyah": "preto"
+   }
+  },
+  {
+   "baslik": "Cartões de desenho de inverno",
+   "alt": "Recorte os cartões e coloque numa caixa. Tire um cartão por dia e desenhe.",
+   "kartlar": [
+    "Uma cidade de neve",
+    "Um animal tomando chocolate quente",
+    "Vapor no vidro da janela",
+    "O sonho de um urso hibernando",
+    "Um robô tricotando um cachecol",
+    "Pinguins deslizando no gelo",
+    "Um floco de neve visto bem de perto",
+    "Seu lugar favorito no inverno",
+    "Um quarto com fogão a lenha",
+    "As férias de um boneco de neve",
+    "Neve caindo à noite",
+    "Uma invenção imaginária para o inverno"
+   ]
+  }
+ ]
+}

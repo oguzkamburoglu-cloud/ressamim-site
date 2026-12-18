@@ -57,6 +57,7 @@ SLUG = {
     'yolculukta-cizim-cantasi': 'travel-drawing-kit',
     'dogada-cizim-gozlem-defteri': 'nature-drawing-journal',
     'renk-karistirma-oyunlari': 'colour-mixing-games',
+    'yazdirilabilir-cizim-sayfalari': 'printable-drawing-pages',
 }
 
 UI = {
