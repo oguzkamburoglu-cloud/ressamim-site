@@ -61,6 +61,7 @@ SLUG = {
     'yazdirilabilir-cizim-oyunlari': 'printable-drawing-games',
     'ceylan-boyama': 'gazelle-coloring-page',
     'zeytin-boyama': 'olive-coloring-page',
+    'ayva-boyama': 'quince-coloring-page',
 }
 
 UI = {
