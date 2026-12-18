@@ -49,6 +49,7 @@ SLUG = {
     'yarim-birakan-cocuk': 'child-leaves-drawings-unfinished',
     '7-gunde-7-cizim': '7-drawings-in-7-days',
     'cizimleri-saklamak': 'keeping-and-displaying-childrens-drawings',
+    'tablette-cizim-mi-kagitta-mi': 'drawing-on-tablet-or-paper',
 }
 
 UI = {
