@@ -1,0 +1,163 @@
+{
+ "adim": "My name:",
+ "sayfa": "Game {n}/5",
+ "marka": "Ressamım · free printable page",
+ "adres": "ressamim.com/en/parents/printable-drawing-games",
+ "oyunlar": [
+  {
+   "baslik": "Drawing bingo",
+   "alt": "Each player takes a card. A grown-up picks one of the topics at random and calls it out; both players draw it in that square. The first to fill a row wins.",
+   "kart": "Card",
+   "konular": [
+    "A happy cloud",
+    "A giant strawberry",
+    "A fish with glasses",
+    "Dinosaur",
+    "Robot dog",
+    "A flying house",
+    "Tortoise",
+    "Umbrella",
+    "A cat in a hat",
+    "Moon",
+    "Ice cream",
+    "Bicycle",
+    "Rainbow",
+    "Rocket",
+    "Castle",
+    "Treehouse"
+   ]
+  },
+  {
+   "baslik": "Roll a monster",
+   "alt": "Roll the dice for each row. Add the feature with that number to your monster. Finally, give it a name.",
+   "satirlar": [
+    [
+     "Body",
+     [
+      "round like a ball",
+      "long box",
+      "pear",
+      "triangle",
+      "cloud",
+      "star"
+     ]
+    ],
+    [
+     "Eyes",
+     [
+      "1 eye",
+      "2 eyes",
+      "3 eyes",
+      "glasses",
+      "one giant eye",
+      "5 tiny eyes"
+     ]
+    ],
+    [
+     "Legs",
+     [
+      "none, it flies",
+      "2 legs",
+      "4 legs",
+      "8 legs",
+      "wheels",
+      "springs"
+     ]
+    ],
+    [
+     "Arms",
+     [
+      "none",
+      "2 arms",
+      "tentacles",
+      "wings",
+      "long gloved arms",
+      "6 arms"
+     ]
+    ],
+    [
+     "Mouth",
+     [
+      "smile",
+      "pointy teeth",
+      "beak",
+      "trunk",
+      "tongue out",
+      "moustache"
+     ]
+    ],
+    [
+     "Extras",
+     [
+      "horns",
+      "crown",
+      "brush hair",
+      "spots",
+      "stripes",
+      "cape"
+     ]
+    ]
+   ],
+   "ad": "My monster's name:"
+  },
+  {
+   "baslik": "Fold-over creature",
+   "alt": "For 2–3 players. Each person draws one part without seeing the earlier parts. Unfold and name the creature together.",
+   "bolumler": [
+    [
+     "Head",
+     "The first player draws the head, lets the two lines of the neck run a little into the next section, then folds the paper."
+    ],
+    [
+     "Body",
+     "The second player draws the body without seeing the head, lets the waist lines run over, then folds."
+    ],
+    [
+     "Legs",
+     "The third player draws the legs and feet. Now unfold the paper!"
+    ]
+   ],
+   "katla": "fold here"
+  },
+  {
+   "baslik": "Scribble pictures",
+   "alt": "Each box has a scribble. Turn the paper any way you like, make the scribble part of a picture and write what it is underneath. If a second person plays with a copy of the same page, compare the results.",
+   "bu": "This is a:"
+  },
+  {
+   "baslik": "Guess what I drew",
+   "alt": "Cut out the cards and turn them face down. On your turn, pick a card and draw it without talking; the others guess. Whoever guesses right and the person drawing each get a point. No letters or numbers allowed.",
+   "kartlar": [
+    "Snowman",
+    "Kite",
+    "Lighthouse",
+    "Giraffe",
+    "Pizza",
+    "Train",
+    "Octopus",
+    "Tent",
+    "Butterfly",
+    "Clock",
+    "Ship",
+    "Spider web",
+    "Volcano",
+    "Penguin",
+    "Castle",
+    "Balloon",
+    "Snail",
+    "Frog",
+    "Mushroom",
+    "Elephant",
+    "Aeroplane",
+    "Cactus",
+    "Ice cream",
+    "Star"
+   ],
+   "kes": "Cut along the dashed lines.",
+   "puan": "Score table",
+   "o1": "Player 1:",
+   "o2": "Player 2:",
+   "tur": "Round {n}"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 """Veliler / yazdırılabilir çizim sayfaları: 10 A4 şablonun dil sürümleri.
 
-Elle çalıştırılır: python3 arac/yazdirilabilir_dil.py [dil ...]
+Elle çalıştırılır: python3 arac/yazdirilabilir_dil.py [oyun] [dil ...]  (oyun: yazdirilabilir-cizim-oyunlari)
 Metinler arac/ceviri/yazdirilabilir/<dil>.json. Çıktı veliler/yazdirilabilir-cizim-sayfalari/<dil>/
 (tek tek PDF + JPG önizleme + hepsi tek PDF). Playwright (node) gerekir.
 """
@@ -45,6 +45,15 @@ h1{margin:0;font-size:31px;font-weight:700;color:#C4492C;flex:1;line-height:1.15
 .et{border:1.6px dashed #BDB7AA;border-radius:14px;height:212px;padding:18px 16px;font-size:13px;line-height:2.3}
 .rk{display:flex;align-items:center;gap:16px;height:142px;font-size:14px}
 .d{width:80px;height:80px;border-radius:50%%;border:1.6px solid #444;flex:none}.d.b{width:104px;height:104px;border:2px dashed #444}
+.tb td{border:1.6px dashed #BDB7AA;border-radius:12px;height:86px;text-align:center;font-size:14px;padding:6px;width:25%%}
+.tb{width:calc(100%% + 20px);table-layout:fixed;border-collapse:separate;border-spacing:10px;margin:-10px}
+.kb{font-size:15px;font-weight:700;margin:8px 0 6px}
+.zt{width:100%%;table-layout:fixed;border-collapse:collapse;font-size:12px;text-align:center}.zt td,.zt th{border:1px solid #D5CFC2;padding:6px 3px;height:42px}.zt th{background:#F6F2EA}.zt td:first-child{font-weight:700;text-align:start;padding-inline-start:8px;width:16%%}
+.cer3{border:2px solid #D9543A;border-radius:14px;height:500px;margin-top:22px;position:relative}.cer3 p{position:absolute;bottom:14px;inset-inline-start:16px;margin:0;font-size:14px}
+.kat{height:300px;position:relative;padding:14px 10px}.kat b{font-size:16px}.kat p{font-size:13px;color:#55524C;margin:4px 0 0;max-width:470px}
+.katc{border-top:1.6px dashed #9A968E;position:relative;height:0}.katc span{position:absolute;inset-inline-end:0;top:-18px;font-size:11px;color:#9A968E}
+.kr{border:1.6px dashed #BDB7AA;border-radius:14px;height:280px;position:relative;display:flex;align-items:center;justify-content:center}.kr p{position:absolute;bottom:10px;inset-inline-start:14px;margin:0;font-size:13px}
+.puan{width:100%%;border-collapse:collapse;font-size:13px;margin-top:6px}.puan td,.puan th{border:1px solid #D5CFC2;height:44px;padding:0 10px;text-align:start}
 .kart{border:1.6px dashed #BDB7AA;border-radius:14px;height:212px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:15.5px;line-height:1.35}
 ''' % FONT
 
@@ -101,24 +110,67 @@ def sayfa(v, n, dir_):
     return f'<div class="s"><div class="bas"><h1>{e(b)}</h1><span class="adim">{e(v["adim"])}<i></i></span></div><p class="alt">{e(a)}</p>{ic}{ayak}</div>'
 
 
-def belge(dil, v, sayfalar):
+OYUN_ADLAR = ['01-drawing-bingo', '02-roll-a-monster', '03-fold-over-creature', '04-scribble-pictures', '05-guess-what-i-drew']
+OYUN_HEPSI = 'ressamim-5-drawing-games.pdf'
+BINGO2 = [2, 12, 7, 0, 14, 10, 13, 8, 11, 4, 5, 15, 6, 1, 3, 9]
+KARALAMA = ['M22 60 C30 30 60 28 70 50 S95 80 100 52 C104 40 80 36 60 58',
+            'M30 20 C20 40 30 70 52 66 S70 40 92 70 L100 78',
+            'M40 50 C60 30 90 40 80 60 S40 76 50 54 C58 40 90 56 70 66',
+            'M40 70 C30 30 80 20 90 50 S50 80 46 56 C44 40 80 38 92 60',
+            'M30 70 C40 40 70 30 90 50 C70 40 40 56 60 70 C80 80 100 70 96 58',
+            'M50 20 L70 90 L40 70 L90 40 L46 46 L80 80']
+
+
+def oyun_sayfa(v, n, dir_):
+    e = html.escape
+    S = v['oyunlar'][n]
+    if n == 0:
+        k = S['konular']
+        tab = lambda sira: '<table class="tb">' + ''.join('<tr>' + ''.join(f'<td>{e(k[sira[r*4+c]])}</td>' for c in range(4)) + '</tr>' for r in range(4)) + '</table>'
+        ic = f'<p class="kb">{e(S["kart"])} 1</p>{tab(list(range(16)))}<p class="kb" style="margin-top:22px">{e(S["kart"])} 2</p>{tab(BINGO2)}'
+    elif n == 1:
+        ic = '<table class="zt"><tr><th></th>' + ''.join(f'<th>{i}</th>' for i in range(1, 7)) + '</tr>' + ''.join(
+            f'<tr><td>{e(sat[0])}</td>' + ''.join(f'<td>{e(x)}</td>' for x in sat[1]) + '</tr>' for sat in S['satirlar']) + '</table>'
+        ic += f'<div class="cer3"><p>{e(S["ad"])} <span class="cizgi" style="width:200px"></span></p></div>'
+    elif n == 2:
+        b = S['bolumler']
+        ic = ''.join((f'<div class="katc"><span>{e(S["katla"])}</span></div>' if i else '') + f'<div class="kat"><b>{i+1}. {e(t)}</b><p>{e(a)}</p></div>' for i, (t, a) in enumerate(b))
+    elif n == 3:
+        ic = '<div class="iz2" style="gap:16px">' + ''.join(
+            f'<div class="kr"><svg viewBox="15 12 95 80" width="230" height="190" fill="none" stroke="#222" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></svg><p>{e(S["bu"])} <span class="cizgi" style="width:110px"></span></p></div>' for d in KARALAMA) + '</div>'
+    else:
+        k = S['kartlar']
+        ic = '<table class="tb">' + ''.join('<tr>' + ''.join(f'<td style="height:80px">{e(k[r*4+c])}</td>' for c in range(4)) + '</tr>' for r in range(6)) + '</table>'
+        ic += f'<p class="not" style="margin:14px 0 10px">{e(S["kes"])}</p><table class="puan"><tr><th>{e(S["puan"])}</th><th>{e(S["o1"])} ____</th><th>{e(S["o2"])} ____</th></tr>' + ''.join(
+            f'<tr><td>{e(S["tur"].format(n=i))}</td><td></td><td></td></tr>' for i in range(1, 7)) + '</table>'
+    ayak = f'<div class="ayak"><span>{e(v["adres"])} · {e(v["sayfa"].format(n=n+1))}</span><span>{e(v["marka"])}</span></div>'
+    return f'<div class="s"><span class="adim">{e(v["adim"])}<i></i></span><h1>{e(S["baslik"])}</h1><p class="alt">{e(S["alt"])}</p>{ic}{ayak}</div>'
+
+
+def belge(dil, v, sayfalar, f=None):
     dir_ = 'rtl' if dil in ('ar', 'ur') else 'ltr'
-    return f'<!DOCTYPE html><html lang="{dil}" dir="{dir_}"><head><meta charset="utf-8"><style>{CSS}</style></head><body>' + ''.join(sayfa(v, n, dir_) for n in sayfalar) + '</body></html>'
+    return f'<!DOCTYPE html><html lang="{dil}" dir="{dir_}"><head><meta charset="utf-8"><style>{CSS}</style></head><body>' + ''.join((f or sayfa)(v, n, dir_) for n in sayfalar) + '</body></html>'
 
 
-def main(diller):
+TAKIM = {'sayfa': (VERI, CIKTI, ADLAR, HEPSI, None),
+         'oyun': (KOK / 'arac' / 'ceviri' / 'yazdirilabilir-oyun', KOK / 'veliler' / 'yazdirilabilir-cizim-oyunlari', OYUN_ADLAR, OYUN_HEPSI, 'oyun')}
+
+
+def main(diller, takim='sayfa'):
+    veri, cikti, adlar, hepsi, f = TAKIM[takim]
+    f = oyun_sayfa if f else None
     is_ = []
     for dil in diller:
-        v = json.loads((VERI / f'{dil}.json').read_text(encoding='utf-8'))
-        d = CIKTI / dil
+        v = json.loads((veri / f'{dil}.json').read_text(encoding='utf-8'))
+        d = cikti / dil
         d.mkdir(parents=True, exist_ok=True)
-        tmp = Path('/tmp/ys') / dil
+        tmp = Path('/tmp/ys') / takim / dil
         tmp.mkdir(parents=True, exist_ok=True)
-        for n, ad in enumerate(ADLAR):
-            (tmp / f'{ad}.html').write_text(belge(dil, v, [n]), encoding='utf-8')
+        for n, ad in enumerate(adlar):
+            (tmp / f'{ad}.html').write_text(belge(dil, v, [n], f), encoding='utf-8')
             is_.append([str(tmp / f'{ad}.html'), str(d / f'{ad}.pdf'), str(d / f'{ad}.png')])
-        (tmp / 'hepsi.html').write_text(belge(dil, v, range(10)), encoding='utf-8')
-        is_.append([str(tmp / 'hepsi.html'), str(d / HEPSI), ''])
+        (tmp / 'hepsi.html').write_text(belge(dil, v, range(len(adlar)), f), encoding='utf-8')
+        is_.append([str(tmp / 'hepsi.html'), str(d / hepsi), ''])
     js = Path('/tmp/ys/r.js')
     js.write_text('''const {chromium}=require('playwright');const I=JSON.parse(process.argv[2]);
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:794,height:1123}});
@@ -137,4 +189,7 @@ await b.close();})();''')
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:] or ['en', 'es', 'fr', 'pt', 'ru', 'zh', 'hi', 'bn', 'ar', 'ur'])
+    a = sys.argv[1:]
+    takim = 'oyun' if a and a[0] == 'oyun' else 'sayfa'
+    a = [x for x in a if x not in ('oyun', 'sayfa')]
+    main(a or ['en', 'es', 'fr', 'pt', 'ru', 'zh', 'hi', 'bn', 'ar', 'ur'], takim)

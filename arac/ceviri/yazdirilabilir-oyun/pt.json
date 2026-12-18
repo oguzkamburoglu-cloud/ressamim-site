@@ -1,0 +1,163 @@
+{
+ "adim": "Meu nome:",
+ "sayfa": "Jogo {n}/5",
+ "marka": "Ressamım · página grátis para imprimir",
+ "adres": "ressamim.com/pt/pais/printable-drawing-games",
+ "oyunlar": [
+  {
+   "baslik": "Bingo de desenho",
+   "alt": "Cada jogador pega uma cartela. Um adulto sorteia um dos temas e fala em voz alta; os dois jogadores desenham na casa. Ganha quem completar uma linha primeiro.",
+   "kart": "Cartela",
+   "konular": [
+    "Uma nuvem feliz",
+    "Um morango gigante",
+    "Um peixe de óculos",
+    "Dinossauro",
+    "Cachorro robô",
+    "Uma casa voadora",
+    "Tartaruga",
+    "Guarda-chuva",
+    "Um gato de chapéu",
+    "Lua",
+    "Sorvete",
+    "Bicicleta",
+    "Arco-íris",
+    "Foguete",
+    "Castelo",
+    "Casa na árvore"
+   ]
+  },
+  {
+   "baslik": "Monstro no dado",
+   "alt": "Jogue o dado em cada linha. Acrescente ao seu monstro a característica do número que sair. No fim, dê um nome a ele.",
+   "satirlar": [
+    [
+     "Corpo",
+     [
+      "redondo como bola",
+      "caixa comprida",
+      "pera",
+      "triângulo",
+      "nuvem",
+      "estrela"
+     ]
+    ],
+    [
+     "Olhos",
+     [
+      "1 olho",
+      "2 olhos",
+      "3 olhos",
+      "óculos",
+      "um olho gigante",
+      "5 olhinhos"
+     ]
+    ],
+    [
+     "Pernas",
+     [
+      "nenhuma, ele voa",
+      "2 pernas",
+      "4 patas",
+      "8 patas",
+      "rodas",
+      "molas"
+     ]
+    ],
+    [
+     "Braços",
+     [
+      "nenhum",
+      "2 braços",
+      "tentáculos",
+      "asas",
+      "braços longos de luva",
+      "6 braços"
+     ]
+    ],
+    [
+     "Boca",
+     [
+      "sorriso",
+      "dentes pontudos",
+      "bico",
+      "tromba",
+      "língua de fora",
+      "bigode"
+     ]
+    ],
+    [
+     "Enfeite",
+     [
+      "chifres",
+      "coroa",
+      "cabelo de escova",
+      "bolinhas",
+      "listras",
+      "capa"
+     ]
+    ]
+   ],
+   "ad": "O nome do meu monstro:"
+  },
+  {
+   "baslik": "Criatura dobrada",
+   "alt": "Para 2 ou 3 pessoas. Cada um desenha uma parte sem ver as anteriores. Abram o papel e deem juntos um nome à criatura.",
+   "bolumler": [
+    [
+     "Cabeça",
+     "O primeiro jogador desenha a cabeça, deixa as duas linhas do pescoço passarem um pouco para a parte de baixo e dobra o papel."
+    ],
+    [
+     "Corpo",
+     "O segundo jogador desenha o corpo sem ver a cabeça, deixa as linhas da cintura passarem e dobra."
+    ],
+    [
+     "Pernas",
+     "O terceiro jogador desenha as pernas e os pés. Agora abram o papel!"
+    ]
+   ],
+   "katla": "dobre aqui"
+  },
+  {
+   "baslik": "Desenho a partir de rabisco",
+   "alt": "Cada caixa tem um rabisco. Vire o papel como quiser, transforme o rabisco em parte de um desenho e escreva embaixo o que é. Se outra pessoa jogar com uma cópia da mesma página, comparem os resultados.",
+   "bu": "Isto é:"
+  },
+  {
+   "baslik": "Adivinhe o que eu desenhei",
+   "alt": "Recortem os cartões e virem para baixo. Na sua vez, tire um cartão e desenhe sem falar; os outros adivinham. Quem acerta e quem desenha ganham um ponto cada. Não vale escrever letras nem números.",
+   "kartlar": [
+    "Boneco de neve",
+    "Pipa",
+    "Farol",
+    "Girafa",
+    "Pizza",
+    "Trem",
+    "Polvo",
+    "Barraca",
+    "Borboleta",
+    "Relógio",
+    "Navio",
+    "Teia de aranha",
+    "Vulcão",
+    "Pinguim",
+    "Castelo",
+    "Balão",
+    "Caracol",
+    "Sapo",
+    "Cogumelo",
+    "Elefante",
+    "Avião",
+    "Cacto",
+    "Sorvete",
+    "Estrela"
+   ],
+   "kes": "Recorte nas linhas tracejadas.",
+   "puan": "Placar",
+   "o1": "Jogador 1:",
+   "o2": "Jogador 2:",
+   "tur": "Rodada {n}"
+  }
+ ]
+}

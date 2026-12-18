@@ -58,6 +58,7 @@ SLUG = {
     'dogada-cizim-gozlem-defteri': 'nature-drawing-journal',
     'renk-karistirma-oyunlari': 'colour-mixing-games',
     'yazdirilabilir-cizim-sayfalari': 'printable-drawing-pages',
+    'yazdirilabilir-cizim-oyunlari': 'printable-drawing-games',
 }
 
 UI = {
