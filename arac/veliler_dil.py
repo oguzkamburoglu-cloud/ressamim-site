@@ -55,6 +55,7 @@ SLUG = {
     'yilbasi-karti-fikirleri': 'new-year-card-ideas',
     'kis-temali-cizim-fikirleri': 'winter-drawing-ideas',
     'yolculukta-cizim-cantasi': 'travel-drawing-kit',
+    'dogada-cizim-gozlem-defteri': 'nature-drawing-journal',
 }
 
 UI = {
