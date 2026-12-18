@@ -59,6 +59,7 @@ SLUG = {
     'renk-karistirma-oyunlari': 'colour-mixing-games',
     'yazdirilabilir-cizim-sayfalari': 'printable-drawing-pages',
     'yazdirilabilir-cizim-oyunlari': 'printable-drawing-games',
+    'ceylan-boyama': 'gazelle-coloring-page',
 }
 
 UI = {
