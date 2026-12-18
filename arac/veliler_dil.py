@@ -75,6 +75,7 @@ SLUG = {
     'cizerken-sinirlenen-cocuk': 'child-who-gets-angry-while-drawing',
     'duvara-cizen-cocuk': 'child-drawing-on-walls',
     'duygulari-cizerek-konusmak': 'talking-about-feelings-through-drawing',
+    'goruntulu-aramada-cizim-oyunlari': 'drawing-games-for-video-calls',
 }
 
 UI = {
