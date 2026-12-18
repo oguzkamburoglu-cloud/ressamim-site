@@ -72,6 +72,7 @@ SLUG = {
     'ne-cizeyim-diyen-cocuk': 'child-who-asks-what-to-draw',
     'aile-resmi': 'childs-family-drawing',
     'boyamadan-serbest-cizime': 'from-coloring-pages-to-free-drawing',
+    'cizerken-sinirlenen-cocuk': 'child-who-gets-angry-while-drawing',
 }
 
 UI = {
