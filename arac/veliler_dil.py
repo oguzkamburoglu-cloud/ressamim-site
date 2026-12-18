@@ -47,6 +47,8 @@ SLUG = {
     'cizemiyorum-diyen-cocuk': 'when-your-child-says-i-cant-draw',
     'hep-ayni-seyi-ciziyor': 'child-always-draws-the-same-thing',
     'yarim-birakan-cocuk': 'child-leaves-drawings-unfinished',
+    '7-gunde-7-cizim': '7-drawings-in-7-days',
+    'cizimleri-saklamak': 'keeping-and-displaying-childrens-drawings',
 }
 
 UI = {
