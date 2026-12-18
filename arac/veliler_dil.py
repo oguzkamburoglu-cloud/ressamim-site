@@ -71,6 +71,7 @@ SLUG = {
     'bakarak-cizen-cocuk': 'child-who-always-copies',
     'ne-cizeyim-diyen-cocuk': 'child-who-asks-what-to-draw',
     'aile-resmi': 'childs-family-drawing',
+    'boyamadan-serbest-cizime': 'from-coloring-pages-to-free-drawing',
 }
 
 UI = {
