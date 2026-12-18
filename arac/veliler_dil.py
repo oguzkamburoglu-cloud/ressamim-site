@@ -68,6 +68,7 @@ SLUG = {
     'meyve-cizmek': 'drawing-fruit-with-children',
     'silgiyi-birakmayan-cocuk': 'child-who-keeps-erasing',
     'ayicik-cizmek': 'drawing-a-teddy-bear',
+    'bakarak-cizen-cocuk': 'child-who-always-copies',
 }
 
 UI = {
