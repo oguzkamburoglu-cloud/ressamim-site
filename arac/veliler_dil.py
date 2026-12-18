@@ -44,6 +44,9 @@ SLUG = {
     'solak-cocuk-cizim': 'left-handed-child-drawing',
     'yasa-gore-cizim-malzemesi': 'art-supplies-by-age',
     'evde-cizim-kosesi': 'drawing-corner-at-home',
+    'cizemiyorum-diyen-cocuk': 'when-your-child-says-i-cant-draw',
+    'hep-ayni-seyi-ciziyor': 'child-always-draws-the-same-thing',
+    'yarim-birakan-cocuk': 'child-leaves-drawings-unfinished',
 }
 
 UI = {
