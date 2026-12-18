@@ -52,7 +52,8 @@ def menu_ogeleri(dil):
     """(anahtar, metin, adres) — her sayfada aynı sıra."""
     m = METIN[dil]
     a = ana(dil)
-    veliler = '/veliler/' if dil == 'tr' else f'{a}#ebeveyn'
+    import veliler_dil as VD
+    veliler = '/veliler/' if dil == 'tr' else (VD.hub_yol(dil) if dil in VD.diller_olan() else f'{a}#ebeveyn')
     return _ozel_ekle(dil, [
             ('nasil', m['menu_nasil'], f'{a}#nasil'), ('uyelik', m['menu_uyelik'], f'{a}#uyelik'),
             ('veliler', m['menu_ebeveyn'], veliler), ('etkinlik', m['menu_etkinlik'], etkinlik_kok(dil)),

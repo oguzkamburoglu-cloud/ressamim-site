@@ -152,6 +152,8 @@ def ld_blok(slug, s, baslik):
         meta = (f'<meta property="og:image" content="{resim}"><meta property="og:image:width" content="1200">'
                 f'<meta property="og:image:height" content="675"><meta property="og:image:alt" content="{html.escape(resim_alt)}">'
                 f'<meta name="twitter:card" content="summary_large_image">\n')
+    import veliler_dil
+    meta += veliler_dil.hreflang_tr(slug)
     return '<!-- ortak-ld -->\n' + meta + '\n'.join(
         f'<script type="application/ld+json">{json.dumps(p, ensure_ascii=False)}</script>' for p in parcalar
     ) + '\n<!-- /ortak-ld -->'
@@ -280,6 +282,8 @@ def main():
     (KLASOR / 'index.html').write_text(dizin(yazilar), encoding='utf-8')
     (KOK / 'llms.txt').write_text(llms(yazilar), encoding='utf-8')
     print(f'{len(yazilar)} yazı düzenlendi, /veliler/ dizini yazıldı')
+    import veliler_dil
+    veliler_dil.main()
     import site_haritasi
     site_haritasi.main()
 
