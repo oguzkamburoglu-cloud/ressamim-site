@@ -76,6 +76,7 @@ SLUG = {
     'duvara-cizen-cocuk': 'child-drawing-on-walls',
     'duygulari-cizerek-konusmak': 'talking-about-feelings-through-drawing',
     'goruntulu-aramada-cizim-oyunlari': 'drawing-games-for-video-calls',
+    'hasta-cocukla-evde-cizim': 'drawing-with-a-sick-child-at-home',
 }
 
 UI = {
