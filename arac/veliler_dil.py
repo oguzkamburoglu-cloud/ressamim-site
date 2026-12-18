@@ -52,6 +52,7 @@ SLUG = {
     'tablette-cizim-mi-kagitta-mi': 'drawing-on-tablet-or-paper',
     'kardesler-birlikte-cizerken': 'siblings-drawing-together',
     'evde-cizim-sergisi': 'drawing-exhibition-at-home',
+    'yilbasi-karti-fikirleri': 'new-year-card-ideas',
 }
 
 UI = {
