@@ -50,6 +50,7 @@ SLUG = {
     '7-gunde-7-cizim': '7-drawings-in-7-days',
     'cizimleri-saklamak': 'keeping-and-displaying-childrens-drawings',
     'tablette-cizim-mi-kagitta-mi': 'drawing-on-tablet-or-paper',
+    'kardesler-birlikte-cizerken': 'siblings-drawing-together',
 }
 
 UI = {
