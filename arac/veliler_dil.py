@@ -78,6 +78,7 @@ SLUG = {
     'goruntulu-aramada-cizim-oyunlari': 'drawing-games-for-video-calls',
     'hasta-cocukla-evde-cizim': 'drawing-with-a-sick-child-at-home',
     'kardan-adam-cizmek': 'drawing-a-snowman-with-your-child',
+    'resim-odevine-yardim': 'helping-with-art-homework',
 }
 
 UI = {
