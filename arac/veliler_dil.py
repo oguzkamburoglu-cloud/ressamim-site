@@ -51,6 +51,7 @@ SLUG = {
     'cizimleri-saklamak': 'keeping-and-displaying-childrens-drawings',
     'tablette-cizim-mi-kagitta-mi': 'drawing-on-tablet-or-paper',
     'kardesler-birlikte-cizerken': 'siblings-drawing-together',
+    'evde-cizim-sergisi': 'drawing-exhibition-at-home',
 }
 
 UI = {
