@@ -56,6 +56,7 @@ SLUG = {
     'kis-temali-cizim-fikirleri': 'winter-drawing-ideas',
     'yolculukta-cizim-cantasi': 'travel-drawing-kit',
     'dogada-cizim-gozlem-defteri': 'nature-drawing-journal',
+    'renk-karistirma-oyunlari': 'colour-mixing-games',
 }
 
 UI = {
