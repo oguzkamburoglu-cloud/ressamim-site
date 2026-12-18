@@ -69,6 +69,7 @@ SLUG = {
     'silgiyi-birakmayan-cocuk': 'child-who-keeps-erasing',
     'ayicik-cizmek': 'drawing-a-teddy-bear',
     'bakarak-cizen-cocuk': 'child-who-always-copies',
+    'ne-cizeyim-diyen-cocuk': 'child-who-asks-what-to-draw',
 }
 
 UI = {
