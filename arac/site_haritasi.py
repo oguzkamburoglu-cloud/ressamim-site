@@ -39,8 +39,8 @@ def sayfalar() -> list[tuple[str, Path]]:
         if goreli.parts[0].startswith('.'):
             continue
         metin = dosya.read_text(encoding='utf-8', errors='ignore')
-        if re.search(r'<meta[^>]+name="robots"[^>]+noindex', metin):
-            continue
+        if re.search(r'<meta[^>]+name="robots"[^>]+noindex', metin) or 'http-equiv="refresh"' in metin:
+            continue  # dizine girmeyen ya da başka adrese yönlendiren sayfa
         yol = '' if len(goreli.parts) == 1 else '/'.join(goreli.parts[:-1]) + '/'
         sonuc.append((SITE + yol, dosya))
     return sonuc

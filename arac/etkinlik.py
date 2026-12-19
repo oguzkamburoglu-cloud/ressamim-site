@@ -41,6 +41,7 @@ import etkinlik_turler_yeni as YT  # noqa: E402
 import etkinlik_dil as ED  # noqa: E402
 import etkinlik_grup as EG  # noqa: E402
 import ortak  # noqa: E402
+import tasinan as TS  # noqa: E402
 import ozel_gun_veri as OV  # noqa: E402
 import sinif_paketi_veri as SPV  # noqa: E402
 import sanat_veri as SNV  # noqa: E402
@@ -384,6 +385,8 @@ STIL = """
 .sablon-izgara { margin-top: 28px; }
 
 /* büyük görselli kartlar: etkinlik ana sayfasında türler, tür sayfasında gruplar (aynı biçim) */
+.buyuk-kart.rehber-kart .resim { padding: 0; height: auto; aspect-ratio: 16 / 9; }
+.buyuk-kart.rehber-kart .resim img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .buyuk-izgara { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
 .buyuk-kart { position: relative; margin: 0; display: flex; flex-direction: column; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 26px; overflow: hidden; box-shadow: var(--golge-1); transition: transform .18s, box-shadow .18s; }
 .buyuk-kart:hover { transform: translateY(-4px); box-shadow: var(--golge-2); }
@@ -538,7 +541,7 @@ UI_TR = {
     'yas': ['<b>3–5 yaş:</b> hayvan, meyve ve taşıt boyama, ilk labirentler, kolay noktaları birleştir, balon sayılarla boyama.',
             '<b>5–7 yaş:</b> dinozor ve çiçek boyama, kolay mandalalar, 20’ye kadar noktaları birleştir, adım adım çizim.',
             '<b>7–12 yaş:</b> ayrıntılı mandalalar, zor labirentler, simetri tamamlama.'],
-    'sablon_link': 'Çizim şablonları da arıyorsanız: <a href="/veliler/yazdirilabilir-cizim-sayfalari/">haftalık çizim '
+    'sablon_link': 'Çizim şablonları da arıyorsanız: <a href="/boyama-sayfalari/yazdirilabilir-cizim-sayfalari/">haftalık çizim '
                    'planı, çizgi roman sayfası ve 8 şablon daha</a>.',
     'app_p': '<b>Kâğıtta bitti mi? Ekranda devam!</b> Ressamım uygulamasında Çizim Öğretmeni hayvanları, taşıtları, '
              'çiçekleri ve daha fazlasını adım adım, sesli anlatır. 4–12 yaş, reklamsız.',
@@ -792,7 +795,7 @@ def ara_dizini(dil):
 def son(dil, yol_fn):
     U = ui(dil)
     e = html.escape
-    sablon = (' · <a href="/veliler/yazdirilabilir-cizim-sayfalari/">Yazdırılabilir çizim sayfaları</a>'
+    sablon = (' · <a href="/boyama-sayfalari/yazdirilabilir-cizim-sayfalari/">Yazdırılabilir çizim sayfaları</a>'
               if dil == 'tr' else '')
     return f"""<p class="lisans">{e(U['lisans'])}{sablon}</p>
 </main>
@@ -832,8 +835,9 @@ YAS_TURLER = [
     [('mandala-boyama', 'zor'), ('labirent', 'zor'), ('simetri-tamamlama', None)],
 ]
 
-# Çizim şablonları (yalnız Türkçe; /veliler/yazdirilabilir-cizim-sayfalari/)
-SABLON_YOL = '/veliler/yazdirilabilir-cizim-sayfalari/'
+# Çizim şablonları (yalnız Türkçe). Sayfa Hazır Şablonlar'da (arac/tasinan.py), PDF/JPG dosyaları eski klasörde.
+SABLON_YOL = '/boyama-sayfalari/yazdirilabilir-cizim-sayfalari/'
+SABLON_DOSYA = '/veliler/yazdirilabilir-cizim-sayfalari/'
 SABLONLAR = [('01-haftalik-cizim-plani', 'Haftalık çizim planı', 'Her gün için küçük bir çizim fikri.'),
              ('02-bugun-ne-cizdim', 'Bugün ne çizdim?', 'Günün resmi ve tarihi için bir sayfa.'),
              ('03-sekli-tamamla', 'Şekli tamamla', 'Yarım şekilleri hayal gücüyle bitir.'),
@@ -847,14 +851,14 @@ SABLONLAR = [('01-haftalik-cizim-plani', 'Haftalık çizim planı', 'Her gün i�
 
 
 def _sablon_resim(k):
-    return f'{SABLON_YOL}{k}.jpg'
+    return f'{SABLON_DOSYA}{k}.jpg'
 
 
 def sablon_karti(renk=4):
     resim = _sablon_resim
     return buyuk_kart('tr', None, [], SABLON_YOL, 'Çizim defteri sayfaları', '4–12 yaş',
                        'Plan, çizgi roman, renk tablosu: çizime başlamak için hazır sayfalar.',
-                       f'<a href="{SABLON_YOL}ressamim-10-cizim-sayfasi.pdf">Hepsi tek PDF</a>'
+                       f'<a href="{SABLON_DOSYA}ressamim-10-cizim-sayfasi.pdf">Hepsi tek PDF</a>'
                        f'<a href="#sablon">10 sayfayı gör</a>', renk,
                        [resim(SABLONLAR[0][0]), resim(SABLONLAR[5][0]), resim(SABLONLAR[8][0])], len(SABLONLAR))
 
@@ -863,9 +867,9 @@ def sablon_bolumu():
     e = html.escape
     resim = _sablon_resim
     kartlar = ''.join(
-        f'<li><a class="kart" href="{SABLON_YOL}{k}.pdf"><span class="resim"><img src="{resim(k)}" width="397" height="561" '
+        f'<li><a class="kart" href="{SABLON_DOSYA}{k}.pdf"><span class="resim"><img src="{resim(k)}" width="397" height="561" '
         f'alt="{e(ad)} yazdırılabilir sayfa önizlemesi" loading="lazy"><span class="no">{i}</span></span>'
-        f'<h3>{e(ad)}</h3><p>{e(kisa)}</p></a><a class="pdf" href="{SABLON_YOL}{k}.pdf" download>PDF</a></li>'
+        f'<h3>{e(ad)}</h3><p>{e(kisa)}</p></a><a class="pdf" href="{SABLON_DOSYA}{k}.pdf" download>PDF</a></li>'
         for i, (k, ad, kisa) in enumerate(SABLONLAR, 1))
     return (f'<section id="sablon" class="tur-grup"><h2>Çizim defteri sayfaları</h2>\n'
             f'<p>Plan, çizgi roman, renk tablosu: çizime başlamak için 10 hazır sayfa. '
@@ -989,7 +993,7 @@ def tur_sayfasi(dil, tur) -> str:
 {ARA_SONUC}
 <ul class="buyuk-izgara grup-izgara">{grup_kartlari}</ul>
 {bolumler}
-<section class="ipucu"><h2>{e(U['nasil_h2'])}</h2><p>{e(tipucu)}</p></section>
+{TS.bolum(dil, TS.tur_icin(tur['slug']))}<section class="ipucu"><h2>{e(U['nasil_h2'])}</h2><p>{e(tipucu)}</p></section>
 {uygulama(dil)}
 <h2 class="ara-baslik">{e(U['sss_h2'])}</h2>
 {sh}
@@ -1064,7 +1068,7 @@ def ana_sayfa(dil) -> str:
 <section id="yas" class="tur-grup"><h2>{e(U['yas_h2'])}</h2>
 <ul class="buyuk-izgara">{yas_kartlari}</ul>
 {tur_cipleri(dil)}</section>
-{SPV.bant(sys.modules[__name__], dil)}{SNV.bant(dil)}{OV.bant(dil)}{bolumler}{sablon}{uygulama(dil)}
+{SPV.bant(sys.modules[__name__], dil)}{SNV.bant(dil)}{OV.bant(dil)}{bolumler}{sablon}{TS.bolum(dil, TS.tur_icin(None))}{uygulama(dil)}
 <h2 class="ara-baslik">{e(U['sss_h2'])}</h2>
 {sh}
 """ + son(dil, yol_fn))
@@ -1109,6 +1113,8 @@ def diller_yaz(dil):
         yaz(kok_yol(tur, dil=dil), tur_sayfasi(dil, tur))
         for oge in tur['ogeler']:
             yaz(kok_yol(tur, oge, dil), oge_sayfasi(dil, tur, oge))
+    for adres, icerik in TS.sayfalar(dil):
+        yaz(adres, icerik)
     for d in sorted(kok.rglob('*'), reverse=True):
         if d.is_dir() and d not in yazilan and not any(y.is_relative_to(d) for y in yazilan):
             shutil.rmtree(d)
@@ -1129,6 +1135,7 @@ def main():
         tk = hedef / tur['slug']
         svgler, paket_ozet = [], []
         gecerli.add(tk)
+        gecerli.update(KOK / TS.yol('tr', y).strip('/') for y in TS.tur_icin(tur['slug']))  # taşınan yazılar
         for oge in tur['ogeler']:
             ok = tk / oge[0]
             gecerli.add(ok)
@@ -1161,6 +1168,11 @@ def main():
             elif eski.is_file() and eski.name not in ('index.html', paket.name):
                 eski.unlink()
         (tk / 'index.html').write_text(tur_sayfasi('tr', tur), encoding='utf-8')
+    for adres, icerik in TS.sayfalar('tr'):  # Ebeveynler'den taşınan yazılar (arac/tasinan.py)
+        d = KOK / adres.strip('/')
+        d.mkdir(parents=True, exist_ok=True)
+        (d / 'index.html').write_text(icerik, encoding='utf-8')
+        gecerli.add(d)
     for eski in hedef.iterdir():
         if eski.is_dir() and eski not in gecerli and eski.name != 'ara':
             shutil.rmtree(eski)
