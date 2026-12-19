@@ -1,0 +1,7 @@
+<style>
+  .indir-kutu { display:flex; flex-wrap:wrap; gap:16px; align-items:center; background:var(--kart); border:1px solid var(--cizgi); border-radius:20px; padding:16px 18px; margin:8px 0 18px; }
+  .indir-kutu img { width:110px; height:auto; margin:0; border-radius:10px; }
+  .indir-kutu div { flex:1; min-width:220px; }
+  .indir-kutu p { margin:0 0 8px; font-weight:700; }
+  .indir-kutu a.dugme { display:inline-block; margin:4px 8px 0 0; text-decoration:none; border-radius:999px; }
+</style>

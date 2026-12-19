@@ -143,6 +143,11 @@ def yazi_yol(dil, tr_slug):
     return f'/{dil}/{KOK[dil]}/{SLUG[tr_slug]}/'
 
 
+def _tasinan():
+    import tasinan
+    return tasinan.TASINAN
+
+
 @functools.lru_cache(None)
 def ceviriler():
     """{tr_slug: [dil, ...]} — kaynak dosyası olan çeviriler."""
@@ -151,6 +156,8 @@ def ceviriler():
         for f in sorted((KAYNAK / dil).glob('*.html')) if (KAYNAK / dil).exists() else []:
             if f.stem not in SLUG:
                 raise SystemExit(f'{f}: SLUG tablosunda yok')
+            if f.stem in _tasinan():
+                continue  # Hazır Şablonlar'a taşındı (arac/tasinan.py yazar)
             out.setdefault(f.stem, []).append(dil)
     return out
 
@@ -196,6 +203,10 @@ def adres_tablosu(dil):
             t[E.kok_yol(tur, o)] = E.kok_yol(tur, o, dil)
     for p in SPV.PAKETLER:
         t[SPV.paket_yol(p, 'tr')] = SPV.paket_yol(p, dil)
+    import tasinan
+    for s in tasinan.TASINAN:  # Hazır Şablonlar'a taşınan yazılar: yeni ve eski Türkçe adres
+        if dil in tasinan.diller(s):
+            t[tasinan.yol('tr', s)] = t[f'/veliler/{s}/'] = tasinan.yol(dil, s)
     _ADRES[dil] = t
     return t
 
@@ -208,6 +219,8 @@ def baglantilari_cevir(dil, govde, mevcut):
         yol, _, cap = href.partition('#')
         cap = f'#{cap}' if cap else ''
         v = re.fullmatch(r'/veliler/([^/]+)/', yol)
+        if v and yol in t:  # Hazır Şablonlar'a taşınan yazı
+            return f'<a{once} href="{t[yol]}{cap}"{sonra}>{ic}</a>'
         if v:
             if dil in mevcut.get(v.group(1), []):
                 return f'<a{once} href="{yazi_yol(dil, v.group(1))}{cap}"{sonra}>{ic}</a>'
@@ -221,6 +234,9 @@ def baglantilari_cevir(dil, govde, mevcut):
 
 
 def tr_stil(tr_slug):
+    import tasinan
+    if tr_slug in tasinan.TASINAN:
+        return tasinan.stil(tr_slug)
     s = (KOK_DIZIN / 'veliler' / tr_slug / 'index.html').read_text(encoding='utf-8')
     m = re.search(r'<style>.*?</style>\n', s, re.S)
     return m.group(0) if m else ''
