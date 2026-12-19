@@ -71,6 +71,11 @@ def _ozel_ekle(dil, ogeler):
     import sinif_paketi_veri as SPV
     i = max(k for k, o in enumerate(ogeler) if o[0] in ('etkinlik', 'ozel')) + 1
     ogeler.insert(i, ('paket', SPV.UI[dil]['menu'], SPV.hub_yol(dil)))
+    # Sanat Kütüphanesi (Oguz, 19 Ara 2026: kütüphane planının çizim-resim alanları): o dilde sayfası varsa Hazır Şablonlar'ın arkasında
+    import sanat_veri as SV
+    if dil in SV.tum_diller():
+        i = next(k for k, o in enumerate(ogeler) if o[0] == 'etkinlik') + 1
+        ogeler.insert(i, ('sanat', SV.UI[dil]['menu'], SV.hub_yol(dil)))
     return ogeler
 
 
