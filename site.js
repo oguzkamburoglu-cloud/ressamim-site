@@ -120,3 +120,6 @@
   var dil = d.querySelector('.dil');
   d.addEventListener('click', function (e) { if (dil && dil.open && !dil.contains(e.target)) dil.open = false; });
 })();
+
+// Yılbaşı teması: /yilbasi.js 8 Ocak 2027'de kendiliğinden kapanır. Kaldırırken bu satırı sil.
+(function () { var s = document.createElement('script'); s.src = '/yilbasi.js'; s.defer = true; document.head.appendChild(s); })();
