@@ -43,6 +43,7 @@ import etkinlik_grup as EG  # noqa: E402
 import ortak  # noqa: E402
 import ozel_gun_veri as OV  # noqa: E402
 import sinif_paketi_veri as SPV  # noqa: E402
+import sanat_veri as SNV  # noqa: E402
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://ressamim.com'
@@ -1063,7 +1064,7 @@ def ana_sayfa(dil) -> str:
 <section id="yas" class="tur-grup"><h2>{e(U['yas_h2'])}</h2>
 <ul class="buyuk-izgara">{yas_kartlari}</ul>
 {tur_cipleri(dil)}</section>
-{SPV.bant(sys.modules[__name__], dil)}{OV.bant(dil)}{bolumler}{sablon}{uygulama(dil)}
+{SPV.bant(sys.modules[__name__], dil)}{SNV.bant(dil)}{OV.bant(dil)}{bolumler}{sablon}{uygulama(dil)}
 <h2 class="ara-baslik">{e(U['sss_h2'])}</h2>
 {sh}
 """ + son(dil, yol_fn))
@@ -1181,6 +1182,7 @@ def main():
     # Özel günler bölümü de ortak üst çubuğu ve tür listesini kullanır: o da yenilenir.
     subprocess.run([sys.executable, str(KOK / 'arac' / 'ozel_gun.py')], check=True, stdout=subprocess.DEVNULL)
     subprocess.run([sys.executable, str(KOK / 'arac' / 'sinif_paketi.py')], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([sys.executable, str(KOK / 'arac' / 'sanat.py')], check=True, stdout=subprocess.DEVNULL)
     # Ana sayfa ve veliler yazıları da sayfa sayısını ve tür listesini gösterir: onlar da yenilenir (site haritasını da yazarlar).
     subprocess.run([sys.executable, str(KOK / 'arac' / 'uret.py')], check=True, stdout=subprocess.DEVNULL)
     subprocess.run([sys.executable, str(KOK / 'arac' / 'veliler.py')], check=True, stdout=subprocess.DEVNULL)

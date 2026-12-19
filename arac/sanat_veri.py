@@ -1,0 +1,663 @@
+"""Sanat Kütüphanesi: alanlar, kâğıtlar ve metinler (kütüphane planı, 19 Aralık 2026 Oguz: "hemen başla").
+
+Plan: https://claude.ai/artifact/CLv7Ta51CBYnwcWEMRG8LS (çizim-resim alanları: dünya sanatları desenleri, renk ve boya,
+ünlü eserler, kâğıt sanatı). Kurallar: desenlerde dinî simge ve yazı yok; ünlü eserlerde yalnız telif süresi dolmuş
+tablolar, çizgiler bizim (yeniden çizim). Çeviriler yapay zekâ işi; anadili kontrolü önerilir.
+
+Yeni kâğıt: arac/sanat_cizim.py'ye çizim işlevini yaz, KAGITLAR'a ekle; burada ilgili alanın 'ogeler' listesine
+metinleriyle ekle (en azından tr; sayfa yalnız metni olan dillerde açılır). Sonra `python3 arac/sanat.py`.
+Dil metinleri: tr ve en burada; diğer diller arac/ceviri/sanat/<dil>.json (aynı anahtarlar).
+"""
+import json
+import pathlib
+
+KLASOR = 'sanat'
+KOK = {'tr': KLASOR, 'en': 'art', 'es': 'arte', 'fr': 'art', 'pt': 'arte', 'ru': 'art', 'zh': 'art', 'hi': 'art',
+       'bn': 'art', 'ar': 'art', 'ur': 'art'}
+DILLER = ['tr', 'en', 'es', 'fr', 'pt', 'ru', 'zh', 'hi', 'bn', 'ar', 'ur']
+
+UI = {
+    'tr': {
+        'menu': 'Sanat', 'kok_ad': 'Sanat Kütüphanesi',
+        'h1': 'Sanat Kütüphanesi: dünya desenleri, renk, ünlü eserler ve kâğıt sanatı',
+        'aciklama': 'Çocuklar için ücretsiz sanat kâğıtları: dünya sanatlarından desenler, renk ve boya alıştırmaları, '
+                    'ünlü tablolardan boyama ve kâğıt sanatı kalıpları. A4 PDF, kayıt yok.',
+        'giris': 'Boyamanın bir adım ötesi: dünyanın dört bir yanından desenler, renk bilgisi, ünlü ressamların tabloları '
+                 've kes-katla-yapıştır kâğıt işleri. Her kâğıt ücretsiz, A4 ve yazı içermez; her dilde aynı kâğıt kullanılır.',
+        'alanlar_h2': 'Sanat alanları', 'kart_dugme': '{n} kâğıt', 'yas': 'Yaş', 'bilgi_h2': 'Biraz bilgi',
+        'nasil_h2': 'Nasıl yapılır?', 'diger_h2': 'Bu bölümdeki diğer kâğıtlar', 'alan_diger_h2': 'Diğer sanat alanları',
+        'kagitlar_h2': 'Kâğıtlar', 'hepsi_pdf': 'Bütün kâğıtları tek PDF olarak indir',
+        'bant_p': 'Dünya desenleri, renk ve boya, ünlü eserler ve kâğıt sanatı: boyamanın bir adım ötesi.',
+        'telif': 'Bu kâğıt, telif süresi dolmuş bir tablodan esinlenerek Ressamım için sade çizgilerle yeniden çizildi.',
+        'sss_h2': 'Sık sorulan sorular',
+        'sss': [('Kâğıtlar ücretsiz mi?', 'Evet. Bütün kâğıtlar ücretsizdir; evde, sınıfta ve kütüphanede yazdırıp '
+                 'kullanabilirsiniz. Satmak ya da başka sitede yayımlamak serbest değildir.'),
+                ('Hangi yaşa uygun?', 'Her kâğıdın yanında yaş aralığı yazar. Genel olarak kâğıt sanatı 4 yaştan, '
+                 'renk alıştırmaları 5 yaştan, desenler ve ünlü eserler 6 yaştan itibaren uygundur.'),
+                ('Renkli yazıcı gerekir mi?', 'Çoğu kâğıt siyah beyaz yazdırılır. Renk karıştırma ve kolaj gibi '
+                 'birkaç kâğıtta renkli parçalar vardır; onlar renkli yazdırılınca daha kolay kullanılır.')],
+    },
+    'en': {
+        'menu': 'Art', 'kok_ad': 'Art Library',
+        'h1': 'Art Library: world patterns, color, famous paintings and paper crafts',
+        'aciklama': 'Free art printables for kids: patterns from world art, color and paint practice, coloring pages '
+                    'from famous paintings and paper craft templates. A4 PDF, no sign-up.',
+        'giris': 'One step beyond coloring: patterns from around the world, color basics, paintings by famous artists '
+                 'and cut-fold-glue paper crafts. Every printable is free, A4 and wordless, so the same page works in every language.',
+        'alanlar_h2': 'Art areas', 'kart_dugme': '{n} printables', 'yas': 'Ages', 'bilgi_h2': 'A little background',
+        'nasil_h2': 'How to do it', 'diger_h2': 'More printables in this area', 'alan_diger_h2': 'Other art areas',
+        'kagitlar_h2': 'Printables', 'hepsi_pdf': 'Download all printables as one PDF',
+        'bant_p': 'World patterns, color and paint, famous paintings and paper crafts: one step beyond coloring.',
+        'telif': 'This page was redrawn for Ressamım in simple lines, inspired by a painting that is in the public domain.',
+        'sss_h2': 'Frequently asked questions',
+        'sss': [('Are the printables free?', 'Yes. Every printable is free to print and use at home, in class and in '
+                 'libraries. Selling them or publishing them on another website is not allowed.'),
+                ('What ages are they for?', 'Each printable shows an age range. In general, paper crafts suit ages 4 and up, '
+                 'color practice ages 5 and up, and patterns and famous paintings ages 6 and up.'),
+                ('Do I need a color printer?', 'Most pages print in black and white. A few, like color mixing and collage, '
+                 'have colored pieces and work best printed in color.')],
+    },
+}
+
+# Alanlar ve kâğıtlar. 'adres': tr adres parçası; diğer diller 'en' parçasını kullanır.
+ALANLAR = [
+    {'slug': 'dunya-sanatlari-desenleri', 'en': 'world-art-patterns', 'yas': '6–12', 'renk': '#F6E2B3', 'metin': {
+        'tr': {'ad': 'Dünya sanatları desenleri',
+               'h1': 'Dünya sanatları desenleri: boyama sayfaları (rangoli, çini, papel picado)',
+               'aciklama': 'Hindistan\'dan Meksika\'ya, Türkiye\'den Rusya\'ya geleneksel desenleri boya: rangoli, alpana, '
+                           'çini, papel picado, hohloma, azulejo. Ücretsiz A4 PDF.',
+               'giris': 'Her kültürün kendine özgü süsleri vardır. Bu kâğıtlarda dünyanın farklı yerlerinden geleneksel '
+                        'desenler var; her birinin yanında nereden geldiğini ve nasıl yapıldığını kısaca anlatıyoruz.',
+               'rehber': 'Desen boyamak, çocuğa tekrar, simetri ve ritmi fark ettirir. Önce desenin hangi ülkeden '
+                         'geldiğini haritada birlikte bulun, sonra o kültürün sevdiği renkleri konuşun: çinide mavi ve '
+                         'kırmızı, hohlomada kırmızı, siyah ve altın sarısı, azulejoda mavi ve beyaz. Çocuk isterse kendi '
+                         'renklerini seçsin; amaç kopya değil, deseni tanımak.'},
+        'en': {'ad': 'World art patterns',
+               'h1': 'World art patterns: coloring pages (rangoli, Turkish tiles, papel picado)',
+               'aciklama': 'Color traditional patterns from India to Mexico and Turkey to Russia: rangoli, alpana, Iznik '
+                           'tiles, papel picado, Khokhloma and azulejo. Free A4 PDF.',
+               'giris': 'Every culture has its own way of decorating. These pages bring traditional patterns from around '
+                        'the world, each with a short note on where it comes from and how it is made.',
+               'rehber': 'Coloring patterns helps children notice repetition, symmetry and rhythm. First find the '
+                         'country on a map together, then talk about the colors that culture loves: blue and red in Iznik '
+                         'tiles, red, black and gold in Khokhloma, blue and white in azulejo. Children can also choose '
+                         'their own colors; the goal is to get to know the pattern, not to copy it.'}},
+     'ogeler': [
+        {'slug': 'rangoli', 'en': 'rangoli', 'metin': {
+            'tr': {'ad': 'Rangoli (Hindistan)', 'h1': 'Rangoli deseni boyama sayfası',
+                   'kisa': 'Ortasında lotus çiçeği olan, halka halka yapraklı yuvarlak rangoli deseni.',
+                   'bilgi': 'Rangoli, Hindistan\'da evlerin kapı önüne yere yapılan renkli bir desendir. Renkli toz, '
+                            'pirinç unu ya da çiçek yapraklarıyla yapılır; bayramlarda ve konuk karşılarken kapıyı süsler. '
+                            'Çoğu rangoli önce noktalarla çizilir, sonra bu noktalar kıvrımlarla birleştirilir.',
+                   'adimlar': ['Önce ortadaki lotusu boya.', 'Her halkayı tek bir renkle boya; komşu halkalar farklı olsun.',
+                               'Noktalara parlak renkler ver, deseni bir kez daha çevir ve bak.']},
+            'en': {'ad': 'Rangoli (India)', 'h1': 'Rangoli pattern coloring page',
+                   'kisa': 'A round rangoli pattern with a lotus in the middle and rings of petals.',
+                   'bilgi': 'Rangoli is a colorful pattern made on the floor at the entrance of homes in India. It is made '
+                            'with colored powder, rice flour or flower petals, and decorates the doorway on festive days and '
+                            'when guests arrive. Many rangolis start as a grid of dots joined with curving lines.',
+                   'adimlar': ['Color the lotus in the middle first.', 'Give each ring one color; neighboring rings should differ.',
+                               'Color the dots in bright colors, then turn the page around and look again.']}}},
+        {'slug': 'alpana', 'en': 'alpana', 'metin': {
+            'tr': {'ad': 'Alpana (Bengal)', 'h1': 'Alpana deseni boyama sayfası',
+                   'kisa': 'Lotus ortalı, damla motifli ve dalgalı kenarlı yuvarlak alpana deseni.',
+                   'bilgi': 'Alpana, Bangladeş ve Batı Bengal\'de yere ve duvara çizilen geleneksel bir desendir. Pirinç '
+                            'unu suyla karıştırılır ve parmakla akıcı beyaz çizgiler çizilir. Bengal yeni yılı gibi '
+                            'kutlamalarda sokaklar ve avlular alpanayla süslenir. Lotus çiçeği en sevilen motiflerdendir.',
+                   'adimlar': ['Ortadaki lotusun yapraklarını iki renkle sırayla boya.', 'Damla motiflerini aynı renkle boya.',
+                               'Dış kenardaki yarım daireleri ve noktaları tamamla.']},
+            'en': {'ad': 'Alpana (Bengal)', 'h1': 'Alpana pattern coloring page',
+                   'kisa': 'A round alpana pattern with a lotus center, teardrop motifs and a scalloped edge.',
+                   'bilgi': 'Alpana is a traditional pattern drawn on floors and walls in Bangladesh and West Bengal. Rice '
+                            'flour is mixed with water and the flowing white lines are painted with the fingers. For '
+                            'celebrations such as the Bengali New Year, streets and courtyards are decorated with alpana. '
+                            'The lotus is one of the favorite motifs.',
+                   'adimlar': ['Color the lotus petals in two alternating colors.', 'Color all the teardrops in the same color.',
+                               'Finish the scallops and dots on the outer edge.']}}},
+        {'slug': 'cini', 'en': 'iznik-tile', 'metin': {
+            'tr': {'ad': 'Çini (Türkiye)', 'h1': 'Çini deseni boyama sayfası: lale, karanfil ve saz yaprağı',
+                   'kisa': 'Vazodan çıkan lale, karanfil ve saz yapraklarıyla süslü çini karo.',
+                   'bilgi': 'Çini, sırlı ve desenli seramik karodur. Osmanlı döneminde İznik\'te yapılan çiniler lale, '
+                            'karanfil, saz yaprağı ve bahar dallarıyla ünlüdür. Ustalar en çok kobalt mavisi, firuze, yeşil '
+                            've parlak bir kırmızı kullanırdı. Bu çiniler saray, köşk ve çeşme duvarlarını süsler.',
+                   'adimlar': ['Zemini açık bırak ya da çok açık bir renkle boya.', 'Laleleri kırmızı, yaprakları yeşil boya.',
+                               'Kenar şeridini ve köşeleri maviyle bitir.']},
+            'en': {'ad': 'Iznik tile (Turkey)', 'h1': 'Turkish tile coloring page: tulip, carnation and saz leaf',
+                   'kisa': 'An Iznik-style tile with tulips, carnations and saz leaves rising from a vase.',
+                   'bilgi': 'Turkish tiles (çini) are glazed, patterned ceramic tiles. The tiles made in Iznik in the '
+                            'Ottoman era are famous for tulips, carnations, long saz leaves and blossom branches. Artists '
+                            'mostly used cobalt blue, turquoise, green and a bright red. These tiles decorate the walls of '
+                            'palaces, pavilions and fountains.',
+                   'adimlar': ['Leave the background white or use a very light color.', 'Color the tulips red and the leaves green.',
+                               'Finish the border and corners in blue.']}}},
+        {'slug': 'papel-picado', 'en': 'papel-picado', 'metin': {
+            'tr': {'ad': 'Papel picado (Meksika)', 'h1': 'Papel picado boyama ve kesme sayfası',
+                   'kisa': 'İpe asılı iki desenli bayrak ve kendi desenini çizeceğin boş bir bayrak.',
+                   'bilgi': 'Papel picado, İspanyolcada "delikli kâğıt" demektir. Meksika\'da ince renkli kâğıtlar kat kat '
+                            'üst üste konur ve küçük keskilerle oyularak bayraklar yapılır. Bu bayraklar ipe dizilip '
+                            'şenliklerde sokakların üstüne asılır. Rüzgârda sallanınca deliklerden ışık geçer.',
+                   'adimlar': ['Bayrakları farklı parlak renklere boya.', 'Büyükler yardımıyla küçük şekilleri kesip delik aç.',
+                               'Alttaki boş bayrağa kendi desenini çiz.']},
+            'en': {'ad': 'Papel picado (Mexico)', 'h1': 'Papel picado coloring and cutting page',
+                   'kisa': 'Two patterned flags on a string and a blank flag for your own design.',
+                   'bilgi': 'Papel picado means "perforated paper" in Spanish. In Mexico, thin colored tissue papers are '
+                            'stacked and cut with small chisels to make banners. The flags are strung together and hung '
+                            'above streets for festivals. When the wind moves them, light shines through the holes.',
+                   'adimlar': ['Color each flag in a different bright color.', 'With an adult, cut out the small shapes to make holes.',
+                               'Draw your own design on the blank flag below.']}}},
+        {'slug': 'geometrik-yildiz', 'en': 'geometric-star-pattern', 'metin': {
+            'tr': {'ad': 'Geometrik yıldız deseni', 'h1': 'Geometrik yıldız deseni boyama sayfası',
+                   'kisa': 'Sekiz köşeli yıldızlar ve aralarındaki baklavalarla tekrar eden bir döşeme deseni.',
+                   'bilgi': 'Sekiz köşeli yıldız desenleri Endülüs\'ten Orta Asya\'ya kadar saray, medrese ve çeşme '
+                            'duvarlarında, ahşap kapılarda ve çinilerde görülür. Bu desenler yalnız pergel ve cetvelle '
+                            'çizilir: iki kare üst üste konunca sekiz köşeli yıldız oluşur. Granada\'daki Elhamra Sarayı '
+                            'bu desenlerle ünlüdür.',
+                   'adimlar': ['Bütün yıldızların dışını aynı renkle boya.', 'İçlerindeki sekizgenleri başka bir renge boya.',
+                               'Baklavaları üçüncü bir renkle doldur; desen ortaya çıksın.']},
+            'en': {'ad': 'Geometric star pattern', 'h1': 'Geometric star pattern coloring page',
+                   'kisa': 'A repeating tiling of eight-pointed stars with small diamonds in between.',
+                   'bilgi': 'Eight-pointed star patterns appear from Andalusia to Central Asia on the walls of palaces, '
+                            'schools and fountains, on carved wooden doors and on tiles. They are drawn only with a compass '
+                            'and a ruler: two overlapping squares make an eight-pointed star. The Alhambra palace in '
+                            'Granada is famous for these patterns.',
+                   'adimlar': ['Color the outside of every star in one color.', 'Color the octagons inside in another color.',
+                               'Fill the diamonds with a third color and watch the pattern appear.']}}},
+        {'slug': 'hohloma', 'en': 'khokhloma', 'metin': {
+            'tr': {'ad': 'Hohloma (Rusya)', 'h1': 'Hohloma deseni boyama sayfası: çilek ve yapraklı tabak',
+                   'kisa': 'Çilek, üvez kümeleri, yapraklar ve kıvrık otlarla süslü yuvarlak tahta tabak.',
+                   'bilgi': 'Hohloma, Rusya\'da Volga kıyısındaki köylerde 17. yüzyıldan beri yapılan bir boyama sanatıdır. '
+                            'Tahta tabak, kaşık ve kâseler kırmızı, siyah ve altın sarısıyla boyanır. Desenlerde çilek, '
+                            'üvez meyvesi, yapraklar ve fırçayla tek hamlede çizilen kıvrık "otlar" vardır.',
+                   'adimlar': ['Tabağın zeminini siyah ya da altın sarısı boya.', 'Çilekleri ve üvezleri kırmızı boya.',
+                               'Yaprakları ve kıvrık otları sarı ya da yeşil boya.']},
+            'en': {'ad': 'Khokhloma (Russia)', 'h1': 'Khokhloma pattern coloring page: berry and leaf plate',
+                   'kisa': 'A round wooden plate decorated with strawberries, rowan berries, leaves and curly grass.',
+                   'bilgi': 'Khokhloma is a painting craft made since the 17th century in villages near the Volga River in '
+                            'Russia. Wooden plates, spoons and bowls are painted in red, black and gold. The patterns show '
+                            'strawberries, rowan berries, leaves and curly "grass" strokes painted with one sweep of the brush.',
+                   'adimlar': ['Paint the plate background black or gold.', 'Color the strawberries and rowan berries red.',
+                               'Color the leaves and curls yellow or green.']}}},
+        {'slug': 'azulejo', 'en': 'azulejo', 'metin': {
+            'tr': {'ad': 'Azulejo (Portekiz)', 'h1': 'Azulejo karo deseni boyama sayfası',
+                   'kisa': 'Dört karonun köşeleri birleşince ortada çiçek oluşan 16 karoluk duvar deseni.',
+                   'bilgi': 'Azulejo, Portekiz\'de 15. yüzyıldan beri kullanılan sırlı duvar karosudur. Lizbon\'da evlerin '
+                            'cepheleri, istasyonlar ve kiliseler bu karolarla kaplıdır; Brezilya\'da da çok yaygındır. '
+                            'Mavi ve beyaz en bilinen renkleridir. Desen tek bir karoda değil, karolar yan yana gelince tamamlanır.',
+                   'adimlar': ['Yalnız mavinin açık ve koyu tonlarını kullan.', 'Önce ortada birleşen büyük çiçekleri boya.',
+                               'Küçük çiçekleri ve kenar kıvrımlarını tamamla.']},
+            'en': {'ad': 'Azulejo (Portugal)', 'h1': 'Azulejo tile pattern coloring page',
+                   'kisa': 'A wall of 16 tiles where the corners of four tiles meet to form a flower.',
+                   'bilgi': 'Azulejos are glazed wall tiles used in Portugal since the 15th century. In Lisbon they cover '
+                            'house fronts, stations and churches, and they are also common in Brazil. Blue and white are their '
+                            'best-known colors. The pattern is not complete on one tile; it appears when the tiles are placed side by side.',
+                   'adimlar': ['Use only light and dark shades of blue.', 'Color the big flowers in the middle first.',
+                               'Finish the small flowers and the curls along the edges.']}}},
+        {'slug': 'cin-kagit-kesme', 'en': 'chinese-paper-cutting', 'metin': {
+            'tr': {'ad': 'Kâğıt kesme sanatı (Çin)', 'h1': 'Çin kâğıt kesme deseni boyama sayfası',
+                   'kisa': 'Ortasında iki balık, çevresinde bulut kıvrımları ve çiçekler olan yuvarlak pencere süsü.',
+                   'bilgi': 'Çin\'de kâğıt kesme (jianzhi) çok eski bir halk sanatıdır. Kırmızı kâğıt katlanır ve makasla '
+                            'kesilir; açılınca simetrik bir desen çıkar. Bu süsler pencerelere yapıştırıldığı için "pencere '
+                            'çiçeği" diye de anılır. Balık bolluğu anlatır. Çin kâğıt kesme sanatı UNESCO\'nun somut olmayan '
+                            'kültürel miras listesindedir.',
+                   'adimlar': ['Geleneğe uyup her şeyi kırmızı boya ya da kendi renklerini seç.', 'Balıkların pullarını iki renkle sırayla boya.',
+                               'İstersen kâğıdı katlayıp kendi simetrik desenini kes.']},
+            'en': {'ad': 'Paper cutting (China)', 'h1': 'Chinese paper cutting pattern coloring page',
+                   'kisa': 'A round window decoration with two fish in the middle, cloud curls and flowers around them.',
+                   'bilgi': 'Paper cutting (jianzhi) is a very old folk art in China. Red paper is folded and cut with '
+                            'scissors; when it is opened, a symmetrical pattern appears. Because these decorations are stuck '
+                            'on windows, they are also called "window flowers". The fish stands for plenty. Chinese paper '
+                            'cutting is on UNESCO\'s list of intangible cultural heritage.',
+                   'adimlar': ['Follow tradition and color everything red, or choose your own colors.',
+                               'Color the fish scales in two alternating colors.',
+                               'If you like, fold a sheet and cut your own symmetrical pattern.']}}},
+     ]},
+    {'slug': 'renk-ve-boya', 'en': 'color-and-paint', 'yas': '5–12', 'renk': '#DCE8F4', 'metin': {
+        'tr': {'ad': 'Renk ve boya', 'h1': 'Renk ve boya alıştırma kâğıtları: renk çemberi, renk karıştırma',
+               'aciklama': 'Renk çemberi, renk karıştırma kartı, sıcak ve soğuk renkler, açık-koyu ton merdiveni, suluboya '
+                           've pastel alıştırma kâğıtları. Ücretsiz A4 PDF.',
+               'giris': 'Renkleri tanımak, resim yapmanın temelidir. Bu kâğıtlarla çocuk ana ve ara renkleri, sıcak ve '
+                        'soğuk renkleri, açık ve koyu tonları deneyerek öğrenir; suluboya ve pastelle ilk teknikleri dener.',
+               'rehber': 'Renk kâğıtlarında doğru ya da yanlış yoktur; önemli olan denemek. Masaya eski bir gazete serin, '
+                         'suluboyada iki kap su kullanın (biri fırçayı temizlemek, biri boyayı açmak için). Kuru boya, pastel '
+                         've suluboya aynı kâğıtta denenebilir. Bitince sonuçları yan yana koyup hangi rengin nasıl '
+                         'oluştuğunu birlikte konuşun.'},
+        'en': {'ad': 'Color and paint', 'h1': 'Color and paint practice sheets: color wheel, color mixing',
+               'aciklama': 'Color wheel, color mixing card, warm and cool colors, a light-to-dark value scale, watercolor '
+                           'and oil pastel practice sheets. Free A4 PDF.',
+               'giris': 'Knowing colors is the basis of making pictures. With these sheets children learn primary and '
+                        'secondary colors, warm and cool colors and light and dark shades by trying them out, and test '
+                        'their first watercolor and pastel techniques.',
+               'rehber': 'There is no right or wrong on a color sheet; what matters is trying. Cover the table with old '
+                         'newspaper and use two cups of water for watercolor (one to clean the brush, one to thin the '
+                         'paint). Colored pencils, pastels and watercolor can all be tried on the same sheet. When you '
+                         'finish, put the results side by side and talk about how each color was made.'}},
+     'ogeler': [
+        {'slug': 'renk-cemberi', 'en': 'color-wheel', 'metin': {
+            'tr': {'ad': 'Renk çemberi', 'h1': 'Boş renk çemberi çalışma kâğıdı',
+                   'kisa': 'Ana renklerin yeri işaretli, 12 dilimli boş renk çemberi ve gri ton şeridi.',
+                   'bilgi': 'Renk çemberinde üç ana renk vardır: kırmızı, sarı ve mavi. İki ana renk karışınca ara renk '
+                            'olur: turuncu, yeşil ve mor. Aralarda kalan dilimler de komşu iki rengin karışımıdır. Çemberde '
+                            'karşı karşıya duran renklere zıt renk denir; yan yana konunca birbirini parlatır.',
+                   'adimlar': ['Renkli noktaların yanındaki dilimleri ana renklerle boya.', 'İki noktalı dilimlere o iki rengin karışımını yap.',
+                               'Kalan dilimleri komşularının karışımıyla doldur.']},
+            'en': {'ad': 'Color wheel', 'h1': 'Blank color wheel worksheet',
+                   'kisa': 'A blank 12-part color wheel with the primary colors marked, plus a gray value strip.',
+                   'bilgi': 'A color wheel has three primary colors: red, yellow and blue. Mixing two primaries makes a '
+                            'secondary color: orange, green and purple. The parts in between are mixes of their two '
+                            'neighbors. Colors opposite each other on the wheel are called complementary; side by side, '
+                            'they make each other look brighter.',
+                   'adimlar': ['Paint the parts next to the colored dots with the primary colors.',
+                               'For parts with two dots, mix those two colors.', 'Fill the rest with a mix of their neighbors.']}}},
+        {'slug': 'renk-karistirma', 'en': 'color-mixing', 'metin': {
+            'tr': {'ad': 'Renk karıştırma kartı', 'h1': 'Renk karıştırma çalışma kâğıdı',
+                   'kisa': 'İki renk toplanınca hangi renk çıkar? Beş karışım, beş boş daire.',
+                   'bilgi': 'Kırmızı ile sarı turuncuyu, sarı ile mavi yeşili, mavi ile kırmızı moru verir. Bir renge beyaz '
+                            'katınca açık tonu, siyah katınca koyu tonu elde edilir. Suluboyada beyaz yerine su eklemek de '
+                            'rengi açar. Karışımı önce paletin kenarında küçük bir damla ile denemek iyi bir alışkanlıktır.',
+                   'adimlar': ['İlk iki daireye bak ve renkleri paletinde karıştır.', 'Çıkan rengi boş daireye boya.',
+                               'Bütün satırları bitirince sonuçları birbirleriyle karşılaştır.']},
+            'en': {'ad': 'Color mixing card', 'h1': 'Color mixing worksheet',
+                   'kisa': 'What color do two colors make? Five mixes, five empty circles.',
+                   'bilgi': 'Red and yellow make orange, yellow and blue make green, and blue and red make purple. Adding '
+                            'white to a color makes a lighter tint, and adding black makes a darker shade. In watercolor, '
+                            'adding water instead of white also lightens the color. Testing a mix with a small drop at the '
+                            'edge of the palette first is a good habit.',
+                   'adimlar': ['Look at the first two circles and mix those colors on your palette.',
+                               'Paint the result in the empty circle.', 'When every row is done, compare the results.']}}},
+        {'slug': 'sicak-soguk', 'en': 'warm-and-cool-colors', 'metin': {
+            'tr': {'ad': 'Sıcak ve soğuk renkler', 'h1': 'Sıcak ve soğuk renkler çalışma kâğıdı',
+                   'kisa': 'Aynı manzarayı bir kez sıcak, bir kez soğuk renklerle boya ve farkı gör.',
+                   'bilgi': 'Kırmızı, turuncu ve sarı sıcak renklerdir; güneşi ve ateşi hatırlatır. Mavi, yeşil ve mor soğuk '
+                            'renklerdir; suyu, gölgeyi ve geceyi hatırlatır. Aynı resim sıcak renklerle neşeli ve hareketli, '
+                            'soğuk renklerle sakin ve serin görünür. Ressamlar bu farkı resimlerinde duygu anlatmak için kullanır.',
+                   'adimlar': ['Üstteki manzarayı yalnız kırmızı, turuncu ve sarıyla boya.', 'Alttakini yalnız mavi, yeşil ve morla boya.',
+                               'İki resme bak: hangisi sıcak, hangisi serin hissettiriyor?']},
+            'en': {'ad': 'Warm and cool colors', 'h1': 'Warm and cool colors worksheet',
+                   'kisa': 'Color the same landscape once in warm and once in cool colors and see the difference.',
+                   'bilgi': 'Red, orange and yellow are warm colors; they remind us of the sun and fire. Blue, green and '
+                            'purple are cool colors; they remind us of water, shade and night. The same picture looks cheerful '
+                            'and lively in warm colors and calm and fresh in cool colors. Artists use this difference to show feelings.',
+                   'adimlar': ['Color the top landscape using only red, orange and yellow.',
+                               'Color the bottom one using only blue, green and purple.',
+                               'Compare them: which one feels warm, and which one feels cool?']}}},
+        {'slug': 'ton-merdiveni', 'en': 'value-scale', 'metin': {
+            'tr': {'ad': 'Açık-koyu ton merdiveni', 'h1': 'Açık ve koyu ton merdiveni çalışma kâğıdı',
+                   'kisa': 'Kalemle ve renklerle açıktan koyuya altı kutu; altta ışık alan bir top.',
+                   'bilgi': 'Bir rengin açıktan koyuya değişen hallerine ton denir. Kurşun kalemde ton, kalemi ne kadar '
+                            'bastırdığına bağlıdır: hafif basınca açık, sert basınca koyu çıkar. Bir cismi gerçek gibi '
+                            'göstermek için ışığın geldiği tarafı açık, karşı tarafı koyu boyarız; bu yüzden top yuvarlak görünür.',
+                   'adimlar': ['Her sırada beyazdan en koyuya doğru kutuları giderek koyulaştır.',
+                               'Topun güneşe bakan yanını açık bırak, karşı yanı koyu boya.', 'Topun altındaki gölgeyi en koyu yap.']},
+            'en': {'ad': 'Light-to-dark value scale', 'h1': 'Value scale worksheet: light to dark',
+                   'kisa': 'Six boxes from light to dark in pencil and color, plus a ball in the light.',
+                   'bilgi': 'The light-to-dark versions of a color are called values or shades. With a pencil, the value '
+                            'depends on how hard you press: a light touch is pale, a firm one is dark. To make an object look '
+                            'real, we color the side facing the light lightly and the opposite side darker; that is why the '
+                            'ball looks round.',
+                   'adimlar': ['In each row, make the boxes darker step by step from white to the darkest.',
+                               'Leave the side of the ball facing the sun light and make the other side dark.',
+                               'Make the shadow under the ball the darkest part.']}}},
+        {'slug': 'suluboya-alistirma', 'en': 'watercolor-practice', 'metin': {
+            'tr': {'ad': 'Suluboya alıştırması', 'h1': 'Suluboya teknikleri alıştırma kâğıdı',
+                   'kisa': 'Dört teknik kutusu: düz boya, koyudan açığa, ıslak üstüne ıslak, kuru fırça; altta bir balon.',
+                   'bilgi': 'Suluboyada su miktarı her şeydir. Düz boyada kutu tek tonla doldurulur. Koyudan açığa geçişte '
+                            'her sırada fırçaya biraz daha su alınır. Islak kâğıda boya değince renk kendiliğinden yayılır. '
+                            'Neredeyse kuru fırça ise pürüzlü, çimen ya da ağaç kabuğu gibi bir iz bırakır. Kalın kâğıda '
+                            'yazdırmak sonucu güzelleştirir.',
+                   'adimlar': ['Her kutunun köşesindeki küçük resme bak ve o tekniği dene.',
+                               'Kutular kuruyunca hangisini en çok sevdiğini seç.', 'Seçtiğin teknikle balonu boya.']},
+            'en': {'ad': 'Watercolor practice', 'h1': 'Watercolor techniques practice sheet',
+                   'kisa': 'Four technique boxes: flat wash, dark to light, wet on wet and dry brush, plus a balloon.',
+                   'bilgi': 'In watercolor, the amount of water is everything. A flat wash fills the box in one even tone. For '
+                            'a dark-to-light gradient, add a little more water to the brush on each row. When paint touches '
+                            'wet paper, the color spreads by itself. An almost dry brush leaves a rough mark, like grass or '
+                            'tree bark. Printing on thick paper gives better results.',
+                   'adimlar': ['Look at the small picture in the corner of each box and try that technique.',
+                               'When the boxes are dry, choose your favorite.', 'Paint the balloon with that technique.']}}},
+        {'slug': 'pastel-alistirma', 'en': 'oil-pastel-practice', 'metin': {
+            'tr': {'ad': 'Pastel boya alıştırması', 'h1': 'Pastel boya teknikleri alıştırma kâğıdı',
+                   'kisa': 'Tarama, çapraz tarama, parmakla karıştırma ve noktalama kutuları; altta bir balık.',
+                   'bilgi': 'Pastel boya yumuşaktır ve renkler kâğıt üstünde karıştırılabilir. Aynı yöne çizilen çizgilere '
+                            'tarama, birbirini kesen çizgilere çapraz tarama denir; çizgiler sıklaştıkça renk koyulaşır. '
+                            'İki rengi yan yana sürüp parmakla ovunca yumuşak bir geçiş olur. Küçük noktalar yan yana gelince '
+                            'uzaktan bir renk gibi görünür.',
+                   'adimlar': ['Her kutudaki küçük örneğe bak ve o tekniği dene.', 'Parmakla karıştırmadan sonra elini sil.',
+                               'Balığı en az iki tekniği birlikte kullanarak boya.']},
+            'en': {'ad': 'Oil pastel practice', 'h1': 'Oil pastel techniques practice sheet',
+                   'kisa': 'Boxes for hatching, cross-hatching, finger blending and dots, plus a fish to color.',
+                   'bilgi': 'Oil pastels are soft, and colors can be mixed right on the paper. Lines drawn in one direction '
+                            'are called hatching, and crossing lines are cross-hatching; the closer the lines, the darker '
+                            'the color. Rubbing two colors side by side with a finger makes a soft blend. Small dots placed '
+                            'close together look like one color from a distance.',
+                   'adimlar': ['Look at the small sample in each box and try that technique.',
+                               'Wipe your finger after blending.', 'Color the fish using at least two techniques together.']}}},
+     ]},
+    {'slug': 'unlu-eserler', 'en': 'famous-paintings', 'yas': '6–12', 'renk': '#F8D9DC', 'metin': {
+        'tr': {'ad': 'Ünlü eserler', 'h1': 'Ünlü tablolardan boyama sayfaları: Van Gogh, Hokusai, Monet, Klimt',
+               'aciklama': 'Yıldızlı Gece, Ayçiçekleri, Büyük Dalga, Japon köprüsü ve Hayat Ağacı gibi ünlü tablolardan '
+                           'yeniden çizilmiş boyama sayfaları ve ressam bilgileri. Ücretsiz A4 PDF.',
+               'giris': 'Dünyaca ünlü tabloları boyarken ressamlarını da tanı. Bu kâğıtlar, telif süresi dolmuş tablolardan '
+                        'esinlenerek sade çizgilerle yeniden çizildi; her birinin yanında eser ve ressam hakkında kısa bilgi var.',
+               'rehber': 'Önce tablonun aslına birlikte bakın: bir kitapta ya da müzenin sitesinde. Çocuğa "Ne görüyorsun? '
+                         'Hangi renkler var? Ressam neden böyle boyamış olabilir?" diye sorun. Sonra kâğıdı ister aslındaki '
+                         'renklerle, ister kendi renkleriyle boyasın. Son kâğıt boş bir çerçeve: çocuk orada aynı konuyu kendi '
+                         'gözüyle çizer. Bu, sanat tarihine en eğlenceli giriştir.'},
+        'en': {'ad': 'Famous paintings', 'h1': 'Famous painting coloring pages: Van Gogh, Hokusai, Monet, Klimt',
+               'aciklama': 'Coloring pages redrawn from famous paintings such as The Starry Night, Sunflowers, The Great '
+                           'Wave, the Japanese footbridge and The Tree of Life, with notes on each artist. Free A4 PDF.',
+               'giris': 'Get to know famous artists while coloring their best-known paintings. These pages were redrawn in '
+                        'simple lines from paintings in the public domain, each with a short note on the work and the artist.',
+               'rehber': 'First look at the original together, in a book or on the museum\'s website. Ask: "What do you '
+                         'see? Which colors are there? Why do you think the artist painted it this way?" Then the child can '
+                         'color the page in the original colors or in their own. The last page is an empty frame where '
+                         'children draw the same subject their own way. It is the most fun introduction to art history.'}},
+     'ogeler': [
+        {'slug': 'yildizli-gece', 'en': 'starry-night', 'eser': True, 'metin': {
+            'tr': {'ad': 'Yıldızlı Gece (Van Gogh)', 'h1': 'Van Gogh Yıldızlı Gece boyama sayfası',
+                   'kisa': 'Kıvrılan gökyüzü, parlayan yıldızlar, hilal, servi ağacı ve uyuyan köy.',
+                   'bilgi': 'Hollandalı ressam Vincent van Gogh (1853–1890) Yıldızlı Gece\'yi 1889\'da, Fransa\'nın güneyinde, '
+                            'penceresinden gördüğü manzaradan esinlenerek yaptı. Gökyüzünü kalın ve kıvrımlı fırça '
+                            'darbeleriyle hareketli gösterdi. Tablo bugün New York\'taki Modern Sanat Müzesi\'ndedir.',
+                   'adimlar': ['Gökyüzünü koyu ve açık mavilerle, kıvrımları izleyerek boya.', 'Yıldızlara ve aya sarı, halelerine açık sarı ver.',
+                               'Servi ağacını koyu yeşil, köyü kahverengi ve sarı pencerelerle bitir.']},
+            'en': {'ad': 'The Starry Night (Van Gogh)', 'h1': 'Van Gogh The Starry Night coloring page',
+                   'kisa': 'A swirling sky, glowing stars, a crescent moon, a cypress tree and a sleeping village.',
+                   'bilgi': 'The Dutch painter Vincent van Gogh (1853–1890) painted The Starry Night in 1889 in the south of '
+                            'France, inspired by the view from his window. He made the sky look alive with thick, curling brush '
+                            'strokes. The painting is now at the Museum of Modern Art in New York.',
+                   'adimlar': ['Color the sky with dark and light blues, following the swirls.',
+                               'Make the stars and moon yellow, and their halos light yellow.',
+                               'Finish the cypress in dark green and the village in brown with yellow windows.']}}},
+        {'slug': 'aycicekleri', 'en': 'sunflowers', 'eser': True, 'metin': {
+            'tr': {'ad': 'Ayçiçekleri (Van Gogh)', 'h1': 'Van Gogh Ayçiçekleri boyama sayfası',
+                   'kisa': 'Masadaki toprak vazoda açmış ve solmaya başlamış ayçiçekleri.',
+                   'bilgi': 'Van Gogh 1888\'de Fransa\'nın Arles kentinde, arkadaşı ressam Gauguin\'in odasını süslemek için '
+                            'bir dizi ayçiçeği tablosu yaptı. Neredeyse yalnız sarının tonlarını kullandı. Bu tablolardan biri '
+                            'bugün Londra\'daki Ulusal Galeri\'dedir. Çiçeklerin bazıları taze, bazıları solgundur.',
+                   'adimlar': ['Taç yaprakları sarının farklı tonlarıyla boya.', 'Çiçeklerin ortasını kahverengi ve turuncu yap.',
+                               'Vazoyu ve masayı açık sarı ya da turuncu boya.']},
+            'en': {'ad': 'Sunflowers (Van Gogh)', 'h1': 'Van Gogh Sunflowers coloring page',
+                   'kisa': 'Sunflowers in full bloom and fading, in an earthenware vase on a table.',
+                   'bilgi': 'In 1888, in the French town of Arles, Van Gogh painted a series of sunflower paintings to '
+                            'decorate the room of his friend, the painter Gauguin. He used almost only shades of yellow. One '
+                            'of these paintings is now at the National Gallery in London. Some of the flowers are fresh and '
+                            'some are wilting.',
+                   'adimlar': ['Color the petals in different shades of yellow.', 'Make the flower centers brown and orange.',
+                               'Color the vase and table light yellow or orange.']}}},
+        {'slug': 'buyuk-dalga', 'en': 'great-wave', 'eser': True, 'metin': {
+            'tr': {'ad': 'Büyük Dalga (Hokusai)', 'h1': 'Hokusai Büyük Dalga boyama sayfası',
+                   'kisa': 'Pençe gibi köpüklü dev bir dalga, kayıklar ve uzakta karlı Fuji Dağı.',
+                   'bilgi': 'Japon sanatçı Katsushika Hokusai (1760–1849) Kanagawa Açıklarında Büyük Dalga\'yı 1831 '
+                            'civarında yaptı. Bu bir tablo değil, oyulmuş tahta kalıpla basılan bir baskıdır; bu yüzden '
+                            'binlerce kopyası basıldı. Fuji Dağı\'nı farklı yerlerden gösteren bir dizinin parçasıdır.',
+                   'adimlar': ['Dalgayı koyu mavi, köpükleri beyaz bırak.', 'Gökyüzünü açık bej ya da gri boya.',
+                               'Kayıkları sarı, Fuji Dağı\'nı mavi ve beyaz yap.']},
+            'en': {'ad': 'The Great Wave (Hokusai)', 'h1': 'Hokusai The Great Wave coloring page',
+                   'kisa': 'A giant wave with claw-like foam, boats and snowy Mount Fuji in the distance.',
+                   'bilgi': 'The Japanese artist Katsushika Hokusai (1760–1849) made The Great Wave off Kanagawa around '
+                            '1831. It is not a painting but a woodblock print, so thousands of copies were printed. It is part '
+                            'of a series showing Mount Fuji from different places.',
+                   'adimlar': ['Make the wave dark blue and leave the foam white.', 'Color the sky light beige or gray.',
+                               'Make the boats yellow and Mount Fuji blue and white.']}}},
+        {'slug': 'japon-koprusu', 'en': 'japanese-footbridge', 'eser': True, 'metin': {
+            'tr': {'ad': 'Japon Köprüsü (Monet)', 'h1': 'Monet Japon Köprüsü ve nilüferler boyama sayfası',
+                   'kisa': 'Nilüferli bir havuzun üstünde kemerli tahta köprü ve sarkan söğüt dalları.',
+                   'bilgi': 'Fransız ressam Claude Monet (1840–1926) Giverny\'deki evinin bahçesinde bir nilüfer havuzu ve '
+                            'üstüne Japon tarzı bir köprü yaptırdı. 1899\'dan sonra bu köprüyü ve nilüferleri defalarca '
+                            'boyadı. Monet, ışığın ve rengin anlık değişimini yakalamaya çalışan izlenimcilerdendir.',
+                   'adimlar': ['Köprüyü yeşil boya.', 'Suyu mavi ve yeşil karışık, yaprakları koyu yeşil yap.',
+                               'Nilüferlere pembe ve beyaz ver.']},
+            'en': {'ad': 'The Japanese Footbridge (Monet)', 'h1': 'Monet Japanese footbridge and water lilies coloring page',
+                   'kisa': 'An arched wooden bridge over a water lily pond with hanging willow branches.',
+                   'bilgi': 'The French painter Claude Monet (1840–1926) had a water lily pond and a Japanese-style bridge '
+                            'built in the garden of his home in Giverny. After 1899 he painted the bridge and the water lilies '
+                            'again and again. Monet was one of the Impressionists, who tried to capture how light and color change.',
+                   'adimlar': ['Color the bridge green.', 'Make the water a mix of blue and green and the lily pads dark green.',
+                               'Give the water lilies pink and white.']}}},
+        {'slug': 'hayat-agaci', 'en': 'tree-of-life', 'eser': True, 'metin': {
+            'tr': {'ad': 'Hayat Ağacı (Klimt)', 'h1': 'Klimt Hayat Ağacı boyama sayfası',
+                   'kisa': 'Gövdesinden kıvrıla kıvrıla sarmal yapan dallar ve dallardaki göz biçimli süsler.',
+                   'bilgi': 'Avusturyalı ressam Gustav Klimt (1862–1918) Hayat Ağacı\'nı 1905–1909 yılları arasında, '
+                            'Brüksel\'deki bir evin yemek salonunu süsleyecek büyük bir duvar panosu için tasarladı. Klimt '
+                            'resimlerinde çok altın rengi ve tekrar eden süsler kullanırdı. Dalların sarmalları sonsuz büyümeyi anlatır.',
+                   'adimlar': ['Gövdeyi ve dalları sarı ya da altın rengine boya.', 'Sarmalların içine farklı renkler ver.',
+                               'Göz biçimli süsleri ve yerdeki daireleri parlak renklerle bitir.']},
+            'en': {'ad': 'The Tree of Life (Klimt)', 'h1': 'Klimt The Tree of Life coloring page',
+                   'kisa': 'Branches curling into spirals from the trunk, with eye-shaped ornaments along them.',
+                   'bilgi': 'The Austrian painter Gustav Klimt (1862–1918) designed The Tree of Life between 1905 and 1909 '
+                            'for a large wall panel in the dining room of a house in Brussels. Klimt often used gold and '
+                            'repeating ornaments in his work. The spirals of the branches suggest endless growth.',
+                   'adimlar': ['Color the trunk and branches yellow or gold.', 'Give the inside of the spirals different colors.',
+                               'Finish the eye-shaped ornaments and the circles on the ground in bright colors.']}}},
+        {'slug': 'arles-oda', 'en': 'bedroom-in-arles', 'eser': True, 'metin': {
+            'tr': {'ad': 'Arles\'daki Yatak Odası (Van Gogh)', 'h1': 'Van Gogh Arles\'daki Yatak Odası boyama sayfası',
+                   'kisa': 'Tahta yatak, sandalye, masa, pencere ve duvarda tablolar olan perspektifli bir oda.',
+                   'bilgi': 'Van Gogh 1888\'de Arles\'daki "Sarı Ev"de kendi yatak odasını boyadı ve tabloyu o kadar sevdi ki '
+                            'iki kez daha yaptı. Duvarları mavi, yatağı sarı, yeri kırmızımsı boyadı. Odanın köşeleri biraz '
+                            'eğri görünür; bu, tabloya sıcak ve canlı bir hava verir. İlk sürümü Amsterdam\'daki Van Gogh Müzesi\'ndedir.',
+                   'adimlar': ['Duvarları açık mavi, yeri kırmızımsı kahverengi boya.', 'Yatağı ve sandalyeyi sarı yap.',
+                               'Pencereyi yeşil, tabloları istediğin renklerle doldur.']},
+            'en': {'ad': 'The Bedroom in Arles (Van Gogh)', 'h1': 'Van Gogh The Bedroom in Arles coloring page',
+                   'kisa': 'A room in perspective with a wooden bed, a chair, a table, a window and pictures on the wall.',
+                   'bilgi': 'In 1888 Van Gogh painted his own bedroom in the "Yellow House" in Arles, and he liked it so much '
+                            'that he painted it twice more. He made the walls blue, the bed yellow and the floor reddish. The '
+                            'corners of the room look a little crooked, which gives the painting a warm and lively feeling. The '
+                            'first version is at the Van Gogh Museum in Amsterdam.',
+                   'adimlar': ['Color the walls light blue and the floor reddish brown.', 'Make the bed and chair yellow.',
+                               'Color the window green and fill the pictures with any colors you like.']}}},
+        {'slug': 'kendi-yorumun', 'en': 'your-own-version', 'metin': {
+            'tr': {'ad': 'Kendi yorumunu çiz', 'h1': 'Ünlü tabloyu kendi yorumunla çiz: boş müze çerçevesi',
+                   'kisa': 'Müze duvarında süslü boş bir çerçeve ve altında eser adı etiketi.',
+                   'bilgi': 'Ressamlar da birbirinden öğrenir: Van Gogh, Japon baskılarını kendi tarzıyla yeniden boyamıştı. '
+                            'Bir tabloyu kendi yorumunla çizmek, onu kopyalamak değil, ondan esinlenmektir. Aynı konuyu '
+                            'kendi renklerinle, kendi şehrinle ya da kendi hayvanınla çizebilirsin.',
+                   'adimlar': ['Sevdiğin bir tabloyu seç ve ona bir süre bak.', 'Çerçevenin içine aynı konuyu kendi istediğin gibi çiz.',
+                               'Etikete eserin adını ve kendi adını yaz.']},
+            'en': {'ad': 'Draw your own version', 'h1': 'Draw a famous painting your own way: empty museum frame',
+                   'kisa': 'An ornate empty frame on a museum wall with a label for the title below.',
+                   'bilgi': 'Artists learn from each other too: Van Gogh repainted Japanese prints in his own style. Drawing '
+                            'a painting your own way is not copying; it is being inspired. You can draw the same subject with '
+                            'your own colors, your own town or your own pet.',
+                   'adimlar': ['Choose a painting you like and look at it for a while.',
+                               'Draw the same subject inside the frame, any way you like.',
+                               'Write the title and your own name on the label.']}}},
+     ]},
+    {'slug': 'kagit-sanati', 'en': 'paper-crafts', 'yas': '4–10', 'renk': '#DDEBD9', 'metin': {
+        'tr': {'ad': 'Kâğıt sanatı', 'h1': 'Kâğıt sanatı kalıpları: maske, parmak kuklası, pop-up kart, origami',
+               'aciklama': 'Kes, katla, yapıştır: aslan maskesi, parmak kuklaları, açılır kart, origami köpek, kolaj ve '
+                           'kâğıt taç kalıpları. Ücretsiz A4 PDF.',
+               'giris': 'Makas, yapıştırıcı ve bir parça kâğıtla oyuncak, maske ve kart yap. Kesik çizgiler kesilecek, '
+                        'mavi kesik-noktalı çizgiler katlanacak yerleri gösterir; ne yapılacağını her kâğıdın üstündeki küçük resim anlatır.',
+               'rehber': 'Kâğıt işleri el kaslarını ve sıralı düşünmeyi geliştirir. Küçük çocuklar için ucu yuvarlak çocuk '
+                         'makası kullanın; göz delikleri ve küçük kesikleri bir büyük açsın. Kalıpları ince karton ya da kalın '
+                         'kâğıda yazdırırsanız daha dayanıklı olur. Bitince kuklalarla küçük bir gösteri ya da maskelerle bir '
+                         'oyun kurmak, işi tamamlanmış hissettirir.'},
+        'en': {'ad': 'Paper crafts', 'h1': 'Paper craft templates: mask, finger puppets, pop-up card, origami',
+               'aciklama': 'Cut, fold and glue: lion mask, finger puppets, pop-up card, origami dog, collage and paper crown '
+                           'templates. Free A4 PDF.',
+               'giris': 'Make toys, masks and cards with scissors, glue and paper. Dashed lines show where to cut and blue '
+                        'dash-dot lines show where to fold; the small picture at the top of each page shows what to do.',
+               'rehber': 'Paper crafts build hand muscles and step-by-step thinking. Use round-tipped child scissors for '
+                         'young children and let an adult cut eye holes and small slits. Printing on thin card or heavy paper '
+                         'makes the crafts last longer. Finishing with a small puppet show or a mask game makes the work feel complete.'}},
+     'ogeler': [
+        {'slug': 'aslan-maskesi', 'en': 'lion-mask', 'metin': {
+            'tr': {'ad': 'Aslan maskesi', 'h1': 'Aslan maskesi kalıbı (boya, kes, tak)',
+                   'kisa': 'Yeleli aslan yüzü: boya, kes, gözleri aç, yanlardan lastik geçir.',
+                   'bilgi': 'Maskeler dünyanın her yerinde oyunlarda, tiyatroda ve şenliklerde kullanılır. Kâğıt maske '
+                            'yapmak hem boyama hem kesme hem de rol yapma oyunudur. Kalın kâğıda yazdırırsan maske daha '
+                            'dayanıklı olur; yanlardaki deliklere lastik ya da ip bağlanır.',
+                   'adimlar': ['Yeleyi turuncu ve sarı, yüzü açık sarı boya.', 'Kesik çizgiden maskeyi kes; gözleri bir büyük açsın.',
+                               'Yanlardaki deliklere lastik bağla ve maskeyi tak.']},
+            'en': {'ad': 'Lion mask', 'h1': 'Lion mask template (color, cut, wear)',
+                   'kisa': 'A lion face with a mane: color it, cut it out, open the eyes and add elastic.',
+                   'bilgi': 'Masks are used all over the world in games, theater and festivals. Making a paper mask is '
+                            'coloring, cutting and pretend play in one. Printing on heavy paper makes the mask stronger; '
+                            'elastic or string goes through the holes on each side.',
+                   'adimlar': ['Color the mane orange and yellow and the face light yellow.',
+                               'Cut along the dashed line; an adult should cut out the eyes.',
+                               'Tie elastic through the side holes and wear your mask.']}}},
+        {'slug': 'parmak-kuklalari', 'en': 'finger-puppets', 'metin': {
+            'tr': {'ad': 'Parmak kuklaları', 'h1': 'Parmak kuklası kalıpları: kedi, tavşan, ayı, kurbağa',
+                   'kisa': 'Dört hayvan kuklası: kes, şeridi parmağına sar, yapıştır.',
+                   'bilgi': 'Parmak kuklaları küçük ama çok işe yarar: çocuk onlarla hikâye anlatır, duygularını oyuna '
+                            'döker ve konuşma becerisini geliştirir. Her kuklanın şeridi parmağa sarılır ve gri yapıştırma '
+                            'payından birleştirilir.',
+                   'adimlar': ['Hayvanları istediğin renklere boya.', 'Kesik çizgiden kes.',
+                               'Şeridi parmağına sar, gri paydan yapıştır ve hikâyeni anlat.']},
+            'en': {'ad': 'Finger puppets', 'h1': 'Finger puppet templates: cat, bunny, bear, frog',
+                   'kisa': 'Four animal puppets: cut, wrap the strip around your finger and glue.',
+                   'bilgi': 'Finger puppets are small but very useful: children tell stories with them, act out feelings and '
+                            'practice speaking. Each puppet\'s strip is wrapped around a finger and glued at the gray tab.',
+                   'adimlar': ['Color the animals in any colors you like.', 'Cut along the dashed lines.',
+                               'Wrap the strip around your finger, glue the gray tab and tell your story.']}}},
+        {'slug': 'pop-up-kart', 'en': 'pop-up-card', 'metin': {
+            'tr': {'ad': 'Açılır (pop-up) kart', 'h1': 'Pop-up doğum günü kartı kalıbı',
+                   'kisa': 'Açınca içinden pasta çıkan kart: iki kısa kesik, iki katlama.',
+                   'bilgi': 'Açılır kartlarda kâğıt kesilip katlanarak bir basamak yapılır; kart açılınca basamak öne çıkar '
+                            've üstüne yapıştırılan resim ayağa kalkar. Bu basit yöntem, kitaplardaki karmaşık pop-up '
+                            'sayfaların da temelidir.',
+                   'adimlar': ['Kartı ortadaki mavi çizgiden ikiye katla ve ortadaki iki kısa çizgiyi kes.',
+                               'Aradaki parçayı içe doğru it ve basamak yap.', 'Pastayı ve balonları boyayıp kes, basamağa yapıştır.']},
+            'en': {'ad': 'Pop-up card', 'h1': 'Pop-up birthday card template',
+                   'kisa': 'A card with a cake that pops up when opened: two short cuts and two folds.',
+                   'bilgi': 'In pop-up cards, paper is cut and folded to make a step; when the card opens, the step comes '
+                            'forward and the picture glued on it stands up. This simple method is also the basis of the complex '
+                            'pop-up pages in books.',
+                   'adimlar': ['Fold the card along the middle blue line and cut the two short lines in the center.',
+                               'Push the part between them inward to make a step.',
+                               'Color and cut out the cake and balloons, then glue them onto the step.']}}},
+        {'slug': 'origami-kopek', 'en': 'origami-dog', 'metin': {
+            'tr': {'ad': 'Origami köpek', 'h1': 'Kolay origami köpek yüzü (resimli adımlar)',
+                   'kisa': 'Kare bir kâğıttan altı adımda köpek yüzü.',
+                   'bilgi': 'Origami, Japoncada "kâğıt katlama" demektir. Makas ve yapıştırıcı kullanmadan, yalnız katlayarak '
+                            'şekil yapılır. Köpek yüzü en kolay origamilerdendir: bir üçgen ve iki kulak yeter. Kare kâğıdın '
+                            'yoksa A4 kâğıdın köşesini üçgen gibi katlayıp fazlasını kes.',
+                   'adimlar': ['Kare kâğıdı köşeden köşeye katlayıp üçgen yap.', 'İki köşeyi aşağı katlayıp kulak yap, alt ucu yukarı katla.',
+                               'Göz ve burun çiz; köpeğin hazır.']},
+            'en': {'ad': 'Origami dog', 'h1': 'Easy origami dog face (picture steps)',
+                   'kisa': 'A dog face from one square of paper in six steps.',
+                   'bilgi': 'Origami means "paper folding" in Japanese. Shapes are made only by folding, with no scissors or '
+                            'glue. The dog face is one of the easiest models: one triangle and two ears are enough. If you have '
+                            'no square paper, fold the corner of an A4 sheet into a triangle and cut off the rest.',
+                   'adimlar': ['Fold the square corner to corner to make a triangle.',
+                               'Fold two corners down for ears, then fold the bottom tip up.',
+                               'Draw the eyes and nose; your dog is ready.']}}},
+        {'slug': 'kolaj-sekiller', 'en': 'shape-collage', 'metin': {
+            'tr': {'ad': 'Şekillerle kolaj', 'h1': 'Geometrik şekillerle kolaj kâğıdı (kes, yapıştır)',
+                   'kisa': 'Renkli daire, kare, üçgen ve yarım daireleri kes; evi, ağacı ve güneşi kendin kur.',
+                   'bilgi': 'Kolaj, farklı kâğıt parçalarını yapıştırarak resim yapmaktır. Henri Matisse gibi ünlü ressamlar '
+                            'da renkli kâğıtları keserek büyük kolajlar yapmıştır. Şekillerle kolaj, çocuğa her resmin basit '
+                            'şekillerden oluştuğunu gösterir. Bu kâğıt renkli yazdırılmalıdır.',
+                   'adimlar': ['Kâğıdı renkli yazdır ve şekilleri kes.', 'Alttaki kesik çizgili yerlere uygun şekilleri yapıştır.',
+                               'Kalan parçalarla kendi resmini ekle.']},
+            'en': {'ad': 'Shape collage', 'h1': 'Geometric shape collage sheet (cut and glue)',
+                   'kisa': 'Cut out colored circles, squares, triangles and half circles and build a house, tree and sun.',
+                   'bilgi': 'Collage means making a picture by gluing pieces of paper. Famous artists such as Henri Matisse '
+                            'also made large collages from cut colored paper. A shape collage shows children that every '
+                            'picture is made of simple shapes. This sheet should be printed in color.',
+                   'adimlar': ['Print the sheet in color and cut out the shapes.',
+                               'Glue matching shapes onto the dashed outlines below.', 'Add your own picture with the leftover pieces.']}}},
+        {'slug': 'kagit-tac', 'en': 'paper-crown', 'metin': {
+            'tr': {'ad': 'Kâğıt taç', 'h1': 'Kâğıt taç kalıbı (yazdır, boya, kes)',
+                   'kisa': 'İki parçalı zigzag taç: taşları boya, kes, uçlarından birleştir.',
+                   'bilgi': 'Kâğıt taç, doğum günlerinde ve rol yapma oyunlarında çocukların en sevdiği şeylerden biridir. '
+                            'Taç iki parçadan oluşur; gri yapıştırma payıyla birleştirilince çocuğun başına göre uzar. Kalın '
+                            'kâğıda yazdırmak tacı daha sağlam yapar.',
+                   'adimlar': ['Taşları parlak renklere, tacı sarıya boya.', 'İki parçayı kesik çizgiden kes.',
+                               'Gri paydan birleştir, başına göre ayarla ve yapıştır.']},
+            'en': {'ad': 'Paper crown', 'h1': 'Paper crown template (print, color, cut)',
+                   'kisa': 'A two-part zigzag crown: color the jewels, cut it out and join the ends.',
+                   'bilgi': 'A paper crown is a favorite for birthdays and pretend play. The crown has two parts; joined with '
+                            'the gray glue tab, it becomes long enough for a child\'s head. Printing on heavy paper makes it sturdier.',
+                   'adimlar': ['Color the jewels in bright colors and the crown yellow.', 'Cut out both parts along the dashed lines.',
+                               'Join them at the gray tab, fit the crown to your head and glue.']}}},
+     ]},
+]
+
+_CEVIRI = pathlib.Path(__file__).resolve().parent / 'ceviri' / 'sanat'
+
+
+def _yukle():
+    """Diğer dillerin metinleri arac/ceviri/sanat/<dil>.json: {"ui": {...}, "alan": {slug: {...}}, "oge": {slug: {...}}}."""
+    for dil in DILLER[2:]:
+        yol = _CEVIRI / f'{dil}.json'
+        if not yol.exists():
+            continue
+        v = json.loads(yol.read_text(encoding='utf-8'))
+        UI[dil] = v['ui']
+        for a in ALANLAR:
+            if a['slug'] in v.get('alan', {}):
+                a['metin'][dil] = v['alan'][a['slug']]
+            for o in a['ogeler']:
+                if o['slug'] in v.get('oge', {}):
+                    o['metin'][dil] = v['oge'][o['slug']]
+
+
+_yukle()
+
+
+def tum_diller():
+    return [d for d in DILLER if d in UI]
+
+
+def alan_diller(alan):
+    return [d for d in DILLER if d in alan['metin'] and d in UI]
+
+
+def oge_diller(alan, oge):
+    return [d for d in alan_diller(alan) if d in oge['metin']]
+
+
+def hub_yol(dil):
+    return f'/{KLASOR}/' if dil == 'tr' else f'/{dil}/{KOK[dil]}/'
+
+
+def alan_yol(alan, dil):
+    return hub_yol(dil) + (alan['slug'] if dil == 'tr' else alan['en']) + '/'
+
+
+def oge_yol(alan, oge, dil):
+    return alan_yol(alan, dil) + (oge['slug'] if dil == 'tr' else oge['en']) + '/'
+
+
+def dosya_yolu(alan, oge, uzanti):
+    return f'/{KLASOR}/{alan["slug"]}/{oge["slug"]}/{oge["slug"]}{uzanti}'
+
+
+def toplu_yolu(alan):
+    return f'/{KLASOR}/{alan["slug"]}/{alan["slug"]}-hepsi.pdf'
+
+
+def alan_kartlari(dil, ozel=None):
+    """Alanların büyük görselli kartları (Hazır Şablonlar'daki buyuk-kart biçimi): hub, alan sayfaları ve
+    Hazır Şablonlar ana sayfası aynı kartı kullanır."""
+    import html
+    import ortak
+    e = html.escape
+    U = UI[dil]
+    out = ''
+    for a in ALANLAR:
+        if dil not in alan_diller(a) or (ozel is not None and a is ozel):
+            continue
+        m = a['metin'][dil]
+        ogs = [o for o in a['ogeler'] if dil in o['metin']]
+        sec = [ogs[0], ogs[len(ogs) // 2], ogs[-1]] if len(ogs) > 2 else ogs
+        yel = '<span class="yelpaze">' + ''.join(
+            f'<img src="{dosya_yolu(a, o, "-kucuk.jpg")}" alt="" width="397" height="561" loading="lazy">' for o in sec) + '</span>'
+        out += (f'<li class="buyuk-kart" style="--z: {a["renk"]}">'
+                f'<a class="kapla" href="{alan_yol(a, dil)}" aria-label="{e(m["ad"])}"></a>'
+                f'<span class="resim">{yel}</span><span class="yazi"><b>{e(m["ad"])}</b>'
+                f'<small>{e(U["yas"])} {e(a["yas"])}</small><span class="acik">{e(m["giris"].split(". ")[0].rstrip(".") + ".")}</span>'
+                f'<span class="ac-dugme">{e(U["kart_dugme"].format(n=len(ogs)))}{ortak.ikon("ok")}</span></span></li>')
+    return out
+
+
+def bant(dil):
+    """Hazır Şablonlar ana sayfasında Sanat Kütüphanesi bölümü: başlık, kısa açıklama ve aynı büyük kartlar."""
+    import html
+    if dil not in tum_diller():
+        return ''
+    U = UI[dil]
+    return (f'<section id="sanat" class="tur-grup"><h2>{html.escape(U["menu"])}</h2>'
+            f'<p>{html.escape(U["bant_p"])}</p>\n<ul class="buyuk-izgara">{alan_kartlari(dil)}</ul></section>\n')
