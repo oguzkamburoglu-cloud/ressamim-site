@@ -1,0 +1,163 @@
+{
+ "adim": "Mon prénom :",
+ "sayfa": "Jeu {n}/5",
+ "marka": "Ressamım · page gratuite à imprimer",
+ "adres": "ressamim.com/fr/parents/printable-drawing-games",
+ "oyunlar": [
+  {
+   "baslik": "Loto du dessin",
+   "alt": "Chaque joueur prend une grille. Un adulte tire au hasard un des thèmes et l'annonce ; les deux joueurs le dessinent dans cette case. Le premier qui remplit une ligne gagne.",
+   "kart": "Grille",
+   "konular": [
+    "Un nuage joyeux",
+    "Une fraise géante",
+    "Un poisson à lunettes",
+    "Dinosaure",
+    "Chien robot",
+    "Une maison volante",
+    "Tortue",
+    "Parapluie",
+    "Un chat à chapeau",
+    "Lune",
+    "Glace",
+    "Vélo",
+    "Arc-en-ciel",
+    "Fusée",
+    "Château",
+    "Cabane dans l'arbre"
+   ]
+  },
+  {
+   "baslik": "Le monstre au dé",
+   "alt": "Lance le dé pour chaque ligne. Ajoute à ton monstre le détail du numéro obtenu. Pour finir, donne-lui un nom.",
+   "satirlar": [
+    [
+     "Corps",
+     [
+      "rond comme un ballon",
+      "longue boîte",
+      "poire",
+      "triangle",
+      "nuage",
+      "étoile"
+     ]
+    ],
+    [
+     "Yeux",
+     [
+      "1 œil",
+      "2 yeux",
+      "3 yeux",
+      "lunettes",
+      "un œil géant",
+      "5 petits yeux"
+     ]
+    ],
+    [
+     "Jambes",
+     [
+      "aucune, il vole",
+      "2 jambes",
+      "4 pattes",
+      "8 pattes",
+      "roues",
+      "ressorts"
+     ]
+    ],
+    [
+     "Bras",
+     [
+      "aucun",
+      "2 bras",
+      "tentacules",
+      "ailes",
+      "longs bras gantés",
+      "6 bras"
+     ]
+    ],
+    [
+     "Bouche",
+     [
+      "sourire",
+      "dents pointues",
+      "bec",
+      "trompe",
+      "langue tirée",
+      "moustache"
+     ]
+    ],
+    [
+     "Déco",
+     [
+      "cornes",
+      "couronne",
+      "cheveux en brosse",
+      "pois",
+      "rayures",
+      "cape"
+     ]
+    ]
+   ],
+   "ad": "Mon monstre s'appelle :"
+  },
+  {
+   "baslik": "Le monstre plié",
+   "alt": "Pour 2 ou 3 joueurs. Chacun dessine une partie sans voir les précédentes. Dépliez et donnez ensemble un nom à la créature.",
+   "bolumler": [
+    [
+     "Tête",
+     "Le premier joueur dessine la tête, fait dépasser un peu les deux traits du cou dans la partie suivante, puis plie la feuille."
+    ],
+    [
+     "Corps",
+     "Le deuxième joueur dessine le corps sans voir la tête, fait dépasser les traits de la taille, puis plie."
+    ],
+    [
+     "Jambes",
+     "Le troisième joueur dessine les jambes et les pieds. Dépliez maintenant la feuille !"
+    ]
+   ],
+   "katla": "plier ici"
+  },
+  {
+   "baslik": "Dessins à partir de gribouillis",
+   "alt": "Chaque case contient un gribouillis. Tourne la feuille comme tu veux, fais du gribouillis une partie d'un dessin et écris dessous ce que c'est. Si quelqu'un joue avec une copie de la même page, comparez les résultats.",
+   "bu": "C'est :"
+  },
+  {
+   "baslik": "Devine ce que j'ai dessiné",
+   "alt": "Découpez les cartes et retournez-les. À ton tour, tire une carte et dessine-la sans parler ; les autres devinent. Celui qui trouve et celui qui dessine gagnent chacun un point. Ni lettres ni chiffres.",
+   "kartlar": [
+    "Bonhomme de neige",
+    "Cerf-volant",
+    "Phare",
+    "Girafe",
+    "Pizza",
+    "Train",
+    "Pieuvre",
+    "Tente",
+    "Papillon",
+    "Horloge",
+    "Bateau",
+    "Toile d'araignée",
+    "Volcan",
+    "Manchot",
+    "Château",
+    "Ballon",
+    "Escargot",
+    "Grenouille",
+    "Champignon",
+    "Éléphant",
+    "Avion",
+    "Cactus",
+    "Glace",
+    "Étoile"
+   ],
+   "kes": "Découpez le long des pointillés.",
+   "puan": "Tableau des points",
+   "o1": "Joueur 1 :",
+   "o2": "Joueur 2 :",
+   "tur": "Manche {n}"
+  }
+ ]
+}

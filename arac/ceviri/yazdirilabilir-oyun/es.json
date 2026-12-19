@@ -1,0 +1,163 @@
+{
+ "adim": "Me llamo:",
+ "sayfa": "Juego {n}/5",
+ "marka": "Ressamım · página imprimible gratis",
+ "adres": "ressamim.com/es/familias/printable-drawing-games",
+ "oyunlar": [
+  {
+   "baslik": "Bingo de dibujo",
+   "alt": "Cada jugador toma un cartón. Un adulto elige al azar uno de los temas y lo dice en voz alta; los dos jugadores lo dibujan en esa casilla. Gana quien complete primero una fila.",
+   "kart": "Cartón",
+   "konular": [
+    "Una nube feliz",
+    "Una fresa gigante",
+    "Un pez con gafas",
+    "Dinosaurio",
+    "Perro robot",
+    "Una casa voladora",
+    "Tortuga",
+    "Paraguas",
+    "Un gato con sombrero",
+    "Luna",
+    "Helado",
+    "Bicicleta",
+    "Arcoíris",
+    "Cohete",
+    "Castillo",
+    "Casa del árbol"
+   ]
+  },
+  {
+   "baslik": "Monstruo con dado",
+   "alt": "Tira el dado en cada fila. Añade a tu monstruo el rasgo de ese número. Al final, ponle un nombre.",
+   "satirlar": [
+    [
+     "Cuerpo",
+     [
+      "redondo como una pelota",
+      "caja larga",
+      "pera",
+      "triángulo",
+      "nube",
+      "estrella"
+     ]
+    ],
+    [
+     "Ojos",
+     [
+      "1 ojo",
+      "2 ojos",
+      "3 ojos",
+      "gafas",
+      "un ojo gigante",
+      "5 ojitos"
+     ]
+    ],
+    [
+     "Piernas",
+     [
+      "ninguna, vuela",
+      "2 piernas",
+      "4 patas",
+      "8 patas",
+      "ruedas",
+      "muelles"
+     ]
+    ],
+    [
+     "Brazos",
+     [
+      "ninguno",
+      "2 brazos",
+      "tentáculos",
+      "alas",
+      "brazos largos con guantes",
+      "6 brazos"
+     ]
+    ],
+    [
+     "Boca",
+     [
+      "sonrisa",
+      "dientes puntiagudos",
+      "pico",
+      "trompa",
+      "lengua fuera",
+      "bigote"
+     ]
+    ],
+    [
+     "Adorno",
+     [
+      "cuernos",
+      "corona",
+      "pelo de cepillo",
+      "lunares",
+      "rayas",
+      "capa"
+     ]
+    ]
+   ],
+   "ad": "Mi monstruo se llama:"
+  },
+  {
+   "baslik": "Criatura plegada",
+   "alt": "Para 2–3 personas. Cada uno dibuja una parte sin ver las anteriores. Desplegad el papel y poned nombre juntos a la criatura.",
+   "bolumler": [
+    [
+     "Cabeza",
+     "El primer jugador dibuja la cabeza, deja que las dos líneas del cuello pasen un poco a la parte de abajo y dobla el papel."
+    ],
+    [
+     "Cuerpo",
+     "El segundo jugador dibuja el cuerpo sin ver la cabeza, deja pasar las líneas de la cintura y dobla."
+    ],
+    [
+     "Piernas",
+     "El tercer jugador dibuja las piernas y los pies. ¡Ahora desplegad el papel!"
+    ]
+   ],
+   "katla": "doblar aquí"
+  },
+  {
+   "baslik": "Dibujos a partir de garabatos",
+   "alt": "Cada caja tiene un garabato. Gira el papel como quieras, convierte el garabato en parte de un dibujo y escribe debajo qué es. Si otra persona juega con una copia de la misma página, comparad los resultados.",
+   "bu": "Esto es:"
+  },
+  {
+   "baslik": "Adivina qué dibujé",
+   "alt": "Recortad las tarjetas y ponedlas boca abajo. En tu turno saca una y dibújala sin hablar; los demás adivinan. Quien acierta y quien dibuja ganan un punto cada uno. No se valen letras ni números.",
+   "kartlar": [
+    "Muñeco de nieve",
+    "Cometa",
+    "Faro",
+    "Jirafa",
+    "Pizza",
+    "Tren",
+    "Pulpo",
+    "Tienda de campaña",
+    "Mariposa",
+    "Reloj",
+    "Barco",
+    "Telaraña",
+    "Volcán",
+    "Pingüino",
+    "Castillo",
+    "Globo",
+    "Caracol",
+    "Rana",
+    "Seta",
+    "Elefante",
+    "Avión",
+    "Cactus",
+    "Helado",
+    "Estrella"
+   ],
+   "kes": "Recortad por las líneas discontinuas.",
+   "puan": "Tabla de puntos",
+   "o1": "Jugador 1:",
+   "o2": "Jugador 2:",
+   "tur": "Ronda {n}"
+  }
+ ]
+}

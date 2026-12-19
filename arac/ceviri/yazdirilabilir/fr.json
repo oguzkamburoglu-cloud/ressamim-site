@@ -1,0 +1,134 @@
+{
+ "adim": "Mon prénom :",
+ "sayfa": "Page {n}/10",
+ "marka": "Ressamım · page gratuite à imprimer",
+ "adres": "ressamim.com/fr/parents/printable-drawing-pages",
+ "sayfalar": [
+  {
+   "baslik": "Planning de dessin de la semaine",
+   "alt": "10 minutes par jour. Quand tu as fini ton dessin, coche toi-même la case.",
+   "gunler": [
+    [
+     "Lundi",
+     "Quelque chose que tu vois par la fenêtre"
+    ],
+    [
+     "Mardi",
+     "Ton plat préféré"
+    ],
+    [
+     "Mercredi",
+     "Ce qui t'a fait rire aujourd'hui"
+    ],
+    [
+     "Jeudi",
+     "Un animal inventé"
+    ],
+    [
+     "Vendredi",
+     "Un objet de la maison"
+    ],
+    [
+     "Samedi",
+     "Le temps qu'il fait aujourd'hui"
+    ],
+    [
+     "Dimanche",
+     "Quelqu'un de ta famille"
+    ]
+   ],
+   "not": "Il n'y a pas de dessin juste ou faux. Si tu sautes un jour, continue le lendemain."
+  },
+  {
+   "baslik": "Qu'ai-je dessiné aujourd'hui ?",
+   "alt": "Dessine dans le grand cadre, puis raconte ton dessin sur les lignes, ou demande à un adulte de l'écrire.",
+   "tarih": "Date :"
+  },
+  {
+   "baslik": "Complète la forme",
+   "alt": "Chaque case a un début. À toi de décider ce qu'il devient : un animal, une voiture, un visage…"
+  },
+  {
+   "baslik": "Échauffement des traits",
+   "alt": "Repasse sur les pointillés. Pas de hâte ; ce n'est pas grave si le trait tremble.",
+   "satirlar": [
+    "Ligne droite : de gauche à droite, doucement",
+    "Zigzag : comme des sommets de montagne",
+    "Vague : comme la mer",
+    "Boucles : comme un ressort",
+    "Escaliers et toits",
+    "Cercles : essaie de les garder de la même taille"
+   ]
+  },
+  {
+   "baslik": "Expressions du visage",
+   "alt": "Dessine des yeux, des sourcils et une bouche sur chaque visage. Lequel était le plus difficile ?",
+   "duygular": [
+    "content",
+    "surpris",
+    "endormi",
+    "fâché",
+    "timide",
+    "fier",
+    "effrayé",
+    "curieux",
+    "épuisé de rire"
+   ]
+  },
+  {
+   "baslik": "Ta propre BD",
+   "alt": "Une petite histoire en six cases : un héros, un problème, une solution. Ajoute toi-même les bulles.",
+   "etiket": "Titre :"
+  },
+  {
+   "baslik": "Page d'observation de la nature",
+   "alt": "Choisis une feuille, un caillou, un insecte ou un nuage. Regarde d'abord, puis dessine.",
+   "sorular": [
+    "Qu'est-ce que j'ai vu ?",
+    "Où l'ai-je trouvé ?",
+    "Comment sont sa couleur et sa texture ?",
+    "Qu'est-ce qui m'intrigue le plus ?"
+   ]
+  },
+  {
+   "baslik": "Étiquettes d'exposition",
+   "alt": "Découpe, remplis et colle à côté de ton dessin. Ton exposition à la maison est prête.",
+   "alanlar": [
+    "Titre :",
+    "Artiste :",
+    "Âge :",
+    "Matériel :",
+    "Date :"
+   ]
+  },
+  {
+   "baslik": "Tableau des mélanges de couleurs",
+   "alt": "Mélange deux couleurs avec de la peinture ou des pastels, mets le résultat dans le rond vide et écris son nom.",
+   "renkler": {
+    "sari": "jaune",
+    "mavi": "bleu",
+    "kirmizi": "rouge",
+    "beyaz": "blanc",
+    "siyah": "noir"
+   }
+  },
+  {
+   "baslik": "Cartes de dessin d'hiver",
+   "alt": "Découpe les cartes et mets-les dans une boîte. Chaque jour, tire une carte et dessine-la.",
+   "kartlar": [
+    "Une ville en neige",
+    "Un animal qui boit un chocolat chaud",
+    "De la buée sur la vitre",
+    "Le rêve d'un ours qui hiberne",
+    "Un robot qui tricote une écharpe",
+    "Des manchots qui glissent sur la glace",
+    "Un flocon de neige vu de très près",
+    "Ton endroit préféré en hiver",
+    "Une pièce avec un poêle à bois",
+    "Les vacances d'un bonhomme de neige",
+    "La neige qui tombe la nuit",
+    "Une invention imaginaire pour l'hiver"
+   ]
+  }
+ ]
+}
