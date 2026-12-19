@@ -1,0 +1,6 @@
+.etk .sanat-bilgi { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 18px; padding: 14px 18px; margin: 14px 0 0; }
+.sanat-bilgi h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.sanat-bilgi p { margin: 0; }
+.sanat-adim { margin: 8px 0 0; padding-inline-start: 22px; display: grid; gap: 6px; }
+.sanat-telif { color: var(--soluk); font-size: .92rem; margin: 10px 0 0; }
+.sanat-yas { display: inline-block; background: var(--kagit-2); border: 1px solid var(--cizgi); border-radius: 999px; padding: 4px 12px; font-weight: 800; margin: 0 0 8px; }
