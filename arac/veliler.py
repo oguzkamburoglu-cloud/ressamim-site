@@ -274,8 +274,9 @@ def dizin(yazilar):
 
 
 def main():
+    import tasinan
     yazilar = []
-    for d in sorted(p for p in KLASOR.iterdir() if (p / 'index.html').exists()):
+    for d in sorted(p for p in KLASOR.iterdir() if (p / 'index.html').exists() and p.name not in tasinan.TASINAN):
         t = yazi_duzenle(d / 'index.html')
         yazilar.append((d.name, t, bilgi((d / 'index.html').read_text(encoding='utf-8'))[1]))
     (KLASOR / 'yazi.css').write_text(YAZI_CSS, encoding='utf-8')
