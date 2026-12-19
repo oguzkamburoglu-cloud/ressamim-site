@@ -21,6 +21,7 @@ import tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import etkinlik_sayfa as S  # noqa: E402
 import etkinlik_ogretici as OG  # noqa: E402
+import etkinlik_ozel as OZ  # noqa: E402
 import etkinlik_parti2  # noqa: E402
 import etkinlik_parti3  # noqa: E402
 import etkinlik_parti4  # noqa: E402
@@ -430,6 +431,7 @@ STIL = """
 .kagit { width: 100%; height: auto; background: #fff; border: 1px solid var(--cizgi); border-radius: 14px; box-shadow: var(--golge-2); display: block; }
 .kagit-kutu { position: sticky; top: 92px; }
 .oge-giris { color: var(--soluk); font-size: 1.08rem; }
+.oge-ozel { font-size: 1rem; line-height: 1.6; margin: 10px 0 14px; }
 .yonerge { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 12px 16px; }
 .veli { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--cizgi); }
 .veli h2 { font-size: 1.2rem; margin-bottom: 8px; }
@@ -911,13 +913,15 @@ def oge_sayfasi(dil, tur, oge) -> str:
     kartlar = ''.join(f'<li>{kart(dil, tur, o, kok_yol(tur, o, dil))}</li>' for o in digerleri)
     giris = tgiris.split('.')[0] if dil == 'tr' else ''
     old = OG.ld(dil, oge, h1, SITE + kok_yol(tur, oge, dil), png, tyas, HREFLANG.get(dil, dil))
+    oz = OZ.metin(dil, tur['slug'], oge[0])
+    ozel = f'<p class="oge-ozel">{e(oz)}</p>\n' if oz else ''
     return (bas(dil, h1, aciklama, yol_fn, png, [yld, ld, old], 'article') + yi + f"""
 <div class="oge-ust">
 <div class="kagit-kutu"><img class="kagit yazdir" src="{dosya_yolu(tur, oge, '.png')}" width="1240" height="1754" alt="{e(U['alt_kagit'].format(h1=h1))}"></div>
 <div class="oge-yan">
 <h1>{e(h1)}</h1>
 <p class="oge-giris">{e(m['kisa'])}{(' ' + e(giris) + '.') if giris else ''}</p>
-<p class="yonerge"><b>{e(U['bu_sayfada'])}</b> {e(m['yonerge'])}</p>
+{ozel}<p class="yonerge"><b>{e(U['bu_sayfada'])}</b> {e(m['yonerge'])}</p>
 <div class="indirme"><a class="dugme ana" href="{pdf}" download>{e(U['pdf'])}</a><a class="dugme ikinci" href="{dosya_yolu(tur, oge, '.png')}" download>{e(U['png'])}</a><button class="dugme ikinci" type="button" onclick="window.print()">{e(U['yazdir'])}</button></div>
 <p class="kucuk-not">{e(U['not_oge'].format(yas=tyas))}</p>
 {uygulama(dil, mini=True)}
