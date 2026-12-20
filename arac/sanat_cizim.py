@@ -880,6 +880,250 @@ def kagit_tac():
     return kes_kagit(g(o) + pay + kes)
 
 
+# ================= Parti 2 (20 Aralık 2026) =================
+
+def kente():
+    """Kente (Gana): yan yana dikilmiş dar dokuma şeritler; her şeritte sırayla çizgili, zikzaklı, damalı ve
+    baklavalı bloklar. Komşu şeritlerde bloklar kaydırılmış (dokumadaki dama etkisi)."""
+    o = ''
+    x0, y0, w, h, n = 24, 50, 27, 36, 6
+    for s in range(6):
+        x = x0 + s * w
+        for b in range(n):
+            y = y0 + b * h
+            tip = (b + s) % 4
+            o += f'<rect x="{x}" y="{y}" width="{w}" height="{h}"/>'
+            if tip == 0:  # yatay çizgiler
+                for k in range(1, 6):
+                    o += f'<path d="M{x},{y + k * h / 6} L{x + w},{y + k * h / 6}" fill="none"/>'
+            elif tip == 1:  # zikzak bant
+                pts = [(x, y + 12)] + [(x + (k + 1) * w / 6, y + (6 if k % 2 == 0 else 12)) for k in range(6)]
+                pts2 = [(x, y + 24)] + [(x + (k + 1) * w / 6, y + (30 if k % 2 == 0 else 24)) for k in range(6)]
+                o += poly(pts + pts2[::-1])
+            elif tip == 2:  # dama
+                for i in range(3):
+                    for j in range(4):
+                        if (i + j) % 2 == 0:
+                            o += f'<rect x="{f(x + i * w / 3)}" y="{y + j * h / 4}" width="{f(w / 3)}" height="{h / 4}"/>'
+            else:  # baklava
+                cx, cy = x + w / 2, y + h / 2
+                o += poly([(cx, y + 4), (x + w - 4, cy), (cx, y + h - 4), (x + 4, cy)])
+                o += poly([(cx, y + 11), (x + w - 10, cy), (cx, y + h - 11), (x + 10, cy)])
+        # dikiş yeri
+        o += f'<path d="M{x},{y0} L{x},{y0 + n * h}" fill="none" stroke-width="1.6"/>'
+    o += f'<rect x="{x0}" y="{y0}" width="{6 * w}" height="{n * h}" fill="none" stroke-width="1.6"/>'
+    # alt kenarda saçak
+    sacak = ''.join(f'<path d="M{x0 + 3 + k * 4},{y0 + n * h} L{x0 + 3 + k * 4},{y0 + n * h + 8}" fill="none"/>'
+                    for k in range(41))
+    return boyama(g(o, kal=0.8) + g(sacak, kal=0.6))
+
+
+def seigaiha():
+    """Seigaiha (Japonya): üst üste binen iç içe yarım dairelerden dalga deseni; her sıra yarım çap kaydırılır."""
+    R = 17
+    x0, y0, x1, y1 = 22, 48, 188, 268
+    o = ''
+    sira = 0
+    y = y0 + R * 0.25
+    while y < y1 + R:
+        kay = 0 if sira % 2 == 0 else R
+        x = x0 - R + kay
+        while x < x1 + R:
+            for k, oran in enumerate((1, 0.78, 0.56, 0.34)):
+                o += daire(x, y, R * oran)
+            x += 2 * R
+        y += R / 2
+        sira += 1
+    kesme = f'<clipPath id="seigaiha"><rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}"/></clipPath>'
+    return boyama(kesme + f'<g clip-path="url(#seigaiha)">' + g(o, kal=0.75) + '</g>' +
+                  g(f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" fill="none"/>', kal=1.4))
+
+
+def tamamlayici():
+    """Tamamlayıcı (karşıt) renkler: her satırda renkli bir daire, çift ok ve boş daire (karşıt renk boyanır);
+    yanında iki renkle boyanacak resim: elma ve yaprak, denizde balık, çiçek."""
+    o = ''
+    cift = ((KIRMIZI, '#3BA55C'), (MAVI, TURUNCU), (SARI, MOR))
+    for i, (a_, b_) in enumerate(cift):
+        y = 78 + i * 72
+        o += daire(34, y, 13, _renkli(a_)) + daire(86, y, 13)
+        o += f'<path d="M51,{y} L69,{y} M51,{y} l5,-4 M51,{y} l5,4 M69,{y} l-5,-4 M69,{y} l-5,4" fill="none" stroke-width="1.4"/>'
+        o += f'<rect x="108" y="{y - 30}" width="80" height="60" rx="4"/>'
+    # elma + yaprak
+    y = 78
+    o += (f'<path d="M148,{y - 12} C132,{y - 22} 118,{y - 6} 124,{y + 10} C128,{y + 22} 140,{y + 24} 148,{y + 20} '
+          f'C156,{y + 24} 168,{y + 22} 172,{y + 10} C178,{y - 6} 164,{y - 22} 148,{y - 12} Z"/>'
+          f'<path d="M148,{y - 12} C148,{y - 18} 150,{y - 22} 152,{y - 25}" fill="none"/>'
+          f'<path d="M151,{y - 21} C158,{y - 30} 170,{y - 26} 170,{y - 22} C162,{y - 18} 156,{y - 18} 151,{y - 21} Z"/>')
+    # deniz + balık
+    y = 150
+    o += f'<path d="M110,{y - 6} C120,{y - 10} 130,{y - 2} 140,{y - 6} C150,{y - 10} 160,{y - 2} 170,{y - 6} C176,{y - 8} 182,{y - 6} 186,{y - 7}" fill="none"/>'
+    o += (f'<path d="M132,{y + 8} C138,{y - 4} 158,{y - 4} 164,{y + 8} C158,{y + 20} 138,{y + 20} 132,{y + 8} Z"/>'
+          f'<path d="M164,{y + 8} L176,{y - 1} L176,{y + 17} Z"/>' + daire(141, y + 5, 2))
+    o += f'<path d="M120,{y + 20} C124,{y + 14} 120,{y + 10} 124,{y + 4}" fill="none"/>'
+    # çiçek
+    y = 222
+    for k in range(6):
+        o += yaprak(148, y - 2, 5, 22, k * 60 - 90, 7)
+    o += daire(148, y - 2, 6)
+    return boyama(g(o))
+
+
+def noktacilik():
+    """Noktacılık (Seurat'nın yöntemi) alıştırması: üstte örnek kutular (tek renk nokta, iki renk nokta, boş);
+    altta yalnız noktalarla doldurulacak manzara: güneş, tepe, ağaç."""
+    import random
+    rnd = random.Random(7)
+    o = ''
+    for i in range(3):
+        o += f'<rect x="{26 + i * 56}" y="50" width="46" height="46" rx="3"/>'
+    nok = ''
+    for _ in range(70):
+        x, y = 30 + rnd.random() * 38, 54 + rnd.random() * 38
+        nok += daire(x, y, 1.7, _renkli(KIRMIZI))
+    for k in range(80):
+        x, y = 86 + rnd.random() * 38, 54 + rnd.random() * 38
+        nok += daire(x, y, 1.7, _renkli(KIRMIZI if k % 2 else SARI))
+    ok = '<path d="M73,73 L80,73 M77,70 L80,73 L77,76 M129,73 L136,73 M133,70 L136,73 L133,76" fill="none" stroke-width="1"/>'
+    # manzara
+    m = '<rect x="22" y="110" width="166" height="160" rx="3"/>'
+    m += daire(152, 142, 16)
+    m += '<path d="M22,210 C60,176 100,184 130,204 C150,192 172,190 188,198 L188,270 L22,270 Z"/>'
+    m += '<path d="M64,240 L64,206 L74,206 L74,240 Z"/><path d="M69,214 C44,214 40,180 58,172 C56,154 82,150 86,168 C104,170 100,212 69,214 Z"/>'
+    m += '<path d="M90,140 C86,132 98,128 102,134 C106,128 118,130 116,138 C122,140 120,148 114,148 L94,148 C88,148 86,142 90,140 Z"/>'
+    # fırça ucu yerine kalem ucu ile nokta örneği
+    kalem = ('<g transform="translate(176 104) rotate(35)"><rect x="-2" y="0" width="4" height="18" rx="1" fill="#F5C518" '
+             'stroke="#222" stroke-width="0.5"/><path d="M-2,0 L2,0 L0,-5 Z" fill="#F3D9B1" stroke="#222" stroke-width="0.5"/></g>')
+    return boyama(g(o, kal=0.9) + nok.replace('/>', ' stroke="none"/>') + g(ok, kal=1) + g(m) + kalem)
+
+
+def rousseau_kaplan():
+    """Henri Rousseau, Şaşırdın! (Tropik Fırtınada Kaplan, 1891) esinli: yağmurlu ormanda büyük yapraklar
+    arasından sinsice ilerleyen kaplan, gökte şimşek."""
+    o = '<rect x="18" y="44" width="174" height="226" rx="2"/>'
+    yagmur = ''.join(f'<path d="M{x},{y} L{x - 9},{y + 18}" fill="none"/>'
+                     for x in range(36, 196, 14) for y in range(52, 140, 30))
+    simsek = '<path d="M150,48 L138,74 L148,74 L134,104 L156,68 L146,68 L158,48 Z"/>'
+    # arka yapraklar
+    yap = ''
+    for cx, cy, r0, r1, a, gen in ((40, 150, 0, 60, -70, 12), (60, 160, 0, 70, -40, 14), (175, 150, 0, 62, -115, 12),
+                                   (160, 165, 0, 64, -140, 14), (105, 140, 0, 46, -95, 10), (30, 220, 0, 50, -20, 10)):
+        yap += yaprak(cx, cy, r0, r1, a, gen)
+        x1, y1 = kutup(cx, cy, r1 * 0.95, a)
+        yap += f'<path d="M{f(cx)},{f(cy)} L{f(x1)},{f(y1)}" fill="none"/>'
+    # kaplan (sağa bakan, çömelmiş)
+    bacak = ('<path d="M70,220 C68,232 66,240 64,246 C70,250 80,250 82,246 L84,222 Z"/>'
+             '<path d="M122,222 C120,234 118,242 116,248 C122,252 132,252 134,248 L136,220 Z"/>')
+    t = ('<path d="M56,214 C60,196 82,186 108,188 C130,190 144,196 150,206 L152,222 C140,230 90,232 64,228 C56,226 54,220 56,214 Z"/>'
+         '<path d="M60,222 C44,220 36,206 32,190 C30,184 36,182 38,188 C42,202 50,212 62,214" />'
+         '<path d="M140,204 C142,190 156,182 170,186 C182,190 186,204 180,214 C176,222 164,226 154,222 C146,218 140,212 140,204 Z"/>'
+         '<path d="M150,190 L148,180 L158,186 Z"/><path d="M170,186 L176,178 L178,190 Z"/>'
+         '<path d="M168,214 C172,220 180,220 182,212" />'
+         '<path d="M174,206 L180,208 L176,212 Z"/>')
+    gozler = daire(162, 198, 3) + daire(174, 198, 3) + daire(163, 198, 1.2, ' fill="#222"') + daire(175, 198, 1.2, ' fill="#222"')
+    cizgi = ''.join(f'<path d="M{x},{y0} C{x + 4},{y0 + 8} {x - 2},{y0 + 16} {x + 3},{y0 + 22}" fill="none" stroke-width="1.8"/>'
+                    for x, y0 in ((76, 194), (90, 190), (104, 189), (118, 190), (132, 194)))
+    cizgi += ''.join(f'<path d="M{x},{y} l6,-3" fill="none" stroke-width="1.6"/>' for x, y in ((150, 192), (152, 210), (172, 220)))
+    # ön çimen ve yapraklar
+    on = ''
+    for x in range(22, 190, 12):
+        on += f'<path d="M{x},270 C{x + 2},258 {x + 6},252 {x + 4},244 C{x + 8},252 {x + 10},262 {x + 10},270 Z"/>'
+    on += yaprak(186, 268, 0, 54, -120, 11) + yaprak(22, 268, 0, 48, -60, 10)
+    kes = '<clipPath id="kaplan"><rect x="18" y="44" width="174" height="226"/></clipPath>'
+    return boyama(kes + g(o) + '<g clip-path="url(#kaplan)">' + g(yagmur, kal=0.5) + '</g>' + g(simsek + yap) + g(bacak + t + gozler) + g(cizgi, dolgu='none') + g(on))
+
+
+def kandinsky_halkalar():
+    """Kandinsky, Renk Çalışması: Kareler ve İç İçe Halkalar (1913) esinli: 3 sıra 4 kare, her karede merkezi
+    biraz kaymış iç içe halkalar. Her kare ayrı renklerle boyanır."""
+    import random
+    rnd = random.Random(1913)
+    o = ''
+    s = 44
+    x0, y0 = 17, 91
+    for i in range(3):
+        for j in range(4):
+            x, y = x0 + j * s, y0 + i * s
+            o += f'<rect x="{x}" y="{y}" width="{s}" height="{s}"/>'
+            cx, cy = x + s / 2 + rnd.uniform(-2, 2), y + s / 2 + rnd.uniform(-2, 2)
+            n = rnd.choice((3, 4, 4))
+            r = 17
+            for k in range(n):
+                o += f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(r)}" ry="{f(r * rnd.uniform(0.9, 1.05))}"/>'
+                cx += rnd.uniform(-1.5, 1.5)
+                cy += rnd.uniform(-1.5, 1.5)
+                r *= rnd.uniform(0.62, 0.72)
+    o += f'<rect x="{x0}" y="{y0}" width="{4 * s}" height="{3 * s}" fill="none" stroke-width="1.8"/>'
+    return boyama(g(o, kal=1.0))
+
+
+def firildak():
+    """Kâğıt fırıldak: kare kesilir, köşelerden merkeze doğru kesik çizgiler kesilir, noktalı uçlar ortaya katlanıp
+    raptiyeyle çubuğa tutturulur. Dört üçgen bölge boyanır; altta bitmiş fırıldak resmi."""
+    x0, y0, a = 35, 46, 140
+    cx, cy = x0 + a / 2, y0 + a / 2
+    o = f'<rect x="{x0}" y="{y0}" width="{a}" height="{a}"/>'
+    o += f'<path d="M{x0},{y0} L{x0 + a},{y0 + a} M{x0 + a},{y0} L{x0},{y0 + a}" fill="none" stroke="#ccc" stroke-width="0.5"/>'
+    sus = ''
+    for k, (dx, dy) in enumerate(((0, -1), (1, 0), (0, 1), (-1, 0))):
+        mx, my = cx + dx * a * 0.3, cy + dy * a * 0.3
+        if k % 2 == 0:
+            sus += daire(mx, my, 9) + daire(mx, my, 4)
+        else:
+            sus += poly([kutup(mx, my, 10 if m % 2 == 0 else 4.2, -90 + m * 36) for m in range(10)])
+        sus += daire(cx + dx * a * 0.43 - dy * 18, cy + dy * a * 0.43 + dx * 18, 2.5)
+        sus += daire(cx + dx * a * 0.43 + dy * 18, cy + dy * a * 0.43 - dx * 18, 2.5)
+    kes = ''.join(kesik(f'M{f(x)},{f(y)} L{f(x + (cx - x) * 0.72)},{f(y + (cy - y) * 0.72)}')
+                  for x, y in ((x0, y0), (x0 + a, y0), (x0 + a, y0 + a), (x0, y0 + a)))
+    kes += kesik(f'M{x0 - 3},{y0 - 3} L{x0 + a + 3},{y0 - 3} L{x0 + a + 3},{y0 + a + 3} L{x0 - 3},{y0 + a + 3} Z')
+    # her kanadın katlanan ucu (saat yönünde: sağ üst köşenin sağı vb.)
+    uc = ''.join(daire(x, y, 2.2, ' fill="#E5484D" stroke="none"') for x, y in
+                 ((x0 + 4, y0 + 1.5 + 2), (x0 + a - 2, y0 + 4), (x0 + a - 4, y0 + a - 3.5), (x0 + 2, y0 + a - 4)))
+    uc += daire(cx, cy, 2.4, ' fill="#E5484D" stroke="none"')
+    # bitmiş fırıldak
+    bx, by = 105, 230
+    bit = f'<path d="M{bx},{by} L{bx},{by + 40}" fill="none" stroke-width="2.4"/>'
+    for k in range(4):
+        aci = k * 90 - 45
+        p1 = kutup(bx, by, 22, aci)
+        p2 = kutup(bx, by, 22, aci + 50)
+        bit += poly([(bx, by), p1, p2])
+        bit += f'<path d="M{f(p1[0])},{f(p1[1])} C{f((p1[0] + bx) / 2 + 6)},{f((p1[1] + by) / 2)} {f(bx)},{f(by)} {f(bx)},{f(by)}" fill="none" stroke-width="0.6"/>'
+    bit += daire(bx, by, 2.4)
+    hareket = (f'<path d="M{bx + 30},{by - 12} A32,32 0 0 1 {bx + 30},{by + 12}" fill="none" stroke="#3D7FE0" stroke-width="0.8"/>'
+               f'<path d="M{bx + 30},{by + 12} l-1,-5 M{bx + 30},{by + 12} l-5,-1" fill="none" stroke="#3D7FE0" stroke-width="0.8"/>')
+    return kes_kagit(g(o) + g(sus, kal=0.8) + kes + uc + g(bit, kal=0.9) + hareket)
+
+
+def kagit_fener():
+    """Kâğıt fener: dikdörtgen ortadan uzunlamasına katlanır, katlı kenardan dikey çizgiler kesilir, açılıp boru
+    yapılır; tutamak şeridi üste yapıştırılır. Kenar şeritleri boyanır."""
+    x0, y0, w, h = 20, 48, 170, 112
+    o = f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}"/>'
+    o += f'<path d="M{x0},{y0 + 14} L{x0 + w},{y0 + 14} M{x0},{y0 + h - 14} L{x0 + w},{y0 + h - 14}" fill="none" stroke-width="0.8"/>'
+    for k in range(17):
+        o += daire(x0 + 5 + k * 10, y0 + 7, 2.6) + daire(x0 + 5 + k * 10, y0 + h - 7, 2.6)
+    o += f'<rect x="{x0 + w}" y="{y0}" width="10" height="{h}" fill="#eee" stroke="#777" stroke-width="0.5" stroke-dasharray="1.4 1"/>'
+    kes = katla(f'M{x0},{y0 + h / 2} L{x0 + w},{y0 + h / 2}')
+    kes += ''.join(f'<path d="M{x0 + 10 + k * 10},{y0 + 18} L{x0 + 10 + k * 10},{y0 + h - 18}" fill="none" stroke="#222" '
+                   f'stroke-width="0.9"/>' for k in range(16))
+    kes += kesik(f'M{x0 - 3},{y0 - 3} L{x0 + w + 13},{y0 - 3} L{x0 + w + 13},{y0 + h + 3} L{x0 - 3},{y0 + h + 3} Z')
+    # tutamak şeridi
+    t = f'<rect x="{x0}" y="{y0 + h + 14}" width="{w}" height="12"/>'
+    t += ''.join(daire(x0 + 8 + k * 11, y0 + h + 20, 2) for k in range(15))
+    kes += kesik(f'M{x0 - 3},{y0 + h + 11} L{x0 + w + 3},{y0 + h + 11} L{x0 + w + 3},{y0 + h + 29} L{x0 - 3},{y0 + h + 29} Z')
+    # bitmiş fener
+    fx, fy = 105, 232
+    f_ = f'<path d="M{fx - 22},{fy - 22} C{fx - 34},{fy - 6} {fx - 34},{fy + 10} {fx - 22},{fy + 26} L{fx + 22},{fy + 26} C{fx + 34},{fy + 10} {fx + 34},{fy - 6} {fx + 22},{fy - 22} Z"/>'
+    f_ += f'<rect x="{fx - 22}" y="{fy - 27}" width="44" height="5"/><rect x="{fx - 22}" y="{fy + 26}" width="44" height="5"/>'
+    for k in range(1, 6):
+        xx = fx - 22 + k * 44 / 6
+        bu = (xx - fx) * 0.5
+        f_ += f'<path d="M{f(xx)},{fy - 22} C{f(xx + bu)},{fy - 6} {f(xx + bu)},{fy + 10} {f(xx)},{fy + 26}" fill="none" stroke-width="0.7"/>'
+    f_ += f'<path d="M{fx - 20},{fy - 27} C{fx - 20},{fy - 48} {fx + 20},{fy - 48} {fx + 20},{fy - 27}" fill="none" stroke-width="2"/>'
+    return kes_kagit(g(o, kal=0.9) + kes + g(t, kal=0.8) + g(f_, kal=0.9))
+
+
 KAGITLAR = {
     'rangoli': rangoli, 'alpana': alpana, 'papel-picado': papel_picado, 'cini': cini, 'geometrik-yildiz': geometrik,
     'hohloma': hohloma, 'azulejo': azulejo, 'cin-kagit-kesme': jianzhi,
@@ -889,4 +1133,7 @@ KAGITLAR = {
     'japon-koprusu': japon_koprusu, 'hayat-agaci': hayat_agaci, 'arles-oda': arles_oda, 'kendi-yorumun': kendi_yorumun,
     'aslan-maskesi': aslan_maskesi, 'parmak-kuklalari': parmak_kuklalari, 'pop-up-kart': pop_up_kart,
     'origami-kopek': origami_kopek, 'kolaj-sekiller': kolaj_sekiller, 'kagit-tac': kagit_tac,
+    'kente': kente, 'seigaiha': seigaiha, 'tamamlayici-renkler': tamamlayici, 'noktacilik': noktacilik,
+    'saskin-kaplan': rousseau_kaplan, 'kandinsky-halkalar': kandinsky_halkalar, 'kagit-firildak': firildak,
+    'kagit-fener': kagit_fener,
 }
