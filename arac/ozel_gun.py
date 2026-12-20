@@ -19,9 +19,11 @@ import etkinlik as E  # noqa: E402
 import ortak  # noqa: E402
 import ozel_gun_cizim as Z  # noqa: E402
 import ozel_gun_cizim2  # noqa: E402
+import ozel_gun_cizim3  # noqa: E402
 import ozel_gun_veri as V  # noqa: E402
 
 ozel_gun_cizim2.kayit(Z.KAGITLAR)
+ozel_gun_cizim3.kayit(Z.KAGITLAR)
 KOK = E.KOK
 SITE = E.SITE
 URETIM = KOK / 'arac' / 'ozel_gun_uretim.json'
