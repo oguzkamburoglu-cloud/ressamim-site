@@ -79,6 +79,17 @@ UI = {
                      'afis': ('پوسٹر ٹیمپلیٹ', 'اوپر کی پٹی پر عنوان لکھیں، درمیان میں تصویر بنائیں۔'),
                      'kolaj': ('کولاژ کے ٹکڑے', 'رنگین پرنٹ کریں، کاٹیں اور کارڈ پر چپکائیں۔'),
                      'odev': ('ہوم ورک صفحہ', 'فریم میں تصویر بنائیں اور لکیروں پر چند جملے لکھیں۔')}},
+    'zh': {'menu': '节日手工', 'kok_ad': '节日手工',
+           'h1': '节日手工作业：免费拼贴、海报、涂色和作业纸',
+           'aciklama': '各国节日的学校手工作业纸：涂色页、海报模板、可剪贴的彩色拼贴素材和画画写字作业纸。免费A4 PDF。',
+           'giris': '为学校节日作业准备的现成纸张。每个节日四页：涂色页、海报模板、可剪贴的彩色拼贴素材和画画写字作业纸。免费，无需注册。',
+           'tarih': '日期', 'odev_h2': '作业创意', 'kagitlar_h2': '这个节日的4张纸',
+           'diger_h2': '其他节日', 'kart_dugme': '4张纸', 'hepsi_pdf': '把四张纸下载为一个PDF',
+           'bant_h2': '节日手工作业', 'bant_p': '节日用的拼贴、海报、涂色和作业纸。',
+           'kagit': {'boyama': ('涂色页', '用黑白打印，然后涂色。'),
+                     'afis': ('海报模板', '在上面的彩带上写标题，在中间画画。'),
+                     'kolaj': ('拼贴素材', '彩色打印，剪下来，贴在卡纸上。'),
+                     'odev': ('作业纸', '在上面的框里画画，在下面的线上写几句话。')}},
 }
 
 # Her gün: slug (Türkçe, dosyalar burada), tarih (sıradaki kutlama, ISO), ülke kodları (App Store etkinliği için),
@@ -203,6 +214,44 @@ GUNLER = [
         },
     },
     {
+        'slug': 'cin-bahar-bayrami', 'tarih': '2027-02-06', 'ulkeler': ['CN', 'TW', 'HK', 'SG', 'MY'],
+        'metin': {
+            'tr': {'slug': 'cin-bahar-bayrami', 'ad': 'Çin Bahar Bayramı (Ay Yeni Yılı)',
+                   'h1': 'Çin Bahar Bayramı: fener, keçi ve erik çiçeği kâğıtları (ücretsiz)',
+                   'tarih_metni': '6 Şubat 2027 (Keçi yılı)',
+                   'aciklama': 'Çin Yeni Yılı okul ödevi için ücretsiz kâğıtlar: fenerli ve keçili boyama sayfası, afiş '
+                               'şablonu, kırmızı fener, kırmızı zarf ve erik çiçeği kolaj parçaları.',
+                   'giris': 'Bahar Bayramı, Çin takviminde yeni yılın ilk günüdür ve 2027\'de 6 Şubat\'a denk gelir. '
+                            'Evler kırmızı fenerlerle süslenir, çocuklar kırmızı zarf alır; 2027 keçi yılıdır.',
+                   'fikirler': ['Kolaj: Fenerleri, kırmızı zarfları ve erik dallarını kes, kartona bayram süsü gibi diz.',
+                                'Afiş: Üst şeride yeni yıl dileğini yaz, ortaya keçi yılının resmini çiz.',
+                                'Boyama: Fenerleri kırmızı ve altın sarısına, erik çiçeklerini pembeye boya. Kırmızı bu bayramda şans rengidir.'],
+                   'ipucu': 'Kâğıtlarda yazı yok, yalnız fener, Çin düğümü, kırmızı zarf, erik çiçeği ve keçi var. '
+                            'Kolaj parçalarını renkli yazıcıdan alın; zarfları gerçekten katlayıp içine küçük bir resim koyabilirsiniz.'},
+            'en': {'slug': 'chinese-new-year', 'ad': 'Chinese New Year (Spring Festival)',
+                   'h1': 'Chinese New Year activities: free lantern, goat and plum blossom printables',
+                   'tarih_metni': '6 February 2027 (Year of the Goat)',
+                   'aciklama': 'Free Chinese New Year printables for kids: lantern and goat coloring page, poster template, '
+                               'and red lantern, red envelope and plum blossom collage pieces.',
+                   'giris': 'The Spring Festival is the first day of the Chinese calendar year; in 2027 it falls on 6 February. '
+                            'Homes are hung with red lanterns and children receive red envelopes. 2027 is the Year of the Goat.',
+                   'fikirler': ['Collage: Cut out the lanterns, red envelopes and plum branches and arrange them on card like festival decorations.',
+                                'Poster: Write a New Year wish on the ribbon and draw the Year of the Goat in the middle.',
+                                'Coloring: Color the lanterns red and gold and the plum blossoms pink. Red is the lucky color of the festival.'],
+                   'ipucu': 'There is no text on these pages, only lanterns, a Chinese knot, red envelopes, plum blossoms and a goat. '
+                            'Print the collage pieces in color; children can fold the envelopes and slip a tiny drawing inside.'},
+            'zh': {'slug': 'chinese-new-year', 'ad': '春节',
+                   'h1': '春节手工：免费灯笼、山羊和梅花涂色与拼贴纸',
+                   'tarih_metni': '2027年2月6日（羊年）',
+                   'aciklama': '春节学校手工作业免费纸张：灯笼和山羊涂色页、海报模板，以及红灯笼、红包和梅花拼贴素材。',
+                   'giris': '春节是农历新年的第一天，2027年是2月6日。家家户户挂起红灯笼，孩子们收到红包。2027年是羊年。',
+                   'fikirler': ['拼贴：剪下灯笼、红包和梅花枝，像节日装饰一样贴在卡纸上。',
+                                '海报：在彩带上写下新年愿望，在中间画一幅羊年的画。',
+                                '涂色：把灯笼涂成红色和金色，把梅花涂成粉色。红色是春节的吉祥色。'],
+                   'ipucu': '纸上没有文字，只有灯笼、中国结、红包、梅花和山羊。拼贴素材请用彩色打印；孩子们可以把红包折起来，在里面放一张小画。'},
+        },
+    },
+    {
         'slug': 'istiklal-marsinin-kabulu', 'tarih': '2027-03-12', 'ulkeler': ['TR'],
         'metin': {
             'tr': {'slug': 'istiklal-marsinin-kabulu', 'ad': "12 Mart: İstiklal Marşı'nın Kabulü",
@@ -294,6 +343,7 @@ _ODEV_FIKRI = {
     'es': 'Hoja de tarea: Dibuja el día en el marco y escribe unas frases sobre él en las líneas.',
     'hi': 'होमवर्क पन्ना: फ़्रेम में इस दिन का चित्र बनाओ और लाइनों पर इसके बारे में कुछ वाक्य लिखो।',
     'ur': 'ہوم ورک صفحہ: فریم میں اس دن کی تصویر بنائیں اور لکیروں پر اس کے بارے میں چند جملے لکھیں۔',
+    'zh': '作业纸：在框里画出这个节日，在线上写几句关于它的话。',
 }
 for _g in GUNLER:
     for _d, _m in _g['metin'].items():

@@ -39,6 +39,9 @@ PAKETLER = [
     {'slug': 'uzay-masal-muzik-5-7', 'en': 'space-stories-music-ages-5-7', 'yas': 1, 'tarif': [
         ('uzay-boyama', None, 6, 0), ('masal-boyama', None, 6, 0), ('muzik-aletleri-boyama', None, 6, 0),
         ('noktalari-birlestir', 't-uzay', 1, 0), ('noktalari-birlestir', 't-masal', 1, 0)]},
+    {'slug': 'deniz-dunyasi-5-7', 'en': 'ocean-and-boats-ages-5-7', 'yas': 1, 'tarif': [
+        ('hayvan-boyama', 'deniz', 8, 3), ('tasit-boyama', 'denizde', 6, 0), ('labirent', 'orta', 1, 11), ('labirent', 'orta', 1, 23), ('labirent', 'orta', 1, 34),
+        ('mandala-boyama', 'kolay', 3, 6)]},
     {'slug': 'mandala-atolyesi-7-12', 'en': 'mandala-studio-ages-7-12', 'yas': 2, 'tarif': [
         ('mandala-boyama', 'orta', 8, 0), ('mandala-boyama', 'zor', 12, 0)]},
     {'slug': 'labirent-ustasi-7-12', 'en': 'maze-master-ages-7-12', 'yas': 2, 'tarif': [
@@ -77,6 +80,20 @@ def _k(*konular):
 
 
 METIN = {
+    'deniz-dunyasi-5-7': (
+        _d('Deniz dünyası', 'Ocean & Boats', 'Mundo marino', 'Le monde de la mer', 'Mundo do mar', 'Морской мир',
+           '海洋世界', 'समुद्र की दुनिया', 'সমুদ্রের জগৎ', 'عالم البحر', 'سمندر کی دنیا'),
+        _d('Deniz hayvanı ve gemi boyamaları, deniz labirentleri ve kolay mandalalar.',
+           'Sea animals and boats to color, ocean mazes and easy mandalas.',
+           'Animales marinos y barcos para colorear, laberintos medios y mandalas fáciles.',
+           'Animaux marins et bateaux à colorier, labyrinthes moyens et mandalas faciles.',
+           'Animais marinhos e barcos para colorir, labirintos médios e mandalas fáceis.',
+           'Морские животные и корабли, лабиринты средней сложности и простые мандалы.',
+           '海洋动物和船只涂色、中等迷宫和简单曼陀罗。',
+           'समुद्री जानवर और नावें रंगो, मध्यम भूलभुलैया और आसान मंडला।',
+           'সামুদ্রিক প্রাণী ও নৌকা রং করো, মাঝারি গোলকধাঁধা ও সহজ ম্যান্ডালা।',
+           'حيوانات بحرية وقوارب للتلوين، ومتاهات متوسطة، وماندالا سهلة.',
+           'سمندری جانور اور کشتیاں رنگو، درمیانی بھول بھلیاں اور آسان منڈلا۔')),
     'hayvanlar-3-5': (
         _d('Hayvan dostlarımız', 'Animal Friends', 'Amigos animales', 'Nos amis les animaux', 'Amigos animais',
            'Друзья-животные', '动物朋友', 'पशु मित्र', 'পশু বন্ধুরা', 'أصدقاؤنا الحيوانات', 'جانور دوست'),
