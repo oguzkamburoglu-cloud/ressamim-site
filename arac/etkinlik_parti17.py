@@ -6,7 +6,7 @@ import etkinlik_cizim17  # noqa: F401  (yeni çizimleri CIZIMLER'e ekler)
 from etkinlik_cizim import CIZIMLER
 
 TARIH = '2026-12-20'
-MANDALA_TOHUM = {}
+MANDALA_TOHUM = {156: 1156, 157: 1157, 158: 1158}
 
 
 def _b(slug, ad, yonerge, aciklama, cizim=None):
@@ -122,13 +122,13 @@ PARTI = {
     'sayilarla-boyama': [
         _s('trafik-isigi', 'Trafik ışığı', [None, 8, 9, 2, None, None], 'trafik ışığı.'),
         _s('mantar-evi', 'Mantar ev', [None, 2, 1, None, 6, 3, None], 'mantar ev.'),
-        _s('otobus-duragi', 'Otobüs durağı', [None, 6, 3, 1, None, None], 'otobüs durağı.'),
+        _s('otobus-duragi', 'Otobüs durağı', [None, 6, 3, None, None, None], 'otobüs durağı.'),
         _s('yolcu-vagonu', 'Yolcu vagonu', [None, 5, 1, 3, None, None], 'yolcu vagonu.'),
         _s('batiskaf', 'Batiskaf', [None, 2, 6, 3, None, None, None], 'batiskaf.'),
-        _s('konteyner-vinci', 'Konteyner vinci', [None, 2, 1, None, 3, None, 6], 'konteyner vinci.'),
-        _s('kardan-kurbaga', 'Kardan kurbağa', [None, 3, None, 5, None, None, 1], 'kardan kurbağa.'),
+        _s('konteyner-vinci', 'Konteyner vinci', [None, 2, None, None, 3, None, 6], 'konteyner vinci.'),
+        _s('kardan-kurbaga', 'Kardan kurbağa', [None, 3, None, 5, None, None, None], 'kardan kurbağa.'),
         _s('cicekli-agac-evi', 'Çiçekli ağaç ev', [None, 7, 5, 2, None, None, None], 'çiçekli ağaç ev.'),
-        _s('gloksinya', 'Gloksinya', [None, 7, 5, None, 9, None], 'gloksinya.'),
+        _s('gloksinya', 'Gloksinya', [None, 7, 5, None, None, None], 'gloksinya.'),
         _s('kayisi-agaci', 'Kayısı ağacı', [None, 7, 5, None, None, 3], 'kayısı ağacı.'),
     ],
     'labirent': [

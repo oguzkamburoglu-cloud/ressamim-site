@@ -279,7 +279,7 @@ BATISKAF = C([
 ], adimlar=[[1], [2], [3], [4], [5], [6, 0]])
 
 YOLCU_VAGONU = C([
-    cizgi('M0,176 L200,176') + ''.join(r(x, 178, 14, 6, 1) for x in range(4, 200, 24)),  # 0 ray ve traversler
+    cizgi('M4,176 L196,176') + ''.join(r(x, 178, 14, 6, 1) for x in range(8, 186, 24)),  # 0 ray ve traversler
     r(12,74,176,86,10),  # 1 vagon gövdesi
     p('M8,80 C40,56 160,56 192,80 Z'),  # 2 kubbeli çatı
     ''.join(r(x, 90, 26, 26, 4) for x in (24, 60, 114, 150)) + r(92,92,18,60,3),  # 3 pencereler, kapı
@@ -467,9 +467,9 @@ SIMITCI_DINOZOR = C([
 
 CAYCI_DINOZOR = C([
     _zemin(),  # 0 zemin
-    *_d(-2,30,0.66),  # 1–6 dinozor
-    cizgi('M122,110 L150,96 M178,96 L150,96 L150,76') + c(150,74,4),  # 7 askılı tepsi
-    ''.join(p(f'M{x - 6},120 L{x + 6},120 L{x + 4},100 L{x - 4},100 Z') + e(x, 120, 8, 3) for x in (130, 150, 170)) + p('M124,120 L176,120 L172,124 L128,124 Z'),  # 8 ince belli bardaklar ve tepsi
+    *_d(2,30,0.66,True),  # 1–6 dinozor (aynalı: sağda, çaycıdan farklı dursun)
+    cizgi('M78,110 L50,96 M22,96 L50,96 L50,76') + c(50,74,4),  # 7 askılı tepsi
+    ''.join(p(f'M{x - 6},120 L{x + 6},120 L{x + 4},100 L{x - 4},100 Z') + e(x, 120, 8, 3) for x in (30, 50, 70)) + p('M24,120 L76,120 L72,124 L28,124 Z'),  # 8 ince belli bardaklar ve tepsi
 ])
 
 YONETMEN_DINOZOR = C([

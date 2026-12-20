@@ -54,7 +54,11 @@
     it: ['Vorremmo usare i cookie di Google Analytics per contare le visite. Non per la pubblicità.', 'Accetta', 'Rifiuta', 'Privacy'],
     pt: ['Queremos usar cookies do Google Analytics para contar visitas. Não são usados para anúncios.', 'Aceitar', 'Recusar', 'Privacidade'],
     ru: ['Мы хотим использовать файлы cookie Google Analytics для подсчёта посещений. Не для рекламы.', 'Принять', 'Отклонить', 'Конфиденциальность'],
-    ar: ['نود استخدام ملفات تعريف الارتباط من Google Analytics لعدّ الزيارات فقط، وليس للإعلانات.', 'قبول', 'رفض', 'الخصوصية']
+    ar: ['نود استخدام ملفات تعريف الارتباط من Google Analytics لعدّ الزيارات فقط، وليس للإعلانات.', 'قبول', 'رفض', 'الخصوصية'],
+    zh: ['我们想使用 Google Analytics Cookie 来统计访问量，不用于广告。', '接受', '拒绝', '隐私'],
+    hi: ['हम विज़िट गिनने के लिए Google Analytics कुकी इस्तेमाल करना चाहते हैं। विज्ञापनों के लिए नहीं।', 'स्वीकार करें', 'अस्वीकार करें', 'गोपनीयता'],
+    bn: ['ভিজিট গোনার জন্য আমরা Google Analytics কুকি ব্যবহার করতে চাই। বিজ্ঞাপনের জন্য নয়।', 'গ্রহণ করুন', 'প্রত্যাখ্যান করুন', 'গোপনীয়তা'],
+    ur: ['ہم وزٹ گننے کے لیے Google Analytics کوکیز استعمال کرنا چاہتے ہیں، اشتہارات کے لیے نہیں۔', 'قبول کریں', 'مسترد کریں', 'رازداری']
   };
 
   function serit() {
