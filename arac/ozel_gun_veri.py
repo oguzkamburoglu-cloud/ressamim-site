@@ -90,6 +90,104 @@ UI = {
                      'afis': ('海报模板', '在上面的彩带上写标题，在中间画画。'),
                      'kolaj': ('拼贴素材', '彩色打印，剪下来，贴在卡纸上。'),
                      'odev': ('作业纸', '在上面的框里画画，在下面的线上写几句话。')}},
+    'fr': {   'aciklama': 'Fiches pour les projets d’école des jours spéciaux : coloriage, modèle d’affiche, pièces de collage '
+                'en couleur à découper et à coller, et fiche pour dessiner et écrire. PDF A4 gratuit.',
+    'bant_h2': 'Projets des jours spéciaux',
+    'bant_p': 'Collage, affiche, coloriage et fiches de devoir pour les jours spéciaux.',
+    'diger_h2': 'Autres jours spéciaux',
+    'giris': 'Des fiches prêtes pour les projets d’école des jours spéciaux. Quatre pages par jour : un coloriage, '
+             'un modèle d’affiche, des pièces de collage en couleur et une fiche pour dessiner et écrire. Gratuit, '
+             'sans inscription.',
+    'h1': 'Activités pour les jours spéciaux : collage, affiche, coloriage et fiche de devoir gratuits',
+    'hepsi_pdf': 'Télécharger les quatre en un PDF',
+    'kagit': {   'afis': ('Modèle d’affiche', 'Écris le titre sur le ruban et dessine au milieu.'),
+                 'boyama': ('Coloriage', 'Imprime en noir et blanc et colorie.'),
+                 'kolaj': ('Pièces de collage', 'Imprime en couleur, découpe et colle sur du carton.'),
+                 'odev': ('Fiche de devoir', 'Dessine dans le cadre et écris quelques phrases sur les lignes.')},
+    'kagitlar_h2': '4 fiches pour ce jour',
+    'kart_dugme': '4 fiches',
+    'kok_ad': 'Jours spéciaux',
+    'menu': 'Jours spéciaux',
+    'odev_h2': 'Idées de projet',
+    'tarih': 'Date'},
+    'pt': {   'aciklama': 'Folhas para trabalhos escolares de datas comemorativas: desenho para colorir, modelo de cartaz, '
+                'peças de colagem coloridas para recortar e colar e folha para desenhar e escrever. PDF A4 grátis.',
+    'bant_h2': 'Trabalhos de datas comemorativas',
+    'bant_p': 'Colagem, cartaz, desenho para colorir e folhas de tarefa para datas comemorativas.',
+    'diger_h2': 'Outras datas comemorativas',
+    'giris': 'Folhas prontas para os trabalhos escolares de datas comemorativas. Quatro páginas por data: desenho '
+             'para colorir, modelo de cartaz, peças de colagem coloridas e folha para desenhar e escrever. Grátis, '
+             'sem cadastro.',
+    'h1': 'Atividades para datas comemorativas: colagem, cartaz, desenho para colorir e folha de tarefa grátis',
+    'hepsi_pdf': 'Baixe as quatro em um PDF',
+    'kagit': {   'afis': ('Modelo de cartaz', 'Escreva o título na faixa e desenhe no meio.'),
+                 'boyama': ('Desenho para colorir', 'Imprima em preto e branco e pinte.'),
+                 'kolaj': ('Peças de colagem', 'Imprima colorido, recorte e cole em cartolina.'),
+                 'odev': ('Folha de tarefa', 'Desenhe no quadro e escreva algumas frases nas linhas.')},
+    'kagitlar_h2': '4 folhas para esta data',
+    'kart_dugme': '4 folhas',
+    'kok_ad': 'Datas comemorativas',
+    'menu': 'Datas Comemorativas',
+    'odev_h2': 'Ideias de trabalho',
+    'tarih': 'Data'},
+    'ru': {   'aciklama': 'Листы для школьных заданий к праздникам: раскраска, шаблон плаката, цветные детали коллажа, которые '
+                'нужно вырезать и наклеить, и лист «нарисуй и напиши». Бесплатный PDF A4.',
+    'bant_h2': 'Задания к праздникам',
+    'bant_p': 'Коллаж, плакат, раскраска и листы для заданий к праздникам.',
+    'diger_h2': 'Другие праздники',
+    'giris': 'Готовые листы для школьных заданий к праздникам. Для каждого праздника четыре страницы: раскраска, '
+             'шаблон плаката, цветные детали коллажа и лист «нарисуй и напиши». Бесплатно, без регистрации.',
+    'h1': 'Поделки к праздникам: бесплатные коллаж, плакат, раскраска и лист для задания',
+    'hepsi_pdf': 'Скачать все четыре одним PDF',
+    'kagit': {   'afis': ('Шаблон плаката', 'Напиши заголовок на ленте и нарисуй картинку в середине.'),
+                 'boyama': ('Раскраска', 'Распечатай в чёрно-белом цвете и раскрась.'),
+                 'kolaj': ('Детали коллажа', 'Распечатай в цвете, вырежи и наклей на картон.'),
+                 'odev': (   'Лист для задания',
+                             'Нарисуй картинку в рамке и напиши несколько предложений на строчках.')},
+    'kagitlar_h2': '4 листа к этому празднику',
+    'kart_dugme': '4 листа',
+    'kok_ad': 'Праздники',
+    'menu': 'Праздники',
+    'odev_h2': 'Идеи для задания',
+    'tarih': 'Дата'},
+    'bn': {   'aciklama': 'বিশেষ দিনের স্কুল প্রজেক্টের পাতা: রং করার পাতা, পোস্টার টেমপ্লেট, কেটে আঠা দিয়ে লাগানোর রঙিন '
+                'কোলাজের টুকরো আর ছবি এঁকে লেখার হোমওয়ার্ক পাতা। বিনামূল্যে A4 PDF।',
+    'bant_h2': 'বিশেষ দিনের প্রজেক্ট',
+    'bant_p': 'বিশেষ দিনের জন্য কোলাজ, পোস্টার, রং করার আর হোমওয়ার্ক পাতা।',
+    'diger_h2': 'অন্যান্য বিশেষ দিন',
+    'giris': 'স্কুলের বিশেষ দিনের প্রজেক্টের জন্য তৈরি পাতা। প্রতিটি দিনের জন্য চারটি পাতা: রং করার পাতা, পোস্টার '
+             'টেমপ্লেট, রঙিন কোলাজের টুকরো আর ছবি এঁকে লেখার পাতা। বিনামূল্যে, নিবন্ধন ছাড়াই।',
+    'h1': 'বিশেষ দিনের কাজ: বিনামূল্যে কোলাজ, পোস্টার, রং করার পাতা আর হোমওয়ার্ক পাতা',
+    'hepsi_pdf': 'চারটি পাতা একটি PDF-এ ডাউনলোড করুন',
+    'kagit': {   'afis': ('পোস্টার টেমপ্লেট', 'ওপরের ফিতায় শিরোনাম লেখো, মাঝখানে ছবি আঁকো।'),
+                 'boyama': ('রং করার পাতা', 'সাদা-কালোয় প্রিন্ট করে রং করো।'),
+                 'kolaj': ('কোলাজের টুকরো', 'রঙিন প্রিন্ট করো, কেটে কার্ডে লাগাও।'),
+                 'odev': ('হোমওয়ার্ক পাতা', 'ফ্রেমে ছবি আঁকো আর লাইনে কয়েকটি বাক্য লেখো।')},
+    'kagitlar_h2': 'এই দিনের জন্য ৪টি পাতা',
+    'kart_dugme': '৪টি পাতা',
+    'kok_ad': 'বিশেষ দিন',
+    'menu': 'বিশেষ দিন',
+    'odev_h2': 'প্রজেক্টের ভাবনা',
+    'tarih': 'তারিখ'},
+    'ar': {   'aciklama': 'أوراق للواجبات المدرسية في المناسبات الخاصة: صفحة تلوين، وقالب ملصق، وقطع كولاج ملونة للقص واللصق، '
+                'وورقة ارسم واكتب. ملف PDF مجاني بمقاس A4.',
+    'bant_h2': 'واجبات المناسبات الخاصة',
+    'bant_p': 'كولاج وملصق وتلوين وأوراق واجب للمناسبات الخاصة.',
+    'diger_h2': 'مناسبات أخرى',
+    'giris': 'أوراق جاهزة لواجبات المدرسة في المناسبات الخاصة. أربع صفحات لكل مناسبة: صفحة تلوين، وقالب ملصق، وقطع '
+             'كولاج ملونة، وورقة ارسم واكتب. مجانًا ومن دون تسجيل.',
+    'h1': 'أنشطة المناسبات الخاصة: كولاج وملصق وصفحة تلوين وورقة واجب مجانية',
+    'hepsi_pdf': 'نزّل الأوراق الأربع في ملف PDF واحد',
+    'kagit': {   'afis': ('قالب ملصق', 'اكتب العنوان على الشريط وارسم في الوسط.'),
+                 'boyama': ('صفحة تلوين', 'اطبعها بالأبيض والأسود ولوّنها.'),
+                 'kolaj': ('قطع الكولاج', 'اطبعها ملونة وقصها والصقها على كرتون.'),
+                 'odev': ('ورقة الواجب', 'ارسم في الإطار واكتب بضع جمل على السطور.')},
+    'kagitlar_h2': '4 أوراق لهذه المناسبة',
+    'kart_dugme': '4 أوراق',
+    'kok_ad': 'مناسبات خاصة',
+    'menu': 'مناسبات خاصة',
+    'odev_h2': 'أفكار للواجب',
+    'tarih': 'التاريخ'},
 }
 
 # Her gün: slug (Türkçe, dosyalar burada), tarih (sıradaki kutlama, ISO), ülke kodları (App Store etkinliği için),
@@ -334,6 +432,211 @@ GUNLER = [
                             'beyaz alırsanız çocuk önce boyayıp sonra kessin.'},
         },
     },
+    {   'metin': {   'ar': {   'aciklama': 'أوراق مجانية لرأس السنة: صفحة تلوين لساعة منتصف الليل والألعاب النارية، '
+                                           'وقالب ملصق، وقطع كولاج للبالونات والساعة والأطفال المحتفلين، وورقة واجب.',
+                               'ad': 'رأس السنة الميلادية (1 يناير)',
+                               'fikirler': [   'كولاج: قص الساعة والألعاب النارية والبالونات والأطفال، والصقها على كرتون '
+                                               'كأنها مشهد احتفال.',
+                                               'ملصق: اكتب أمنيتك للعام الجديد على الشريط، وارسم في الوسط شيئًا تريد أن '
+                                               'تفعله هذا العام.',
+                                               'تلوين: لوّن الألعاب النارية بألوان زاهية والسماء بالأزرق الداكن؛ عقربا '
+                                               'الساعة يشيران إلى منتصف الليل.'],
+                               'giris': 'تبدأ السنة الجديدة في 1 يناير؛ وفي أنحاء العالم حين تشير الساعة إلى منتصف الليل '
+                                        'تضيء السماء بالألعاب النارية. وهي فرصة جميلة للأطفال ليتذكروا العام الماضي '
+                                        'ويتمنوا أمنية للعام الجديد.',
+                               'h1': 'أنشطة رأس السنة للأطفال: أوراق مجانية للساعة والألعاب النارية والبالونات',
+                               'ipucu': 'لا توجد في الأوراق كتابة ولا أرقام، بل ساعة وألعاب نارية وبالونات وقصاصات ملونة '
+                                        'وأطفال يحتفلون. ويمكن للطفل أن يكتب في ورقة الواجب "أجمل لحظة في العام الماضي" '
+                                        'أو "أمنيتي للعام الجديد".',
+                               'slug': 'new-year',
+                               'tarih_metni': '1 يناير 2027'},
+                     'bn': {   'aciklama': 'ইংরেজি নববর্ষের বিনামূল্যে পাতা: মাঝরাতের ঘড়ি আর আতশবাজির রং করার পাতা, '
+                                           'পোস্টার টেমপ্লেট, বেলুন, ঘড়ি আর উৎসব করা শিশুদের কোলাজের টুকরো, আর '
+                                           'হোমওয়ার্ক পাতা।',
+                               'ad': 'ইংরেজি নববর্ষ (১ জানুয়ারি)',
+                               'fikirler': [   'কোলাজ: ঘড়ি, আতশবাজি, বেলুন আর শিশুদের কেটে কার্ডে উৎসবের দৃশ্যের মতো '
+                                               'সাজাও।',
+                                               'পোস্টার: ফিতায় নতুন বছরের ইচ্ছে লেখো আর মাঝখানে এ বছর যা করতে চাও তা '
+                                               'আঁকো।',
+                                               'রং করা: আতশবাজি উজ্জ্বল রঙে আর আকাশ গাঢ় নীলে রং করো; ঘড়ির দুটি কাঁটাই '
+                                               'মাঝরাত দেখাচ্ছে।'],
+                               'giris': 'নতুন বছর শুরু হয় ১ জানুয়ারি; সারা পৃথিবীতে ঘড়ি যখন মাঝরাত দেখায়, আকাশ '
+                                        'আতশবাজিতে ঝলমল করে ওঠে। শিশুদের জন্য এটি পেরিয়ে আসা বছর মনে করার আর নতুন বছরের '
+                                        'জন্য একটা ইচ্ছে করার সুন্দর সুযোগ।',
+                               'h1': 'ইংরেজি নববর্ষের কাজ: ঘড়ি, আতশবাজি আর বেলুনের বিনামূল্যে পাতা',
+                               'ipucu': 'পাতায় কোনো লেখা বা সংখ্যা নেই, শুধু ঘড়ি, আতশবাজি, বেলুন, কনফেটি আর উৎসব করা '
+                                        'শিশু। হোমওয়ার্ক পাতায় শিশুরা "গত বছরের আমার সেরা মুহূর্ত" বা "নতুন বছরের আমার '
+                                        'ইচ্ছে" লিখতে পারে।',
+                               'slug': 'new-year',
+                               'tarih_metni': '১ জানুয়ারি ২০২৭'},
+                     'en': {   'aciklama': 'Free New Year printables for kids: midnight clock and fireworks coloring '
+                                           'page, poster template, balloon, clock and celebrating children collage '
+                                           'pieces, and a draw-and-write homework page.',
+                               'ad': 'New Year (1 January)',
+                               'fikirler': [   'Collage: Cut out the clock, fireworks, balloons and children and arrange '
+                                               'them on card as a party scene.',
+                                               'Poster: Write your New Year wish on the ribbon and draw something you '
+                                               'want to do this year in the middle.',
+                                               'Coloring: Color the fireworks in bright colors and the sky dark blue; '
+                                               'both hands of the clock point to midnight.'],
+                               'giris': 'The new year begins on 1 January; all over the world, when the clock strikes '
+                                        'midnight, the sky lights up with fireworks. For children, New Year is a lovely '
+                                        'chance to remember the past year and make a wish for the next.',
+                               'h1': 'New Year activities for kids: free clock, fireworks and balloon printables',
+                               'ipucu': 'There is no text or numbers on these pages, only a clock, fireworks, balloons, '
+                                        'confetti and celebrating children. On the homework page, children can write "My '
+                                        'favorite moment of last year" or "My wish for the new year".',
+                               'slug': 'new-year',
+                               'tarih_metni': '1 January 2027'},
+                     'es': {   'aciklama': 'Hojas gratis de Año Nuevo: dibujo para colorear con reloj de medianoche y '
+                                           'fuegos artificiales, plantilla de cartel, piezas de collage de globos, reloj '
+                                           'y niños celebrando, y hoja de tarea.',
+                               'ad': 'Año Nuevo (1 de enero)',
+                               'fikirler': [   'Collage: Recorta el reloj, los fuegos artificiales, los globos y los '
+                                               'niños y pégalos en cartulina como una fiesta.',
+                                               'Cartel: Escribe tu deseo de Año Nuevo en la cinta y dibuja en el centro '
+                                               'algo que quieras hacer este año.',
+                                               'Colorear: Pinta los fuegos artificiales con colores vivos y el cielo de '
+                                               'azul oscuro; las dos agujas marcan la medianoche.'],
+                               'giris': 'El año nuevo empieza el 1 de enero; en todo el mundo, cuando el reloj marca la '
+                                        'medianoche, el cielo se llena de fuegos artificiales. Para los niños es una '
+                                        'buena ocasión para recordar el año pasado y pedir un deseo.',
+                               'h1': 'Actividades de Año Nuevo para niños: reloj, fuegos artificiales y globos gratis',
+                               'ipucu': 'Las hojas no tienen texto ni números, solo un reloj, fuegos artificiales, '
+                                        'globos, confeti y niños celebrando. En la hoja de tarea pueden escribir "Mi '
+                                        'mejor momento del año pasado" o "Mi deseo para el año nuevo".',
+                               'slug': 'ano-nuevo',
+                               'tarih_metni': '1 de enero de 2027'},
+                     'fr': {   'aciklama': 'Fiches gratuites du Nouvel An : coloriage avec horloge de minuit et feux '
+                                           'd’artifice, modèle d’affiche, pièces de collage ballons, horloge et enfants '
+                                           'qui font la fête, et fiche de devoir.',
+                               'ad': 'Nouvel An (1er janvier)',
+                               'fikirler': [   'Collage : découpe l’horloge, les feux d’artifice, les ballons et les '
+                                               'enfants, et colle-les sur du carton comme une fête.',
+                                               'Affiche : écris ton vœu de Nouvel An sur le ruban et dessine au milieu '
+                                               'quelque chose que tu veux faire cette année.',
+                                               'Coloriage : colorie les feux d’artifice de couleurs vives et le ciel en '
+                                               'bleu foncé ; les deux aiguilles indiquent minuit.'],
+                               'giris': 'La nouvelle année commence le 1er janvier ; partout dans le monde, quand '
+                                        'l’horloge sonne minuit, le ciel s’illumine de feux d’artifice. Pour les '
+                                        'enfants, c’est l’occasion de se souvenir de l’année passée et de faire un vœu.',
+                               'h1': 'Activités du Nouvel An pour enfants : horloge, feux d’artifice et ballons à '
+                                     'imprimer',
+                               'ipucu': 'Les fiches n’ont ni texte ni chiffres : seulement une horloge, des feux '
+                                        'd’artifice, des ballons, des confettis et des enfants. Sur la fiche de devoir, '
+                                        'l’enfant peut écrire « Mon meilleur moment de l’année » ou « Mon vœu pour la '
+                                        'nouvelle année ».',
+                               'slug': 'nouvel-an',
+                               'tarih_metni': '1er janvier 2027'},
+                     'hi': {   'aciklama': 'नए साल के मुफ़्त पन्ने: आधी रात की घड़ी और आतिशबाज़ी वाला रंग भरने का पन्ना, '
+                                           'पोस्टर टेम्पलेट, गुब्बारे, घड़ी और जश्न मनाते बच्चों के कोलाज टुकड़े, और '
+                                           'होमवर्क पन्ना।',
+                               'ad': 'नया साल (1 जनवरी)',
+                               'fikirler': [   'कोलाज: घड़ी, आतिशबाज़ी, गुब्बारे और बच्चे काटो और कार्ड पर जश्न के दृश्य '
+                                               'की तरह चिपकाओ।',
+                                               'पोस्टर: पट्टी पर नए साल की अपनी इच्छा लिखो और बीच में वह चीज़ बनाओ जो '
+                                               'तुम इस साल करना चाहते हो।',
+                                               'रंग भरना: आतिशबाज़ी को चटकीले रंगों से और आसमान को गहरे नीले रंग से भरो; '
+                                               'घड़ी की दोनों सुइयाँ आधी रात दिखा रही हैं।'],
+                               'giris': 'नया साल 1 जनवरी से शुरू होता है; दुनिया भर में जब घड़ी आधी रात बजाती है, आसमान '
+                                        'आतिशबाज़ी से जगमगा उठता है। बच्चों के लिए यह बीते साल को याद करने और नए साल के '
+                                        'लिए कोई इच्छा करने का अच्छा मौक़ा है।',
+                               'h1': 'नए साल की गतिविधियाँ: घड़ी, आतिशबाज़ी और गुब्बारों के मुफ़्त पन्ने',
+                               'ipucu': 'पन्नों पर कोई शब्द या अंक नहीं हैं, सिर्फ़ घड़ी, आतिशबाज़ी, गुब्बारे, कंफ़ेटी '
+                                        'और जश्न मनाते बच्चे हैं। होमवर्क पन्ने पर बच्चे "पिछले साल का मेरा सबसे अच्छा '
+                                        'पल" या "नए साल की मेरी इच्छा" लिख सकते हैं।',
+                               'slug': 'new-year',
+                               'tarih_metni': '1 जनवरी 2027'},
+                     'pt': {   'aciklama': 'Folhas grátis de Ano-Novo: desenho para colorir com relógio da meia-noite e '
+                                           'fogos, modelo de cartaz, peças de colagem de balões, relógio e crianças '
+                                           'comemorando, e folha de tarefa.',
+                               'ad': 'Ano-Novo (1º de janeiro)',
+                               'fikirler': [   'Colagem: recorte o relógio, os fogos, os balões e as crianças e cole na '
+                                               'cartolina como uma festa.',
+                                               'Cartaz: escreva seu desejo de Ano-Novo na faixa e desenhe no meio algo '
+                                               'que você quer fazer este ano.',
+                                               'Colorir: pinte os fogos com cores vivas e o céu de azul-escuro; os dois '
+                                               'ponteiros marcam meia-noite.'],
+                               'giris': 'O ano novo começa em 1º de janeiro; no mundo todo, quando o relógio marca '
+                                        'meia-noite, o céu se enche de fogos de artifício. Para as crianças, é uma boa '
+                                        'hora para lembrar o ano que passou e fazer um pedido.',
+                               'h1': 'Atividades de Ano-Novo para crianças: relógio, fogos de artifício e balões para '
+                                     'imprimir',
+                               'ipucu': 'As folhas não têm texto nem números, só relógio, fogos de artifício, balões, '
+                                        'confete e crianças comemorando. Na folha de tarefa a criança pode escrever "Meu '
+                                        'melhor momento do ano" ou "Meu desejo para o ano novo".',
+                               'slug': 'ano-novo',
+                               'tarih_metni': '1º de janeiro de 2027'},
+                     'ru': {   'aciklama': 'Бесплатные листы к Новому году: раскраска с часами в полночь и салютом, '
+                                           'шаблон плаката, детали коллажа (шары, часы, празднующие дети) и лист '
+                                           '«нарисуй и напиши».',
+                               'ad': 'Новый год (1 января)',
+                               'fikirler': [   'Коллаж: вырежи часы, салют, шары и детей и наклей их на картон, как '
+                                               'праздничную сцену.',
+                                               'Плакат: напиши на ленте новогоднее желание, а в середине нарисуй то, что '
+                                               'хочешь сделать в новом году.',
+                                               'Раскраска: раскрась салют яркими цветами, а небо тёмно-синим; обе '
+                                               'стрелки часов показывают полночь.'],
+                               'giris': 'Новый год начинается 1 января: во всём мире, когда часы бьют полночь, небо '
+                                        'загорается салютом. Для детей это хороший повод вспомнить прошедший год и '
+                                        'загадать желание на новый.',
+                               'h1': 'Поделки на Новый год: часы, салют и воздушные шары — бесплатные листы',
+                               'ipucu': 'На листах нет ни букв, ни цифр: только часы, салют, шары, конфетти и '
+                                        'празднующие дети. На листе для задания можно написать «Мой лучший момент года» '
+                                        'или «Моё желание на Новый год».',
+                               'slug': 'new-year',
+                               'tarih_metni': '1 января 2027 года'},
+                     'tr': {   'aciklama': 'Yeni yıl okul ödevi için ücretsiz kâğıtlar: gece yarısı saati ve havai '
+                                           'fişekli boyama sayfası, afiş şablonu, balon, saat ve kutlayan çocuk kolaj '
+                                           'parçaları, çiz-yaz ödev kâğıdı.',
+                               'ad': 'Yeni Yıl (1 Ocak)',
+                               'fikirler': [   'Kolaj: Saati, havai fişekleri, balonları ve çocukları kes, kartona '
+                                               'kutlama sahnesi gibi diz.',
+                                               'Afiş: Üst şeride yeni yıl dileğini yaz, ortaya yeni yılda yapmak '
+                                               'istediğin bir şeyi çiz.',
+                                               'Boyama: Havai fişekleri parlak renklere, gökyüzünü koyu maviye boya; '
+                                               'saatin iki kolu da gece yarısını gösteriyor.'],
+                               'giris': "Yeni yıl 1 Ocak'ta başlar; dünyanın her yerinde saat gece yarısını gösterince "
+                                        'gökyüzü havai fişeklerle aydınlanır. Çocuklar için yeni yıl, geçen yılı '
+                                        'hatırlamak ve yeni yıla dilek tutmak için güzel bir fırsattır.',
+                               'h1': 'Yeni yıl etkinlikleri: saat, havai fişek ve balon kâğıtları (ücretsiz)',
+                               'ipucu': 'Kâğıtlarda yazı ve rakam yok, yalnız saat, havai fişek, balon, konfeti ve '
+                                        'kutlayan çocuklar var. Ödev kâğıdına "Geçen yıl en sevdiğim an" ya da "Yeni yıl '
+                                        'dileğim" yazdırabilirsiniz.',
+                               'slug': 'yeni-yil',
+                               'tarih_metni': '1 Ocak 2027'},
+                     'ur': {   'aciklama': 'نئے سال کے مفت صفحات: آدھی رات کی گھڑی اور آتش بازی والا رنگ بھرنے کا صفحہ، '
+                                           'پوسٹر ٹیمپلیٹ، غبارے، گھڑی اور جشن مناتے بچوں کے کولاژ ٹکڑے، اور ہوم ورک '
+                                           'صفحہ۔',
+                               'ad': 'نیا سال (1 جنوری)',
+                               'fikirler': [   'کولاژ: گھڑی، آتش بازی، غبارے اور بچے کاٹیں اور کارڈ پر جشن کے منظر کی '
+                                               'طرح چپکائیں۔',
+                                               'پوسٹر: پٹی پر نئے سال کی اپنی خواہش لکھیں اور بیچ میں وہ چیز بنائیں جو '
+                                               'آپ اس سال کرنا چاہتے ہیں۔',
+                                               'رنگ بھرنا: آتش بازی کو شوخ رنگوں سے اور آسمان کو گہرے نیلے سے رنگیں؛ '
+                                               'گھڑی کی دونوں سوئیاں آدھی رات دکھا رہی ہیں۔'],
+                               'giris': 'نیا سال 1 جنوری سے شروع ہوتا ہے؛ دنیا بھر میں جب گھڑی آدھی رات بجاتی ہے تو '
+                                        'آسمان آتش بازی سے جگمگا اٹھتا ہے۔ بچوں کے لیے یہ گزرے سال کو یاد کرنے اور نئے '
+                                        'سال کے لیے ایک خواہش کرنے کا اچھا موقع ہے۔',
+                               'h1': 'نئے سال کی سرگرمیاں: گھڑی، آتش بازی اور غباروں کے مفت صفحات',
+                               'ipucu': 'صفحات پر کوئی لفظ یا عدد نہیں، صرف گھڑی، آتش بازی، غبارے، کنفیٹی اور جشن مناتے '
+                                        'بچے ہیں۔ ہوم ورک صفحے پر بچے "پچھلے سال کا میرا بہترین لمحہ" یا "نئے سال کی '
+                                        'میری خواہش" لکھ سکتے ہیں۔',
+                               'slug': 'new-year',
+                               'tarih_metni': '1 جنوری 2027'},
+                     'zh': {   'aciklama': '元旦学校手工作业免费纸张：午夜时钟和烟花涂色页、海报模板、气球、时钟和庆祝的孩子拼贴素材，以及画画写字作业纸。',
+                               'ad': '元旦（1月1日）',
+                               'fikirler': [   '拼贴：剪下时钟、烟花、气球和孩子，像庆祝场景一样贴在卡纸上。',
+                                               '海报：在彩带上写下新年愿望，在中间画一件你新的一年想做的事。',
+                                               '涂色：把烟花涂成鲜艳的颜色，把天空涂成深蓝色；时钟的两根指针都指向午夜。'],
+                               'giris': '新的一年从1月1日开始。在世界各地，当时钟指向午夜，天空就会被烟花点亮。对孩子来说，元旦是回顾过去一年、许下新年愿望的好机会。',
+                               'h1': '元旦手工：免费时钟、烟花和气球涂色与拼贴纸',
+                               'ipucu': '纸上没有文字和数字，只有时钟、烟花、气球、彩纸屑和庆祝的孩子。作业纸上可以写“去年最开心的时刻”或“我的新年愿望”。',
+                               'slug': 'new-year',
+                               'tarih_metni': '2027年1月1日'}},
+        'slug': 'yeni-yil',
+        'tarih': '2027-01-01',
+        'ulkeler': []},
 ]
 
 # Eski günlere ödev kâğıdı fikri (4. kâğıt)
@@ -344,6 +647,11 @@ _ODEV_FIKRI = {
     'hi': 'होमवर्क पन्ना: फ़्रेम में इस दिन का चित्र बनाओ और लाइनों पर इसके बारे में कुछ वाक्य लिखो।',
     'ur': 'ہوم ورک صفحہ: فریم میں اس دن کی تصویر بنائیں اور لکیروں پر اس کے بارے میں چند جملے لکھیں۔',
     'zh': '作业纸：在框里画出这个节日，在线上写几句关于它的话。',
+    'fr': 'Fiche de devoir : dessine ce jour dans le cadre et écris quelques phrases sur les lignes.',
+    'pt': 'Folha de tarefa: desenhe esta data no quadro e escreva algumas frases sobre ela nas linhas.',
+    'ru': 'Лист для задания: нарисуй этот праздник в рамке и напиши о нём несколько предложений на строчках.',
+    'bn': 'হোমওয়ার্ক পাতা: ফ্রেমে এই দিনের ছবি আঁকো আর লাইনে এ নিয়ে কয়েকটি বাক্য লেখো।',
+    'ar': 'ورقة الواجب: ارسم هذه المناسبة في الإطار واكتب عنها بضع جمل على السطور.',
 }
 for _g in GUNLER:
     for _d, _m in _g['metin'].items():

@@ -58,6 +58,7 @@ SLUG = {
     'dogada-cizim-gozlem-defteri': 'nature-drawing-journal',
     'renk-karistirma-oyunlari': 'colour-mixing-games',
     'otoportre-cizmek': 'self-portrait-drawing',
+    'muzede-cizim': 'drawing-at-the-museum',
     'yazdirilabilir-cizim-sayfalari': 'printable-drawing-pages',
     'yazdirilabilir-cizim-oyunlari': 'printable-drawing-games',
     'ceylan-boyama': 'gazelle-coloring-page',
@@ -204,6 +205,10 @@ def adres_tablosu(dil):
             t[E.kok_yol(tur, o)] = E.kok_yol(tur, o, dil)
     for p in SPV.PAKETLER:
         t[SPV.paket_yol(p, 'tr')] = SPV.paket_yol(p, dil)
+    import sanat_veri as SNV  # Sanat kütüphanesi: hub ve alan sayfaları
+    t[SNV.hub_yol('tr')] = SNV.hub_yol(dil)
+    for alan in SNV.ALANLAR:
+        t[SNV.alan_yol(alan, 'tr')] = SNV.alan_yol(alan, dil)
     import tasinan
     for s in tasinan.TASINAN:  # Hazır Şablonlar'a taşınan yazılar: yeni ve eski Türkçe adres
         if dil in tasinan.diller(s):
