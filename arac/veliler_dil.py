@@ -81,6 +81,7 @@ SLUG = {
     'hasta-cocukla-evde-cizim': 'drawing-with-a-sick-child-at-home',
     'kardan-adam-cizmek': 'drawing-a-snowman-with-your-child',
     'resim-odevine-yardim': 'helping-with-art-homework',
+    'penguen-cizmek': 'drawing-a-penguin-with-your-child',
 }
 
 UI = {
