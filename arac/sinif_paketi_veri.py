@@ -42,6 +42,9 @@ PAKETLER = [
     {'slug': 'deniz-dunyasi-5-7', 'en': 'ocean-and-boats-ages-5-7', 'yas': 1, 'tarif': [
         ('hayvan-boyama', 'deniz', 8, 3), ('tasit-boyama', 'denizde', 6, 0), ('labirent', 'orta', 1, 11), ('labirent', 'orta', 1, 23), ('labirent', 'orta', 1, 34),
         ('mandala-boyama', 'kolay', 3, 6)]},
+    {'slug': 'kuslar-bocekler-5-7', 'en': 'birds-and-bugs-ages-5-7', 'yas': 1, 'tarif': [
+        ('hayvan-boyama', 'kuslar', 8, 0), ('hayvan-boyama', 'bocekler', 6, 0), ('noktalari-birlestir', 't-hayvan', 2, 10),
+        ('sayilarla-boyama', 't-hayvan', 2, 5), ('simetri-tamamlama', 't-hayvan', 2, 8)]},
     {'slug': 'mandala-atolyesi-7-12', 'en': 'mandala-studio-ages-7-12', 'yas': 2, 'tarif': [
         ('mandala-boyama', 'orta', 8, 0), ('mandala-boyama', 'zor', 12, 0)]},
     {'slug': 'labirent-ustasi-7-12', 'en': 'maze-master-ages-7-12', 'yas': 2, 'tarif': [
@@ -80,6 +83,20 @@ def _k(*konular):
 
 
 METIN = {
+    'kuslar-bocekler-5-7': (
+        _d('Kuşlar ve böcekler', 'Birds & Bugs', 'Aves e insectos', 'Oiseaux et petites bêtes', 'Aves e insetos',
+           'Птицы и насекомые', '鸟和昆虫', 'पक्षी और कीड़े', 'পাখি ও পোকামাকড়', 'الطيور والحشرات', 'پرندے اور کیڑے'),
+        _d('Kuş ve böcek boyamaları, hayvanlı noktaları birleştir, sayılarla boyama ve simetri tamamlama.',
+           'Birds and bugs to color, plus animal dot-to-dots, color by number and symmetry drawing.',
+           'Aves e insectos para colorear, con unir puntos, colorear por números y simetría de animales.',
+           'Oiseaux et petites bêtes à colorier, avec points à relier, coloriages magiques et symétrie d’animaux.',
+           'Aves e insetos para colorir, com ligar pontos, pintar por números e simetria de animais.',
+           'Птицы и насекомые для раскрашивания, а также точки, раскраски по номерам и симметрия с животными.',
+           '鸟和昆虫涂色，还有动物连点成画、数字填色和对称画。',
+           'पक्षी और कीड़े रंगो, साथ में जानवरों वाले बिंदु जोड़ो, संख्या से रंग और समरूपता।',
+           'পাখি ও পোকামাকড় রং করো, সঙ্গে প্রাণীর বিন্দু মেলাও, সংখ্যা দেখে রং ও প্রতিসাম্য।',
+           'طيور وحشرات للتلوين، مع توصيل النقاط والتلوين بالأرقام وإكمال التناظر للحيوانات.',
+           'پرندے اور کیڑے رنگو، ساتھ میں جانوروں کے نقطے ملاؤ، نمبر سے رنگ اور ہم آہنگی۔')),
     'deniz-dunyasi-5-7': (
         _d('Deniz dünyası', 'Ocean & Boats', 'Mundo marino', 'Le monde de la mer', 'Mundo do mar', 'Морской мир',
            '海洋世界', 'समुद्र की दुनिया', 'সমুদ্রের জগৎ', 'عالم البحر', 'سمندر کی دنیا'),
