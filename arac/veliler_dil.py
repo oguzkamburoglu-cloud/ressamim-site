@@ -83,6 +83,7 @@ SLUG = {
     'kardan-adam-cizmek': 'drawing-a-snowman-with-your-child',
     'resim-odevine-yardim': 'helping-with-art-homework',
     'penguen-cizmek': 'drawing-a-penguin-with-your-child',
+    'yeni-yil-dilek-resmi': 'new-year-wish-drawing',
 }
 
 UI = {
