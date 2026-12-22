@@ -637,6 +637,215 @@ GUNLER = [
         'slug': 'yeni-yil',
         'tarih': '2027-01-01',
         'ulkeler': []},
+    {   'metin': {   'ar': {   'aciklama': 'أوراق مجانية لليوم الدولي للتعليم: صفحة تلوين لكرة أرضية وأطفال ذاهبين إلى '
+                                           'المدرسة، وقالب ملصق، وقطع كولاج للكرة الأرضية والكتب والحقائب والأقلام، وورقة '
+                                           'واجب للرسم والكتابة.',
+                               'ad': 'اليوم الدولي للتعليم (24 يناير)',
+                               'fikirler': [   'كولاج: قصّ الكرة الأرضية والكتب والحقائب والأطفال الذين يحملون الكتب، '
+                                               'وألصقها على ورق مقوى كمشهد «مدارس حول العالم».',
+                                               'ملصق: اكتب على الشريط «كل طفل في المدرسة» وارسم في الوسط مادتك المفضلة أو '
+                                               'مدرستك.',
+                                               'تلوين: لوّن اليابسة على الكرة الأرضية بالأخضر والبحار بالأزرق، وأعطِ كتب '
+                                               'الأطفال ألوانًا مختلفة.'],
+                               'giris': 'تحتفل الأمم المتحدة يوم 24 يناير باليوم الدولي للتعليم. ويذكّرنا هذا اليوم بأن '
+                                        'الأطفال في كل مكان من العالم يستحقون الذهاب إلى المدرسة وتعلّم القراءة والكتابة '
+                                        'والاكتشاف.',
+                               'h1': 'أنشطة اليوم الدولي للتعليم: أوراق مجانية للكرة الأرضية والكتب والأقلام',
+                               'ipucu': 'لا توجد في الأوراق كلمات أو أرقام، فقط كرة أرضية وكتب وأقلام وحقائب وأطفال. ويمكن '
+                                        'للأطفال أن يكتبوا في ورقة الواجب «أحب شيء إليّ في المدرسة» أو «ما أريد أن أتعلمه '
+                                        'عندما أكبر».',
+                               'slug': 'international-day-of-education',
+                               'tarih_metni': '24 يناير 2027'},
+                     'bn': {   'aciklama': 'আন্তর্জাতিক শিক্ষা দিবসের বিনামূল্যের পাতা: গ্লোব আর স্কুলে যাওয়া শিশুদের রং '
+                                           'করার পাতা, পোস্টার টেমপ্লেট, গ্লোব, বই, ব্যাগ আর পেনসিলের কোলাজ টুকরো, আর '
+                                           'আঁকো-লেখো হোমওয়ার্ক পাতা।',
+                               'ad': 'আন্তর্জাতিক শিক্ষা দিবস (২৪ জানুয়ারি)',
+                               'fikirler': [   'কোলাজ: গ্লোব, বই, ব্যাগ আর বই হাতে শিশুদের কেটে কার্ডে “বিশ্বজুড়ে স্কুল” '
+                                               'দৃশ্যের মতো সাজাও।',
+                                               'পোস্টার: ফিতায় “প্রতিটি শিশু স্কুলে” লেখো আর মাঝে তোমার প্রিয় বিষয় বা '
+                                               'তোমার স্কুল আঁকো।',
+                                               'রং করা: গ্লোবের স্থলভাগ সবুজ আর সাগর নীল করো; শিশুদের বইয়ে আলাদা আলাদা রং '
+                                               'দাও।'],
+                               'giris': 'জাতিসংঘ ২৪ জানুয়ারিকে আন্তর্জাতিক শিক্ষা দিবস হিসেবে পালন করে। দিনটি মনে করিয়ে '
+                                        'দেয়, পৃথিবীর সব জায়গার শিশুর স্কুলে যাওয়ার আর পড়তে, লিখতে ও নতুন কিছু জানতে '
+                                        'শেখার অধিকার আছে।',
+                               'h1': 'আন্তর্জাতিক শিক্ষা দিবসের কাজ: গ্লোব, বই আর পেনসিলের বিনামূল্যের পাতা',
+                               'ipucu': 'পাতায় কোনো শব্দ বা সংখ্যা নেই, শুধু গ্লোব, বই, পেনসিল, ব্যাগ আর শিশু। হোমওয়ার্ক '
+                                        'পাতায় শিশুরা “স্কুলে আমার সবচেয়ে প্রিয় জিনিস” বা “বড় হয়ে আমি যা শিখতে চাই” '
+                                        'লিখতে পারে।',
+                               'slug': 'international-day-of-education',
+                               'tarih_metni': '২৪ জানুয়ারি ২০২৭'},
+                     'en': {   'aciklama': 'Free pages for the International Day of Education: a coloring page with a '
+                                           'globe and children going to school, a poster template, globe, book, backpack '
+                                           'and pencil collage pieces, and a draw-and-write homework page.',
+                               'ad': 'International Day of Education (24 January)',
+                               'fikirler': [   'Collage: Cut out the globe, books, backpacks and children holding books, '
+                                               'and arrange them on card as a “school around the world” scene.',
+                                               'Poster: Write “Every child in school” on the ribbon and draw your favorite '
+                                               'subject or your school in the middle.',
+                                               'Coloring: Color the land on the globe green and the seas blue; give the '
+                                               'children’s books different colors.'],
+                               'giris': 'The United Nations celebrates 24 January as the International Day of Education. '
+                                        'The day reminds us that children everywhere in the world deserve to go to school '
+                                        'and learn to read, write and discover.',
+                               'h1': 'International Day of Education activities: free globe, book and pencil pages',
+                               'ipucu': 'The pages have no words or numbers, only a globe, books, pencils, backpacks and '
+                                        'children. On the homework page, children can write “My favorite thing at school” '
+                                        'or “What I want to learn when I grow up”.',
+                               'slug': 'international-day-of-education',
+                               'tarih_metni': '24 January 2027'},
+                     'es': {   'aciklama': 'Hojas gratis para el Día Internacional de la Educación: dibujo para colorear '
+                                           'con un globo terráqueo y niños que van a la escuela, plantilla de cartel, '
+                                           'piezas de collage de globo, libros, mochilas y lápices, y hoja de tarea para '
+                                           'dibujar y escribir.',
+                               'ad': 'Día Internacional de la Educación (24 de enero)',
+                               'fikirler': [   'Collage: Recorta el globo, los libros, las mochilas y los niños con '
+                                               'libros, y pégalos en una cartulina como una escena de «escuelas del '
+                                               'mundo».',
+                                               'Cartel: Escribe «Todos los niños a la escuela» en la cinta y dibuja en el '
+                                               'centro tu materia favorita o tu escuela.',
+                                               'Colorear: Pinta la tierra del globo de verde y los mares de azul; da a los '
+                                               'libros de los niños colores distintos.'],
+                               'giris': 'Las Naciones Unidas celebran el 24 de enero como Día Internacional de la '
+                                        'Educación. Este día nos recuerda que los niños de todo el mundo merecen ir a la '
+                                        'escuela y aprender a leer, escribir y descubrir.',
+                               'h1': 'Actividades para el Día Internacional de la Educación: hojas gratis de globo '
+                                     'terráqueo, libros y lápices',
+                               'ipucu': 'Las hojas no tienen palabras ni números, solo un globo, libros, lápices, mochilas '
+                                        'y niños. En la hoja de tarea los niños pueden escribir «Lo que más me gusta de la '
+                                        'escuela» o «Lo que quiero aprender de mayor».',
+                               'slug': 'dia-internacional-de-la-educacion',
+                               'tarih_metni': '24 de enero de 2027'},
+                     'fr': {   'aciklama': 'Fiches gratuites pour la Journée internationale de l’éducation : coloriage '
+                                           'avec un globe et des enfants qui vont à l’école, modèle d’affiche, pièces de '
+                                           'collage globe, livres, cartables et crayons, et fiche de devoir pour dessiner '
+                                           'et écrire.',
+                               'ad': 'Journée internationale de l’éducation (24 janvier)',
+                               'fikirler': [   'Collage : découpe le globe, les livres, les cartables et les enfants avec '
+                                               'leurs livres, et colle-les sur un carton comme une scène « l’école autour '
+                                               'du monde ».',
+                                               'Affiche : écris « Tous les enfants à l’école » sur le ruban et dessine au '
+                                               'milieu ta matière préférée ou ton école.',
+                                               'Coloriage : colorie les terres du globe en vert et les mers en bleu ; '
+                                               'donne des couleurs différentes aux livres des enfants.'],
+                               'giris': 'Les Nations unies célèbrent le 24 janvier la Journée internationale de '
+                                        'l’éducation. Cette journée rappelle que les enfants du monde entier ont le droit '
+                                        'd’aller à l’école et d’apprendre à lire, à écrire et à découvrir.',
+                               'h1': 'Activités pour la Journée internationale de l’éducation : fiches gratuites globe, '
+                                     'livres et crayons',
+                               'ipucu': 'Les fiches n’ont ni mots ni chiffres, seulement un globe, des livres, des '
+                                        'crayons, des cartables et des enfants. Sur la fiche de devoir, l’enfant peut '
+                                        'écrire « Ce que je préfère à l’école » ou « Ce que je veux apprendre plus tard ».',
+                               'slug': 'journee-internationale-de-l-education',
+                               'tarih_metni': '24 janvier 2027'},
+                     'hi': {   'aciklama': 'अंतरराष्ट्रीय शिक्षा दिवस के मुफ़्त पन्ने: ग्लोब और स्कूल जाते बच्चों वाला रंग '
+                                           'भरने का पन्ना, पोस्टर टेम्पलेट, ग्लोब, किताब, बस्ता और पेंसिल के कोलाज टुकड़े, '
+                                           'और चित्र बनाओ-लिखो होमवर्क पन्ना।',
+                               'ad': 'अंतरराष्ट्रीय शिक्षा दिवस (24 जनवरी)',
+                               'fikirler': [   'कोलाज: ग्लोब, किताबें, बस्ते और किताब पकड़े बच्चे काटो और कार्ड पर “दुनिया '
+                                               'भर के स्कूल” जैसा दृश्य बनाओ।',
+                                               'पोस्टर: पट्टी पर “हर बच्चा स्कूल में” लिखो और बीच में अपना पसंदीदा विषय या '
+                                               'अपना स्कूल बनाओ।',
+                                               'रंग भरना: ग्लोब की ज़मीन को हरा और समुद्रों को नीला रंगो; बच्चों की '
+                                               'किताबों को अलग-अलग रंग दो।'],
+                               'giris': 'संयुक्त राष्ट्र 24 जनवरी को अंतरराष्ट्रीय शिक्षा दिवस के रूप में मनाता है। यह दिन '
+                                        'याद दिलाता है कि दुनिया भर के बच्चों को स्कूल जाने और पढ़ना, लिखना और नई चीज़ें '
+                                        'सीखने का हक़ है।',
+                               'h1': 'अंतरराष्ट्रीय शिक्षा दिवस गतिविधियाँ: ग्लोब, किताब और पेंसिल के मुफ़्त पन्ने',
+                               'ipucu': 'पन्नों पर कोई शब्द या अंक नहीं, सिर्फ़ ग्लोब, किताबें, पेंसिल, बस्ते और बच्चे '
+                                        'हैं। होमवर्क पन्ने पर बच्चे “स्कूल में मुझे सबसे अच्छा क्या लगता है” या “बड़ा '
+                                        'होकर मैं क्या सीखना चाहता हूँ” लिख सकते हैं।',
+                               'slug': 'international-day-of-education',
+                               'tarih_metni': '24 जनवरी 2027'},
+                     'pt': {   'aciklama': 'Folhas grátis para o Dia Internacional da Educação: desenho para colorir com '
+                                           'um globo e crianças indo para a escola, modelo de cartaz, peças de colagem de '
+                                           'globo, livros, mochilas e lápis, e folha de tarefa para desenhar e escrever.',
+                               'ad': 'Dia Internacional da Educação (24 de janeiro)',
+                               'fikirler': [   'Colagem: recorte o globo, os livros, as mochilas e as crianças com livros, '
+                                               'e cole numa cartolina como uma cena de “escolas pelo mundo”.',
+                                               'Cartaz: escreva “Toda criança na escola” na faixa e desenhe no meio sua '
+                                               'matéria favorita ou sua escola.',
+                                               'Colorir: pinte a terra do globo de verde e os mares de azul; dê cores '
+                                               'diferentes aos livros das crianças.'],
+                               'giris': 'As Nações Unidas celebram 24 de janeiro como o Dia Internacional da Educação. A '
+                                        'data lembra que as crianças de todo o mundo merecem ir à escola e aprender a ler, '
+                                        'escrever e descobrir.',
+                               'h1': 'Atividades para o Dia Internacional da Educação: folhas grátis de globo, livros e '
+                                     'lápis',
+                               'ipucu': 'As folhas não têm palavras nem números, só um globo, livros, lápis, mochilas e '
+                                        'crianças. Na folha de tarefa, a criança pode escrever “O que eu mais gosto na '
+                                        'escola” ou “O que quero aprender quando crescer”.',
+                               'slug': 'dia-internacional-da-educacao',
+                               'tarih_metni': '24 de janeiro de 2027'},
+                     'ru': {   'aciklama': 'Бесплатные листы к Международному дню образования: раскраска с глобусом и '
+                                           'детьми, которые идут в школу, шаблон плаката, детали для коллажа (глобус, '
+                                           'книги, рюкзаки, карандаши) и лист для задания «нарисуй и напиши».',
+                               'ad': 'Международный день образования (24 января)',
+                               'fikirler': [   'Коллаж: вырежи глобус, книги, рюкзаки и детей с книгами и наклей их на '
+                                               'картон как сцену «школа по всему миру».',
+                                               'Плакат: напиши на ленте «Каждого ребёнка — в школу» и нарисуй в центре '
+                                               'любимый урок или свою школу.',
+                                               'Раскраска: сушу на глобусе раскрась зелёным, моря — синим; книги у детей '
+                                               'сделай разных цветов.'],
+                               'giris': 'Организация Объединённых Наций отмечает 24 января как Международный день '
+                                        'образования. Этот день напоминает, что дети во всём мире должны ходить в школу и '
+                                        'учиться читать, писать и открывать новое.',
+                               'h1': 'Международный день образования: бесплатные листы с глобусом, книгами и карандашами',
+                               'ipucu': 'На листах нет слов и цифр, только глобус, книги, карандаши, рюкзаки и дети. На '
+                                        'листе для задания ребёнок может написать «Что я больше всего люблю в школе» или '
+                                        '«Что я хочу узнать, когда вырасту».',
+                               'slug': 'international-day-of-education',
+                               'tarih_metni': '24 января 2027 года'},
+                     'tr': {   'aciklama': 'Uluslararası Eğitim Günü için ücretsiz kâğıtlar: dünya küresi ve okula giden '
+                                           'çocuklar boyama sayfası, afiş şablonu, küre, kitap, çanta ve kalem kolaj '
+                                           'parçaları, çiz-yaz ödev kâğıdı.',
+                               'ad': 'Uluslararası Eğitim Günü (24 Ocak)',
+                               'fikirler': [   'Kolaj: Küreyi, kitapları, çantaları ve kitap tutan çocukları kes, kartona '
+                                               '“dünyanın dört bir yanında okul” sahnesi gibi diz.',
+                                               'Afiş: Üst şeride “Her çocuk okula” yaz, ortaya en sevdiğin dersi ya da '
+                                               'okulunu çiz.',
+                                               'Boyama: Küredeki karaları yeşile, denizleri maviye boya; çocukların '
+                                               'kitaplarına farklı renkler ver.'],
+                               'giris': 'Birleşmiş Milletler 24 Ocak’ı Uluslararası Eğitim Günü olarak kutlar. Bu gün, '
+                                        'dünyanın her yerindeki çocukların okula gidip okumayı, yazmayı ve öğrenmeyi hak '
+                                        'ettiğini hatırlatır.',
+                               'h1': 'Uluslararası Eğitim Günü etkinlikleri: küre, kitap ve kalem kâğıtları (ücretsiz)',
+                               'ipucu': 'Kâğıtlarda yazı ve rakam yok, yalnız küre, kitap, kalem, çanta ve çocuklar var. '
+                                        'Ödev kâğıdına “Okulda en sevdiğim şey” ya da “Büyüyünce öğrenmek istediğim şey” '
+                                        'yazdırabilirsiniz.',
+                               'slug': 'uluslararasi-egitim-gunu',
+                               'tarih_metni': '24 Ocak 2027'},
+                     'ur': {   'aciklama': 'تعلیم کے عالمی دن کے مفت صفحات: گلوب اور اسکول جاتے بچوں والا رنگ بھرنے کا '
+                                           'صفحہ، پوسٹر ٹیمپلیٹ، گلوب، کتاب، بستے اور پنسل کے کولاژ ٹکڑے، اور تصویر '
+                                           'بناؤ-لکھو ہوم ورک صفحہ۔',
+                               'ad': 'تعلیم کا عالمی دن (24 جنوری)',
+                               'fikirler': [   'کولاژ: گلوب، کتابیں، بستے اور کتاب تھامے بچے کاٹیں اور کارڈ پر “دنیا بھر '
+                                               'کے اسکول” جیسا منظر بنائیں۔',
+                                               'پوسٹر: پٹی پر “ہر بچہ اسکول میں” لکھیں اور بیچ میں اپنا پسندیدہ مضمون یا '
+                                               'اپنا اسکول بنائیں۔',
+                                               'رنگ بھرنا: گلوب کی زمین کو سبز اور سمندروں کو نیلا رنگیں؛ بچوں کی کتابوں '
+                                               'کو الگ الگ رنگ دیں۔'],
+                               'giris': 'اقوام متحدہ 24 جنوری کو تعلیم کا عالمی دن مناتی ہے۔ یہ دن یاد دلاتا ہے کہ دنیا '
+                                        'بھر کے بچوں کو اسکول جانے اور پڑھنا، لکھنا اور نئی چیزیں سیکھنے کا حق ہے۔',
+                               'h1': 'تعلیم کے عالمی دن کی سرگرمیاں: گلوب، کتاب اور پنسل کے مفت صفحات',
+                               'ipucu': 'صفحات پر کوئی لفظ یا عدد نہیں، صرف گلوب، کتابیں، پنسلیں، بستے اور بچے ہیں۔ ہوم '
+                                        'ورک صفحے پر بچے “اسکول میں مجھے سب سے اچھی چیز” یا “بڑا ہو کر میں کیا سیکھنا '
+                                        'چاہتا ہوں” لکھ سکتے ہیں۔',
+                               'slug': 'international-day-of-education',
+                               'tarih_metni': '24 جنوری 2027'},
+                     'zh': {   'aciklama': '国际教育日免费练习纸：地球仪和上学孩子的涂色页、海报模板、地球仪、书本、书包和铅笔拼贴素材，以及画画写字作业纸。',
+                               'ad': '国际教育日（1月24日）',
+                               'fikirler': [   '拼贴：剪下地球仪、书本、书包和捧着书的孩子，在卡纸上拼成“世界各地的学校”场景。',
+                                               '海报：在彩带上写“每个孩子都能上学”，在中间画你最喜欢的课或你的学校。',
+                                               '涂色：把地球仪上的陆地涂成绿色、海洋涂成蓝色；孩子们手里的书用不同的颜色。'],
+                               'giris': '联合国把1月24日定为国际教育日。这一天提醒我们：世界各地的孩子都应该上学，学习读书、写字和探索世界。',
+                               'h1': '国际教育日手工：免费地球仪、书本和铅笔涂色与拼贴纸',
+                               'ipucu': '纸上没有文字和数字，只有地球仪、书本、铅笔、书包和孩子。作业纸上可以写“我在学校最喜欢的事”或“长大后我想学的东西”。',
+                               'slug': 'international-day-of-education',
+                               'tarih_metni': '2027年1月24日'}},
+        'slug': 'uluslararasi-egitim-gunu',
+        'tarih': '2027-01-24',
+        'ulkeler': []},
 ]
 
 # Eski günlere ödev kâğıdı fikri (4. kâğıt)

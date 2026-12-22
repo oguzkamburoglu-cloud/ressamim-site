@@ -59,6 +59,7 @@ SLUG = {
     'renk-karistirma-oyunlari': 'colour-mixing-games',
     'otoportre-cizmek': 'self-portrait-drawing',
     'muzede-cizim': 'drawing-at-the-museum',
+    'parmak-boyasi': 'finger-painting',
     'yazdirilabilir-cizim-sayfalari': 'printable-drawing-pages',
     'yazdirilabilir-cizim-oyunlari': 'printable-drawing-games',
     'ceylan-boyama': 'gazelle-coloring-page',
