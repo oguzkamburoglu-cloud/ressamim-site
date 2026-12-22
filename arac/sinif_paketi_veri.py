@@ -28,6 +28,9 @@ PAKETLER = [
     {'slug': 'kis-3-5', 'en': 'winter-ages-3-5', 'yas': 0, 'tarif': [
         ('kis-boyama', 'kar', 5, 0), ('kis-boyama', 'yilbasi', 3, 0), ('kis-boyama', 'kis-doga', 3, 0),
         ('noktalari-birlestir', 't-kis', 3, 0), ('sayilarla-boyama', 't-kis', 3, 0), ('labirent', 'kolay', 3, 9)]},
+    {'slug': 'lezzetli-yiyecekler-3-5', 'en': 'yummy-food-ages-3-5', 'yas': 0, 'tarif': [
+        ('yiyecek-boyama', 'yiyecek', 8, 0), ('meyve-sebze-boyama', 'meyveler', 5, 10), ('noktalari-birlestir', 't-yiyecek', 1, 0),
+        ('noktalari-birlestir', 't-meyve', 2, 5), ('sayilarla-boyama', 't-yiyecek', 2, 0), ('labirent', 'kolay', 2, 6)]},
     {'slug': 'dinozorlar-5-7', 'en': 'dinosaurs-ages-5-7', 'yas': 1, 'tarif': [
         ('dinozor-boyama', 'dino-tur', 4, 0), ('dinozor-boyama', 'dino-dunya', 4, 0), ('dinozor-boyama', 'dino-oyun', 4, 0),
         ('noktalari-birlestir', 't-dinozor', 2, 0), ('adim-adim-cizim', 't-dinozor', 3, 0), ('mandala-boyama', 'kolay', 3, 0)]},
@@ -83,6 +86,14 @@ def _k(*konular):
 
 
 METIN = {
+    'lezzetli-yiyecekler-3-5': (
+        _d('Lezzetli yiyecekler', 'Yummy Food', 'Comida rica', 'Miam, à table !', 'Comidinhas gostosas', 'Вкусная еда',
+           '美味食物', 'स्वादिष्ट खाना', 'মজার খাবার', 'أطعمة لذيذة', 'مزے دار کھانے'),
+        _k('Pasta, pizza, dondurma ve meyve boyamaları', 'Cakes, pizza, ice cream and fruit to color',
+           'Pasteles, pizza, helados y frutas para colorear', 'Gâteaux, pizza, glaces et fruits à colorier',
+           'Bolos, pizza, sorvete e frutas para colorir', 'Торты, пицца, мороженое и фрукты для раскрашивания',
+           '蛋糕、披萨、冰淇淋和水果涂色', 'केक, पिज़्ज़ा, आइसक्रीम और फल रंगो', 'কেক, পিৎজা, আইসক্রিম আর ফল রং করো',
+           'كعك وبيتزا وبوظة وفواكه للتلوين', 'کیک، پیزا، آئس کریم اور پھل رنگو')),
     'kuslar-bocekler-5-7': (
         _d('Kuşlar ve böcekler', 'Birds & Bugs', 'Aves e insectos', 'Oiseaux et petites bêtes', 'Aves e insetos',
            'Птицы и насекомые', '鸟和昆虫', 'पक्षी और कीड़े', 'পাখি ও পোকামাকড়', 'الطيور والحشرات', 'پرندے اور کیڑے'),

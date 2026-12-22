@@ -39,6 +39,7 @@ import etkinlik_parti15  # noqa: E402
 import etkinlik_parti16  # noqa: E402
 import etkinlik_parti17  # noqa: E402
 import etkinlik_parti18  # noqa: E402
+import etkinlik_parti19  # noqa: E402
 import etkinlik_turler_yeni as YT  # noqa: E402
 import etkinlik_dil as ED  # noqa: E402
 import etkinlik_grup as EG  # noqa: E402
@@ -262,7 +263,7 @@ TURLER = [
 
 YT.uygula(TURLER, ED, EG)  # 15 Aralık: uzay, masal, yiyecek ve tatlı, müzik aletleri
 
-PARTILER = [etkinlik_parti2, etkinlik_parti3, etkinlik_parti4, etkinlik_parti5, etkinlik_parti6, etkinlik_parti7, etkinlik_parti8, etkinlik_parti9, etkinlik_parti10, etkinlik_parti11, etkinlik_parti12, etkinlik_parti13, etkinlik_parti14, etkinlik_parti15, etkinlik_parti16, etkinlik_parti17, etkinlik_parti18]
+PARTILER = [etkinlik_parti2, etkinlik_parti3, etkinlik_parti4, etkinlik_parti5, etkinlik_parti6, etkinlik_parti7, etkinlik_parti8, etkinlik_parti9, etkinlik_parti10, etkinlik_parti11, etkinlik_parti12, etkinlik_parti13, etkinlik_parti14, etkinlik_parti15, etkinlik_parti16, etkinlik_parti17, etkinlik_parti18, etkinlik_parti19]
 for _parti in PARTILER:
     for _tur in TURLER:
         _tur['ogeler'] = _tur['ogeler'] + _parti.PARTI.get(_tur['slug'], [])
@@ -686,7 +687,16 @@ def dosya_yolu(tur, oge, uzanti):
     return f'/{KLASOR}/{tur["slug"]}/{oge[0]}/{dosya_adi(tur, oge)}{uzanti}'
 
 
-def bas(dil, baslik, aciklama, yol_fn, resim, jsonld, tur='website'):
+# Öğe sayfası <title> eki: arama sonucunda "ücretsiz, yazdırılabilir" olduğu görünsün (GSC 21 Ara: ilk 10'da olup tıklanmayan sayfalar).
+BASLIK_EK = {
+    'tr': ' – ücretsiz yazdır (PDF)', 'en': ' – free printable PDF', 'es': ' – gratis para imprimir (PDF)',
+    'fr': ' – gratuit à imprimer (PDF)', 'pt': ' – grátis para imprimir (PDF)', 'ru': ' — распечатать бесплатно (PDF)',
+    'zh': '（免费打印 PDF）', 'hi': ' – मुफ़्त प्रिंट करें (PDF)', 'bn': ' – বিনামূল্যে প্রিন্ট করুন (PDF)',
+    'ar': ' – للطباعة مجانًا (PDF)', 'ur': ' – مفت پرنٹ کریں (PDF)',
+}
+
+
+def bas(dil, baslik, aciklama, yol_fn, resim, jsonld, tur='website', ek=''):
     e = html.escape
     adres = SITE + yol_fn(dil)
     lds = ''.join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>\n' for j in jsonld)
@@ -698,7 +708,7 @@ def bas(dil, baslik, aciklama, yol_fn, resim, jsonld, tur='website'):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(baslik)} · Ressamım</title>
+<title>{e(baslik + ek)} · Ressamım</title>
 <meta name="description" content="{e(aciklama)}">
 <meta name="theme-color" content="#FAF6EE">
 <link rel="canonical" href="{adres}">
@@ -922,7 +932,7 @@ def oge_sayfasi(dil, tur, oge) -> str:
     old = OG.ld(dil, oge, h1, SITE + kok_yol(tur, oge, dil), png, tyas, HREFLANG.get(dil, dil))
     oz = OZ.metin(dil, tur['slug'], oge[0])
     ozel = f'<p class="oge-ozel">{e(oz)}</p>\n' if oz else ''
-    return (bas(dil, h1, aciklama, yol_fn, png, [yld, ld, old], 'article') + yi + f"""
+    return (bas(dil, h1, aciklama, yol_fn, png, [yld, ld, old], 'article', BASLIK_EK.get(dil, '')) + yi + f"""
 <div class="oge-ust">
 <div class="kagit-kutu"><img class="kagit yazdir" src="{dosya_yolu(tur, oge, '.png')}" width="1240" height="1754" alt="{e(U['alt_kagit'].format(h1=h1))}"></div>
 <div class="oge-yan">
