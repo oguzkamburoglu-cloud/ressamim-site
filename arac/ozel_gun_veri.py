@@ -846,6 +846,200 @@ GUNLER = [
         'slug': 'uluslararasi-egitim-gunu',
         'tarih': '2027-01-24',
         'ulkeler': []},
+    {'metin': {'ar': {'aciklama': 'أوراق مجانية لليوم العالمي للغة برايل: صفحة تلوين لكتاب منقط يُقرأ بالأصابع، وقالب '
+                                  'ملصق، وقطع كولاج للكتاب والأيدي وخلايا النقاط، وورقة واجب للرسم والكتابة.',
+                      'ad': 'اليوم العالمي للغة برايل (4 يناير)',
+                      'fikirler': ['كولاج: قصّ الكتاب المنقط والأيدي القارئة وخلايا النقاط والصقها على ورق مقوى، ثم ضع '
+                                   'قطرة غراء على كل نقطة واتركها تجف، وأغمض عينيك والمسها.',
+                                   'ملصق: اكتب على الشريط «الجميع يستطيع القراءة» وارسم في الوسط كتابك المفضل.',
+                                   'تلوين: لوّن النقاط بألوان مختلفة، ولوّن الأيدي والأطفال بما تحب من ألوان.'],
+                      'giris': 'تحتفل الأمم المتحدة في 4 يناير باليوم العالمي للغة برايل. برايل نظام كتابة من نقاط بارزة '
+                               'يقرؤه المكفوفون وضعاف البصر بأطراف أصابعهم، وكل حرف فيه خلية صغيرة من ست نقاط. ويذكّرنا '
+                               'هذا اليوم بأن لكل إنسان الحق في القراءة والوصول إلى المعلومات.',
+                      'h1': 'أنشطة اليوم العالمي للغة برايل: أوراق مجانية لكتاب بنقاط بارزة وأيدٍ',
+                      'ipucu': 'لا توجد في الأوراق كلمات أو أرقام، وخلايا النقاط للزينة فقط ولا تكتب شيئًا. إذا وضعت قطرات '
+                               'صغيرة من الغراء أو حبات عدس على نقاط الكولاج، يستطيع الطفل أن يتحسس النقاط البارزة '
+                               'بأصابعه.',
+                      'slug': 'world-braille-day',
+                      'tarih_metni': '4 يناير 2027'},
+               'bn': {'aciklama': 'বিশ্ব ব্রেইল দিবসের বিনামূল্যে পাতা: আঙুল দিয়ে পড়া বিন্দুর বইয়ের রং করার পাতা, '
+                                  'পোস্টার টেমপ্লেট, বই, হাত আর বিন্দু-ঘরের কোলাজ টুকরো, আর আঁকো-লেখো হোমওয়ার্ক পাতা।',
+                      'ad': 'বিশ্ব ব্রেইল দিবস (৪ জানুয়ারি)',
+                      'fikirler': ['কোলাজ: বিন্দুর বই, পড়ার হাত আর বিন্দু-ঘরগুলো কেটে কার্ডে লাগাও; প্রতিটি বিন্দুতে আঠার '
+                                   'ফোঁটা দাও, শুকাতে দাও, তারপর চোখ বন্ধ করে ছুঁয়ে দেখো।',
+                                   'পোস্টার: ফিতায় “সবাই পড়তে পারে” লেখো আর মাঝে তোমার প্রিয় বই আঁকো।',
+                                   'রং করা: বিন্দুগুলো আলাদা আলাদা রঙে রং করো, পড়ার হাত আর শিশুদের ইচ্ছেমতো রং দাও।'],
+                      'giris': 'জাতিসংঘ ৪ জানুয়ারি বিশ্ব ব্রেইল দিবস পালন করে। ব্রেইল হলো উঁচু বিন্দুর লিপি, যা দৃষ্টিহীন '
+                               'ও স্বল্পদৃষ্টির মানুষ আঙুলের ডগা দিয়ে পড়েন; প্রতিটি অক্ষর ছয়টি বিন্দুর একটি ছোট ঘর। এই '
+                               'দিন মনে করিয়ে দেয় যে পড়ার আর তথ্য পাওয়ার অধিকার সবার।',
+                      'h1': 'বিশ্ব ব্রেইল দিবসের কাজ: উঁচু বিন্দুর বই আর হাতের বিনামূল্যে পাতা',
+                      'ipucu': 'পাতাগুলোতে কোনো শব্দ বা সংখ্যা নেই; বিন্দু-ঘরগুলো শুধু সাজসজ্জা, কিছু লেখে না। কোলাজের '
+                               'বিন্দুর ওপর আঠার ছোট ফোঁটা বা মসুর ডাল দিলে শিশু আঙুল দিয়ে উঁচু বিন্দু অনুভব করতে পারবে।',
+                      'slug': 'world-braille-day',
+                      'tarih_metni': '৪ জানুয়ারি ২০২৭'},
+               'en': {'aciklama': 'Free pages for World Braille Day: a coloring page with a dotted book read by fingers, a '
+                                  'poster template, book, hands and dot-cell collage pieces, and a draw-and-write homework '
+                                  'page.',
+                      'ad': 'World Braille Day (4 January)',
+                      'fikirler': ['Collage: Cut out the dotted book, the reading hands and the dot cells and glue them on '
+                                   'card; put a drop of glue on each dot, let it dry, then close your eyes and touch it.',
+                                   'Poster: Write “Everyone can read” on the ribbon and draw your favorite book in the '
+                                   'middle.',
+                                   'Coloring: Color the dots in different colors and fill in the reading hands and the '
+                                   'children with any colors you like.'],
+                      'giris': 'The United Nations marks 4 January as World Braille Day. Braille is a writing system of '
+                               'raised dots that blind and partially sighted people read with their fingertips; each '
+                               'letter is a small cell of six dots. The day reminds us that everyone has the right to read '
+                               'and to get information.',
+                      'h1': 'World Braille Day activities: free raised-dot book and hands pages',
+                      'ipucu': 'The pages have no words or numbers; the dot cells are only decoration and don’t spell '
+                               'anything. If you put small drops of glue or lentils on the dots in the collage, children '
+                               'can feel the raised dots with their fingers.',
+                      'slug': 'world-braille-day',
+                      'tarih_metni': '4 January 2027'},
+               'es': {'aciklama': 'Hojas gratis para el Día Mundial del Braille: dibujo para colorear de un libro de '
+                                  'puntos que se lee con los dedos, plantilla de cartel, piezas de collage de libro, manos '
+                                  'y celdas de puntos, y hoja de tarea para dibujar y escribir.',
+                      'ad': 'Día Mundial del Braille (4 de enero)',
+                      'fikirler': ['Collage: Recorta el libro de puntos, las manos que leen y las celdas, y pégalos en una '
+                                   'cartulina; pon una gota de pegamento en cada punto, deja secar, cierra los ojos y '
+                                   'tócalo.',
+                                   'Cartel: Escribe «Todos podemos leer» en la cinta y dibuja tu libro favorito en el '
+                                   'centro.',
+                                   'Colorear: Pinta los puntos de colores distintos y colorea las manos y los niños como '
+                                   'quieras.'],
+                      'giris': 'Las Naciones Unidas celebran el 4 de enero el Día Mundial del Braille. El braille es un '
+                               'sistema de escritura de puntos en relieve que las personas ciegas o con baja visión leen '
+                               'con la yema de los dedos; cada letra es una pequeña celda de seis puntos. Este día '
+                               'recuerda que todos tenemos derecho a leer y a acceder a la información.',
+                      'h1': 'Día Mundial del Braille: hojas gratis con libro de puntos en relieve y manos',
+                      'ipucu': 'Las hojas no tienen palabras ni números; las celdas de puntos son solo decoración y no '
+                               'escriben nada. Si pones gotitas de pegamento o lentejas sobre los puntos del collage, los '
+                               'niños podrán sentir los puntos en relieve con los dedos.',
+                      'slug': 'world-braille-day',
+                      'tarih_metni': '4 de enero de 2027'},
+               'fr': {'aciklama': 'Fiches gratuites pour la Journée mondiale du braille : coloriage d’un livre à points lu '
+                                  'avec les doigts, modèle d’affiche, pièces de collage (livre, mains, cellules de points) '
+                                  'et fiche de devoir dessin et écriture.',
+                      'ad': 'Journée mondiale du braille (4 janvier)',
+                      'fikirler': ['Collage : Découpe le livre à points, les mains qui lisent et les cellules, colle-les '
+                                   'sur du carton ; mets une goutte de colle sur chaque point, laisse sécher, ferme les '
+                                   'yeux et touche.',
+                                   'Affiche : Écris « Tout le monde peut lire » sur la bande et dessine ton livre préféré '
+                                   'au centre.',
+                                   'Coloriage : Colorie les points de couleurs différentes et les mains et les enfants '
+                                   'comme tu veux.'],
+                      'giris': 'Les Nations unies célèbrent le 4 janvier la Journée mondiale du braille. Le braille est '
+                               'une écriture en points en relief que les personnes aveugles ou malvoyantes lisent du bout '
+                               'des doigts ; chaque lettre est une petite cellule de six points. Cette journée rappelle '
+                               'que chacun a le droit de lire et d’accéder à l’information.',
+                      'h1': 'Journée mondiale du braille : fiches gratuites livre à points en relief et mains',
+                      'ipucu': 'Les fiches n’ont ni mots ni chiffres ; les cellules de points sont seulement décoratives '
+                               'et n’écrivent rien. Si vous posez de petites gouttes de colle ou des lentilles sur les '
+                               'points du collage, l’enfant pourra sentir le relief avec ses doigts.',
+                      'slug': 'world-braille-day',
+                      'tarih_metni': '4 janvier 2027'},
+               'hi': {'aciklama': 'विश्व ब्रेल दिवस के मुफ़्त पन्ने: उँगलियों से पढ़ी जाने वाली बिंदुओं वाली किताब का रंग '
+                                  'भरने का पन्ना, पोस्टर टेम्पलेट, किताब, हाथ और बिंदु-खानों के कोलाज टुकड़े, और चित्र '
+                                  'बनाओ-लिखो होमवर्क पन्ना।',
+                      'ad': 'विश्व ब्रेल दिवस (4 जनवरी)',
+                      'fikirler': ['कोलाज: बिंदुओं वाली किताब, पढ़ते हाथ और बिंदु-खाने काटो और कार्ड पर चिपकाओ; हर बिंदु '
+                                   'पर गोंद की बूँद रखो, सूखने दो, फिर आँखें बंद करके छूकर देखो।',
+                                   'पोस्टर: पट्टी पर “हर कोई पढ़ सकता है” लिखो और बीच में अपनी पसंदीदा किताब बनाओ।',
+                                   'रंग भरना: बिंदुओं को अलग-अलग रंग दो, पढ़ते हाथों और बच्चों में मनचाहे रंग भरो।'],
+                      'giris': 'संयुक्त राष्ट्र 4 जनवरी को विश्व ब्रेल दिवस मनाता है। ब्रेल उभरे हुए बिंदुओं की लिपि है, '
+                               'जिसे दृष्टिहीन और कम देखने वाले लोग उँगलियों के सिरों से पढ़ते हैं; हर अक्षर छह बिंदुओं '
+                               'वाला एक छोटा खाना होता है। यह दिन याद दिलाता है कि हर किसी को पढ़ने और जानकारी पाने का '
+                               'अधिकार है।',
+                      'h1': 'विश्व ब्रेल दिवस गतिविधियाँ: उभरे बिंदुओं वाली किताब और हाथों के मुफ़्त पन्ने',
+                      'ipucu': 'पन्नों पर कोई शब्द या अंक नहीं है; बिंदु-खाने सिर्फ़ सजावट हैं और कुछ नहीं लिखते। कोलाज के '
+                               'बिंदुओं पर गोंद की छोटी बूँदें या मसूर के दाने रखें, तो बच्चा उँगलियों से उभरे बिंदु महसूस '
+                               'कर सकता है।',
+                      'slug': 'world-braille-day',
+                      'tarih_metni': '4 जनवरी 2027'},
+               'pt': {'aciklama': 'Folhas grátis para o Dia Mundial do Braille: desenho para colorir de um livro de pontos '
+                                  'lido com os dedos, modelo de cartaz, peças de colagem de livro, mãos e celas de pontos, '
+                                  'e folha de tarefa para desenhar e escrever.',
+                      'ad': 'Dia Mundial do Braille (4 de janeiro)',
+                      'fikirler': ['Colagem: Recorte o livro de pontos, as mãos que leem e as celas e cole numa cartolina; '
+                                   'ponha uma gota de cola em cada ponto, deixe secar, feche os olhos e toque.',
+                                   'Cartaz: Escreva «Todos podem ler» na faixa e desenhe seu livro favorito no meio.',
+                                   'Colorir: Pinte os pontos de cores diferentes e as mãos e as crianças como quiser.'],
+                      'giris': 'As Nações Unidas celebram o 4 de janeiro como Dia Mundial do Braille. O braille é uma '
+                               'escrita de pontos em relevo que pessoas cegas ou com baixa visão leem com a ponta dos '
+                               'dedos; cada letra é uma pequena cela de seis pontos. O dia lembra que todos têm direito de '
+                               'ler e de ter acesso à informação.',
+                      'h1': 'Dia Mundial do Braille: folhas grátis com livro de pontos em relevo e mãos',
+                      'ipucu': 'As folhas não têm palavras nem números; as celas de pontos são só enfeite e não escrevem '
+                               'nada. Se você puser gotinhas de cola ou lentilhas sobre os pontos da colagem, a criança '
+                               'poderá sentir o relevo com os dedos.',
+                      'slug': 'world-braille-day',
+                      'tarih_metni': '4 de janeiro de 2027'},
+               'ru': {'aciklama': 'Бесплатные листы ко Всемирному дню азбуки Брайля: раскраска с книгой, которую читают '
+                                  'пальцами, шаблон плаката, детали для коллажа (книга, руки, точечные ячейки) и лист для '
+                                  'задания «нарисуй и напиши».',
+                      'ad': 'Всемирный день азбуки Брайля (4 января)',
+                      'fikirler': ['Коллаж: вырежи книгу с точками, читающие руки и ячейки, наклей на картон; капни клей '
+                                   'на каждую точку, дай высохнуть, закрой глаза и потрогай.',
+                                   'Плакат: напиши на ленте «Читать может каждый» и нарисуй в центре свою любимую книгу.',
+                                   'Раскраска: раскрась точки разными цветами, а руки и детей — как хочешь.'],
+                      'giris': 'Организация Объединённых Наций отмечает 4 января как Всемирный день азбуки Брайля. Шрифт '
+                               'Брайля — это выпуклые точки, которые незрячие и слабовидящие люди читают кончиками '
+                               'пальцев; каждая буква — маленькая ячейка из шести точек. Этот день напоминает, что у '
+                               'каждого есть право читать и получать информацию.',
+                      'h1': 'Всемирный день азбуки Брайля: бесплатные листы с выпуклыми точками и руками',
+                      'ipucu': 'На листах нет слов и цифр; точечные ячейки только для украшения и ничего не означают. Если '
+                               'положить на точки коллажа капельки клея или чечевицу, ребёнок сможет нащупать выпуклые '
+                               'точки пальцами.',
+                      'slug': 'world-braille-day',
+                      'tarih_metni': '4 января 2027 года'},
+               'tr': {'aciklama': 'Dünya Braille Günü için ücretsiz kâğıtlar: parmaklarla okunan noktalı kitap boyama '
+                                  'sayfası, afiş şablonu, kitap, el ve nokta hücresi kolaj parçaları, çiz-yaz ödev kâğıdı.',
+                      'ad': 'Dünya Braille Günü (4 Ocak)',
+                      'fikirler': ['Kolaj: Noktalı kitabı, okuyan elleri ve nokta hücrelerini kes, kartona yapıştır; '
+                                   'noktaların üstüne yapıştırıcı damlası koyup kurut, gözünü kapatıp parmağınla dokun.',
+                                   'Afiş: Üst şeride “Herkes okuyabilir” yaz, ortaya kendi en sevdiğin kitabı çiz.',
+                                   'Boyama: Noktaları farklı renklere boya; kitabı okuyan elleri ve çocukları istediğin '
+                                   'renklerle doldur.'],
+                      'giris': 'Birleşmiş Milletler 4 Ocak’ı Dünya Braille Günü olarak kutlar. Braille, görme engelli '
+                               'insanların parmak uçlarıyla okuduğu kabarık nokta yazısıdır; her harf altı noktalı küçük '
+                               'bir hücreyle gösterilir. Bu gün, herkesin okuma ve bilgiye ulaşma hakkını hatırlatır.',
+                      'h1': 'Dünya Braille Günü etkinlikleri: kabarık noktalı kitap ve el kâğıtları (ücretsiz)',
+                      'ipucu': 'Kâğıtlarda yazı ve rakam yok; nokta hücreleri yalnız süs içindir, bir sözcük yazmaz. '
+                               'Kolajdaki noktaların üstüne yapıştırıcıyla küçük damlalar ya da mercimek koyarsanız çocuk '
+                               'parmaklarıyla kabarık noktaları hissedebilir.',
+                      'slug': 'dunya-braille-gunu',
+                      'tarih_metni': '4 Ocak 2027'},
+               'ur': {'aciklama': 'بریل کے عالمی دن کے مفت صفحات: انگلیوں سے پڑھی جانے والی نقطوں والی کتاب کا رنگ بھرنے '
+                                  'کا صفحہ، پوسٹر ٹیمپلیٹ، کتاب، ہاتھ اور نقطوں کے خانوں کے کولاژ ٹکڑے، اور تصویر '
+                                  'بناؤ-لکھو ہوم ورک صفحہ۔',
+                      'ad': 'بریل کا عالمی دن (4 جنوری)',
+                      'fikirler': ['کولاژ: نقطوں والی کتاب، پڑھتے ہاتھ اور خانے کاٹیں اور کارڈ پر چپکائیں؛ ہر نقطے پر گوند '
+                                   'کا قطرہ رکھیں، سوکھنے دیں، پھر آنکھیں بند کر کے چھو کر دیکھیں۔',
+                                   'پوسٹر: پٹی پر “ہر کوئی پڑھ سکتا ہے” لکھیں اور بیچ میں اپنی پسندیدہ کتاب بنائیں۔',
+                                   'رنگ بھرنا: نقطوں کو الگ الگ رنگ دیں، پڑھتے ہاتھوں اور بچوں میں من پسند رنگ بھریں۔'],
+                      'giris': 'اقوام متحدہ 4 جنوری کو بریل کا عالمی دن مناتی ہے۔ بریل ابھرے ہوئے نقطوں کی تحریر ہے جسے '
+                               'نابینا اور کم بینائی والے لوگ انگلیوں کے سروں سے پڑھتے ہیں؛ ہر حرف چھ نقطوں کا ایک چھوٹا '
+                               'خانہ ہوتا ہے۔ یہ دن یاد دلاتا ہے کہ ہر ایک کو پڑھنے اور معلومات تک پہنچنے کا حق ہے۔',
+                      'h1': 'بریل کے عالمی دن کی سرگرمیاں: ابھرے نقطوں والی کتاب اور ہاتھوں کے مفت صفحات',
+                      'ipucu': 'صفحات پر کوئی لفظ یا عدد نہیں؛ نقطوں کے خانے صرف سجاوٹ ہیں اور کچھ نہیں لکھتے۔ کولاژ کے '
+                               'نقطوں پر گوند کے چھوٹے قطرے یا مسور کے دانے رکھیں تو بچہ انگلیوں سے ابھرے نقطے محسوس کر '
+                               'سکتا ہے۔',
+                      'slug': 'world-braille-day',
+                      'tarih_metni': '4 جنوری 2027'},
+               'zh': {'aciklama': '世界盲文日免费练习纸：用手指阅读的凸点书涂色页、海报模板、书本、小手和点格拼贴素材，以及画画写字作业纸。',
+                      'ad': '世界盲文日（1月4日）',
+                      'fikirler': ['拼贴：剪下凸点书、读书的小手和点格，贴在卡纸上；在每个点上滴一滴胶水，晾干后闭上眼睛摸一摸。',
+                                   '海报：在彩带上写“每个人都能阅读”，在中间画你最喜欢的书。',
+                                   '涂色：把小点涂成不同的颜色，读书的小手和孩子们随你涂。'],
+                      'giris': '联合国把1月4日定为世界盲文日。盲文是由凸起的小点组成的文字，盲人和视力不好的人用指尖来阅读；每个字母都是一个由六个点组成的小方格。这一天提醒我们：每个人都有阅读和获取信息的权利。',
+                      'h1': '世界盲文日手工：免费凸点书本和小手涂色与拼贴纸',
+                      'ipucu': '纸上没有文字和数字；点格只是装饰，不代表任何字。如果在拼贴的小点上滴一点胶水或放上小扁豆，孩子就能用手指摸到凸起的点。',
+                      'slug': 'world-braille-day',
+                      'tarih_metni': '2027年1月4日'}},
+     'slug': 'dunya-braille-gunu',
+     'tarih': '2027-01-04',
+     'ulkeler': []},
 ]
 
 # Eski günlere ödev kâğıdı fikri (4. kâğıt)

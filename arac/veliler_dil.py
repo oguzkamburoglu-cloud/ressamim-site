@@ -60,6 +60,7 @@ SLUG = {
     'otoportre-cizmek': 'self-portrait-drawing',
     'muzede-cizim': 'drawing-at-the-museum',
     'parmak-boyasi': 'finger-painting',
+    'cizgi-roman-yapmak': 'making-comics',
     'yazdirilabilir-cizim-sayfalari': 'printable-drawing-pages',
     'yazdirilabilir-cizim-oyunlari': 'printable-drawing-games',
     'ceylan-boyama': 'gazelle-coloring-page',
