@@ -85,6 +85,7 @@ SLUG = {
     'resim-odevine-yardim': 'helping-with-art-homework',
     'penguen-cizmek': 'drawing-a-penguin-with-your-child',
     'yeni-yil-dilek-resmi': 'new-year-wish-drawing',
+    'cizim-bilmeyen-veli': 'when-a-parent-cant-draw',
 }
 
 UI = {
