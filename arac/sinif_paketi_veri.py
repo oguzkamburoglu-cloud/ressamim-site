@@ -48,6 +48,9 @@ PAKETLER = [
     {'slug': 'kuslar-bocekler-5-7', 'en': 'birds-and-bugs-ages-5-7', 'yas': 1, 'tarif': [
         ('hayvan-boyama', 'kuslar', 8, 0), ('hayvan-boyama', 'bocekler', 6, 0), ('noktalari-birlestir', 't-hayvan', 2, 10),
         ('sayilarla-boyama', 't-hayvan', 2, 5), ('simetri-tamamlama', 't-hayvan', 2, 8)]},
+    {'slug': 'vahsi-hayvanlar-5-7', 'en': 'wild-animals-ages-5-7', 'yas': 1, 'tarif': [
+        ('hayvan-boyama', 'vahsi', 10, 0), ('adim-adim-cizim', 't-hayvan', 4, 20), ('noktalari-birlestir', 't-hayvan', 2, 16),
+        ('sayilarla-boyama', 't-hayvan', 2, 10), ('labirent', 'orta', 2, 45)]},
     {'slug': 'mandala-atolyesi-7-12', 'en': 'mandala-studio-ages-7-12', 'yas': 2, 'tarif': [
         ('mandala-boyama', 'orta', 8, 0), ('mandala-boyama', 'zor', 12, 0)]},
     {'slug': 'labirent-ustasi-7-12', 'en': 'maze-master-ages-7-12', 'yas': 2, 'tarif': [
@@ -86,6 +89,20 @@ def _k(*konular):
 
 
 METIN = {
+    'vahsi-hayvanlar-5-7': (
+        _d('Vahşi hayvanlar', 'Wild Animals', 'Animales salvajes', 'Animaux sauvages', 'Animais selvagens',
+           'Дикие животные', '野生动物', 'जंगली जानवर', 'বন্য প্রাণী', 'الحيوانات البرية', 'جنگلی جانور'),
+        _d('Savan, orman ve kutup hayvanı boyamaları, adım adım hayvan çizimi, noktaları birleştir, sayılarla boyama ve orta labirentler.',
+           'Savanna, forest and polar animals to color, step-by-step animal drawing, dot-to-dots, color by number and medium mazes.',
+           'Animales de la sabana, el bosque y los polos para colorear, dibujo de animales paso a paso, unir puntos, colorear por números y laberintos medios.',
+           'Animaux de la savane, de la forêt et des pôles à colorier, dessin d’animaux étape par étape, points à relier, coloriages magiques et labyrinthes moyens.',
+           'Animais da savana, da floresta e dos polos para colorir, desenho de animais passo a passo, ligar pontos, pintar por números e labirintos médios.',
+           'Животные саванны, леса и полюсов для раскрашивания, пошаговое рисование животных, точки, раскраски по номерам и лабиринты средней сложности.',
+           '草原、森林和极地动物涂色，分步画动物，连点成画、数字填色和中等迷宫。',
+           'सवाना, जंगल और ध्रुवों के जानवर रंगो, क़दम-दर-क़दम जानवर बनाना, बिंदु जोड़ो, संख्या से रंग और मध्यम भूलभुलैया।',
+           'সাভানা, বন আর মেরু অঞ্চলের প্রাণী রং করো, ধাপে ধাপে প্রাণী আঁকা, বিন্দু মেলাও, সংখ্যা দেখে রং ও মাঝারি গোলকধাঁধা।',
+           'حيوانات السافانا والغابة والقطبين للتلوين، ورسم الحيوانات خطوة بخطوة، وتوصيل النقاط، والتلوين بالأرقام، ومتاهات متوسطة.',
+           'سوانا، جنگل اور قطبی جانور رنگو، قدم بہ قدم جانور بنانا، نقطے ملاؤ، نمبر سے رنگ اور درمیانی بھول بھلیاں۔')),
     'lezzetli-yiyecekler-3-5': (
         _d('Lezzetli yiyecekler', 'Yummy Food', 'Comida rica', 'Miam, à table !', 'Comidinhas gostosas', 'Вкусная еда',
            '美味食物', 'स्वादिष्ट खाना', 'মজার খাবার', 'أطعمة لذيذة', 'مزے دار کھانے'),
