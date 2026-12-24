@@ -87,6 +87,7 @@ SLUG = {
     'penguen-cizmek': 'drawing-a-penguin-with-your-child',
     'yeni-yil-dilek-resmi': 'new-year-wish-drawing',
     'cizim-bilmeyen-veli': 'when-a-parent-cant-draw',
+    'kar-tanesi-cizmek': 'drawing-a-snowflake-with-your-child',
 }
 
 UI = {
