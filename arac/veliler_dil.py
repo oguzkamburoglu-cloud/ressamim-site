@@ -61,6 +61,7 @@ SLUG = {
     'muzede-cizim': 'drawing-at-the-museum',
     'parmak-boyasi': 'finger-painting',
     'cizgi-roman-yapmak': 'making-comics',
+    'muzikle-resim': 'drawing-to-music',
     'yazdirilabilir-cizim-sayfalari': 'printable-drawing-pages',
     'yazdirilabilir-cizim-oyunlari': 'printable-drawing-games',
     'ceylan-boyama': 'gazelle-coloring-page',
