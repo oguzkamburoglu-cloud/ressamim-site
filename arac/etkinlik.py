@@ -457,8 +457,8 @@ STIL = """
 .uyg-bant b, .uyg-mini b { color: #fff; font-family: var(--baslik); }
 .uyg-bant b { display: block; font-size: 1.45rem; margin-bottom: 4px; }
 .uyg-bant .eylem, .uyg-mini .eylem { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; position: relative; z-index: 1; }
-.uyg-bant .play, .uyg-mini .play { font-size: .88rem; color: #A9A69F; font-weight: 600; }
 .uyg-bant .app-store, .uyg-mini .app-store { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+.uyg-bant .google-play, .uyg-mini .google-play { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
 .uyg-mini { margin-top: 22px; padding: 18px 20px; border-radius: 20px; align-items: flex-start; }
 .uyg-mini img { width: 56px; height: 56px; }
 .uyg-mini p { font-size: .95rem; line-height: 1.5; }
@@ -749,7 +749,7 @@ def uygulama(dil, mini=False):
     sinif = 'uyg-mini' if mini else 'uyg-bant'
     return (f'<aside class="{sinif}"><img src="/simge.png" alt="{html.escape(U["app_alt"])}" width="72" height="72" '
             f'loading="lazy"><div class="metin"><p>{U["app_p"]}</p><div class="eylem">{ortak.app_store_dugme(dil)}'
-            f'<span class="play">{html.escape(U["play"])}</span></div></div></aside>')
+            f'{ortak.play_dugme(dil)}</div></div></aside>')
 
 
 def tur_baglantilari(dil):

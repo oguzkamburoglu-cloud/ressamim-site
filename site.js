@@ -10,6 +10,11 @@
   var kaydir = function () { if (cubuk) cubuk.classList.toggle('kaydi', window.scrollY > 8); };
   window.addEventListener('scroll', kaydir, { passive: true }); kaydir();
 
+  // Üstteki "İndir": Android'de Google Play'e, diğer cihazlarda App Store'a gider.
+  if (/android/i.test(navigator.userAgent)) {
+    d.querySelectorAll('a.indir[data-play]').forEach(function (a) { a.href = a.getAttribute('data-play'); });
+  }
+
   // Dar ekran menüsü ve dil listesi: bir bağlantıya basınca ya da dışarı tıklayınca kapanır.
   d.querySelectorAll('.mobil-menu a, .dil a').forEach(function (a) {
     a.addEventListener('click', function () { var m = a.closest('details'); if (m) m.open = false; });

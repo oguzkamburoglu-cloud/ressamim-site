@@ -10,6 +10,7 @@ import pathlib
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 APP_STORE = 'https://apps.apple.com/app/id6835733111'
+PLAY_STORE = 'https://play.google.com/store/apps/details?id=app.cizimogretmenim.app'
 DILLER = ['tr', 'en', 'zh', 'hi', 'es', 'ar', 'bn', 'fr', 'ru', 'pt', 'ur']
 HTML_DIL = {'zh': 'zh-Hans'}
 METIN = {d: json.loads((KOK / 'arac' / 'metin' / f'{d}.json').read_text(encoding='utf-8')) for d in DILLER}
@@ -22,6 +23,11 @@ _IKON = {
     'elma': '<path d="M16.4 12.6c0-2 1.6-3 1.7-3.1-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7A3.9 3.9 0 0 0 6.3 10c-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2s1.4-.6 2.6-.6 1.5.6 2.6.6 1.7-1 2.4-2c.8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3.1zM14.5 6.4c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.3 1.2-.5.6-1 1.5-.8 2.4.9.1 1.8-.4 2.3-1.1z" fill="currentColor" stroke="none"/>',
     'ok': '<path d="M5 12h14M13 6l6 6-6 6"/>',
     'kalem': '<path d="M15 4l5 5L9 20H4v-5L15 4zM13 6l5 5"/>',
+    'indir': '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
+    'gplay': '<g stroke="none"><path d="M4 2.6L13.3 12 4 21.4c-.3-.2-.5-.6-.5-1V3.6c0-.4.2-.8.5-1z" fill="#4285F4"/>'
+             '<path d="M4 2.6c.4-.3 1-.3 1.5 0l11 6.3-3.2 3.1z" fill="#34A853"/>'
+             '<path d="M4 21.4l9.3-9.4 3.2 3.1-11 6.3c-.5.3-1.1.3-1.5 0z" fill="#EA4335"/>'
+             '<path d="M16.5 8.9l3.5 2c.8.5.8 1.7 0 2.2l-3.5 2L13.3 12z" fill="#FBBC04"/></g>',
 }
 
 
@@ -97,6 +103,18 @@ def app_store_dugme(dil, sinif='app-store'):
             f'<span><small>{e(m["as_ust"])}</small>App Store</span></a>')
 
 
+def play_dugme(dil, sinif='app-store google-play'):
+    m = METIN[dil]
+    e = html.escape
+    return (f'<a class="{sinif}" href="{PLAY_STORE}" aria-label="{e(m["gp_tam"])}">{ikon("gplay")}'
+            f'<span><small>{e(m["gp_ust"])}</small>Google Play</span></a>')
+
+
+def magaza_dugmeleri(dil, sinif='magaza-ikili'):
+    """İki mağaza düğmesi yan yana (App Store + Google Play): sitenin her yerinde aynı."""
+    return f'<div class="{sinif}">{app_store_dugme(dil)}{play_dugme(dil)}</div>'
+
+
 def ust_cubuk(dil, aktif=None, dil_adresi=None, serit=True):
     """Üst çubuk. aktif: menu_ogeleri anahtarı. dil_adresi(d): o dilde aynı sayfanın adresi (yoksa ana sayfa)."""
     e = html.escape
@@ -121,10 +139,10 @@ def ust_cubuk(dil, aktif=None, dil_adresi=None, serit=True):
       <summary aria-label="{e(m["dil_etiket"])}">{ikon("dunya")}{dil.upper()}</summary>
       <ul>{diller}</ul>
     </details>
-    <a class="indir" href="{APP_STORE}">{ikon("elma")}<span>{e(m["indir"])}</span></a>
+    <a class="indir" href="{APP_STORE}" data-play="{PLAY_STORE}">{ikon("indir")}<span>{e(m["indir"])}</span></a>
     <details class="mobil-menu">
       <summary aria-label="{e(m["menu_ac"])}"><span class="ac">{ikon("menu")}</span><span class="kapa">{ikon("kapat")}</span></summary>
-      <nav class="panel" aria-label="{e(m["menu_ac"])}">{menu}{app_store_dugme(dil)}</nav>
+      <nav class="panel" aria-label="{e(m["menu_ac"])}">{menu}{magaza_dugmeleri(dil)}</nav>
     </details>
   </div>
 </header>'''
@@ -152,7 +170,7 @@ def alt_bilgi(dil, turler, dil_adresi=None, dil_satiri=True):
       <div class="tanit">
         <a class="marka" href="{a}"><img src="/simge.png" alt="" width="38" height="38" loading="lazy">Ressamım</a>
         <p>{e(m["og_aciklama"])}</p>
-        {app_store_dugme(dil)}
+        {magaza_dugmeleri(dil)}
       </div>
       <nav class="etk-sutun" aria-label="{e(m["menu_etkinlik"])}"><h2><a href="{etkinlik_kok(dil)}">{e(m["menu_etkinlik"])}</a></h2><ul class="iki">{etk}</ul></nav>
       <nav aria-label="{e(m["alt_uygulama"])}"><h2>{e(m["alt_uygulama"])}</h2><ul>{uyg}</ul></nav>

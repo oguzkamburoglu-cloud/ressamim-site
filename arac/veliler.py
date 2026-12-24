@@ -82,7 +82,7 @@ def son():
     toplam = sum(len(t['ogeler']) for t in ETK.TURLER)
     return f'''<!-- ortak-son -->
 <div class="yazi-son">
-<aside class="uyg"><img src="/simge.png" alt="Ressamım uygulama simgesi" width="72" height="72" loading="lazy"><div><p><b>Ressamım: adım adım resim dersleri</b>4–12 yaş için sesli öğretmen, reklamsız, kişisel veri toplamaz.</p>{ortak.app_store_dugme("tr")}</div></aside>
+<aside class="uyg"><img src="/simge.png" alt="Ressamım uygulama simgesi" width="72" height="72" loading="lazy"><div><p><b>Ressamım: adım adım resim dersleri</b>4–12 yaş için sesli öğretmen, reklamsız, kişisel veri toplamaz.</p>{ortak.magaza_dugmeleri("tr")}</div></aside>
 <aside class="etk"><p>{toplam} ücretsiz boyama sayfası ve etkinlik: yazdır, boya.</p><a href="/boyama-sayfalari/">{html.escape(U["hepsi"])} →</a></aside>
 </div>
 </main>
@@ -180,9 +180,10 @@ def makale_resmi(s, resim):
 def llms(yazilar):
     """/llms.txt: yapay zekâ asistanlarının siteyi tek dosyadan tanıması için kısa özet ve bağlantılar."""
     satirlar = ['# Ressamım', '',
-                '> Ressamım, 4–12 yaş çocuklar için adım adım resim dersleri veren bir iOS uygulamasıdır: sesli öğretmen, '
+                '> Ressamım, 4–12 yaş çocuklar için adım adım resim dersleri veren bir iOS ve Android uygulamasıdır: sesli öğretmen, '
                 'reklamsız, kişisel veri toplamaz. Bu site veliler için ücretsiz rehberler ve yazdırılabilir boyama sayfaları sunar.',
                 '', f'- Uygulama (App Store): https://apps.apple.com/app/id6835733111',
+                f'- Uygulama (Google Play): {ortak.PLAY_STORE}',
                 f'- Ana sayfa: {SITE}/', f'- Ücretsiz boyama sayfaları ve etkinlikler: {SITE}/boyama-sayfalari/',
                 '', '## Veliler için rehberler (Türkçe)', '']
     satirlar += [f'- [{t}]({SITE}/veliler/{slug}/): {d}' for slug, t, d in yazilar]

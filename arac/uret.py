@@ -159,11 +159,8 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
                         for i, ik, c in [(1, 'reklam', '#E58A93'), (2, 'kilit', '#6E9BC5'), (3, 'saat', '#E9B44C'),
                                          (4, 'grafik', '#8BBF85'), (5, 'aile', '#8E6CB8'), (6, 'kamera', '#C8553D')])
     sss = '\n'.join(f'        <details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in m['sss'])
-    app_store = (f'<a class="app-store" href="{APP_STORE}" aria-label="{e(m["as_tam"])}">{ikon("elma")}'
-                 f'<span><small>{e(m["as_ust"])}</small>App Store</span></a>')
-    magaza = (f'<div class="magaza">{app_store}'
-              f'<span class="yakinda"><b>{ikon("play")}Google Play</b>{e(m["yakinda"])}</span></div>')
-
+    app_store = ortak.magaza_dugmeleri(dil)
+    magaza = f'<div class="magaza">{app_store}</div>'
     return f'''<!doctype html>
 <html lang="{hd}" dir="{m["yon"]}" class="js-yok">
 <head>
@@ -271,6 +268,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
           </div>
           <p class="deneme">{ikon("tik")}<span>{e(m["fiyat_deneme"])}</span></p>
           <p class="kucuk">{e(m["fiyat_not"])} {e(m["uyelik_kucuk"])}</p>
+          {app_store}
         </div>
         <ul>
           <li><b>200</b><span>{e(m["uyelik_ders"])}</span></li>

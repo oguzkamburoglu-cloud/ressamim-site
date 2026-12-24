@@ -86,6 +86,14 @@ img, video, svg { display: block; max-width: 100%; }
 .app-store svg { width: 28px; height: 28px; flex: none; }
 .app-store span { display: flex; flex-direction: column; font-size: 1.35rem; font-weight: 700; letter-spacing: -.01em; font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; }
 .app-store small { font-size: .72rem; font-weight: 500; letter-spacing: 0; }
+.google-play span { font-family: "Product Sans", Roboto, Arial, sans-serif; }
+.google-play small { text-transform: uppercase; font-size: .62rem; letter-spacing: .04em; }
+.magaza-ikili { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.alt .magaza-ikili { margin-top: 14px; }
+.mobil-menu .panel .magaza-ikili { margin: 8px 6px 4px; }
+.mobil-menu .panel .magaza-ikili .app-store { margin: 0; }
+.uyelik .magaza-ikili { margin-top: 18px; }
+.kapanis .eylemler .magaza-ikili { justify-content: center; }
 
 .sahne { position: relative; justify-self: center; display: grid; justify-items: center; }
 .telefon { position: relative; width: min(310px, 72vw); aspect-ratio: 390 / 844; border-radius: 46px; padding: 11px; background: linear-gradient(145deg, #3B3C43, #1E1F24); box-shadow: var(--golge-2), inset 0 0 0 1.5px rgba(255, 255, 255, .08); }
