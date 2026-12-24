@@ -61,6 +61,9 @@ PAKETLER = [
     {'slug': 'adim-adim-cizim-atolyesi-7-12', 'en': 'step-by-step-drawing-studio-ages-7-12', 'yas': 2, 'tarif': [
         ('adim-adim-cizim', 't-tasit', 6, 0), ('adim-adim-cizim', 't-kis', 5, 0), ('adim-adim-cizim', 't-cicek', 5, 3),
         ('adim-adim-cizim', 't-meyve', 4, 0)]},
+    {'slug': 'kis-atolyesi-7-12', 'en': 'winter-studio-ages-7-12', 'yas': 2, 'tarif': [
+        ('kis-boyama', 'kar', 4, 12), ('simetri-tamamlama', 't-kis', 4, 6), ('adim-adim-cizim', 't-kis', 4, 6),
+        ('mandala-boyama', 'zor', 4, 14), ('labirent', 'zor', 4, 12)]},
 ]
 
 _SIRA = DILLER
@@ -89,6 +92,20 @@ def _k(*konular):
 
 
 METIN = {
+    'kis-atolyesi-7-12': (
+        _d('Kış atölyesi', 'Winter Studio', 'Taller de invierno', 'Atelier d’hiver', 'Oficina de inverno',
+           'Зимняя мастерская', '冬季画室', 'सर्दियों की कार्यशाला', 'শীতের কর্মশালা', 'ورشة الشتاء', 'سردیوں کی ورکشاپ'),
+        _d('Kar ve kış boyamaları, kış temalı simetri ve adım adım çizim, zor mandalalar ve zor labirentler.',
+           'Snow and winter pictures to color, winter symmetry and step-by-step drawing, hard mandalas and hard mazes.',
+           'Dibujos de nieve e invierno para colorear, simetría y dibujo paso a paso de invierno, mandalas difíciles y laberintos difíciles.',
+           'Coloriages de neige et d’hiver, symétrie et dessin étape par étape sur l’hiver, mandalas difficiles et labyrinthes difficiles.',
+           'Desenhos de neve e inverno para colorir, simetria e desenho passo a passo de inverno, mandalas difíceis e labirintos difíceis.',
+           'Снежные и зимние раскраски, зимняя симметрия и пошаговое рисование, сложные мандалы и сложные лабиринты.',
+           '冰雪和冬天涂色，冬季对称补画和分步绘画，难度较高的曼陀罗和迷宫。',
+           'बर्फ़ और सर्दी के चित्र रंगो, सर्दी वाली समरूपता और क़दम-दर-क़दम चित्र, कठिन मंडला और कठिन भूलभुलैया।',
+           'বরফ আর শীতের ছবি রং করো, শীতের প্রতিসাম্য আর ধাপে ধাপে আঁকা, কঠিন মণ্ডলা আর কঠিন গোলকধাঁধা।',
+           'رسوم الثلج والشتاء للتلوين، وتناظر ورسم خطوة بخطوة عن الشتاء، وماندالا صعبة ومتاهات صعبة.',
+           'برف اور سردیوں کی تصویریں رنگو، سردیوں کی تشاکل اور قدم بہ قدم تصویر، مشکل منڈلا اور مشکل بھول بھلیاں۔')),
     'vahsi-hayvanlar-5-7': (
         _d('Vahşi hayvanlar', 'Wild Animals', 'Animales salvajes', 'Animaux sauvages', 'Animais selvagens',
            'Дикие животные', '野生动物', 'जंगली जानवर', 'বন্য প্রাণী', 'الحيوانات البرية', 'جنگلی جانور'),

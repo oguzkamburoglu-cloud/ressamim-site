@@ -1040,6 +1040,211 @@ GUNLER = [
      'slug': 'dunya-braille-gunu',
      'tarih': '2027-01-04',
      'ulkeler': []},
+    {'metin': {'ar': {'aciklama': 'أوراق مجانية لليوم العالمي للأراضي الرطبة: صفحة تلوين لقصب فيه مالك الحزين وبط وضفدع '
+                                  'وزنابق ماء، وقالب ملصق، وقطع كولاج، وورقة واجب للرسم والكتابة.',
+                      'ad': 'اليوم العالمي للأراضي الرطبة (2 فبراير)',
+                      'fikirler': ['كولاج: قص مالك الحزين والبطة والضفدع والقصب وزنبقة الماء والصقها على ورق مقوى أزرق '
+                                   'لتصنع أرضك الرطبة.',
+                                   'ملصق: اكتب على الشريط «لنحمِ الأراضي الرطبة» وارسم في الوسط بحيرة أو جدولًا قريبًا '
+                                   'منك.',
+                                   'تلوين: لوّن الماء بالأزرق والأخضر، واجعل رؤوس القصب بنية وزنبقة الماء وردية.'],
+                      'giris': 'تحتفل الأمم المتحدة في 2 فبراير باليوم العالمي للأراضي الرطبة. يوافق هذا التاريخ ذكرى '
+                               'توقيع اتفاقية الأراضي الرطبة عام 1971 في مدينة رامسار في إيران. تنظّف البحيرات '
+                               'والمستنقعات ومنابت القصب والدلتا الماء، وتبطئ الفيضانات، وتكون موطنًا لعدد لا يحصى من '
+                               'الطيور والأسماك والضفادع.',
+                      'h1': 'أنشطة اليوم العالمي للأراضي الرطبة: أوراق مجانية للقصب وزنابق الماء والطيور',
+                      'ipucu': 'لا توجد في الأوراق كلمات أو أرقام. قبل التلوين عُدّا الحيوانات معًا وتحدثا عن أيها يعيش '
+                               'في الماء وأيها في الهواء. وإذا كانت قربكم بحيرة أو جدول فراقبوا الطيور من بعيد وأضيفوا '
+                               'ما ترونه إلى الرسم.',
+                      'slug': 'world-wetlands-day',
+                      'tarih_metni': '2 فبراير 2027'},
+               'bn': {'aciklama': 'বিশ্ব জলাভূমি দিবসের বিনামূল্যে পাতা: বক, হাঁস, ব্যাঙ আর শাপলাসহ নলখাগড়ার বনের রং '
+                                  'করার পাতা, পোস্টার টেমপ্লেট, কোলাজ টুকরো আর আঁকো-লেখো হোমওয়ার্ক পাতা।',
+                      'ad': 'বিশ্ব জলাভূমি দিবস (২ ফেব্রুয়ারি)',
+                      'fikirler': ['কোলাজ: বক, হাঁস, ব্যাঙ, নলখাগড়া আর শাপলা কেটে নীল কার্ডে লাগাও, নিজের জলাভূমি '
+                                   'বানাও।',
+                                   'পোস্টার: ফিতায় “জলাভূমি রক্ষা করি” লেখো আর মাঝে তোমার কাছের কোনো হ্রদ বা খাল আঁকো।',
+                                   'রং করা: পানি নীল আর সবুজ রঙে করো; নলখাগড়ার মাথা বাদামি আর শাপলা গোলাপি করো।'],
+                      'giris': 'জাতিসংঘ ২ ফেব্রুয়ারি বিশ্ব জলাভূমি দিবস পালন করে। ১৯৭১ সালে ইরানের রামসার শহরে জলাভূমি '
+                               'সনদ সই হয়েছিল, এই দিন তারই বার্ষিকী। হ্রদ, জলা, নলখাগড়ার বন আর বদ্বীপ পানি পরিষ্কার '
+                               'করে, বন্যা ধীর করে আর অসংখ্য পাখি, মাছ ও ব্যাঙের ঘর হয়।',
+                      'h1': 'বিশ্ব জলাভূমি দিবসের কাজ: নলখাগড়া, শাপলা আর পাখির বিনামূল্যে পাতা',
+                      'ipucu': 'পাতাগুলোতে কোনো শব্দ বা সংখ্যা নেই। রং করার আগে একসঙ্গে প্রাণীগুলো গুনুন আর কে পানিতে, '
+                               'কে আকাশে থাকে তা নিয়ে কথা বলুন। কাছে হ্রদ বা খাল থাকলে দূর থেকে পাখি দেখুন আর যা দেখলেন '
+                               'ছবিতে যোগ করুন।',
+                      'slug': 'world-wetlands-day',
+                      'tarih_metni': '২ ফেব্রুয়ারি ২০২৭'},
+               'en': {'aciklama': 'Free pages for World Wetlands Day: a coloring page of reeds with a heron, ducks, a '
+                                  'frog and water lilies, a poster template, collage pieces and a draw-and-write '
+                                  'homework page.',
+                      'ad': 'World Wetlands Day (2 February)',
+                      'fikirler': ['Collage: Cut out the heron, the duck, the frog, the reeds and the water lily and '
+                                   'glue them on blue card to build your own wetland.',
+                                   'Poster: Write “Let’s protect wetlands” on the ribbon and draw a lake or stream near '
+                                   'you in the middle.',
+                                   'Coloring: Color the water in blues and greens; give the reeds brown tops and the '
+                                   'water lily pink.'],
+                      'giris': 'The United Nations marks 2 February as World Wetlands Day. The date is the anniversary '
+                               'of the Convention on Wetlands, signed in 1971 in the city of Ramsar in Iran. Lakes, '
+                               'marshes, reed beds and deltas clean water, slow down floods and are home to countless '
+                               'birds, fish and frogs.',
+                      'h1': 'World Wetlands Day activities: free reeds, water lily and bird pages',
+                      'ipucu': 'The pages have no words or numbers. Before coloring, count the animals together and talk '
+                               'about which live in the water and which in the air. If there is a lake or stream near '
+                               'you, watch the birds from a distance and add what you see to the picture.',
+                      'slug': 'world-wetlands-day',
+                      'tarih_metni': '2 February 2027'},
+               'es': {'aciklama': 'Hojas gratis para el Día Mundial de los Humedales: dibujo para colorear de un juncal '
+                                  'con garza, patos, rana y nenúfares, plantilla de cartel, piezas de collage y hoja de '
+                                  'tarea para dibujar y escribir.',
+                      'ad': 'Día Mundial de los Humedales (2 de febrero)',
+                      'fikirler': ['Collage: Recorta la garza, el pato, la rana, los juncos y el nenúfar y pégalos en '
+                                   'una cartulina azul para crear tu propio humedal.',
+                                   'Cartel: Escribe “Cuidemos los humedales” en la cinta y dibuja en el centro un lago o '
+                                   'un arroyo cercano.',
+                                   'Colorear: Pinta el agua con azules y verdes; da a los juncos puntas marrones y al '
+                                   'nenúfar color rosa.'],
+                      'giris': 'Las Naciones Unidas celebran el 2 de febrero el Día Mundial de los Humedales. La fecha '
+                               'recuerda la Convención sobre los Humedales, firmada en 1971 en la ciudad de Ramsar, en '
+                               'Irán. Lagos, pantanos, juncales y deltas limpian el agua, frenan las inundaciones y son '
+                               'el hogar de muchísimas aves, peces y ranas.',
+                      'h1': 'Actividades del Día Mundial de los Humedales: hojas gratis de juncos, nenúfares y aves',
+                      'ipucu': 'Las hojas no tienen palabras ni números. Antes de colorear, cuenten juntos los animales '
+                               'y hablen de cuáles viven en el agua y cuáles en el aire. Si hay un lago o un arroyo '
+                               'cerca, observen las aves desde lejos y añadan al dibujo lo que vean.',
+                      'slug': 'dia-mundial-de-los-humedales',
+                      'tarih_metni': '2 de febrero de 2027'},
+               'fr': {'aciklama': 'Fiches gratuites pour la Journée mondiale des zones humides : coloriage d’une '
+                                  'roselière avec un héron, des canards, une grenouille et des nénuphars, modèle '
+                                  'd’affiche, pièces de collage et fiche de devoir dessin-écriture.',
+                      'ad': 'Journée mondiale des zones humides (2 février)',
+                      'fikirler': ['Collage : découpe le héron, le canard, la grenouille, les roseaux et le nénuphar et '
+                                   'colle-les sur un carton bleu pour créer ta propre zone humide.',
+                                   'Affiche : écris « Protégeons les zones humides » sur le ruban et dessine au milieu '
+                                   'un lac ou un ruisseau près de chez toi.',
+                                   'Coloriage : colorie l’eau en bleus et en verts ; donne aux roseaux des épis bruns et '
+                                   'au nénuphar du rose.'],
+                      'giris': 'Les Nations unies célèbrent le 2 février la Journée mondiale des zones humides. Cette '
+                               'date rappelle la Convention sur les zones humides, signée en 1971 dans la ville de '
+                               'Ramsar, en Iran. Lacs, marais, roselières et deltas nettoient l’eau, ralentissent les '
+                               'crues et abritent d’innombrables oiseaux, poissons et grenouilles.',
+                      'h1': 'Journée mondiale des zones humides : fiches gratuites roseaux, nénuphars et oiseaux',
+                      'ipucu': 'Les fiches n’ont ni mots ni chiffres. Avant de colorier, comptez ensemble les animaux et '
+                               'parlez de ceux qui vivent dans l’eau et de ceux qui vivent dans l’air. S’il y a un lac '
+                               'ou un ruisseau près de chez vous, observez les oiseaux de loin et ajoutez au dessin ce '
+                               'que vous voyez.',
+                      'slug': 'journee-mondiale-des-zones-humides',
+                      'tarih_metni': '2 février 2027'},
+               'hi': {'aciklama': 'विश्व आर्द्रभूमि दिवस के मुफ़्त पन्ने: बगुले, बत्तख़, मेंढक और कुमुदिनी वाले सरकंडों '
+                                  'का रंग भरने का पन्ना, पोस्टर टेम्पलेट, कोलाज के टुकड़े और बनाओ-लिखो होमवर्क पन्ना।',
+                      'ad': 'विश्व आर्द्रभूमि दिवस (2 फ़रवरी)',
+                      'fikirler': ['कोलाज: बगुला, बत्तख़, मेंढक, सरकंडे और कुमुदिनी काटकर नीले कार्ड पर चिपकाओ और अपनी '
+                                   'आर्द्रभूमि बनाओ।',
+                                   'पोस्टर: पट्टी पर “आर्द्रभूमि बचाएँ” लिखो और बीच में अपने पास की कोई झील या नदी बनाओ।',
+                                   'रंग भरना: पानी को नीले और हरे रंगों से भरो; सरकंडों के ऊपर भूरा और कुमुदिनी को '
+                                   'गुलाबी रंग दो।'],
+                      'giris': 'संयुक्त राष्ट्र 2 फ़रवरी को विश्व आर्द्रभूमि दिवस मनाता है। यह दिन 1971 में ईरान के '
+                               'रामसर शहर में हुए आर्द्रभूमि समझौते की याद में है। झीलें, दलदल, सरकंडों के झुरमुट और '
+                               'डेल्टा पानी साफ़ करते हैं, बाढ़ को धीमा करते हैं और अनगिनत पक्षियों, मछलियों और मेंढकों '
+                               'का घर होते हैं।',
+                      'h1': 'विश्व आर्द्रभूमि दिवस गतिविधियाँ: सरकंडे, कुमुदिनी और पक्षियों के मुफ़्त पन्ने',
+                      'ipucu': 'पन्नों पर कोई शब्द या अंक नहीं है। रंग भरने से पहले साथ में जानवर गिनें और बात करें कि '
+                               'कौन पानी में रहता है और कौन हवा में। पास में कोई झील या नदी हो तो दूर से पक्षियों को '
+                               'देखें और जो दिखे उसे चित्र में जोड़ें।',
+                      'slug': 'world-wetlands-day',
+                      'tarih_metni': '2 फ़रवरी 2027'},
+               'pt': {'aciklama': 'Folhas grátis para o Dia Mundial das Zonas Úmidas: desenho para colorir de um juncal '
+                                  'com garça, patos, sapo e ninfeias, modelo de cartaz, peças de colagem e folha de '
+                                  'tarefa para desenhar e escrever.',
+                      'ad': 'Dia Mundial das Zonas Úmidas (2 de fevereiro)',
+                      'fikirler': ['Colagem: Recorte a garça, o pato, o sapo, os juncos e a ninfeia e cole numa '
+                                   'cartolina azul para montar a sua própria zona úmida.',
+                                   'Cartaz: Escreva “Vamos proteger as zonas úmidas” na faixa e desenhe no meio um lago '
+                                   'ou riacho perto de você.',
+                                   'Colorir: Pinte a água com azuis e verdes; dê pontas marrons aos juncos e cor-de-rosa '
+                                   'à ninfeia.'],
+                      'giris': 'As Nações Unidas celebram o 2 de fevereiro como Dia Mundial das Zonas Úmidas. A data '
+                               'lembra a Convenção sobre Zonas Úmidas, assinada em 1971 na cidade de Ramsar, no Irã. '
+                               'Lagos, pântanos, juncais e deltas limpam a água, diminuem as enchentes e são a casa de '
+                               'muitíssimas aves, peixes e sapos.',
+                      'h1': 'Atividades do Dia Mundial das Zonas Úmidas: folhas grátis de juncos, ninfeias e aves',
+                      'ipucu': 'As folhas não têm palavras nem números. Antes de colorir, contem juntos os animais e '
+                               'conversem sobre quais vivem na água e quais no ar. Se houver um lago ou riacho por '
+                               'perto, observem as aves de longe e acrescentem ao desenho o que virem.',
+                      'slug': 'dia-mundial-das-zonas-umidas',
+                      'tarih_metni': '2 de fevereiro de 2027'},
+               'ru': {'aciklama': 'Бесплатные листы ко Всемирному дню водно-болотных угодий: раскраска с камышом, '
+                                  'цаплей, утками, лягушкой и кувшинками, шаблон плаката, детали для коллажа и лист для '
+                                  'задания «нарисуй и напиши».',
+                      'ad': 'Всемирный день водно-болотных угодий (2 февраля)',
+                      'fikirler': ['Коллаж: вырежи цаплю, утку, лягушку, камыши и кувшинку и наклей на синий картон — '
+                                   'получится твоё собственное болотце.',
+                                   'Плакат: напиши на ленте «Берегите водно-болотные угодья» и нарисуй в центре озеро '
+                                   'или ручей рядом с домом.',
+                                   'Раскраска: раскрась воду синими и зелёными оттенками, камышам дай коричневые '
+                                   'верхушки, а кувшинке — розовый цвет.'],
+                      'giris': 'ООН отмечает 2 февраля Всемирный день водно-болотных угодий. В этот день в 1971 году в '
+                               'иранском городе Рамсар подписали Конвенцию о водно-болотных угодьях. Озёра, болота, '
+                               'камышовые заросли и дельты очищают воду, сдерживают паводки и служат домом для множества '
+                               'птиц, рыб и лягушек.',
+                      'h1': 'Всемирный день водно-болотных угодий: бесплатные листы с камышом, кувшинками и птицами',
+                      'ipucu': 'На листах нет слов и цифр. Перед раскрашиванием посчитайте вместе животных и поговорите, '
+                               'кто живёт в воде, а кто в воздухе. Если рядом есть озеро или ручей, понаблюдайте за '
+                               'птицами издалека и добавьте увиденное на рисунок.',
+                      'slug': 'world-wetlands-day',
+                      'tarih_metni': '2 февраля 2027'},
+               'tr': {'aciklama': 'Dünya Sulak Alanlar Günü için ücretsiz kâğıtlar: balıkçıl, ördek, kurbağa ve '
+                                  'nilüferli sazlık boyama sayfası, afiş şablonu, kolaj parçaları ve çiz-yaz ödev '
+                                  'kâğıdı.',
+                      'ad': 'Dünya Sulak Alanlar Günü (2 Şubat)',
+                      'fikirler': ['Kolaj: Balıkçılı, ördeği, kurbağayı, kamışları ve nilüferi kesip mavi bir kartona '
+                                   'yapıştır; kendi sulak alanını kur.',
+                                   'Afiş: Üst şeride “Sulak alanları koruyalım” yaz, ortaya yakınındaki bir gölü ya da '
+                                   'dereyi çiz.',
+                                   'Boyama: Suyu mavi ve yeşil tonlarla boya; kamışlara kahverengi püskül, nilüfere '
+                                   'pembe ver.'],
+                      'giris': 'Birleşmiş Milletler 2 Şubat’ı Dünya Sulak Alanlar Günü olarak kutlar. Bu tarih, 1971’de '
+                               'İran’ın Ramsar kentinde imzalanan Sulak Alanlar Sözleşmesi’nin yıl dönümüdür. Göller, '
+                               'bataklıklar, sazlıklar ve deltalar suyu temizler, selleri yavaşlatır ve sayısız kuşa, '
+                               'balığa ve kurbağaya yuva olur.',
+                      'h1': 'Dünya Sulak Alanlar Günü etkinlikleri: sazlık, nilüfer ve kuş kâğıtları (ücretsiz)',
+                      'ipucu': 'Kâğıtlarda yazı ve rakam yok. Boyamadan önce resimdeki canlıları birlikte sayın ve '
+                               'hangisinin suda, hangisinin havada yaşadığını konuşun. Yakınınızda bir göl ya da dere '
+                               'varsa, kuşları uzaktan izleyip gördüklerinizi resme ekleyin.',
+                      'slug': 'dunya-sulak-alanlar-gunu',
+                      'tarih_metni': '2 Şubat 2027'},
+               'ur': {'aciklama': 'آب گاہوں کے عالمی دن کے مفت صفحات: بگلے، بطخوں، مینڈک اور کنول والے سرکنڈوں کا رنگ '
+                                  'بھرنے کا صفحہ، پوسٹر ٹیمپلیٹ، کولاژ کے ٹکڑے اور بناؤ-لکھو ہوم ورک صفحہ۔',
+                      'ad': 'آب گاہوں کا عالمی دن (2 فروری)',
+                      'fikirler': ['کولاژ: بگلا، بطخ، مینڈک، سرکنڈے اور کنول کاٹ کر نیلے کارڈ پر چپکائیں اور اپنی آب گاہ '
+                                   'بنائیں۔',
+                                   'پوسٹر: پٹی پر “آب گاہوں کو بچائیں” لکھیں اور بیچ میں اپنے قریب کی کوئی جھیل یا ندی '
+                                   'بنائیں۔',
+                                   'رنگ بھرنا: پانی کو نیلے اور سبز رنگوں سے بھریں؛ سرکنڈوں کے سرے بھورے اور کنول گلابی '
+                                   'کریں۔'],
+                      'giris': 'اقوام متحدہ 2 فروری کو آب گاہوں کا عالمی دن مناتی ہے۔ یہ دن 1971 میں ایران کے شہر رامسر '
+                               'میں آب گاہوں کے معاہدے پر دستخط کی یاد میں ہے۔ جھیلیں، دلدلیں، سرکنڈوں کے جھنڈ اور ڈیلٹا '
+                               'پانی صاف کرتے ہیں، سیلاب کو آہستہ کرتے ہیں اور بے شمار پرندوں، مچھلیوں اور مینڈکوں کا '
+                               'گھر ہوتے ہیں۔',
+                      'h1': 'آب گاہوں کے عالمی دن کی سرگرمیاں: سرکنڈوں، کنول اور پرندوں کے مفت صفحے',
+                      'ipucu': 'صفحات پر کوئی لفظ یا عدد نہیں۔ رنگ بھرنے سے پہلے مل کر جانور گنیں اور بات کریں کہ کون '
+                               'پانی میں رہتا ہے اور کون ہوا میں۔ قریب کوئی جھیل یا ندی ہو تو دور سے پرندے دیکھیں اور جو '
+                               'نظر آئے اسے تصویر میں شامل کریں۔',
+                      'slug': 'world-wetlands-day',
+                      'tarih_metni': '2 فروری 2027'},
+               'zh': {'aciklama': '世界湿地日免费练习纸：有苍鹭、鸭子、青蛙和睡莲的芦苇荡涂色页、海报模板、拼贴素材和画一画写一写作业纸。',
+                      'ad': '世界湿地日（2月2日）',
+                      'fikirler': ['拼贴：剪下苍鹭、鸭子、青蛙、芦苇和睡莲，贴在蓝色卡纸上，做一片你自己的湿地。',
+                                   '海报：在彩带上写“保护湿地”，在中间画你家附近的湖或小溪。',
+                                   '涂色：用蓝色和绿色涂水，芦苇顶端涂棕色，睡莲涂粉色。'],
+                      'giris': '联合国把2月2日定为世界湿地日。这一天是1971年在伊朗拉姆萨尔市签订《湿地公约》的纪念日。湖泊、沼泽、芦苇荡和三角洲能净化水、减缓洪水，还是无数鸟、鱼和青蛙的家。',
+                      'h1': '世界湿地日手工：免费芦苇、睡莲和水鸟涂色与拼贴纸',
+                      'ipucu': '纸上没有文字和数字。涂色前，一起数一数画里的动物，说说哪些住在水里、哪些在空中飞。如果附近有湖或小溪，可以远远地观察水鸟，把看到的加到画里。',
+                      'slug': 'world-wetlands-day',
+                      'tarih_metni': '2027年2月2日'}},
+     'slug': 'dunya-sulak-alanlar-gunu',
+     'tarih': '2027-02-02',
+     'ulkeler': []},
 ]
 
 # Eski günlere ödev kâğıdı fikri (4. kâğıt)

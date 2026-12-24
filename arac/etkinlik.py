@@ -41,6 +41,7 @@ import etkinlik_parti17  # noqa: E402
 import etkinlik_parti18  # noqa: E402
 import etkinlik_parti19  # noqa: E402
 import etkinlik_parti20  # noqa: E402
+import etkinlik_parti21  # noqa: E402
 import etkinlik_turler_yeni as YT  # noqa: E402
 import etkinlik_dil as ED  # noqa: E402
 import etkinlik_grup as EG  # noqa: E402
@@ -264,7 +265,7 @@ TURLER = [
 
 YT.uygula(TURLER, ED, EG)  # 15 Aralık: uzay, masal, yiyecek ve tatlı, müzik aletleri
 
-PARTILER = [etkinlik_parti2, etkinlik_parti3, etkinlik_parti4, etkinlik_parti5, etkinlik_parti6, etkinlik_parti7, etkinlik_parti8, etkinlik_parti9, etkinlik_parti10, etkinlik_parti11, etkinlik_parti12, etkinlik_parti13, etkinlik_parti14, etkinlik_parti15, etkinlik_parti16, etkinlik_parti17, etkinlik_parti18, etkinlik_parti19, etkinlik_parti20]
+PARTILER = [etkinlik_parti2, etkinlik_parti3, etkinlik_parti4, etkinlik_parti5, etkinlik_parti6, etkinlik_parti7, etkinlik_parti8, etkinlik_parti9, etkinlik_parti10, etkinlik_parti11, etkinlik_parti12, etkinlik_parti13, etkinlik_parti14, etkinlik_parti15, etkinlik_parti16, etkinlik_parti17, etkinlik_parti18, etkinlik_parti19, etkinlik_parti20, etkinlik_parti21]
 for _parti in PARTILER:
     for _tur in TURLER:
         _tur['ogeler'] = _tur['ogeler'] + _parti.PARTI.get(_tur['slug'], [])
