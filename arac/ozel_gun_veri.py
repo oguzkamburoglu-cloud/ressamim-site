@@ -1245,6 +1245,216 @@ GUNLER = [
      'slug': 'dunya-sulak-alanlar-gunu',
      'tarih': '2027-02-02',
      'ulkeler': []},
+ {'metin': {'ar': {'aciklama': 'أوراق مجانية لليوم الدولي للطاقة النظيفة: صفحة تلوين فيها توربينات رياح وألواح شمسية '
+                               'وناعورة ماء، وقالب ملصق، وقطع كولاج، وورقة واجب للرسم والكتابة.',
+                   'ad': 'اليوم الدولي للطاقة النظيفة (26 يناير)',
+                   'fikirler': ['كولاج: قصّ التوربين والشمس والناعورة والألواح والصقها على ورق مقوّى لتبني قريتك '
+                                'الخاصة بالطاقة النظيفة.',
+                                'ملصق: اكتب على الشريط «الشمس والرياح طاقتنا» وارسم في الوسط مدينة تعمل بالطاقة '
+                                'النظيفة.',
+                                'تلوين: لوّن السماء بالأزرق الفاتح والتلال بالأخضر والألواح بالأزرق الداكن، واترك '
+                                'التوربينات بيضاء.'],
+                   'giris': 'تحتفل الأمم المتحدة في 26 يناير باليوم الدولي للطاقة النظيفة، وهو يوم تأسيس الوكالة '
+                            'الدولية للطاقة المتجددة (إيرينا) عام 2009. الرياح والشمس والمياه الجارية تنتج الكهرباء '
+                            'دون أن تلوّث الهواء، ويذكّرنا هذا اليوم بأن تصل الطاقة النظيفة إلى الجميع.',
+                   'h1': 'أنشطة اليوم الدولي للطاقة النظيفة: أوراق مجانية لتوربينات الرياح والألواح الشمسية',
+                   'ipucu': 'لا توجد في الأوراق كلمات ولا أرقام. قبل التلوين ابحثوا معاً عمّا ينتج الكهرباء في الرسم: '
+                            'التوربينات والألواح والناعورة. ثم تحدّثوا عن طرق صغيرة لتوفير الطاقة في البيت، مثل إطفاء '
+                            'الأضواء وفصل الشواحن.',
+                   'slug': 'international-day-of-clean-energy',
+                   'tarih_metni': '26 يناير 2027'},
+            'bn': {'aciklama': 'আন্তর্জাতিক পরিচ্ছন্ন জ্বালানি দিবসের বিনামূল্যে পাতা: বায়ুকল, সৌর প্যানেল আর জলচাকা '
+                               'নিয়ে রং করার পাতা, পোস্টার টেমপ্লেট, কোলাজের টুকরো আর আঁকো-লেখো হোমওয়ার্ক পাতা।',
+                   'ad': 'আন্তর্জাতিক পরিচ্ছন্ন জ্বালানি দিবস (২৬ জানুয়ারি)',
+                   'fikirler': ['কোলাজ: বায়ুকল, সূর্য, জলচাকা আর প্যানেলগুলো কেটে কার্ডে আঠা দিয়ে লাগাও; নিজের '
+                                'পরিচ্ছন্ন জ্বালানির গ্রাম বানাও।',
+                                'পোস্টার: ফিতায় “রোদ আর বাতাস আমাদের শক্তি” লেখো আর মাঝখানে পরিচ্ছন্ন জ্বালানিতে চলা '
+                                'একটি শহর আঁকো।',
+                                'রং করা: আকাশ হালকা নীল, পাহাড় সবুজ আর প্যানেল গাঢ় নীল করো; বায়ুকল সাদা রাখো।'],
+                   'giris': 'জাতিসংঘ ২৬ জানুয়ারিকে আন্তর্জাতিক পরিচ্ছন্ন জ্বালানি দিবস হিসেবে পালন করে। ২০০৯ সালে এই '
+                            'দিনে আন্তর্জাতিক নবায়নযোগ্য জ্বালানি সংস্থা (IRENA) প্রতিষ্ঠিত হয়। বাতাস, রোদ আর বয়ে '
+                            'চলা পানি বাতাস দূষিত না করেই বিদ্যুৎ তৈরি করে; এই দিন মনে করিয়ে দেয়, পরিচ্ছন্ন '
+                            'জ্বালানি সবার কাছে পৌঁছানো দরকার।',
+                   'h1': 'আন্তর্জাতিক পরিচ্ছন্ন জ্বালানি দিবসের কাজ: বায়ুকল আর সৌর প্যানেলের বিনামূল্যে পাতা',
+                   'ipucu': 'পাতাগুলোতে কোনো শব্দ বা সংখ্যা নেই। রং করার আগে একসঙ্গে খুঁজুন ছবিতে কোনগুলো বিদ্যুৎ '
+                            'তৈরি করে: বায়ুকল, প্যানেল, জলচাকা। তারপর ঘরে বিদ্যুৎ বাঁচানোর ছোট উপায় নিয়ে কথা বলুন, '
+                            'যেমন বাতি আর চার্জার বন্ধ রাখা।',
+                   'slug': 'international-day-of-clean-energy',
+                   'tarih_metni': '২৬ জানুয়ারি ২০২৭'},
+            'en': {'aciklama': 'Free pages for the International Day of Clean Energy: a coloring page with wind '
+                               'turbines, solar panels and a water wheel, a poster template, collage pieces and a '
+                               'draw-and-write homework page.',
+                   'ad': 'International Day of Clean Energy (26 January)',
+                   'fikirler': ['Collage: Cut out the turbine, the sun, the water wheel and the panels and glue them '
+                                'on card to build your own clean energy village.',
+                                'Poster: Write “Sun and wind are our energy” on the ribbon and draw a city powered by '
+                                'clean energy in the middle.',
+                                'Coloring: Color the sky light blue, the hills green and the panels dark blue; leave '
+                                'the turbines white.'],
+                   'giris': 'The United Nations marks 26 January as the International Day of Clean Energy. The date '
+                            'is the founding day of the International Renewable Energy Agency (IRENA) in 2009. Wind, '
+                            'sun and flowing water make electricity without polluting the air, and the day is a '
+                            'reminder to bring clean energy to everyone.',
+                   'h1': 'International Day of Clean Energy activities: free wind turbine and solar panel pages',
+                   'ipucu': 'The pages have no words or numbers. Before coloring, find together the things in the '
+                            'picture that make electricity: the turbines, the panels, the water wheel. Then talk '
+                            'about small ways to save energy at home, like switching off lights and chargers.',
+                   'slug': 'international-day-of-clean-energy',
+                   'tarih_metni': '26 January 2027'},
+            'es': {'aciklama': 'Hojas gratis para el Día Internacional de la Energía Limpia: dibujo para colorear con '
+                               'aerogeneradores, paneles solares y una rueda hidráulica, plantilla de cartel, piezas '
+                               'de collage y hoja de tarea para dibujar y escribir.',
+                   'ad': 'Día Internacional de la Energía Limpia (26 de enero)',
+                   'fikirler': ['Collage: Recorta el aerogenerador, el sol, la rueda hidráulica y los paneles y '
+                                'pégalos en una cartulina para crear tu propio pueblo de energía limpia.',
+                                'Cartel: Escribe “El sol y el viento son nuestra energía” en la cinta y dibuja en el '
+                                'centro una ciudad que funciona con energía limpia.',
+                                'Colorear: Pinta el cielo de celeste, las colinas de verde y los paneles de azul '
+                                'oscuro; deja blancos los aerogeneradores.'],
+                   'giris': 'Las Naciones Unidas celebran el 26 de enero el Día Internacional de la Energía Limpia. '
+                            'Es la fecha en que se fundó la Agencia Internacional de Energías Renovables (IRENA), en '
+                            '2009. El viento, el sol y el agua en movimiento producen electricidad sin contaminar el '
+                            'aire, y este día recuerda que la energía limpia debe llegar a todos.',
+                   'h1': 'Actividades del Día Internacional de la Energía Limpia: hojas gratis de aerogeneradores y '
+                         'paneles solares',
+                   'ipucu': 'Las hojas no tienen palabras ni números. Antes de colorear, busquen juntos lo que '
+                            'produce electricidad en el dibujo: aerogeneradores, paneles y rueda hidráulica. Luego '
+                            'hablen de pequeñas formas de ahorrar energía en casa, como apagar luces y cargadores.',
+                   'slug': 'dia-internacional-de-la-energia-limpia',
+                   'tarih_metni': '26 de enero de 2027'},
+            'fr': {'aciklama': 'Fiches gratuites pour la Journée internationale de l’énergie propre : coloriage avec '
+                               'éoliennes, panneaux solaires et roue à aubes, modèle d’affiche, pièces de collage et '
+                               'fiche de devoir à dessiner et écrire.',
+                   'ad': 'Journée internationale de l’énergie propre (26 janvier)',
+                   'fikirler': ['Collage : découpe l’éolienne, le soleil, la roue à aubes et les panneaux et '
+                                'colle-les sur un carton pour créer ton village à énergie propre.',
+                                'Affiche : écris « Le soleil et le vent sont notre énergie » sur le ruban et dessine '
+                                'au milieu une ville qui marche à l’énergie propre.',
+                                'Coloriage : colorie le ciel en bleu clair, les collines en vert et les panneaux en '
+                                'bleu foncé ; laisse les éoliennes blanches.'],
+                   'giris': 'Les Nations unies célèbrent le 26 janvier la Journée internationale de l’énergie propre. '
+                            'C’est le jour de la création de l’Agence internationale pour les énergies renouvelables '
+                            '(IRENA), en 2009. Le vent, le soleil et l’eau qui coule produisent de l’électricité sans '
+                            'polluer l’air, et cette journée rappelle que l’énergie propre doit arriver à tous.',
+                   'h1': 'Journée internationale de l’énergie propre : fiches gratuites éoliennes et panneaux '
+                         'solaires',
+                   'ipucu': 'Les fiches n’ont ni mots ni chiffres. Avant de colorier, cherchez ensemble ce qui '
+                            'produit de l’électricité sur le dessin : éoliennes, panneaux, roue à aubes. Parlez '
+                            'ensuite des petits gestes pour économiser l’énergie à la maison, comme éteindre les '
+                            'lumières et les chargeurs.',
+                   'slug': 'journee-internationale-de-l-energie-propre',
+                   'tarih_metni': '26 janvier 2027'},
+            'hi': {'aciklama': 'अंतरराष्ट्रीय स्वच्छ ऊर्जा दिवस के मुफ़्त पन्ने: पवन टर्बाइन, सोलर पैनल और पनचक्की '
+                               'वाला रंग भरने का पन्ना, पोस्टर टेम्पलेट, कोलाज के टुकड़े और बनाओ-लिखो होमवर्क पन्ना।',
+                   'ad': 'अंतरराष्ट्रीय स्वच्छ ऊर्जा दिवस (26 जनवरी)',
+                   'fikirler': ['कोलाज: टर्बाइन, सूरज, पनचक्की और पैनल काटकर कार्ड पर चिपकाओ और अपना स्वच्छ ऊर्जा '
+                                'वाला गाँव बनाओ।',
+                                'पोस्टर: पट्टी पर “धूप और हवा हमारी ऊर्जा” लिखो और बीच में स्वच्छ ऊर्जा से चलने वाला '
+                                'शहर बनाओ।',
+                                'रंग भरना: आसमान हल्का नीला, पहाड़ियाँ हरी और पैनल गहरे नीले रंग से भरो; टर्बाइन '
+                                'सफ़ेद छोड़ दो।'],
+                   'giris': 'संयुक्त राष्ट्र 26 जनवरी को अंतरराष्ट्रीय स्वच्छ ऊर्जा दिवस मनाता है। इसी दिन 2009 में '
+                            'अंतरराष्ट्रीय नवीकरणीय ऊर्जा एजेंसी (IRENA) की स्थापना हुई थी। हवा, धूप और बहता पानी हवा '
+                            'को गंदा किए बिना बिजली बनाते हैं, और यह दिन याद दिलाता है कि स्वच्छ ऊर्जा सब तक पहुँचे।',
+                   'h1': 'अंतरराष्ट्रीय स्वच्छ ऊर्जा दिवस गतिविधियाँ: पवन चक्की और सोलर पैनल के मुफ़्त पन्ने',
+                   'ipucu': 'पन्नों पर कोई शब्द या अंक नहीं है। रंग भरने से पहले मिलकर ढूँढें कि चित्र में बिजली कौन '
+                            'बनाता है: टर्बाइन, पैनल, पनचक्की। फिर घर में बिजली बचाने के छोटे तरीक़ों पर बात करें, '
+                            'जैसे बत्ती और चार्जर बंद करना।',
+                   'slug': 'international-day-of-clean-energy',
+                   'tarih_metni': '26 जनवरी 2027'},
+            'pt': {'aciklama': 'Folhas grátis para o Dia Internacional da Energia Limpa: desenho para colorir com '
+                               'turbinas eólicas, painéis solares e roda d’água, modelo de cartaz, peças de colagem e '
+                               'folha de tarefa para desenhar e escrever.',
+                   'ad': 'Dia Internacional da Energia Limpa (26 de janeiro)',
+                   'fikirler': ['Colagem: Recorte a turbina, o sol, a roda d’água e os painéis e cole numa cartolina '
+                                'para montar a sua vila de energia limpa.',
+                                'Cartaz: Escreva “O sol e o vento são a nossa energia” na faixa e desenhe no meio uma '
+                                'cidade movida a energia limpa.',
+                                'Colorir: Pinte o céu de azul-claro, os morros de verde e os painéis de azul-escuro; '
+                                'deixe as turbinas brancas.'],
+                   'giris': 'As Nações Unidas celebram o 26 de janeiro como Dia Internacional da Energia Limpa. É a '
+                            'data de fundação da Agência Internacional de Energia Renovável (IRENA), em 2009. O '
+                            'vento, o sol e a água corrente produzem eletricidade sem poluir o ar, e o dia lembra que '
+                            'a energia limpa deve chegar a todos.',
+                   'h1': 'Atividades do Dia Internacional da Energia Limpa: folhas grátis de turbinas eólicas e '
+                         'painéis solares',
+                   'ipucu': 'As folhas não têm palavras nem números. Antes de colorir, procurem juntos o que produz '
+                            'eletricidade no desenho: turbinas, painéis e roda d’água. Depois conversem sobre '
+                            'pequenas formas de economizar energia em casa, como apagar luzes e carregadores.',
+                   'slug': 'dia-internacional-da-energia-limpa',
+                   'tarih_metni': '26 de janeiro de 2027'},
+            'ru': {'aciklama': 'Бесплатные листы к Международному дню чистой энергии: раскраска с ветряками, '
+                               'солнечными панелями и водяным колесом, шаблон плаката, детали для коллажа и лист для '
+                               'задания «нарисуй и напиши».',
+                   'ad': 'Международный день чистой энергии (26 января)',
+                   'fikirler': ['Коллаж: вырежи ветряк, солнце, водяное колесо и панели и наклей на картон — '
+                                'получится твоя деревня чистой энергии.',
+                                'Плакат: напиши на ленте «Солнце и ветер — наша энергия» и нарисуй в центре город, '
+                                'который работает на чистой энергии.',
+                                'Раскраска: раскрась небо голубым, холмы зелёным, а панели тёмно-синим; ветряки '
+                                'оставь белыми.'],
+                   'giris': 'ООН отмечает 26 января Международный день чистой энергии. В этот день в 2009 году было '
+                            'основано Международное агентство по возобновляемым источникам энергии (IRENA). Ветер, '
+                            'солнце и текущая вода дают электричество, не загрязняя воздух, а этот день напоминает, '
+                            'что чистая энергия должна быть у всех.',
+                   'h1': 'Международный день чистой энергии: бесплатные листы с ветряками и солнечными панелями',
+                   'ipucu': 'На листах нет слов и цифр. Перед раскрашиванием найдите вместе, что на рисунке '
+                            'вырабатывает электричество: ветряки, панели, водяное колесо. Потом поговорите о '
+                            'маленьких способах беречь энергию дома, например выключать свет и зарядки.',
+                   'slug': 'international-day-of-clean-energy',
+                   'tarih_metni': '26 января 2027'},
+            'tr': {'aciklama': 'Uluslararası Temiz Enerji Günü için ücretsiz kâğıtlar: rüzgâr türbinleri, güneş '
+                               'panelleri ve su çarkıyla boyama sayfası, afiş şablonu, kolaj parçaları ve çiz-yaz '
+                               'ödev kâğıdı.',
+                   'ad': 'Uluslararası Temiz Enerji Günü (26 Ocak)',
+                   'fikirler': ['Kolaj: Türbini, güneşi, su çarkını ve panelleri kesip bir kartona yapıştır; kendi '
+                                'temiz enerji köyünü kur.',
+                                'Afiş: Üst şeride “Güneş ve rüzgâr bizim enerjimiz” yaz, ortaya temiz enerjiyle '
+                                'çalışan bir şehir çiz.',
+                                'Boyama: Gökyüzünü açık maviye, tepeleri yeşile, panelleri koyu maviye boya; '
+                                'türbinleri beyaz bırak.'],
+                   'giris': 'Birleşmiş Milletler 26 Ocak’ı Uluslararası Temiz Enerji Günü olarak kutlar. Bu tarih, '
+                            'Uluslararası Yenilenebilir Enerji Ajansı’nın (IRENA) 2009’da kuruluş günüdür. Rüzgâr, '
+                            'güneş ve akan su havayı kirletmeden elektrik üretir; bu gün, temiz enerjinin herkese '
+                            'ulaşmasını hatırlatır.',
+                   'h1': 'Uluslararası Temiz Enerji Günü etkinlikleri: rüzgâr türbini ve güneş paneli kâğıtları '
+                         '(ücretsiz)',
+                   'ipucu': 'Kâğıtlarda yazı ve rakam yok. Boyamadan önce resimde elektrik üreten şeyleri birlikte '
+                            'bulun: türbin, panel, su çarkı. Sonra evde ışığı ve şarj aletini gereksiz yere açık '
+                            'bırakmamak gibi küçük tasarruf fikirleri konuşun.',
+                   'slug': 'temiz-enerji-gunu',
+                   'tarih_metni': '26 Ocak 2027'},
+            'ur': {'aciklama': 'صاف توانائی کے عالمی دن کے مفت صفحات: ہوائی ٹربائن، سولر پینل اور پن چکی والا رنگ '
+                               'بھرنے کا صفحہ، پوسٹر ٹیمپلیٹ، کولاژ کے ٹکڑے اور بناؤ-لکھو ہوم ورک صفحہ۔',
+                   'ad': 'صاف توانائی کا عالمی دن (26 جنوری)',
+                   'fikirler': ['کولاژ: ٹربائن، سورج، پن چکی اور پینل کاٹ کر کارڈ پر چپکائیں اور اپنا صاف توانائی '
+                                'والا گاؤں بنائیں۔',
+                                'پوسٹر: پٹی پر “دھوپ اور ہوا ہماری توانائی” لکھیں اور بیچ میں صاف توانائی سے چلنے '
+                                'والا شہر بنائیں۔',
+                                'رنگ بھرنا: آسمان ہلکا نیلا، پہاڑیاں سبز اور پینل گہرے نیلے کریں؛ ٹربائن سفید رہنے '
+                                'دیں۔'],
+                   'giris': 'اقوام متحدہ 26 جنوری کو صاف توانائی کا عالمی دن مناتی ہے۔ اسی دن 2009 میں قابل تجدید '
+                            'توانائی کی بین الاقوامی ایجنسی (IRENA) قائم ہوئی تھی۔ ہوا، دھوپ اور بہتا پانی ہوا کو '
+                            'آلودہ کیے بغیر بجلی بناتے ہیں، اور یہ دن یاد دلاتا ہے کہ صاف توانائی سب تک پہنچے۔',
+                   'h1': 'صاف توانائی کے عالمی دن کی سرگرمیاں: ہوائی چکیوں اور سولر پینلز کے مفت صفحے',
+                   'ipucu': 'صفحات پر کوئی لفظ یا عدد نہیں۔ رنگ بھرنے سے پہلے مل کر ڈھونڈیں کہ تصویر میں بجلی کون '
+                            'بناتا ہے: ٹربائن، پینل، پن چکی۔ پھر گھر میں بجلی بچانے کے چھوٹے طریقوں پر بات کریں، جیسے '
+                            'بتیاں اور چارجر بند کرنا۔',
+                   'slug': 'international-day-of-clean-energy',
+                   'tarih_metni': '26 جنوری 2027'},
+            'zh': {'aciklama': '国际清洁能源日免费练习纸：有风力发电机、太阳能板和水车的涂色页、海报模板、拼贴素材和画一画写一写作业纸。',
+                   'ad': '国际清洁能源日（1月26日）',
+                   'fikirler': ['拼贴：剪下风力发电机、太阳、水车和太阳能板，贴在卡纸上，建一个你自己的清洁能源小村庄。',
+                                '海报：在彩带上写“阳光和风是我们的能源”，在中间画一座用清洁能源的城市。',
+                                '涂色：天空涂浅蓝色，山坡涂绿色，太阳能板涂深蓝色；风力发电机留白。'],
+                   'giris': '联合国把1月26日定为国际清洁能源日。这一天是国际可再生能源机构（IRENA）2009年成立的日子。风、阳光和流水都能发电，而且不会污染空气；这个节日提醒我们，要让每个人都用上清洁能源。',
+                   'h1': '国际清洁能源日手工：免费风力发电机和太阳能板涂色与拼贴纸',
+                   'ipucu': '纸上没有文字和数字。涂色前，一起找一找画里哪些东西能发电：风力发电机、太阳能板、水车。然后聊聊在家里节约用电的小办法，比如随手关灯、拔掉充电器。',
+                   'slug': 'international-day-of-clean-energy',
+                   'tarih_metni': '2027年1月26日'}},
+  'slug': 'temiz-enerji-gunu',
+  'tarih': '2027-01-26',
+  'ulkeler': []},
 ]
 
 # Eski günlere ödev kâğıdı fikri (4. kâğıt)

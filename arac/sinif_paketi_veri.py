@@ -63,7 +63,9 @@ PAKETLER = [
         ('adim-adim-cizim', 't-meyve', 4, 0)]},
     {'slug': 'kis-atolyesi-7-12', 'en': 'winter-studio-ages-7-12', 'yas': 2, 'tarif': [
         ('kis-boyama', 'kar', 4, 12), ('simetri-tamamlama', 't-kis', 4, 6), ('adim-adim-cizim', 't-kis', 4, 6),
-        ('mandala-boyama', 'zor', 4, 14), ('labirent', 'zor', 4, 12)]},
+        ('mandala-boyama', 'zor', 4, 14), ('labirent', 'zor', 4, 12)]},    {'slug': 'tasitlar-5-7', 'en': 'vehicles-ages-5-7', 'yas': 1, 'tarif': [
+        ('tasit-boyama', 'rayli', 4, 0), ('tasit-boyama', 'havada', 3, 3), ('tasit-boyama', 'karada', 4, 5),
+        ('adim-adim-cizim', 't-tasit', 4, 6), ('noktalari-birlestir', 't-tasit', 2, 3), ('sayilarla-boyama', 't-tasit', 3, 3)]},
 ]
 
 _SIRA = DILLER
@@ -92,6 +94,20 @@ def _k(*konular):
 
 
 METIN = {
+    'tasitlar-5-7': (
+        _d('Taşıtlar', 'Vehicles', 'Vehículos', 'Véhicules', 'Veículos', 'Транспорт', '交通工具', 'वाहन', 'যানবাহন',
+           'وسائل النقل', 'سواریاں'),
+        _d('Tren, uçak ve kara taşıtı boyamaları, adım adım taşıt çizimi, noktaları birleştir ve sayılarla boyama.',
+           'Trains, planes and road vehicles to color, step-by-step vehicle drawing, dot-to-dots and color by number.',
+           'Trenes, aviones y vehículos de carretera para colorear, dibujo de vehículos paso a paso, unir puntos y colorear por números.',
+           'Trains, avions et véhicules routiers à colorier, dessin de véhicules étape par étape, points à relier et coloriages magiques.',
+           'Trens, aviões e veículos de estrada para colorir, desenho de veículos passo a passo, ligar pontos e pintar por números.',
+           'Поезда, самолёты и машины для раскрашивания, пошаговое рисование транспорта, точки и раскраски по номерам.',
+           '火车、飞机和汽车涂色，分步画交通工具，连点成画和数字填色。',
+           'रेलगाड़ी, हवाई जहाज़ और सड़क के वाहन रंगो, क़दम-दर-क़दम वाहन बनाना, बिंदु जोड़ो और संख्या से रंग भरो।',
+           'ট্রেন, উড়োজাহাজ আর রাস্তার গাড়ি রং করো, ধাপে ধাপে যানবাহন আঁকা, বিন্দু মেলাও আর সংখ্যা দেখে রং।',
+           'قطارات وطائرات وسيارات للتلوين، ورسم وسائل النقل خطوة بخطوة، وتوصيل النقاط والتلوين بالأرقام.',
+           'ریل گاڑیاں، ہوائی جہاز اور سڑک کی سواریاں رنگو، قدم بہ قدم سواریاں بناؤ، نقطے ملاؤ اور نمبر سے رنگ۔')),
     'kis-atolyesi-7-12': (
         _d('Kış atölyesi', 'Winter Studio', 'Taller de invierno', 'Atelier d’hiver', 'Oficina de inverno',
            'Зимняя мастерская', '冬季画室', 'सर्दियों की कार्यशाला', 'শীতের কর্মশালা', 'ورشة الشتاء', 'سردیوں کی ورکشاپ'),
