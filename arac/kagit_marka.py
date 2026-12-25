@@ -43,14 +43,14 @@ def _rozet(x, y, w, yazi, simge):
 
 
 def _elma(x, y):
-    return (f'<path transform="translate({x} {y}) scale(0.19)" fill="#fff" d="M17,13.6c0-2.8,2.3-4.2,2.4-4.3c-1.3-1.9-3.4-2.2-4.1-2.2'
+    return (f'<path transform="translate({x} {y}) scale(0.21)" fill="#fff" d="M17,13.6c0-2.8,2.3-4.2,2.4-4.3c-1.3-1.9-3.4-2.2-4.1-2.2'
             f'c-1.7-0.2-3.4,1-4.3,1c-0.9,0-2.2-1-3.7-1c-1.9,0-3.6,1.1-4.6,2.8c-2,3.4-0.5,8.5,1.4,11.3c0.9,1.4,2,2.9,3.5,2.8'
             f'c1.4-0.1,1.9-0.9,3.6-0.9c1.7,0,2.1,0.9,3.6,0.9c1.5,0,2.4-1.4,3.3-2.7c1-1.6,1.5-3.1,1.5-3.2C20,18.1,17,17,17,13.6z'
             f'M14.3,5.3c0.8-0.9,1.3-2.2,1.1-3.5c-1.1,0-2.4,0.7-3.2,1.7c-0.7,0.8-1.3,2.1-1.2,3.3C12.2,6.9,13.5,6.2,14.3,5.3z"/>')
 
 
 def _ucgen(x, y):
-    return (f'<g transform="translate({x} {y})"><path d="M0,0 L2.6,2.2 L0,4.4 Z" fill="#34A853"/>'
+    return (f'<g transform="translate({x} {y}) scale(0.95)"><path d="M0,0 L2.6,2.2 L0,4.4 Z" fill="#34A853"/>'
             f'<path d="M0,0 L3.6,2.2 L2.6,2.2 Z" fill="#4285F4"/><path d="M0,4.4 L3.6,2.2 L2.6,2.2 Z" fill="#EA4335"/>'
             f'<path d="M2.6,2.2 L3.6,2.2 L4.2,2.2" stroke="#FBBC04" stroke-width="0.7"/></g>')
 
@@ -63,13 +63,18 @@ def qr(x, y, boy):
     return f'<rect x="{x - 0.8}" y="{y - 0.8}" width="{boy + 1.6}" height="{boy + 1.6}" fill="#fff"/><path d="{kare}" fill="#111"/>'
 
 
+def _ikon(x, y, boy, simge):
+    return f'<rect x="{x}" y="{y}" width="{boy}" height="{boy}" rx="{boy * 0.22:.2f}" fill="#111"/>{simge}'
+
+
 def alt_blok():
-    """Sağ alt köşede tek çerçeveli kart (x 120–198, y 278,5–295,5): logo | adres | iki mağaza düğmesi | QR."""
-    x, y, w, h = 120, 278.5, 78, 17
+    """Sağ alt köşede tek çerçeveli kart (x 128–198, y 279–295): logo | adres | App Store ve Google Play simgeleri | QR.
+    Mağaza adları yazılmaz (Oguz: "sadece ikonları koy")."""
+    x, y, w, h = 128, 279, 70, 16
     orta = y + h / 2
     return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="#fff" stroke="#d9d9d9" stroke-width="0.4"/>'
-            + logo(x + 2.2, orta - 5.4, 1.08)
-            + f'<text x="{x + 13.2}" y="{orta + 1.3}" font-family="Baloo 2" font-weight="800" font-size="3.1" fill="#444">ressamim.com</text>'
-            + _rozet(x + 36.5, y + 2, 22.5, 'App Store', _elma(x + 37.7, y + 2.6))
-            + _rozet(x + 36.5, y + 9, 22.5, 'Google Play', _ucgen(x + 37.8, y + 9.8))
-            + qr(x + w - 15.4, y + 2.2, 12.6))
+            + logo(x + 2, orta - 5.2, 1.04)
+            + f'<text x="{x + 13}" y="{orta + 1.2}" font-family="Baloo 2" font-weight="800" font-size="3.1" fill="#444">ressamim.com</text>'
+            + _ikon(x + 36, orta - 3.6, 7.2, _elma(x + 37.45, orta - 3.0))
+            + _ikon(x + 44.6, orta - 3.6, 7.2, _ucgen(x + 46.6, orta - 2.2))
+            + qr(x + w - 14.6, y + 2, 12))
