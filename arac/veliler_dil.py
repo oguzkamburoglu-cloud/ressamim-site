@@ -62,6 +62,7 @@ SLUG = {
     'parmak-boyasi': 'finger-painting',
     'cizgi-roman-yapmak': 'making-comics',
     'muzikle-resim': 'drawing-to-music',
+    'origami-ile-baslamak': 'getting-started-with-origami',
     'yazdirilabilir-cizim-sayfalari': 'printable-drawing-pages',
     'yazdirilabilir-cizim-oyunlari': 'printable-drawing-games',
     'ceylan-boyama': 'gazelle-coloring-page',
