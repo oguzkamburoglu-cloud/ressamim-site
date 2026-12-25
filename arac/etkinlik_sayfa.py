@@ -29,6 +29,9 @@ def yazilari_yola_cevir(svg: str) -> str:
 SON_NOKTA = [0]  # son nokta kâğıdındaki nokta sayısı (dilsiz başlıkta "1 → 2 → … N" için)
 
 
+import kagit_marka as M  # noqa: E402
+
+
 def kagit(isaret: str, icerik: str) -> str:
     """Dilsiz A4 kâğıt: başlıkta yazı yok, ne yapılacağını küçük bir resim anlatır.
     Böylece aynı PDF/PNG 11 dilin hepsinde kullanılır."""
@@ -112,12 +115,11 @@ def isaret(islev: str) -> str:
 def _kagit(isaret_svg: str, icerik: str) -> str:
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm">'
-        '<rect width="210" height="297" fill="#fff"/>'
+        '<rect width="210" height="297" fill="#fff"/>' + M.tram() +
         f'<g transform="translate(105 20) scale(1.35) translate(-105 -21)">{isaret_svg}</g>{icerik}'
         + kalem(15, 286.5, 0.55, aci=0) +
-        '<path d="M32,287.5 L110,287.5" stroke="#999" stroke-width="0.5" stroke-dasharray="0.8 1.4"/>'
-        f'<text x="195" y="287" text-anchor="end" {YAZI} font-weight="600" font-size="4" fill="#888">ressamim.com</text>'
-        '</svg>')
+        '<path d="M32,287.5 L98,287.5" stroke="#999" stroke-width="0.5" stroke-dasharray="0.8 1.4"/>'
+        + M.alt_blok() + '</svg>')
 
 
 def cerceve(x=12, y=36, w=186, h=240):
