@@ -23,7 +23,7 @@ KAMPANYA_KODU = 'RESSAM50'
 # Üyelik fiyatları (App Store mağaza sayfasından doğrulandı, 12 Aralık 2026). Fiyat ülkeye göre değişir:
 # Türkçe sayfa Türkiye fiyatını, diğer diller ABD fiyatını gösterir (metin fiyat_not bunu söyler).
 # App Store Connect'te fiyat değişirse burayı güncelleyip yeniden üretin.
-FIYAT = {'tr': ('₺99,90', '₺900'), '*': ('$9.90', '$59.90')}
+FIYAT = {'tr': ('₺99,90', '₺900'), '*': ('$6.99', '$41.99')}
 # Ziyaretçinin ülkesine göre fiyat: arac/fiyatlar.json (ülke → [aylık, yıllık], App Store'un kendi yazımıyla;
 # AB ülkeleri yok çünkü uygulama orada satışta değil) ve arac/saat_dilimi.json (saat dilimi → ülke).
 # uret.py bunlardan /fiyat.js yazar; tarayıcı saat diliminden (yoksa dil bölgesinden) ülkeyi bulup fiyatı değiştirir.
