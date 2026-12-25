@@ -36,9 +36,9 @@ def tram():
     return ''.join(out)
 
 
-def _rozet(x, y, w, yazi_ust, yazi_alt, simge):
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="6" rx="1.2" fill="#111"/>{simge}'
-            f'<text x="{x + 6}" y="{y + 4.1}" font-family="Baloo 2" font-weight="700" font-size="2.9" fill="#fff">{yazi_alt}</text>')
+def _rozet(x, y, w, yazi, simge):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="6" rx="1.3" fill="#111"/>{simge}'
+            f'<text x="{x + 6.1}" y="{y + 4.15}" font-family="Baloo 2" font-weight="700" font-size="2.8" fill="#fff">{yazi}</text>')
 
 
 def _elma(x, y):
@@ -63,11 +63,13 @@ def qr(x, y, boy):
 
 
 def alt_blok():
-    """Sağ alt köşe (y 278–295): logo, ad, adres, iki mağaza amblemi, QR."""
-    x0 = 104
-    return (logo(x0, 279.2, 1.15)
-            + f'<text x="{x0 + 13}" y="283.6" font-family="Baloo 2" font-weight="800" font-size="4.2" fill="#333">Ressamım</text>'
-            + f'<text x="{x0 + 13}" y="287.6" font-family="Baloo 2" font-weight="600" font-size="3" fill="#777">ressamim.com</text>'
-            + _rozet(x0 + 13, 289.2, 22, 'Download on the', 'App Store', _elma(x0 + 14.3, 289.9))
-            + _rozet(x0 + 37, 289.2, 23.5, 'GET IT ON', 'Google Play', _ucgen(x0 + 38.4, 290))
-            + qr(181, 278.6, 15.4))
+    """Sağ alt köşede tek çerçeveli kart (x 120–198, y 278,5–295,5): logo | ad + adres | iki mağaza düğmesi | QR."""
+    x, y, w, h = 120, 278.5, 78, 17
+    orta = y + h / 2
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="#fff" stroke="#d9d9d9" stroke-width="0.4"/>'
+            + logo(x + 2.2, orta - 5.4, 1.08)
+            + f'<text x="{x + 14}" y="{orta - 0.3}" font-family="Baloo 2" font-weight="800" font-size="4" fill="#333">Ressamım</text>'
+            + f'<text x="{x + 14}" y="{orta + 3.6}" font-family="Baloo 2" font-weight="600" font-size="2.7" fill="#777">ressamim.com</text>'
+            + _rozet(x + 36.5, y + 2, 22.5, 'App Store', _elma(x + 37.7, y + 2.6))
+            + _rozet(x + 36.5, y + 9, 22.5, 'Google Play', _ucgen(x + 37.8, y + 9.8))
+            + qr(x + w - 15.4, y + 2.2, 12.6))
