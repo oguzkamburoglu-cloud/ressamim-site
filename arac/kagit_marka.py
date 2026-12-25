@@ -1,6 +1,7 @@
-"""Kâğıt markası (Oguz, 25 Ara 2026): zeminde çok açık logo deseni (tram), sağ altta logo, uygulama adı,
+"""Kâğıt markası (Oguz, 25 Ara 2026): zeminde çok açık logo deseni (tram), sağ altta logo,
 site adresi, App Store ve Google Play amblemleri ve ressamim.com'a giden QR kod.
-Logo simge.png'deki palet + kalemin vektör çizimidir; QR kodu sabit matris (qrcode, M düzeyi, https://ressamim.com/).
+Logo simge.png'deki palet + kalemin vektör çizimidir; Kâğıtlar dilsiz ve 11 dilde ortak olduğundan uygulama adı yazılmaz (adı dile göre değişiyor).
+QR kodu sabit matris (qrcode, M düzeyi, https://ressamim.com/).
 """
 
 KOYU = '#3a3a3a'
@@ -63,13 +64,12 @@ def qr(x, y, boy):
 
 
 def alt_blok():
-    """Sağ alt köşede tek çerçeveli kart (x 120–198, y 278,5–295,5): logo | ad + adres | iki mağaza düğmesi | QR."""
+    """Sağ alt köşede tek çerçeveli kart (x 120–198, y 278,5–295,5): logo | adres | iki mağaza düğmesi | QR."""
     x, y, w, h = 120, 278.5, 78, 17
     orta = y + h / 2
     return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="#fff" stroke="#d9d9d9" stroke-width="0.4"/>'
             + logo(x + 2.2, orta - 5.4, 1.08)
-            + f'<text x="{x + 14}" y="{orta - 0.3}" font-family="Baloo 2" font-weight="800" font-size="4" fill="#333">Ressamım</text>'
-            + f'<text x="{x + 14}" y="{orta + 3.6}" font-family="Baloo 2" font-weight="600" font-size="2.7" fill="#777">ressamim.com</text>'
+            + f'<text x="{x + 13.2}" y="{orta + 1.3}" font-family="Baloo 2" font-weight="800" font-size="3.1" fill="#444">ressamim.com</text>'
             + _rozet(x + 36.5, y + 2, 22.5, 'App Store', _elma(x + 37.7, y + 2.6))
             + _rozet(x + 36.5, y + 9, 22.5, 'Google Play', _ucgen(x + 37.8, y + 9.8))
             + qr(x + w - 15.4, y + 2.2, 12.6))
