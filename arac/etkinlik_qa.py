@@ -23,6 +23,7 @@ MM = 1240 / 210
 
 def _dhash(yol, alan=(12, 36, 198, 276), boy=16):
     im = Image.open(yol).convert('L')
+    im = im.point(lambda v: 255 if v >= 235 else v)  # açık logo tramını (#ececec) yok say
     im = im.crop(tuple(int(v * MM) for v in alan)).resize((boy + 1, boy))
     a = np.asarray(im, dtype=np.int16)
     return (a[:, 1:] > a[:, :-1]).flatten()
@@ -39,7 +40,8 @@ def _kagit_denetle(yol, en_az=0.004):
     y0, y1 = int(34 * MM), int(279 * MM)
     if koyu[y0:y1, :int(10.5 * MM)].sum() > 20 or koyu[y0:y1, int(199.5 * MM):].sum() > 20:
         sorun.append('çizim kâğıdın yan kenarına taşıyor')
-    if koyu[int(281 * MM):int(283.5 * MM), :].sum() > 40:
+    # sağ alttaki marka kartı (x 128–198 mm) bu şeridin içinde; yalnız solunu denetle
+    if koyu[int(281 * MM):int(283.5 * MM), :int(126 * MM)].sum() > 40:
         sorun.append('çizim alt yazıya taşıyor')
     ic = koyu[y0:y1, int(12 * MM):int(198 * MM)]
     if ic.mean() < en_az:
@@ -124,7 +126,7 @@ def denetle(turler, uyarilar, dosya_adi, kok_yol, diller=('tr',), eksik=()) -> i
             for i in range(len(hashler)):
                 for j in range(i + 1, len(hashler)):
                     fark = int((hashler[i][1] != hashler[j][1]).sum())
-                    if fark < 18:
+                    if fark < 17:  # logo tramı ~1 bit gürültü ekler (önce 18)
                         hatalar.append(f'{tur["slug"]}: {hashler[i][0]} ile {hashler[j][0]} çok benzer (fark {fark}/256)')
         else:
             anahtarlar = [str(o[3][1]) for o in tur['ogeler']]
