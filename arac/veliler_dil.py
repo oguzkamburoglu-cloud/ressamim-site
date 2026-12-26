@@ -63,6 +63,7 @@ SLUG = {
     'cizgi-roman-yapmak': 'making-comics',
     'muzikle-resim': 'drawing-to-music',
     'origami-ile-baslamak': 'getting-started-with-origami',
+    'suluboyaya-baslamak': 'getting-started-with-watercolor',
     'yazdirilabilir-cizim-sayfalari': 'printable-drawing-pages',
     'yazdirilabilir-cizim-oyunlari': 'printable-drawing-games',
     'ceylan-boyama': 'gazelle-coloring-page',
@@ -89,6 +90,7 @@ SLUG = {
     'yeni-yil-dilek-resmi': 'new-year-wish-drawing',
     'cizim-bilmeyen-veli': 'when-a-parent-cant-draw',
     'kar-tanesi-cizmek': 'drawing-a-snowflake-with-your-child',
+    'noel-baba-cizmek': 'drawing-santa-claus-with-your-child',
     'kalemsiz-cizim-oyunlari': 'drawing-games-without-a-pencil',
 }
 
@@ -214,10 +216,12 @@ def adres_tablosu(dil):
             t[E.kok_yol(tur, o)] = E.kok_yol(tur, o, dil)
     for p in SPV.PAKETLER:
         t[SPV.paket_yol(p, 'tr')] = SPV.paket_yol(p, dil)
-    import sanat_veri as SNV  # Sanat kütüphanesi: hub ve alan sayfaları
+    import sanat_veri as SNV  # Sanat kütüphanesi: hub, alan ve öğe sayfaları
     t[SNV.hub_yol('tr')] = SNV.hub_yol(dil)
     for alan in SNV.ALANLAR:
         t[SNV.alan_yol(alan, 'tr')] = SNV.alan_yol(alan, dil)
+        for oge in alan['ogeler']:
+            t[SNV.oge_yol(alan, oge, 'tr')] = SNV.oge_yol(alan, oge, dil)
     import tasinan
     for s in tasinan.TASINAN:  # Hazır Şablonlar'a taşınan yazılar: yeni ve eski Türkçe adres
         if dil in tasinan.diller(s):

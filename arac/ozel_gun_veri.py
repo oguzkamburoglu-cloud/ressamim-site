@@ -1455,6 +1455,206 @@ GUNLER = [
   'slug': 'temiz-enerji-gunu',
   'tarih': '2027-01-26',
   'ulkeler': []},
+ {'metin': {'ar': {'aciklama': 'أوراق مجانية لليوم العالمي للثلج: صفحة تلوين فيها رجل ثلج وزلاجة وزلاجات تزلج وجبال '
+                               'مثلجة، وقالب ملصق، وقطع كولاج، وورقة واجب للرسم والكتابة.',
+                   'ad': 'اليوم العالمي للثلج (17 يناير)',
+                   'fikirler': ['كولاج: قصّ رجل الثلج والجبل والزلاجة وزلاجات التزلج وأشجار الصنوبر والصقها على ورق '
+                                'مقوّى لتصنع منظر عطلتك الشتوية.',
+                                'ملصق: اكتب على الشريط «هيا نلعب في الثلج» وارسم في الوسط لعبتك المفضلة في الثلج.',
+                                'تلوين: لوّن السماء بالأزرق الفاتح وأشجار الصنوبر بالأخضر والزلاجة بالأحمر، واترك الثلج '
+                                'أبيض واستعمل الرمادي الفاتح للظلال.'],
+                   'giris': 'ينظّم الاتحاد الدولي للتزلج والتزلج على اللوح (FIS) اليوم العالمي للثلج كل عام في الأحد '
+                            'الثالث من يناير، ليقرّب الأطفال من الثلج ورياضات الشتاء. ويوافق في عام 2027 يوم 17 يناير. '
+                            'التزحلق بالزلاجة وبناء رجل الثلج والمشي على الثلج من أحب ألعاب هذا اليوم.',
+                   'h1': 'أنشطة اليوم العالمي للثلج: أوراق مجانية لرجل الثلج والزلاجة والجبال المثلجة',
+                   'ipucu': 'لا توجد في الأوراق كلمات ولا أرقام. قبل التلوين ابحثوا معًا عن ألعاب الشتاء في الرسم: '
+                            'الزلاجة وزلاجات التزلج ورجل الثلج. ثم تحدّثوا عن الملابس التي تدفئنا في الثلج: القبعة '
+                            'والقفازات والوشاح.',
+                   'slug': 'world-snow-day',
+                   'tarih_metni': '17 يناير 2027'},
+            'bn': {'aciklama': 'বিশ্ব তুষার দিবসের বিনামূল্যে পাতা: তুষারমানব, স্লেজ, স্কি আর বরফের পাহাড় নিয়ে রং '
+                               'করার পাতা, পোস্টার টেমপ্লেট, কোলাজের টুকরো আর আঁকো-লেখো হোমওয়ার্ক পাতা।',
+                   'ad': 'বিশ্ব তুষার দিবস (১৭ জানুয়ারি)',
+                   'fikirler': ['কোলাজ: তুষারমানব, পাহাড়, স্লেজ, স্কি আর পাইনগাছ কেটে কার্ডে আঠা দিয়ে লাগাও; নিজের '
+                                'শীতের ছুটির দৃশ্য বানাও।',
+                                'পোস্টার: ফিতায় “চলো বরফে খেলি” লেখো আর মাঝখানে তোমার প্রিয় বরফের খেলা আঁকো।',
+                                'রং করা: আকাশ হালকা নীল, পাইন সবুজ আর স্লেজ লাল করো; বরফ সাদা রাখো আর ছায়া হালকা ধূসর '
+                                'দাও।'],
+                   'giris': 'বিশ্ব তুষার দিবস প্রতি বছর জানুয়ারির তৃতীয় রবিবার আন্তর্জাতিক স্কি ও স্নোবোর্ড ফেডারেশন '
+                            '(FIS) আয়োজন করে, যাতে শিশুরা বরফ আর শীতের খেলার সঙ্গে পরিচিত হয়। ২০২৭ সালে দিনটি ১৭ '
+                            'জানুয়ারি। স্লেজে চড়া, তুষারমানব বানানো আর বরফে হাঁটা এই দিনের সবচেয়ে প্রিয় খেলা।',
+                   'h1': 'বিশ্ব তুষার দিবসের কাজ: তুষারমানব, স্লেজ আর বরফের পাহাড়ের বিনামূল্যে পাতা',
+                   'ipucu': 'পাতাগুলোতে কোনো শব্দ বা সংখ্যা নেই। রং করার আগে একসঙ্গে ছবিতে শীতের খেলা খুঁজুন: স্লেজ, '
+                            'স্কি, তুষারমানব। তারপর বরফে গরম রাখার কাপড় নিয়ে কথা বলুন: টুপি, দস্তানা আর মাফলার।',
+                   'slug': 'world-snow-day',
+                   'tarih_metni': '১৭ জানুয়ারি ২০২৭'},
+            'en': {'aciklama': 'Free pages for World Snow Day: a coloring page with a snowman, a sled, skis and snowy '
+                               'mountains, a poster template, collage pieces and a draw-and-write homework page.',
+                   'ad': 'World Snow Day (17 January)',
+                   'fikirler': ['Collage: Cut out the snowman, the mountain, the sled, the skis and the pine trees and '
+                                'glue them on card to build your own winter holiday scene.',
+                                'Poster: Write “Let’s play in the snow” on the ribbon and draw your favorite snow game '
+                                'in the middle.',
+                                'Coloring: Color the sky light blue, the pines green and the sled red; leave the snow '
+                                'white and use light gray for shadows.'],
+                   'giris': 'World Snow Day is organised every year on the third Sunday of January by the International '
+                            'Ski and Snowboard Federation (FIS) to bring children to the snow and to winter sports. In '
+                            '2027 it falls on 17 January. Sledding, building a snowman and walking in the snow are the '
+                            'favorite games of the day.',
+                   'h1': 'World Snow Day activities: free snowman, sled and snowy mountain pages',
+                   'ipucu': 'The pages have no words or numbers. Before coloring, find the winter games in the picture '
+                            'together: the sled, the skis, the snowman. Then talk about the clothes that keep us warm '
+                            'in the snow: a hat, mittens and a scarf.',
+                   'slug': 'world-snow-day',
+                   'tarih_metni': '17 January 2027'},
+            'es': {'aciklama': 'Hojas gratis para el Día Mundial de la Nieve: dibujo para colorear con muñeco de nieve, '
+                               'trineo, esquís y montañas nevadas, plantilla de cartel, piezas de collage y hoja de '
+                               'tarea para dibujar y escribir.',
+                   'ad': 'Día Mundial de la Nieve (17 de enero)',
+                   'fikirler': ['Collage: Recorta el muñeco de nieve, la montaña, el trineo, los esquís y los pinos y '
+                                'pégalos en una cartulina para crear tu propio paisaje de vacaciones de invierno.',
+                                'Cartel: Escribe “¡A jugar en la nieve!” en la cinta y dibuja en el centro tu juego de '
+                                'nieve favorito.',
+                                'Colorear: Pinta el cielo de celeste, los pinos de verde y el trineo de rojo; deja la '
+                                'nieve blanca y usa gris claro para las sombras.'],
+                   'giris': 'El Día Mundial de la Nieve lo organiza cada año, el tercer domingo de enero, la Federación '
+                            'Internacional de Esquí y Snowboard (FIS) para acercar a los niños a la nieve y a los '
+                            'deportes de invierno. En 2027 cae el 17 de enero. Tirarse en trineo, hacer un muñeco de '
+                            'nieve y caminar por la nieve son los juegos favoritos del día.',
+                   'h1': 'Actividades del Día Mundial de la Nieve: hojas gratis de muñeco de nieve, trineo y montañas '
+                         'nevadas',
+                   'ipucu': 'Las hojas no tienen palabras ni números. Antes de colorear, busquen juntos los juegos de '
+                            'invierno del dibujo: el trineo, los esquís y el muñeco de nieve. Luego hablen de la ropa '
+                            'que nos abriga en la nieve: gorro, manoplas y bufanda.',
+                   'slug': 'dia-mundial-de-la-nieve',
+                   'tarih_metni': '17 de enero de 2027'},
+            'fr': {'aciklama': 'Fiches gratuites pour la Journée mondiale de la neige : coloriage avec bonhomme de '
+                               'neige, luge, skis et montagnes enneigées, modèle d’affiche, pièces de collage et fiche '
+                               'de devoir à dessiner et écrire.',
+                   'ad': 'Journée mondiale de la neige (17 janvier)',
+                   'fikirler': ['Collage : découpe le bonhomme de neige, la montagne, la luge, les skis et les sapins '
+                                'et colle-les sur un carton pour créer ton paysage de vacances d’hiver.',
+                                'Affiche : écris « Allons jouer dans la neige » sur le ruban et dessine au milieu ton '
+                                'jeu de neige préféré.',
+                                'Coloriage : colorie le ciel en bleu clair, les sapins en vert et la luge en rouge ; '
+                                'laisse la neige blanche et mets du gris clair pour les ombres.'],
+                   'giris': 'La Journée mondiale de la neige est organisée chaque année, le troisième dimanche de '
+                            'janvier, par la Fédération internationale de ski et de snowboard (FIS) pour faire '
+                            'découvrir la neige et les sports d’hiver aux enfants. En 2027, elle tombe le 17 janvier. '
+                            'Faire de la luge, construire un bonhomme de neige et marcher dans la neige sont les jeux '
+                            'préférés de la journée.',
+                   'h1': 'Journée mondiale de la neige : fiches gratuites bonhomme de neige, luge et montagnes '
+                         'enneigées',
+                   'ipucu': 'Les fiches n’ont ni mots ni chiffres. Avant de colorier, cherchez ensemble les jeux '
+                            'd’hiver sur le dessin : la luge, les skis, le bonhomme de neige. Parlez ensuite des '
+                            'vêtements qui tiennent chaud dans la neige : bonnet, moufles et écharpe.',
+                   'slug': 'journee-mondiale-de-la-neige',
+                   'tarih_metni': '17 janvier 2027'},
+            'hi': {'aciklama': 'विश्व हिम दिवस के मुफ़्त पन्ने: स्नोमैन, स्लेज, स्की और बर्फ़ीले पहाड़ों वाला रंग भरने '
+                               'का पन्ना, पोस्टर टेम्पलेट, कोलाज के टुकड़े और बनाओ-लिखो होमवर्क पन्ना।',
+                   'ad': 'विश्व हिम दिवस (17 जनवरी)',
+                   'fikirler': ['कोलाज: स्नोमैन, पहाड़, स्लेज, स्की और चीड़ के पेड़ काटकर कार्ड पर चिपकाओ और अपनी '
+                                'सर्दियों की छुट्टी का दृश्य बनाओ।',
+                                'पोस्टर: पट्टी पर “चलो बर्फ़ में खेलें” लिखो और बीच में अपना पसंदीदा बर्फ़ का खेल बनाओ।',
+                                'रंग भरना: आसमान हल्का नीला, चीड़ हरे और स्लेज लाल रंग से भरो; बर्फ़ सफ़ेद छोड़ो और '
+                                'छाया हल्की स्लेटी करो।'],
+                   'giris': 'विश्व हिम दिवस हर साल जनवरी के तीसरे रविवार को अंतरराष्ट्रीय स्की और स्नोबोर्ड महासंघ '
+                            '(FIS) मनाता है, ताकि बच्चे बर्फ़ और सर्दियों के खेलों से जुड़ें। 2027 में यह 17 जनवरी को '
+                            'है। स्लेज पर फिसलना, स्नोमैन बनाना और बर्फ़ पर चलना इस दिन के सबसे पसंदीदा खेल हैं।',
+                   'h1': 'विश्व हिम दिवस गतिविधियाँ: स्नोमैन, स्लेज और बर्फ़ीले पहाड़ के मुफ़्त पन्ने',
+                   'ipucu': 'पन्नों पर कोई शब्द या अंक नहीं है। रंग भरने से पहले मिलकर चित्र में सर्दियों के खेल '
+                            'ढूँढें: स्लेज, स्की, स्नोमैन। फिर बर्फ़ में गरम रखने वाले कपड़ों की बात करें: टोपी, '
+                            'दस्ताने और मफ़लर।',
+                   'slug': 'world-snow-day',
+                   'tarih_metni': '17 जनवरी 2027'},
+            'pt': {'aciklama': 'Folhas grátis para o Dia Mundial da Neve: desenho para colorir com boneco de neve, '
+                               'trenó, esquis e montanhas nevadas, modelo de cartaz, peças de colagem e folha de tarefa '
+                               'para desenhar e escrever.',
+                   'ad': 'Dia Mundial da Neve (17 de janeiro)',
+                   'fikirler': ['Colagem: Recorte o boneco de neve, a montanha, o trenó, os esquis e os pinheiros e '
+                                'cole numa cartolina para montar a sua paisagem de férias de inverno.',
+                                'Cartaz: Escreva “Vamos brincar na neve” na faixa e desenhe no meio a sua brincadeira '
+                                'de neve preferida.',
+                                'Colorir: Pinte o céu de azul-claro, os pinheiros de verde e o trenó de vermelho; deixe '
+                                'a neve branca e use cinza-claro nas sombras.'],
+                   'giris': 'O Dia Mundial da Neve é organizado todo ano, no terceiro domingo de janeiro, pela '
+                            'Federação Internacional de Esqui e Snowboard (FIS) para aproximar as crianças da neve e '
+                            'dos esportes de inverno. Em 2027 ele cai em 17 de janeiro. Descer de trenó, fazer boneco '
+                            'de neve e andar na neve são as brincadeiras preferidas do dia.',
+                   'h1': 'Atividades do Dia Mundial da Neve: folhas grátis de boneco de neve, trenó e montanhas nevadas',
+                   'ipucu': 'As folhas não têm palavras nem números. Antes de colorir, procurem juntos as brincadeiras '
+                            'de inverno no desenho: o trenó, os esquis, o boneco de neve. Depois conversem sobre as '
+                            'roupas que nos aquecem na neve: gorro, luvas e cachecol.',
+                   'slug': 'dia-mundial-da-neve',
+                   'tarih_metni': '17 de janeiro de 2027'},
+            'ru': {'aciklama': 'Бесплатные листы ко Всемирному дню снега: раскраска со снеговиком, санками, лыжами и '
+                               'снежными горами, шаблон плаката, детали для коллажа и лист для задания «нарисуй и '
+                               'напиши».',
+                   'ad': 'Всемирный день снега (17 января)',
+                   'fikirler': ['Коллаж: вырежи снеговика, гору, санки, лыжи и ёлки и наклей на картон — получится твой '
+                                'зимний пейзаж.',
+                                'Плакат: напиши на ленте «Давай играть в снегу» и нарисуй в центре свою любимую снежную '
+                                'игру.',
+                                'Раскраска: раскрась небо голубым, ёлки зелёным, санки красным; снег оставь белым, а '
+                                'тени сделай светло-серыми.'],
+                   'giris': 'Всемирный день снега каждый год в третье воскресенье января проводит Международная '
+                            'федерация лыжного спорта и сноуборда (FIS), чтобы познакомить детей со снегом и зимними '
+                            'видами спорта. В 2027 году он приходится на 17 января. Кататься на санках, лепить '
+                            'снеговика и гулять по снегу — любимые игры этого дня.',
+                   'h1': 'Всемирный день снега: бесплатные листы со снеговиком, санками и снежными горами',
+                   'ipucu': 'На листах нет слов и цифр. Перед раскрашиванием найдите вместе зимние игры на рисунке: '
+                            'санки, лыжи, снеговика. Потом поговорите об одежде, которая греет на снегу: шапке, '
+                            'варежках и шарфе.',
+                   'slug': 'world-snow-day',
+                   'tarih_metni': '17 января 2027'},
+            'tr': {'aciklama': 'Dünya Kar Günü için ücretsiz kâğıtlar: kardan adam, kızak, kayak ve karlı dağlarla '
+                               'boyama sayfası, afiş şablonu, kolaj parçaları ve çiz-yaz ödev kâğıdı.',
+                   'ad': 'Dünya Kar Günü (17 Ocak)',
+                   'fikirler': ['Kolaj: Kardan adamı, dağı, kızağı, kayakları ve çamları kesip bir kartona yapıştır; '
+                                'kendi kış tatili manzaranı kur.',
+                                'Afiş: Üst şeride “Haydi karda oynayalım” yaz, ortaya en sevdiğin kar oyununu çiz.',
+                                'Boyama: Gökyüzünü açık maviye, çamları yeşile, kızağı kırmızıya boya; karı beyaz '
+                                'bırak, gölgelere açık gri ver.'],
+                   'giris': 'Dünya Kar Günü, Uluslararası Kayak ve Snowboard Federasyonu’nun (FIS) çocukları karla ve '
+                            'kış sporlarıyla buluşturmak için her yıl Ocak ayının üçüncü pazarı düzenlediği gündür. '
+                            '2027’de 17 Ocak’a denk gelir. Kızak kaymak, kardan adam yapmak ve karda yürümek bu günün '
+                            'en sevilen oyunlarıdır.',
+                   'h1': 'Dünya Kar Günü etkinlikleri: kardan adam, kızak ve karlı dağ kâğıtları (ücretsiz)',
+                   'ipucu': 'Kâğıtlarda yazı ve rakam yok. Boyamadan önce resimdeki kış oyunlarını birlikte bulun: '
+                            'kızak, kayak, kardan adam. Sonra karda sıcak tutan giysileri konuşun: bere, eldiven ve '
+                            'atkı.',
+                   'slug': 'dunya-kar-gunu',
+                   'tarih_metni': '17 Ocak 2027'},
+            'ur': {'aciklama': 'برف کے عالمی دن کے مفت صفحات: برفانی آدمی، سلیج، اسکی اور برفیلے پہاڑوں والا رنگ بھرنے '
+                               'کا صفحہ، پوسٹر ٹیمپلیٹ، کولاژ کے ٹکڑے اور بناؤ-لکھو ہوم ورک صفحہ۔',
+                   'ad': 'برف کا عالمی دن (17 جنوری)',
+                   'fikirler': ['کولاژ: برفانی آدمی، پہاڑ، سلیج، اسکی اور چیڑ کے درخت کاٹ کر کارڈ پر چپکائیں اور اپنی '
+                                'سردیوں کی چھٹی کا منظر بنائیں۔',
+                                'پوسٹر: پٹی پر “آؤ برف میں کھیلیں” لکھیں اور بیچ میں اپنا پسندیدہ برف کا کھیل بنائیں۔',
+                                'رنگ بھرنا: آسمان ہلکا نیلا، چیڑ سبز اور سلیج سرخ کریں؛ برف سفید رہنے دیں اور سائے ہلکے '
+                                'سرمئی کریں۔'],
+                   'giris': 'برف کا عالمی دن ہر سال جنوری کے تیسرے اتوار کو اسکی اور اسنو بورڈ کی بین الاقوامی فیڈریشن '
+                            '(FIS) مناتی ہے، تاکہ بچے برف اور سردیوں کے کھیلوں سے جڑیں۔ 2027 میں یہ 17 جنوری کو ہے۔ '
+                            'سلیج پر پھسلنا، برفانی آدمی بنانا اور برف پر چلنا اس دن کے سب سے پسندیدہ کھیل ہیں۔',
+                   'h1': 'برف کے عالمی دن کی سرگرمیاں: برفانی آدمی، سلیج اور برفیلے پہاڑ کے مفت صفحے',
+                   'ipucu': 'صفحات پر کوئی لفظ یا عدد نہیں۔ رنگ بھرنے سے پہلے مل کر تصویر میں سردیوں کے کھیل ڈھونڈیں: '
+                            'سلیج، اسکی، برفانی آدمی۔ پھر برف میں گرم رکھنے والے کپڑوں پر بات کریں: ٹوپی، دستانے اور '
+                            'مفلر۔',
+                   'slug': 'world-snow-day',
+                   'tarih_metni': '17 جنوری 2027'},
+            'zh': {'aciklama': '世界雪日免费练习纸：有雪人、雪橇、滑雪板和雪山的涂色页、海报模板、拼贴素材和画一画写一写作业纸。',
+                   'ad': '世界雪日（1月17日）',
+                   'fikirler': ['拼贴：剪下雪人、雪山、雪橇、滑雪板和松树，贴在卡纸上，做一幅你自己的冬季假期风景。',
+                                '海报：在彩带上写“一起去玩雪吧”，在中间画出你最喜欢的雪地游戏。',
+                                '涂色：天空涂浅蓝色，松树涂绿色，雪橇涂红色；雪留白，阴影用浅灰色。'],
+                   'giris': '世界雪日由国际滑雪和单板滑雪联合会（FIS）每年在一月的第三个星期日举办，目的是让孩子们走近冰雪和冬季运动。2027年的世界雪日是1月17日。坐雪橇、堆雪人、在雪地里散步，都是这一天最受欢迎的游戏。',
+                   'h1': '世界雪日手工：免费雪人、雪橇和雪山涂色与拼贴纸',
+                   'ipucu': '纸上没有文字和数字。涂色前，一起找一找画里的冬季游戏：雪橇、滑雪板、雪人。然后聊聊在雪地里保暖的衣物：帽子、手套和围巾。',
+                   'slug': 'world-snow-day',
+                   'tarih_metni': '2027年1月17日'}},
+  'slug': 'dunya-kar-gunu',
+  'tarih': '2027-01-17',
+  'ulkeler': []},
 ]
 
 # Eski günlere ödev kâğıdı fikri (4. kâğıt)

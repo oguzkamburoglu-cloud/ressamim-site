@@ -43,7 +43,6 @@ PARTI = {
         _b('kirik-ceviz', 'Kırık ceviz', 'Cevizi boya. İçi göründü!', 'İki yarısı açılmış, içi görünen bir ceviz ve bütün bir ceviz.'),
         _b('ceviz-sepeti', 'Ceviz sepeti', 'Sepetteki cevizleri boya.', 'Örgü sepette tepeleme cevizler.'),
         _b('pekan-cevizi', 'Pekan cevizi', 'Pekan cevizlerini boya. Uzun ve çizgili!', 'İki uzun pekan cevizi ve kıvrımlı içi.'),
-        _b('makadamya', 'Makadamya', 'Makadamyaları boya. Yuvarlacık!', 'Yeşil kabuğunda ve kırık kabuğunda yuvarlak makadamyalar.'),
         _b('brezilya-cevizi', 'Brezilya cevizi', 'Brezilya cevizlerini boya. Üçgen gibi!', 'Sırtlı Brezilya cevizleri ve içi bölmeli kozası.'),
         _b('cam-fistigi', 'Çam fıstığı', 'Kozalağı ve fıstıkları boya.', 'Pullu bir çam kozalağı ve dökülen çam fıstıkları.'),
         _b('mese-palamudu', 'Meşe palamudu', 'Palamutları boya. Şapkaları var!', 'Meşe yaprağı, dalda ve yerde şapkalı palamutlar.'),

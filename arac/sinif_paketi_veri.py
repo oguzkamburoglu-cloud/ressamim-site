@@ -66,6 +66,9 @@ PAKETLER = [
         ('mandala-boyama', 'zor', 4, 14), ('labirent', 'zor', 4, 12)]},    {'slug': 'tasitlar-5-7', 'en': 'vehicles-ages-5-7', 'yas': 1, 'tarif': [
         ('tasit-boyama', 'rayli', 4, 0), ('tasit-boyama', 'havada', 3, 3), ('tasit-boyama', 'karada', 4, 5),
         ('adim-adim-cizim', 't-tasit', 4, 6), ('noktalari-birlestir', 't-tasit', 2, 3), ('sayilarla-boyama', 't-tasit', 3, 3)]},
+    {'slug': 'cicekler-bocekler-3-5', 'en': 'flowers-and-bugs-ages-3-5', 'yas': 0, 'tarif': [
+        ('cicek-boyama', 'cicekler', 6, 20), ('cicek-boyama', 'bahce', 3, 10), ('hayvan-boyama', 'bocekler', 2, 10),
+        ('noktalari-birlestir', 't-cicek', 3, 5), ('sayilarla-boyama', 't-cicek', 3, 0), ('labirent', 'kolay', 3, 12)]},
 ]
 
 _SIRA = DILLER
@@ -194,6 +197,13 @@ METIN = {
         _k('Meyve ve sebze boyamaları', 'Fruit and vegetables to color', 'Frutas y verduras para colorear',
            'Fruits et légumes à colorier', 'Frutas e legumes para colorir', 'Фрукты и овощи', '水果和蔬菜涂色',
            'फल और सब्ज़ियाँ रंगो', 'ফল ও সবজি রং করো', 'فواكه وخضروات للتلوين', 'پھل اور سبزیاں رنگو')),
+    'cicekler-bocekler-3-5': (
+        _d('Çiçekler ve böcekler', 'Flowers and Bugs', 'Flores e insectos', 'Fleurs et petites bêtes', 'Flores e insetos',
+           'Цветы и букашки', '花朵和小虫', 'फूल और कीड़े', 'ফুল আর পোকামাকড়', 'الأزهار والحشرات', 'پھول اور کیڑے'),
+        _k('Çiçek, bahçe ve böcek boyamaları', 'Flowers, garden and bug pictures to color',
+           'Flores, jardín e insectos para colorear', 'Fleurs, jardin et petites bêtes à colorier', 'Flores, jardim e insetos para colorir',
+           'Цветы, сад и букашки', '花朵、花园和小虫涂色', 'फूल, बग़ीचा और कीड़े रंगो', 'ফুল, বাগান আর পোকামাকড় রং করো',
+           'أزهار وحديقة وحشرات للتلوين', 'پھول، باغ اور کیڑے رنگو')),
     'kis-3-5': (
         _d('Kış eğlencesi', 'Winter Fun', 'Diversión de invierno', 'Joies de l’hiver', 'Diversão de inverno',
            'Зимние забавы', '冬日乐趣', 'सर्दियों की मस्ती', 'শীতের মজা', 'مرح الشتاء', 'سردیوں کا مزہ'),

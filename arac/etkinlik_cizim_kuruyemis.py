@@ -55,17 +55,6 @@ PEKAN_CEVIZI = C([
     cizgi('M130,160 C140,150 150,166 160,154 C168,146 176,160 186,152 M136,166 q20,6 44,-6'),  # 4 kıvrımlar
 ], adimlar=[[1], [2], [3], [4, 0]])
 
-MAKADAMYA = C([
-    cizgi('M0,184 L200,184'),  # 0 masa
-    p('M40,60 C40,22 100,14 110,52 C116,84 92,110 66,104 C46,98 40,82 40,60 Z')
-    + p('M110,52 C130,30 170,40 168,74 C166,104 132,112 118,96 Z'),  # 1 açılmış yeşil kabuk
-    c(96, 74, 26),  # 2 kabuktaki makadamya
-    c(60, 150, 30) + cizgi('M40,138 q20,-10 40,0'),  # 3 sert kabuklu makadamya
-    c(138, 150, 30) + p('M118,136 C126,120 152,120 160,138 Z'),  # 4 kırık kabuk
-    c(138, 156, 20),  # 5 içi
-    nokta(88, 66, 3) + nokta(52, 160, 3) + cizgi('M140,52 l8,-10 M150,62 l12,-4'),  # 6 benekler, kabuk çizgisi
-], adimlar=[[1], [2], [3], [4], [5], [6, 0]])
-
 _BREZILYA = p('M0,-40 C14,-34 30,-4 26,24 C24,36 -24,36 -26,24 C-30,-4 -14,-34 0,-40 Z')
 BREZILYA_CEVIZI = C([
     cizgi('M0,186 L200,186'),  # 0 masa
@@ -283,7 +272,7 @@ KANGURU_YAVRUSU = C([
 
 YENI = {
     'kirik-ceviz': KIRIK_CEVIZ, 'ceviz-sepeti': CEVIZ_SEPETI,
-    'pekan-cevizi': PEKAN_CEVIZI, 'makadamya': MAKADAMYA, 'brezilya-cevizi': BREZILYA_CEVIZI,
+    'pekan-cevizi': PEKAN_CEVIZI, 'brezilya-cevizi': BREZILYA_CEVIZI,
     'cam-fistigi': CAM_FISTIGI, 'mese-palamudu': MESE_PALAMUDU, 'ay-cekirdegi': AY_CEKIRDEGI,
     'kabak-cekirdegi': KABAK_CEKIRDEGI, 'leblebi': LEBLEBI, 'kuru-kayisi': KURU_KAYISI, 'kuru-incir': KURU_INCIR,
     'kuru-uzum': KURU_UZUM, 'kuruyemis-tabagi': KURUYEMIS_TABAGI,
@@ -291,6 +280,6 @@ YENI = {
     'dut-kasesi': DUT_KASESI, 'yaban-cilegi': YABAN_CILEGI,
     'zurafa-yavrusu': ZURAFA_YAVRUSU, 'ceylan-yavrusu': CEYLAN_YAVRUSU, 'kanguru-yavrusu': KANGURU_YAVRUSU,
 }
-assert len(YENI) == 22
+assert len(YENI) == 21
 assert not set(YENI) & set(CIZIMLER), set(YENI) & set(CIZIMLER)
 CIZIMLER.update(YENI)
