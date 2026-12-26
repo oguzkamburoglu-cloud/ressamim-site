@@ -159,6 +159,8 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
                         for i, ik, c in [(1, 'reklam', '#E58A93'), (2, 'kilit', '#6E9BC5'), (3, 'saat', '#E9B44C'),
                                          (4, 'grafik', '#8BBF85'), (5, 'aile', '#8E6CB8'), (6, 'kamera', '#C8553D')])
     sss = '\n'.join(f'        <details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in m['sss'])
+    import ozellik
+    ozellik_bant = ozellik.bant(dil, r)
     app_store = ortak.magaza_dugmeleri(dil)
     magaza = f'<div class="magaza">{app_store}</div>'
     return f'''<!doctype html>
@@ -255,6 +257,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     </div>
   </section>
 
+{ozellik_bant}
   <section class="uyelik" id="uyelik">
     <div class="kap">
       <div class="kart belir">
