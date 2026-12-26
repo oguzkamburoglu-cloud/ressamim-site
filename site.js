@@ -10,6 +10,14 @@
   var kaydir = function () { if (cubuk) cubuk.classList.toggle('kaydi', window.scrollY > 8); };
   window.addEventListener('scroll', kaydir, { passive: true }); kaydir();
 
+  // Google Play bağlantılarına kaynak etiketi: Play Console'da "Edinme raporu"nda site trafiği ayrı görünür.
+  // Örn. utm_source=ressamim.com, utm_medium=site, utm_campaign=<sayfanın ilk klasörü>.
+  var bolum = (location.pathname.split('/').filter(Boolean)[0] || 'ana');
+  var etiket = 'utm_source%3Dressamim.com%26utm_medium%3Dsite%26utm_campaign%3D' + encodeURIComponent(encodeURIComponent(bolum));
+  function etiketle(u) { return (u && u.indexOf('play.google.com/store/apps/details') > -1 && u.indexOf('referrer=') < 0) ? u + '&referrer=' + etiket : u; }
+  d.querySelectorAll('a[href*="play.google.com/store/apps/details"]').forEach(function (a) { a.href = etiketle(a.getAttribute('href')); });
+  d.querySelectorAll('a[data-play]').forEach(function (a) { a.setAttribute('data-play', etiketle(a.getAttribute('data-play'))); });
+
   // Üstteki "İndir": Android'de Google Play'e, diğer cihazlarda App Store'a gider.
   if (/android/i.test(navigator.userAgent)) {
     d.querySelectorAll('a.indir[data-play]').forEach(function (a) { a.href = a.getAttribute('data-play'); });
