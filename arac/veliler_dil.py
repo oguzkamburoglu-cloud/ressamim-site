@@ -90,6 +90,7 @@ SLUG = {
     'yeni-yil-dilek-resmi': 'new-year-wish-drawing',
     'cizim-bilmeyen-veli': 'when-a-parent-cant-draw',
     'kar-tanesi-cizmek': 'drawing-a-snowflake-with-your-child',
+    'noel-baba-cizmek': 'drawing-santa-claus-with-your-child',
     'kalemsiz-cizim-oyunlari': 'drawing-games-without-a-pencil',
 }
 
