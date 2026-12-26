@@ -91,6 +91,7 @@ SLUG = {
     'cizim-bilmeyen-veli': 'when-a-parent-cant-draw',
     'kar-tanesi-cizmek': 'drawing-a-snowflake-with-your-child',
     'noel-baba-cizmek': 'drawing-santa-claus-with-your-child',
+    'yilbasi-agaci-cizmek': 'drawing-a-christmas-tree-with-your-child',
     'kalemsiz-cizim-oyunlari': 'drawing-games-without-a-pencil',
 }
 
