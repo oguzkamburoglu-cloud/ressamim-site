@@ -1,0 +1,50 @@
+# Siteyi Firebase Hosting'e yükler. Depo değişkeni FIREBASE_ETKIN 'true' olmadan ÇALIŞMAZ.
+# Gerekenler (Ayarlar > Secrets and variables > Actions):
+#   değişken FIREBASE_PROJE   : Firebase proje kimliği (ör. ressamim-12345)
+#   değişken FIREBASE_ETKIN   : true
+#   gizli    FIREBASE_SERVICE_ACCOUNT : "Firebase Hosting Admin" yetkili hizmet hesabının JSON anahtarı
+name: Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: firebase-hosting
+  cancel-in-progress: false
+
+jobs:
+  yukle:
+    if: vars.FIREBASE_ETKIN == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Yayın klasörünü hazırla
+        run: |
+          rsync -a --exclude-from=firebase/haric.txt ./ _yayin/
+          echo "Dosya: $(find _yayin -type f | wc -l)"
+          du -sh _yayin
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Hizmet hesabı anahtarı
+        run: printf '%s' "$ANAHTAR" > "$RUNNER_TEMP/fb.json"
+        env:
+          ANAHTAR: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: Firebase'e yükle (yalnız değişen dosyalar gider)
+        run: npx --yes firebase-tools@16 deploy --only hosting --project "$PROJE" --non-interactive --message "$GITHUB_SHA"
+        env:
+          PROJE: ${{ vars.FIREBASE_PROJE }}
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/fb.json
+
+      - name: Anahtarı sil
+        if: always()
+        run: rm -f "$RUNNER_TEMP/fb.json"

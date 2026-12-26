@@ -1,0 +1,13 @@
+# Firebase'e yüklenmeyecek dosyalar (rsync --exclude-from). Yalnız sitede sunulanlar yüklenir.
+/.git/
+/.github/
+/.gitignore
+/.nojekyll
+/CNAME
+/arac/
+/r2/
+/firebase/
+/firebase.json
+/_yayin/
+*.py
+*.head
