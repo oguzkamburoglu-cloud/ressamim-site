@@ -60,8 +60,11 @@ def menu_ogeleri(dil):
     a = ana(dil)
     import veliler_dil as VD
     veliler = '/veliler/' if dil == 'tr' else (VD.hub_yol(dil) if dil in VD.diller_olan() else f'{a}#ebeveyn')
+    # Özellikler (Oguz, 26 Ara 2026: "bütün özellikleri tanıtacak videolar ekle"): ayrı sayfa, Nasıl çalışır'ın arkasında.
+    import ozellik_veri as OZ
     return _ozel_ekle(dil, [
-            ('nasil', m['menu_nasil'], f'{a}#nasil'), ('uyelik', m['menu_uyelik'], f'{a}#uyelik'),
+            ('nasil', m['menu_nasil'], f'{a}#nasil'), ('ozellik', OZ.METIN[dil]['menu'], OZ.hub_yol(dil)),
+            ('uyelik', m['menu_uyelik'], f'{a}#uyelik'),
             ('veliler', m['menu_ebeveyn'], veliler), ('etkinlik', m['menu_etkinlik'], etkinlik_kok(dil)),
             ('sss', m['menu_sss'], f'{a}#sss')])
 

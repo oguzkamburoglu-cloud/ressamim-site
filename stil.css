@@ -264,8 +264,11 @@ section { padding: 96px 0; }
 /* 7 menü öğesi (Sınıf Paketleri eklendi, 17 Ara 2026): tek satır kalsın, sığmazsa telefon menüsüne geç */
 .menu { gap: 2px; }
 .menu a { white-space: nowrap; padding: 8px 9px; }
-@media (max-width: 1280px) { .menu a { padding: 8px 8px; font-size: .92rem; } }
-@media (max-width: 1180px) {
+/* 9 menü öğesi (Özellikler eklendi, 26 Ara 2026): dar masaüstünde telefon menüsüne erken geç */
+/* Üst çubuk sayfa kabından geniş: 9 öğe uzun dillerde (fr, ru) 1120 px'e sığmıyor. */
+.cubuk .kap { width: min(1420px, 100% - 32px); }
+@media (max-width: 1480px) { .menu a { padding: 8px 7px; font-size: .92rem; } }
+@media (max-width: 1440px) {
   .menu { display: none; }
   .mobil-menu { display: block; }
   .indir { padding: 9px 13px 9px 11px; }
@@ -342,3 +345,24 @@ section { padding: 96px 0; }
 .alt .diller a[aria-current] { color: var(--grafit); }
 @media (max-width: 900px) { .alt .sutunlar { grid-template-columns: 1fr 1fr; } .alt .tanit, .alt .etk-sutun { grid-column: 1 / -1; } }
 @media (max-width: 480px) { .alt .sutunlar { grid-template-columns: 1fr; } }
+
+/* ---------- Özellikler: videolu kartlar (ana sayfada bölüm, /ozellikler/ sayfasında hepsi) ---------- */
+.ozellikler { background: var(--kagit); }
+.oz-izgara { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 28px 24px; }
+.oz-kart { display: flex; flex-direction: column; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 28px; overflow: hidden; box-shadow: var(--golge-1); }
+.oz-sahne { position: relative; display: flex; justify-content: center; padding: 26px 18px 22px; background: color-mix(in srgb, var(--r) 22%, var(--kagit)); }
+.telefon.kucuk { width: min(200px, 60vw); border-radius: 32px; padding: 8px; }
+.telefon.kucuk video { border-radius: 25px; }
+.oz-sahne .ses { inset-inline-end: 12px; top: auto; bottom: 12px; padding: 8px 12px 8px 8px; font-size: .82rem; gap: 7px; }
+.oz-sahne .ses .halka { width: 24px; height: 24px; }
+.oz-sahne .ses .halka svg { width: 14px; height: 14px; }
+.oz-yazi { padding: 18px 22px 22px; }
+.oz-yazi h3 { font-size: 1.18rem; margin: 0 0 6px; }
+.oz-yazi p { margin: 0; color: var(--soluk); font-size: .98rem; }
+.oz-hepsi { margin: 40px 0 0; text-align: center; }
+.oz-giris { padding-top: 36px; }
+.oz-giris h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); margin: 6px 0 12px; }
+.oz-giris .magaza { display: flex; justify-content: center; margin-top: 18px; }
+.oz-giris .yol { margin-bottom: 28px; font-size: .92rem; color: var(--soluk); display: flex; gap: 8px; flex-wrap: wrap; }
+.oz-giris .yol a { color: inherit; }
+@media (max-width: 560px) { .oz-izgara { grid-template-columns: 1fr; } .telefon.kucuk { width: min(230px, 66vw); } }
