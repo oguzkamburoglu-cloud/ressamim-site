@@ -30,7 +30,9 @@
   var metin = (YAZI[dil] || YAZI.en) + ' ' + (simdi.getMonth() === 0 ? '2027' : '2027 ✨');
 
   var css = '' +
-    '.yb-zincir{position:fixed;top:0;left:0;right:0;height:22px;z-index:2147483000;pointer-events:none;overflow:hidden}' +
+    '.yb-zincir{position:fixed;top:0;left:0;right:0;height:22px;z-index:2147483000;pointer-events:none;overflow:hidden;background:#FAF6EE}' +
+    /* Işıklar kendi şeridinde dursun: üst çubuğu ve sayfayı zincirin altına it, logo ve yazılarla karışmasın. */
+    'body{padding-top:22px}.cubuk{top:22px}html{scroll-padding-top:114px}' +
     '.yb-zincir svg{display:block;width:100%;height:22px}' +
     '.yb-amp{animation:yb-yan 2.4s ease-in-out infinite}' +
     '.yb-amp:nth-child(3n){animation-delay:.8s}.yb-amp:nth-child(3n+1){animation-delay:1.6s}' +
@@ -40,10 +42,10 @@
     'padding:7px 8px 7px 14px;border-radius:999px;background:#b3123a;color:#fff;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;' +
     'box-shadow:0 6px 20px rgba(120,10,40,.28);opacity:0;transition:opacity .4s,transform .4s;max-width:calc(100vw - 24px)}' +
     '.yb-rozet.yb-acik{opacity:1;transform:none}' +
-    '@media (max-width:640px){.yb-rozet{bottom:auto;top:84px;left:12px}}' +
+    '@media (max-width:640px){.yb-rozet{bottom:16px;left:12px}}' +
     '.yb-rozet button{all:unset;cursor:pointer;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:14px;line-height:1}' +
     '.yb-rozet button:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
-    '@media print{.yb-zincir,.yb-kar,.yb-rozet{display:none!important}}' +
+    '@media print{.yb-zincir,.yb-kar,.yb-rozet{display:none!important}body{padding-top:0}}' +
     (az ? '.yb-amp{animation:none}' : '');
 
   function zincir() {
