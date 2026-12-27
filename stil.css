@@ -187,6 +187,12 @@ section { padding: 96px 0; }
 .izgara .simge svg { width: 24px; height: 24px; }
 .izgara h3 { font-size: 1.15rem; margin-bottom: 6px; }
 .izgara p { color: var(--soluk); margin: 0; font-size: .98rem; }
+/* Öne çıkanlar: ana sayfada rakamların altında, 12 kısa kart (arac/tanitim_veri.py) */
+.one-cikan { padding-bottom: 40px; }
+.izgara.dort { grid-template-columns: repeat(4, 1fr); }
+.izgara.dort article { padding: 22px; }
+.izgara.dort h3 { font-size: 1.08rem; }
+.izgara.dort p { font-size: .95rem; }
 
 /* ---------- SSS ---------- */
 .sss { background: var(--kart); border-block: 1px solid var(--cizgi); }
@@ -217,13 +223,16 @@ section { padding: 96px 0; }
   .ses { inset-inline-end: -16px; }
   .vitrin { gap: 40px; }
   .vitrin .sahne { order: -1; }
-  .izgara { grid-template-columns: 1fr 1fr; }
+  .izgara, .izgara.dort { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 680px) {
   section { padding: 68px 0; }
   .hero { padding: 24px 0 56px; }
   .rakamlar ul { grid-template-columns: 1fr 1fr; gap: 20px; }
-  .adimlar, .izgara, .uyelik ul { grid-template-columns: 1fr; }
+  .adimlar, .izgara, .izgara.dort, .uyelik ul { grid-template-columns: 1fr; }
+  .izgara { gap: 12px; }
+  .izgara article, .izgara.dort article { display: grid; grid-template-columns: 42px 1fr; column-gap: 14px; padding: 18px; }
+  .izgara .simge { grid-row: span 2; width: 42px; height: 42px; margin: 0; }
   .adimlar { gap: 32px; }
   .sekme { padding: 16px; grid-template-columns: 40px 1fr; }
   .ayrinti, :lang(ar) .ayrinti, :lang(ur) .ayrinti { padding: 0 16px 16px; }

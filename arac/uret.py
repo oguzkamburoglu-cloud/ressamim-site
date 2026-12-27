@@ -15,6 +15,7 @@ import pathlib
 KOK = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(KOK / 'arac'))
 import etkinlik_dil as ED  # noqa: E402
+import tanitim_veri as TV  # noqa: E402
 SITE = 'https://ressamim.com'
 APP_STORE = 'https://apps.apple.com/app/id6835733111'
 # İndirim kampanyası (App Store teklif kodu, App Store Connect'te tanımlı: yıllık üyelik ilk yıl %50, 500 kullanım).
@@ -48,6 +49,14 @@ IKON = {
     'tik': '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.7"/>',
     'elma': '<path d="M16.4 12.6c0-2 1.6-3 1.7-3.1-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7A3.9 3.9 0 0 0 6.3 10c-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2s1.4-.6 2.6-.6 1.5.6 2.6.6 1.7-1 2.4-2c.8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3.1zM14.5 6.4c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.3 1.2-.5.6-1 1.5-.8 2.4.9.1 1.8-.4 2.3-1.1z" fill="currentColor" stroke="none"/>',
     'kalem': '<path d="M4 20l1.2-4.6L15.6 5a2.1 2.1 0 0 1 3 3L8.2 18.4 4 20z"/><path d="M13.8 6.8l3 3"/>',
+    'parilti': '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/>',
+    'balon': '<path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M7.5 9.5h9M7.5 12.5h6"/>',
+    'sonsuz': '<path d="M12 12c-2-2.7-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.3 5.5-4zm0 0c2 2.7 3.6 4 5.5 4a4 4 0 0 0 0-8c-1.9 0-3.5 1.3-5.5 4z"/>',
+    'kart': '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15l3-3.5 2.5 2.5L17 9"/>',
+    'goz': '<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+    'zil': '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+    'indir': '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
+    'yol': '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H16"/>',
     'play': '<path d="M5 3.8l11.2 8.2L5 20.2V3.8z" fill="currentColor" stroke="none"/><path d="M5 3.8l9.2 9.5M5 20.2l9.2-6.9" stroke="#fff" stroke-width="1"/>',
 }
 
@@ -155,9 +164,12 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
 
     adimlar = '\n'.join(f'        <li style="--r: {c}"><h3>{e(m[f"adim{i}_h"])}</h3><p>{e(m[f"adim{i}_p"])}</p></li>'
                         for i, c in [(1, 'var(--sulu)'), (2, 'var(--okr)'), (3, 'var(--gul)')])
-    ebeveyn = '\n'.join(f'''        <article class="belir" style="--r: {c}"><span class="simge">{ikon(ik)}</span><h3>{e(m[f"e{i}_h"])}</h3><p>{e(m[f"e{i}_p"])}</p></article>'''
-                        for i, ik, c in [(1, 'reklam', '#E58A93'), (2, 'kilit', '#6E9BC5'), (3, 'saat', '#E9B44C'),
-                                         (4, 'grafik', '#8BBF85'), (5, 'aile', '#8E6CB8'), (6, 'kamera', '#C8553D')])
+    T = TV.METIN[dil]
+    one_cikan = '\n'.join(f'        <article class="belir" style="--r: {c}"><span class="simge">{ikon(ik)}</span><h3>{e(T["oc"][k][0])}</h3><p>{e(T["oc"][k][1])}</p></article>'
+                           for k, ik, c in TV.ONE_CIKAN)
+    ebeveyn = '\n'.join(f'        <article class="belir" style="--r: {c}"><span class="simge">{ikon(ik)}</span><h3>{e(T["eb"][k][0])}</h3><p>{e(T["eb"][k][1])}</p></article>'
+                         for k, ik, c in TV.EBEVEYN)
+    S = TV.SAYILAR
     sss = '\n'.join(f'        <details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in m['sss'])
     import ozellik
     ozellik_bant = ozellik.bant(dil, r)
@@ -218,9 +230,22 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
 
   <div class="rakamlar">
     <ul class="kap">
-      <li><b>4–12</b><span>{e(m["rakam_yas"])}</span></li><li><b>11</b><span>{e(m["rakam_dil"])}</span></li><li><b>200</b><span>{e(m["rakam_ders"])}</span></li><li><b>0</b><span>{e(m["rakam_reklam"])}</span></li>
+      <li><b>4–12</b><span>{e(m["rakam_yas"])}</span></li><li><b>{S["dil"]}</b><span>{e(m["rakam_dil"])}</span></li><li><b>{S["ders"]}</b><span>{e(m["rakam_ders"])}</span></li><li><b>0</b><span>{e(m["rakam_reklam"])}</span></li>
     </ul>
   </div>
+
+  <section class="one-cikan" id="one-cikan">
+    <div class="kap">
+      <div class="bolum-basi orta belir">
+        <span class="ust-baslik">{e(T["oc_ust"])}</span>
+        <h2>{e(T["oc_h2"])}</h2>
+        <p>{e(T["oc_p"])}</p>
+      </div>
+      <div class="izgara dort">
+{one_cikan}
+      </div>
+    </div>
+  </section>
 
   <section id="nasil">
     <div class="kap">
@@ -274,10 +299,10 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
           {app_store}
         </div>
         <ul>
-          <li><b>200</b><span>{e(m["uyelik_ders"])}</span></li>
-          <li><b>9</b><span>{e(m["uyelik_oyun"])}</span></li>
-          <li><b>50</b><span>{e(m["uyelik_dergi"])}</span></li>
-          <li><b>50</b><span>{e(m["uyelik_boyama"])}</span></li>
+          <li><b>{S["ders"]}</b><span>{e(m["uyelik_ders"])}</span></li>
+          <li><b>{S["oyun"]}</b><span>{e(m["uyelik_oyun"])}</span></li>
+          <li><b>{S["dergi"]}</b><span>{e(m["uyelik_dergi"])}</span></li>
+          <li><b>{S["boyama"]}</b><span>{e(m["uyelik_boyama"])}</span></li>
         </ul>
       </div>
     </div>
@@ -288,6 +313,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
       <div class="bolum-basi orta belir">
         <span class="ust-baslik">{e(m["ebeveyn_ust"])}</span>
         <h2>{e(m["ebeveyn_h2"])}</h2>
+        <p>{e(T["eb_p"])}</p>
       </div>
       <div class="izgara">
 {ebeveyn}
