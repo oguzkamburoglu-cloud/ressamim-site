@@ -169,9 +169,9 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     adimlar = '\n'.join(f'        <li style="--r: {c}"><h3>{e(m[f"adim{i}_h"])}</h3><p>{e(m[f"adim{i}_p"])}</p></li>'
                         for i, c in [(1, 'var(--sulu)'), (2, 'var(--okr)'), (3, 'var(--gul)')])
     T = TV.METIN[dil]
-    one_cikan = '\n'.join(f'        <article class="belir" style="--r: {c}"><span class="simge">{ikon(ik)}</span><h3>{e(TV.metin(dil, kn, k)[0])}</h3><p>{e(TV.metin(dil, kn, k)[1])}</p></article>'
+    one_cikan = '\n'.join(f'        <article class="belir" style="--r: {c}"><span class="simge a-{ik}">{ikon(ik)}</span><h3><span class="vurgu">{e(TV.metin(dil, kn, k)[0])}</span></h3><p>{e(TV.metin(dil, kn, k)[1])}</p></article>'
                            for k, ik, c, kn in TV.one_cikan())
-    ebeveyn = '\n'.join(f'        <article class="belir" style="--r: {c}"><span class="simge">{ikon(ik)}</span><h3>{e(TV.metin(dil, kn, k)[0])}</h3><p>{e(TV.metin(dil, kn, k)[1])}</p></article>'
+    ebeveyn = '\n'.join(f'        <article class="belir" style="--r: {c}"><span class="simge a-{ik}">{ikon(ik)}</span><h3><span class="vurgu">{e(TV.metin(dil, kn, k)[0])}</span></h3><p>{e(TV.metin(dil, kn, k)[1])}</p></article>'
                          for k, ik, c, kn in TV.ebeveyn())
     S = TV.SAYILAR
     sss = '\n'.join(f'        <details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in m['sss'])
