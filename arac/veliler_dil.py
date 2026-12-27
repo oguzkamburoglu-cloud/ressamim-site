@@ -64,6 +64,7 @@ SLUG = {
     'muzikle-resim': 'drawing-to-music',
     'origami-ile-baslamak': 'getting-started-with-origami',
     'suluboyaya-baslamak': 'getting-started-with-watercolor',
+    'cocukla-kolaj-yapmak': 'making-collages-with-kids',
     'yazdirilabilir-cizim-sayfalari': 'printable-drawing-pages',
     'yazdirilabilir-cizim-oyunlari': 'printable-drawing-games',
     'ceylan-boyama': 'gazelle-coloring-page',
