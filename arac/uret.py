@@ -156,6 +156,20 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
         </div>''')
     sekmeler = '\n'.join(sekmeler)
     # Vitrinde her sekmenin kendi videosu; ders sekmesi girişte dönen 5 dersten farklı bir dersi gösterir.
+    eb_film = ''
+    if TV.SURUM_12_YAYINDA:
+        fb, fa = TV.EB_FILM[dil]
+        eb_film = f'''
+      <div class="eb-film belir">
+        <div class="telefon kucuk">
+          <video id="v-ebeveyn" data-oto loop muted playsinline preload="metadata" poster="{r}video/{video(dil, 'ebeveyn-film')}/ebeveyn-film.jpg" aria-label="{e(fb)}"><source src="{r}video/{video(dil, 'ebeveyn-film')}/ebeveyn-film.mp4" type="video/mp4"></video>
+        </div>
+        <div class="eb-film-yazi">
+          <h3>{e(fb)}</h3>
+          <p>{e(fa)}</p>
+          <button class="ses" type="button" data-ses="v-ebeveyn" data-acik="{e(m["ses_ac"])}" data-kapali="{e(m["ses_kapat"])}" aria-pressed="false"><span class="halka">{ikon("ses")}</span><span class="yazi">{e(m["ses_ac"])}</span></button>
+        </div>
+      </div>'''
     vitrin_videolar = '\n          '.join(vid(VITRIN_VIDEO.get(s, s), f'v-{s}', gizli=(s != 'ders')) for s in ['ders', 'atolye', 'oyun', 'dergi'])
 
     v0 = video(dil, 'ders')
@@ -318,7 +332,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
         <span class="ust-baslik">{e(m["ebeveyn_ust"])}</span>
         <h2>{e(m["ebeveyn_h2"])}</h2>
         <p>{e(T["eb_p"])}</p>
-      </div>
+      </div>{eb_film}
       <div class="izgara">
 {ebeveyn}
       </div>{plan}
