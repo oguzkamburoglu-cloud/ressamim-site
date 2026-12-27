@@ -69,6 +69,9 @@ PAKETLER = [
     {'slug': 'cicekler-bocekler-3-5', 'en': 'flowers-and-bugs-ages-3-5', 'yas': 0, 'tarif': [
         ('cicek-boyama', 'cicekler', 6, 20), ('cicek-boyama', 'bahce', 3, 10), ('hayvan-boyama', 'bocekler', 2, 10),
         ('noktalari-birlestir', 't-cicek', 3, 5), ('sayilarla-boyama', 't-cicek', 3, 0), ('labirent', 'kolay', 3, 12)]},
+    {'slug': 'hayvan-atolyesi-7-12', 'en': 'animal-studio-ages-7-12', 'yas': 2, 'tarif': [
+        ('hayvan-boyama', 'vahsi', 3, 40), ('simetri-tamamlama', 't-hayvan', 5, 10), ('adim-adim-cizim', 't-hayvan', 5, 30),
+        ('sayilarla-boyama', 't-hayvan', 4, 14), ('noktalari-birlestir', 't-hayvan', 3, 26)]},
 ]
 
 _SIRA = DILLER
@@ -97,6 +100,20 @@ def _k(*konular):
 
 
 METIN = {
+    'hayvan-atolyesi-7-12': (
+        _d('Hayvan atölyesi', 'Animal Studio', 'Taller de animales', 'Atelier des animaux', 'Oficina de animais',
+           'Мастерская животных', '动物画室', 'जानवरों की कार्यशाला', 'প্রাণীদের কর্মশালা', 'ورشة الحيوانات', 'جانوروں کی ورکشاپ'),
+        _d('Ayrıntılı vahşi hayvan boyamaları, hayvan simetrisi ve adım adım hayvan çizimi, sayılarla boyama ve noktaları birleştir.',
+           'Detailed wild animal pictures to color, animal symmetry and step-by-step animal drawing, color by number and dot-to-dots.',
+           'Animales salvajes detallados para colorear, simetría y dibujo paso a paso de animales, colorear por números y unir puntos.',
+           'Coloriages détaillés d’animaux sauvages, symétrie et dessin étape par étape d’animaux, coloriages magiques et points à relier.',
+           'Animais selvagens detalhados para colorir, simetria e desenho passo a passo de animais, pintura por números e ligar pontos.',
+           'Подробные раскраски с дикими животными, симметрия и пошаговое рисование животных, раскраски по номерам и соединение точек.',
+           '细节丰富的野生动物涂色，动物对称补画和分步绘画，数字涂色和连点成画。',
+           'बारीक जंगली जानवरों के चित्र रंगो, जानवरों की समरूपता और क़दम-दर-क़दम चित्र, संख्या से रंग और बिंदु जोड़ो।',
+           'বিস্তারিত বন্য প্রাণীর ছবি রং করো, প্রাণীর প্রতিসাম্য আর ধাপে ধাপে আঁকা, সংখ্যা দেখে রং আর বিন্দু মেলাও।',
+           'حيوانات برية مفصلة للتلوين، وتماثل الحيوانات ورسمها خطوة بخطوة، والتلوين بالأرقام وتوصيل النقاط.',
+           'تفصیلی جنگلی جانور رنگو، جانوروں کی تشاکل اور قدم بہ قدم ڈرائنگ، نمبر سے رنگ اور نقطے ملاؤ۔')),
     'tasitlar-5-7': (
         _d('Taşıtlar', 'Vehicles', 'Vehículos', 'Véhicules', 'Veículos', 'Транспорт', '交通工具', 'वाहन', 'যানবাহন',
            'وسائل النقل', 'سواریاں'),
