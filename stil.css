@@ -20,7 +20,7 @@
 :lang(hi) { --govde: "Nunito", "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", system-ui, sans-serif; }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--kagit); color: var(--metin); font: 17px/1.65 var(--govde); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 :lang(ar) body, :lang(ur) body { line-height: 1.85; }
 h1, h2, h3 { font-family: var(--baslik); color: var(--grafit); margin: 0 0 12px; line-height: 1.12; letter-spacing: -.01em; }
@@ -41,14 +41,14 @@ img, video, svg { display: block; max-width: 100%; }
 /* ---------- üst çubuk ---------- */
 .cubuk { position: sticky; top: 0; z-index: 20; background: rgba(250, 246, 238, .82); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; }
 .cubuk.kaydi { border-bottom-color: var(--cizgi); }
-.cubuk .kap { display: flex; align-items: center; gap: 18px; height: 68px; }
-.marka { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--grafit); font: 800 1.35rem/1 "Baloo 2", "Nunito", sans-serif; margin-inline-end: auto; }
+.cubuk .kap { display: flex; align-items: center; gap: 18px; height: 76px; }
+.marka { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--grafit); font: 800 1.6rem/1 "Baloo 2", "Nunito", sans-serif; margin-inline-end: auto; }
 .menu { display: flex; gap: 4px; }
 .menu a { text-decoration: none; color: var(--grafit-2); font-weight: 700; font-size: .96rem; padding: 8px 12px; border-radius: 10px; }
 .menu a:hover { background: var(--kagit-2); }
 .menu a[aria-current] { color: var(--grafit); background: var(--kagit-2); }
 .dil { position: relative; }
-.dil summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: .95rem; color: var(--grafit); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--kart); }
+.dil summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 1.05rem; color: var(--grafit); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--kart); }
 .dil summary::-webkit-details-marker { display: none; }
 .dil summary svg { width: 18px; height: 18px; }
 .dil ul { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); margin: 0; padding: 6px; list-style: none; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; box-shadow: var(--golge-2); min-width: 190px; columns: 1; }
@@ -240,16 +240,16 @@ section { padding: 96px 0; }
 /* İndirim kampanyası şeridi (arac/uret.py KAMPANYA_KODU) */
 .kampanya { background: #FFF1E6; border-bottom: 2px solid #E07A3F; }
 .kampanya .kap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; padding-block: 12px; text-align: center; }
-.kampanya p { margin: 0; font-weight: 700; color: #8A3B12; }
+.kampanya p { margin: 0; font-weight: 700; font-size: 1.12rem; color: #8A3B12; }
 .kampanya .kod { white-space: nowrap; margin-inline-start: 6px; color: var(--metin); }
 .kampanya .kod b { letter-spacing: .08em; background: #fff; border: 1.5px dashed #E07A3F; border-radius: 8px; padding: 1px 8px; }
-.kampanya .dugme { padding: 8px 18px; font-size: .95rem; }
+.kampanya .dugme { padding: 9px 20px; font-size: 1.05rem; }
 
 /* ---------- ortak üst çubuk: indir düğmesi ve dar ekran menüsü (arac/ortak.py) ---------- */
-.marka img { width: 38px; height: 38px; border-radius: 11px; box-shadow: var(--golge-1); }
-.indir { display: inline-flex; align-items: center; gap: 7px; flex: none; white-space: nowrap; text-decoration: none; background: var(--grafit); color: #fff; font: 800 .93rem/1 var(--govde); padding: 10px 16px 10px 13px; border-radius: 999px; box-shadow: 0 8px 18px -8px rgba(47, 48, 54, .6); transition: transform .15s, background .15s; }
+.marka img { width: 44px; height: 44px; border-radius: 11px; box-shadow: var(--golge-1); }
+.indir { display: inline-flex; align-items: center; gap: 7px; flex: none; white-space: nowrap; text-decoration: none; background: var(--grafit); color: #fff; font: 800 1.05rem/1 var(--govde); padding: 11px 18px 11px 14px; border-radius: 999px; box-shadow: 0 8px 18px -8px rgba(47, 48, 54, .6); transition: transform .15s, background .15s; }
 .indir:hover { background: #1F2025; transform: translateY(-1px); }
-.indir svg { width: 17px; height: 17px; }
+.indir svg { width: 19px; height: 19px; }
 .mobil-menu { display: none; }
 .mobil-menu summary { list-style: none; cursor: pointer; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--cizgi); background: var(--kart); color: var(--grafit); }
 .mobil-menu summary::-webkit-details-marker { display: none; }
@@ -266,8 +266,12 @@ section { padding: 96px 0; }
 .menu a { white-space: nowrap; padding: 8px 9px; }
 /* 9 menü öğesi (Özellikler eklendi, 26 Ara 2026): dar masaüstünde telefon menüsüne erken geç */
 /* Üst çubuk sayfa kabından geniş: 9 öğe uzun dillerde (fr, ru) 1120 px'e sığmıyor. */
-.cubuk .kap { width: min(1420px, 100% - 32px); }
+.cubuk .kap { width: min(1460px, 100% - 32px); }
+@media (min-width: 1441px) { .cubuk .kap { gap: 14px; } }
 @media (max-width: 1480px) { .menu a { padding: 8px 7px; font-size: .92rem; } }
+/* Yazılar büyüdü (27 Ara 2026): menü görünürken sığsın diye logo küçülmesin, İndir düğmesi biraz daralsın. */
+.marka, .dil { flex: none; }
+@media (max-width: 1640px) { .indir { font-size: .95rem; padding: 10px 15px 10px 12px; } }
 @media (max-width: 1440px) {
   .menu { display: none; }
   .mobil-menu { display: block; }
@@ -277,7 +281,8 @@ section { padding: 96px 0; }
   .indir span { display: none; }
   .indir { padding: 10px; }
   .dil summary { padding: 8px 9px; }
-  .marka { font-size: 1.2rem; }
+  .marka { font-size: 1.4rem; }
+  .marka img { width: 40px; height: 40px; }
 }
 
 /* ---------- yazdırılabilir sayfalar: menüde belirgin bağlantı + telefonda şerit ---------- */
@@ -366,3 +371,9 @@ section { padding: 96px 0; }
 .oz-giris .yol { margin-bottom: 28px; font-size: .92rem; color: var(--soluk); display: flex; gap: 8px; flex-wrap: wrap; }
 .oz-giris .yol a { color: inherit; }
 @media (max-width: 560px) { .oz-izgara { grid-template-columns: 1fr; } .telefon.kucuk { width: min(230px, 66vw); } }
+@media (max-width: 360px) {
+  .cubuk .kap { gap: 7px; }
+  .marka { font-size: 1.22rem; gap: 7px; }
+  .marka img { width: 36px; height: 36px; }
+  .dil summary svg { display: none; }
+}

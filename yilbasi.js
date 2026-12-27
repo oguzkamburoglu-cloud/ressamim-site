@@ -1,6 +1,6 @@
 /* Yılbaşı teması (19 Ara 2026 – 7 Oca 2027). Tek dosya, kendi kendine kapanır.
-   Ekler: üstte ışık zinciri, hafif kar, birkaç saniye görünen "Mutlu yıllar" rozeti.
-   Sayfaya dokunmaz: hepsi pointer-events:none katmanlar (rozet hariç). Bitiş tarihinden sonra hiçbir şey yapmaz.
+   Ekler: üstte ışık zinciri, hafif kar, ışık şeridinin ortasında "Mutlu yıllar" yazısı.
+   Sayfaya dokunmaz: hepsi pointer-events:none katmanlar. Bitiş tarihinden sonra hiçbir şey yapmaz.
    Kaldırmak: <script src="/yilbasi.js"> etiketini silmek ya da bu dosyayı boşaltmak yeter. */
 (function () {
   'use strict';
@@ -16,7 +16,6 @@
   var az = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ANAHTAR = 'yilbasi_kapali';
   function kapaliMi() { try { return sessionStorage.getItem(ANAHTAR) === '1'; } catch (e) { return false; } }
-  function kapat() { try { sessionStorage.setItem(ANAHTAR, '1'); } catch (e) {} }
 
   var dil = ((d.documentElement.getAttribute('lang') || 'tr') + '').toLowerCase().slice(0, 2);
   var YAZI = {
@@ -26,24 +25,21 @@
     el: 'Καλή χρονιά!', ja: 'あけましておめでとう！', ko: '새해 복 많이 받으세요!', nl: 'Gelukkig nieuwjaar!',
     pl: 'Szczęśliwego Nowego Roku!', id: 'Selamat Tahun Baru!', fa: 'سال نو مبارک!'
   };
-  var KAPAT = { tr: 'Kapat', de: 'Schließen', es: 'Cerrar', fr: 'Fermer', it: 'Chiudi', pt: 'Fechar', ru: 'Закрыть', ar: 'إغلاق' };
   var metin = (YAZI[dil] || YAZI.en) + ' ' + (simdi.getMonth() === 0 ? '2027' : '2027 ✨');
 
   var css = '' +
-    '.yb-zincir{position:fixed;top:0;left:0;right:0;height:22px;z-index:2147483000;pointer-events:none;overflow:hidden}' +
+    '.yb-zincir{position:fixed;top:0;left:0;right:0;height:22px;z-index:2147483000;pointer-events:none;overflow:hidden;background:#FAF6EE}' +
+    /* Işıklar kendi şeridinde dursun: üst çubuğu ve sayfayı zincirin altına it, logo ve yazılarla karışmasın. */
+    'body{padding-top:22px}.cubuk{top:22px}html{scroll-padding-top:114px}' +
     '.yb-zincir svg{display:block;width:100%;height:22px}' +
     '.yb-amp{animation:yb-yan 2.4s ease-in-out infinite}' +
     '.yb-amp:nth-child(3n){animation-delay:.8s}.yb-amp:nth-child(3n+1){animation-delay:1.6s}' +
     '@keyframes yb-yan{0%,100%{opacity:1}50%{opacity:.45}}' +
     '.yb-kar{position:fixed;inset:0;width:100%;height:100%;z-index:2147482999;pointer-events:none}' +
-    '.yb-rozet{position:fixed;bottom:24px;left:24px;transform:translateY(8px);z-index:2147483001;display:flex;align-items:center;gap:8px;' +
-    'padding:7px 8px 7px 14px;border-radius:999px;background:#b3123a;color:#fff;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;' +
-    'box-shadow:0 6px 20px rgba(120,10,40,.28);opacity:0;transition:opacity .4s,transform .4s;max-width:calc(100vw - 24px)}' +
-    '.yb-rozet.yb-acik{opacity:1;transform:none}' +
-    '@media (max-width:640px){.yb-rozet{bottom:auto;top:84px;left:12px}}' +
-    '.yb-rozet button{all:unset;cursor:pointer;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:14px;line-height:1}' +
-    '.yb-rozet button:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
-    '@media print{.yb-zincir,.yb-kar,.yb-rozet{display:none!important}}' +
+    /* "Mutlu yıllar" yazısı ışık şeridinin ortasında durur: sayfadaki hiçbir yazının ya da düğmenin üstüne binmez. */
+    '.yb-yazi{position:absolute;top:2px;left:50%;transform:translateX(-50%);height:18px;padding:0 12px;border-radius:999px;background:#b3123a;color:#fff;' +
+    'font:700 12px/18px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;white-space:nowrap;box-shadow:0 2px 6px rgba(120,10,40,.25)}' +
+    '@media print{.yb-zincir,.yb-kar{display:none!important}body{padding-top:0}}' +
     (az ? '.yb-amp{animation:none}' : '');
 
   function zincir() {
@@ -105,18 +101,11 @@
     if (!d.body) return;
     var st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
     var z = d.createElement('div'); z.className = 'yb-zincir'; z.innerHTML = zincir(); d.body.appendChild(z);
+    var yz = d.createElement('span'); yz.className = 'yb-yazi'; yz.textContent = '🎄 ' + metin;
+    if (dil === 'ar' || dil === 'ur' || dil === 'fa') yz.dir = 'rtl';
+    z.appendChild(yz);
     if (kapaliMi()) return;
     var k = kar(); if (k) d.body.appendChild(k);
-    try { if (sessionStorage.getItem('yilbasi_rozet') === '1') return; sessionStorage.setItem('yilbasi_rozet', '1'); } catch (e) {}
-    var r = d.createElement('div'); r.className = 'yb-rozet'; r.setAttribute('role', 'status');
-    if (dil === 'ar' || dil === 'ur' || dil === 'fa') r.dir = 'rtl';
-    var sp = d.createElement('span'); sp.textContent = '🎄 ' + metin; r.appendChild(sp);
-    var b = d.createElement('button'); b.type = 'button'; b.textContent = '×';
-    b.setAttribute('aria-label', KAPAT[dil] || 'Close');
-    b.addEventListener('click', function () { kapat(); r.remove(); if (k && k.durdur) k.durdur(); });
-    r.appendChild(b); d.body.appendChild(r);
-    setTimeout(function () { r.classList.add('yb-acik'); }, 900);
-    setTimeout(function () { r.classList.remove('yb-acik'); setTimeout(function () { r.remove(); }, 500); }, 9000);
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', basla); else basla();
 })();
