@@ -1655,6 +1655,209 @@ GUNLER = [
   'slug': 'dunya-kar-gunu',
   'tarih': '2027-01-17',
   'ulkeler': []},
+ {'metin': {'ar': {'aciklama': 'أوراق مجانية ليوم التوعية بالبطاريق: صفحة تلوين فيها بطاريق على قطع الجليد وجبال جليدية '
+                              'وأسماك، وقالب ملصق، وقطع كولاج، وورقة واجب للرسم والكتابة.',
+                  'ad': 'يوم التوعية بالبطاريق (20 يناير)',
+                  'fikirler': ['كولاج: قصّ البطاريق والصغير والجبل الجليدي والأسماك وقطعة الجليد والصقها على ورق مقوى '
+                               'أزرق لتصنع بحرك الجليدي.',
+                               'ملصق: اكتب على الشريط «هيا نحمي البطاريق» وارسم في الوسط عائلة البطاريق المفضلة لديك.',
+                               'تلوين: لوّن ظهور البطاريق بالأسود واترك بطونها بيضاء، واستعمل البرتقالي للمناقير '
+                               'والأقدام، والأزرق للبحر، والأزرق الفاتح للجبال الجليدية.'],
+                  'giris': 'يحتفل بيوم التوعية بالبطاريق كل عام في 20 يناير للتعرف إلى البطاريق والبحار الباردة التي '
+                           'تعيش فيها. لا تستطيع البطاريق الطيران، لكنها سباحة ماهرة تستعمل أجنحتها كالمجاديف. يعيش '
+                           'معظمها في نصف الكرة الجنوبي وتأكل السمك والحبار والكريل.',
+                  'h1': 'أنشطة يوم التوعية بالبطاريق: أوراق مجانية للبطاريق والجبال الجليدية والأسماك',
+                  'ipucu': 'لا توجد في الأوراق كلمات ولا أرقام. قبل التلوين عدّوا البطاريق في الرسم وابحثوا عن الصغير. '
+                           'ثم تحدثوا عن كيف تدفأ البطاريق في البرد: ريش كثيف وطبقة دهن سميكة والتجمع متلاصقة.',
+                  'slug': 'penguin-awareness-day',
+                  'tarih_metni': '20 يناير 2027'},
+           'bn': {'aciklama': 'পেঙ্গুইন সচেতনতা দিবসের বিনামূল্যে পাতা: বরফের চাঁইয়ে পেঙ্গুইন, হিমশৈল আর মাছ নিয়ে রং '
+                              'করার পাতা, পোস্টার টেমপ্লেট, কোলাজের টুকরো আর আঁকো-লেখো হোমওয়ার্ক পাতা।',
+                  'ad': 'পেঙ্গুইন সচেতনতা দিবস (২০ জানুয়ারি)',
+                  'fikirler': ['কোলাজ: পেঙ্গুইন, ছানা, হিমশৈল, মাছ আর বরফের চাঁই কেটে নীল কার্ডে আঠা দিয়ে লাগাও; '
+                               'নিজের বরফের সমুদ্র বানাও।',
+                               'পোস্টার: ফিতায় “চলো পেঙ্গুইন বাঁচাই” লেখো আর মাঝখানে তোমার প্রিয় পেঙ্গুইন পরিবার '
+                               'আঁকো।',
+                               'রং করা: পেঙ্গুইনের পিঠ কালো আর পেট সাদা রাখো; ঠোঁট আর পা কমলা, সমুদ্র নীল আর হিমশৈল '
+                               'হালকা নীল করো।'],
+                  'giris': 'পেঙ্গুইন সচেতনতা দিবস প্রতি বছর ২০ জানুয়ারি পালিত হয়, পেঙ্গুইন আর তাদের ঠান্ডা সমুদ্র '
+                           'চেনার জন্য। পেঙ্গুইন উড়তে পারে না, কিন্তু দারুণ সাঁতারু; ডানা দাঁড়ের মতো ব্যবহার করে। '
+                           'বেশির ভাগ পেঙ্গুইন দক্ষিণ গোলার্ধে থাকে আর মাছ, স্কুইড ও ক্রিল খায়।',
+                  'h1': 'পেঙ্গুইন সচেতনতা দিবসের কাজ: পেঙ্গুইন, হিমশৈল আর মাছের বিনামূল্যে পাতা',
+                  'ipucu': 'পাতাগুলোতে কোনো শব্দ বা সংখ্যা নেই। রং করার আগে ছবির পেঙ্গুইনগুলো গুনুন আর ছানাটা খুঁজুন। '
+                           'তারপর কথা বলুন পেঙ্গুইন ঠান্ডায় কীভাবে গরম থাকে: ঘন পালক, চর্বির পুরু স্তর আর গা ঘেঁষে '
+                           'দাঁড়ানো।',
+                  'slug': 'penguin-awareness-day',
+                  'tarih_metni': '২০ জানুয়ারি ২০২৭'},
+           'en': {'aciklama': 'Free pages for Penguin Awareness Day: a coloring page with penguins on ice floes, '
+                              'icebergs and fish, a poster template, collage pieces and a draw-and-write homework '
+                              'page.',
+                  'ad': 'Penguin Awareness Day (20 January)',
+                  'fikirler': ['Collage: Cut out the penguins, the chick, the iceberg, the fish and the ice floe and '
+                               'glue them on blue card to build your own icy sea.',
+                               'Poster: Write “Let’s protect penguins” on the ribbon and draw your favorite penguin '
+                               'family in the middle.',
+                               'Coloring: Color the penguins’ backs black and leave their bellies white; use orange '
+                               'for beaks and feet, blue for the sea and light blue for the icebergs.'],
+                  'giris': 'Penguin Awareness Day is celebrated every year on 20 January to learn about penguins and '
+                           'the cold seas they live in. Penguins cannot fly, but they are excellent swimmers and use '
+                           'their wings like paddles. Most of them live in the Southern Hemisphere and eat fish, squid '
+                           'and krill.',
+                  'h1': 'Penguin Awareness Day activities: free penguin, iceberg and fish pages',
+                  'ipucu': 'The pages have no words or numbers. Before coloring, count the penguins in the picture and '
+                           'find the chick. Then talk about how penguins keep warm in the cold: thick feathers, a '
+                           'layer of fat and huddling together.',
+                  'slug': 'penguin-awareness-day',
+                  'tarih_metni': '20 January 2027'},
+           'es': {'aciklama': 'Hojas gratis para el Día de Concienciación sobre los Pingüinos: dibujo para colorear '
+                              'con pingüinos sobre témpanos, icebergs y peces, plantilla de cartel, piezas de collage '
+                              'y hoja de tarea para dibujar y escribir.',
+                  'ad': 'Día de Concienciación sobre los Pingüinos (20 de enero)',
+                  'fikirler': ['Collage: Recorta los pingüinos, la cría, el iceberg, los peces y el témpano y pégalos '
+                               'en una cartulina azul para crear tu propio mar helado.',
+                               'Cartel: Escribe “Cuidemos a los pingüinos” en la cinta y dibuja en el centro tu '
+                               'familia de pingüinos favorita.',
+                               'Colorear: Pinta de negro la espalda de los pingüinos y deja blanca la barriga; usa '
+                               'naranja para picos y patas, azul para el mar y celeste para los icebergs.'],
+                  'giris': 'El Día de Concienciación sobre los Pingüinos se celebra cada año el 20 de enero para '
+                           'conocer a los pingüinos y los mares fríos donde viven. Los pingüinos no pueden volar, pero '
+                           'nadan muy bien y usan las alas como remos. La mayoría vive en el hemisferio sur y come '
+                           'peces, calamares y kril.',
+                  'h1': 'Actividades del Día de los Pingüinos: hojas gratis de pingüinos, icebergs y peces',
+                  'ipucu': 'Las hojas no tienen palabras ni números. Antes de colorear, cuenten los pingüinos del '
+                           'dibujo y busquen la cría. Luego hablen de cómo se abrigan los pingüinos en el frío: plumas '
+                           'densas, una capa de grasa y juntarse unos con otros.',
+                  'slug': 'dia-del-pinguino',
+                  'tarih_metni': '20 de enero de 2027'},
+           'fr': {'aciklama': 'Fiches gratuites pour la Journée de sensibilisation aux manchots : coloriage avec des '
+                              'manchots sur la banquise, des icebergs et des poissons, modèle d’affiche, pièces de '
+                              'collage et fiche de devoir à dessiner et écrire.',
+                  'ad': 'Journée de sensibilisation aux manchots (20 janvier)',
+                  'fikirler': ['Collage : découpe les manchots, le petit, l’iceberg, les poissons et le bloc de glace '
+                               'et colle-les sur un carton bleu pour créer ta mer glacée.',
+                               'Affiche : écris « Protégeons les manchots » sur le ruban et dessine au milieu ta '
+                               'famille de manchots préférée.',
+                               'Coloriage : colorie le dos des manchots en noir et laisse le ventre blanc ; mets de '
+                               'l’orange pour le bec et les pattes, du bleu pour la mer et du bleu clair pour les '
+                               'icebergs.'],
+                  'giris': 'La Journée de sensibilisation aux manchots est célébrée chaque année le 20 janvier pour '
+                           'découvrir les manchots et les mers froides où ils vivent. Les manchots ne volent pas, mais '
+                           'ce sont d’excellents nageurs qui se servent de leurs ailes comme de rames. La plupart '
+                           'vivent dans l’hémisphère Sud et mangent des poissons, des calmars et du krill.',
+                  'h1': 'Journée des manchots : fiches gratuites manchots, icebergs et poissons',
+                  'ipucu': 'Les fiches n’ont ni mots ni chiffres. Avant de colorier, comptez les manchots du dessin et '
+                           'trouvez le petit. Parlez ensuite de la façon dont les manchots se tiennent chaud : des '
+                           'plumes serrées, une couche de graisse et en se serrant les uns contre les autres.',
+                  'slug': 'journee-des-manchots',
+                  'tarih_metni': '20 janvier 2027'},
+           'hi': {'aciklama': 'पेंगुइन जागरूकता दिवस के मुफ़्त पन्ने: बर्फ़ की सिल्लियों पर पेंगुइन, हिमखंडों और '
+                              'मछलियों वाला रंग भरने का पन्ना, पोस्टर टेम्पलेट, कोलाज के टुकड़े और बनाओ-लिखो होमवर्क '
+                              'पन्ना।',
+                  'ad': 'पेंगुइन जागरूकता दिवस (20 जनवरी)',
+                  'fikirler': ['कोलाज: पेंगुइन, बच्चा, हिमखंड, मछलियाँ और बर्फ़ की सिल्ली काटकर नीले कार्ड पर चिपकाओ '
+                               'और अपना बर्फ़ीला समुद्र बनाओ।',
+                               'पोस्टर: पट्टी पर “चलो पेंगुइन बचाएँ” लिखो और बीच में अपना पसंदीदा पेंगुइन परिवार बनाओ।',
+                               'रंग भरना: पेंगुइन की पीठ काली और पेट सफ़ेद रखो; चोंच और पैर नारंगी, समुद्र नीला और '
+                               'हिमखंड हल्के नीले करो।'],
+                  'giris': 'पेंगुइन जागरूकता दिवस हर साल 20 जनवरी को पेंगुइन और उनके ठंडे समुद्रों को जानने के लिए '
+                           'मनाया जाता है। पेंगुइन उड़ नहीं सकते, पर बहुत अच्छे तैराक हैं और पंखों को चप्पू की तरह '
+                           'चलाते हैं। ज़्यादातर पेंगुइन दक्षिणी गोलार्ध में रहते हैं और मछली, स्क्विड और क्रिल खाते '
+                           'हैं।',
+                  'h1': 'पेंगुइन जागरूकता दिवस गतिविधियाँ: पेंगुइन, हिमखंड और मछली के मुफ़्त पन्ने',
+                  'ipucu': 'पन्नों पर कोई शब्द या अंक नहीं है। रंग भरने से पहले चित्र में पेंगुइन गिनें और बच्चे को '
+                           'ढूँढें। फिर बात करें कि पेंगुइन ठंड में कैसे गरम रहते हैं: घने पंख, चर्बी की मोटी परत और '
+                           'एक-दूसरे से सटकर खड़े होना।',
+                  'slug': 'penguin-awareness-day',
+                  'tarih_metni': '20 जनवरी 2027'},
+           'pt': {'aciklama': 'Folhas grátis para o Dia de Conscientização sobre os Pinguins: desenho para colorir com '
+                              'pinguins sobre blocos de gelo, icebergs e peixes, modelo de cartaz, peças de colagem e '
+                              'folha de tarefa para desenhar e escrever.',
+                  'ad': 'Dia de Conscientização sobre os Pinguins (20 de janeiro)',
+                  'fikirler': ['Colagem: Recorte os pinguins, o filhote, o iceberg, os peixes e o bloco de gelo e cole '
+                               'numa cartolina azul para montar o seu mar gelado.',
+                               'Cartaz: Escreva “Vamos proteger os pinguins” na faixa e desenhe no meio a sua família '
+                               'de pinguins preferida.',
+                               'Colorir: Pinte as costas dos pinguins de preto e deixe a barriga branca; use laranja '
+                               'no bico e nos pés, azul no mar e azul-claro nos icebergs.'],
+                  'giris': 'O Dia de Conscientização sobre os Pinguins é celebrado todo ano em 20 de janeiro para '
+                           'conhecer os pinguins e os mares frios onde vivem. Os pinguins não voam, mas nadam muito '
+                           'bem e usam as asas como remos. A maioria vive no Hemisfério Sul e come peixes, lulas e '
+                           'krill.',
+                  'h1': 'Atividades do Dia do Pinguim: folhas grátis de pinguins, icebergs e peixes',
+                  'ipucu': 'As folhas não têm palavras nem números. Antes de colorir, contem os pinguins do desenho e '
+                           'encontrem o filhote. Depois conversem sobre como os pinguins se aquecem no frio: penas '
+                           'densas, uma camada de gordura e ficando juntinhos.',
+                  'slug': 'dia-do-pinguim',
+                  'tarih_metni': '20 de janeiro de 2027'},
+           'ru': {'aciklama': 'Бесплатные листы ко Дню осведомлённости о пингвинах: раскраска с пингвинами на льдинах, '
+                              'айсбергами и рыбками, шаблон плаката, детали для коллажа и лист для задания «нарисуй и '
+                              'напиши».',
+                  'ad': 'День осведомлённости о пингвинах (20 января)',
+                  'fikirler': ['Коллаж: вырежи пингвинов, птенца, айсберг, рыбок и льдину и наклей на голубой картон — '
+                               'получится твоё ледяное море.',
+                               'Плакат: напиши на ленте «Давай беречь пингвинов» и нарисуй в центре свою любимую семью '
+                               'пингвинов.',
+                               'Раскраска: спинки пингвинов сделай чёрными, животики оставь белыми; клювы и лапки — '
+                               'оранжевыми, море — синим, айсберги — голубыми.'],
+                  'giris': 'День осведомлённости о пингвинах отмечают каждый год 20 января, чтобы узнать больше о '
+                           'пингвинах и холодных морях, где они живут. Пингвины не летают, но отлично плавают, работая '
+                           'крыльями, как вёслами. Большинство из них живут в Южном полушарии и едят рыбу, кальмаров и '
+                           'криль.',
+                  'h1': 'День пингвинов: бесплатные листы с пингвинами, айсбергами и рыбками',
+                  'ipucu': 'На листах нет слов и цифр. Перед раскрашиванием посчитайте пингвинов на рисунке и найдите '
+                           'птенца. Потом поговорите о том, как пингвины согреваются в холод: густые перья, слой жира '
+                           'и привычка тесно прижиматься друг к другу.',
+                  'slug': 'penguin-awareness-day',
+                  'tarih_metni': '20 января 2027'},
+           'tr': {'aciklama': 'Penguen Farkındalık Günü için ücretsiz kâğıtlar: buz kütleleri üzerinde penguenler, '
+                              'buzdağları ve balıklarla boyama sayfası, afiş şablonu, kolaj parçaları ve çiz-yaz ödev '
+                              'kâğıdı.',
+                  'ad': 'Penguen Farkındalık Günü (20 Ocak)',
+                  'fikirler': ['Kolaj: Penguenleri, yavruyu, buzdağını, balıkları ve buz kütlesini kesip mavi bir '
+                               'kartona yapıştır; kendi buzlu denizini kur.',
+                               'Afiş: Üst şeride “Penguenleri koruyalım” yaz, ortaya en sevdiğin penguen ailesini çiz.',
+                               'Boyama: Penguenlerin sırtını siyah, karnını beyaz bırak; gagaya ve ayaklara turuncu, '
+                               'denize mavi, buzdağlarına açık mavi ver.'],
+                  'giris': 'Penguen Farkındalık Günü, penguenleri ve yaşadıkları soğuk denizleri tanımak için her yıl '
+                           '20 Ocak’ta kutlanır. Penguenler uçamaz ama çok iyi yüzer; kanatlarını kürek gibi '
+                           'kullanırlar. Çoğu Güney Yarımküre’de yaşar ve balık, kalamar ve kril yer.',
+                  'h1': 'Penguen Farkındalık Günü etkinlikleri: penguen, buzdağı ve balık kâğıtları (ücretsiz)',
+                  'ipucu': 'Kâğıtlarda yazı ve rakam yok. Boyamadan önce resimdeki penguenleri sayın ve yavruyu bulun. '
+                           'Sonra penguenlerin soğukta nasıl ısındığını konuşun: sık tüyler, kalın yağ tabakası ve '
+                           'birbirine sokulmak.',
+                  'slug': 'penguen-farkindalik-gunu',
+                  'tarih_metni': '20 Ocak 2027'},
+           'ur': {'aciklama': 'پینگوئن آگاہی کے دن کے مفت صفحات: برف کے ٹکڑوں پر پینگوئن، برفانی تودوں اور مچھلیوں '
+                              'والا رنگ بھرنے کا صفحہ، پوسٹر ٹیمپلیٹ، کولاژ کے ٹکڑے اور بناؤ-لکھو ہوم ورک صفحہ۔',
+                  'ad': 'پینگوئن آگاہی کا دن (20 جنوری)',
+                  'fikirler': ['کولاژ: پینگوئن، بچہ، برفانی تودہ، مچھلیاں اور برف کا ٹکڑا کاٹ کر نیلے کارڈ پر چپکائیں '
+                               'اور اپنا برفیلا سمندر بنائیں۔',
+                               'پوسٹر: پٹی پر “آؤ پینگوئن بچائیں” لکھیں اور بیچ میں اپنا پسندیدہ پینگوئن خاندان '
+                               'بنائیں۔',
+                               'رنگ بھرنا: پینگوئن کی پیٹھ کالی اور پیٹ سفید رکھیں؛ چونچ اور پاؤں نارنجی، سمندر نیلا '
+                               'اور برفانی تودے ہلکے نیلے کریں۔'],
+                  'giris': 'پینگوئن آگاہی کا دن ہر سال 20 جنوری کو پینگوئن اور ان کے ٹھنڈے سمندروں کو جاننے کے لیے '
+                           'منایا جاتا ہے۔ پینگوئن اڑ نہیں سکتے مگر بہت اچھے تیراک ہیں اور پروں کو چپو کی طرح چلاتے '
+                           'ہیں۔ زیادہ تر پینگوئن جنوبی نصف کرہ میں رہتے ہیں اور مچھلی، اسکوئڈ اور کرل کھاتے ہیں۔',
+                  'h1': 'پینگوئن آگاہی کے دن کی سرگرمیاں: پینگوئن، برفانی تودے اور مچھلی کے مفت صفحے',
+                  'ipucu': 'صفحات پر کوئی لفظ یا عدد نہیں۔ رنگ بھرنے سے پہلے تصویر میں پینگوئن گنیں اور بچہ ڈھونڈیں۔ '
+                           'پھر بات کریں کہ پینگوئن سردی میں کیسے گرم رہتے ہیں: گھنے پر، چربی کی موٹی تہہ اور ایک '
+                           'دوسرے سے جڑ کر کھڑے ہونا۔',
+                  'slug': 'penguin-awareness-day',
+                  'tarih_metni': '20 جنوری 2027'},
+           'zh': {'aciklama': '企鹅关注日免费练习纸：有浮冰上的企鹅、冰山和小鱼的涂色页、海报模板、拼贴素材和画一画写一写作业纸。',
+                  'ad': '企鹅关注日（1月20日）',
+                  'fikirler': ['拼贴：剪下企鹅、企鹅宝宝、冰山、小鱼和浮冰，贴在蓝色卡纸上，做一片你自己的冰海。',
+                               '海报：在彩带上写“一起保护企鹅”，在中间画出你最喜欢的企鹅一家。',
+                               '涂色：企鹅的背涂黑色，肚子留白；嘴和脚涂橙色，大海涂蓝色，冰山涂浅蓝色。'],
+                  'giris': '企鹅关注日在每年1月20日，让大家认识企鹅和它们生活的寒冷海洋。企鹅不会飞，却是游泳高手，会把翅膀当作船桨来划水。大多数企鹅生活在南半球，吃鱼、鱿鱼和磷虾。',
+                  'h1': '企鹅关注日手工：免费企鹅、冰山和小鱼涂色与拼贴纸',
+                  'ipucu': '纸上没有文字和数字。涂色前，一起数一数画里有几只企鹅，再找找企鹅宝宝。然后聊聊企鹅在寒冷中怎样保暖：密密的羽毛、厚厚的脂肪，还有大家挤在一起。',
+                  'slug': 'penguin-awareness-day',
+                  'tarih_metni': '2027年1月20日'}},
+ 'slug': 'penguen-gunu',
+ 'tarih': '2027-01-20',
+ 'ulkeler': []},
 ]
 
 # Eski günlere ödev kâğıdı fikri (4. kâğıt)

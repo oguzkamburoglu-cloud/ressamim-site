@@ -2728,6 +2728,236 @@ def origami_bardak():
     return S.kagit(S.isaret('adim_adim'), g(o + ''.join(a), kal=0.9) + oklar + g(buyuk, kal=0.9))
 
 
+# ================= Parti 24 (27 Ara 2026) =================
+
+def _koru(x, y, r_, aci, uzun, yon=1):
+    """Maori koru: sarmal uçlu, açılan eğrelti filizi. (x, y) sarmal merkezi; sap aci yönünde uzanır."""
+    pts = []
+    for k in range(40):
+        t = k / 39
+        a = math.radians(aci + yon * (90 + t * 600))
+        rr_ = r_ * (1 - t * 0.85)
+        pts.append((x + rr_ * math.cos(a), y + rr_ * math.sin(a)))
+    a0 = math.radians(aci)
+    sx, sy = x + r_ * math.cos(math.radians(aci + yon * 90)), y + r_ * math.sin(math.radians(aci + yon * 90))
+    ex, ey = sx + uzun * math.cos(a0), sy + uzun * math.sin(a0)
+    ic = 'M' + ' L'.join(f'{f(px)},{f(py)}' for px, py in pts)
+    return (f'<path d="M{f(ex)},{f(ey)} L{f(sx)},{f(sy)}" fill="none" stroke-width="5.2"/>'
+            f'<path d="M{f(ex)},{f(ey)} L{f(sx)},{f(sy)}" fill="none" stroke="#fff" stroke-width="2.6"/>'
+            f'<path d="{ic}" fill="none" stroke-width="5.2"/><path d="{ic}" fill="none" stroke="#fff" stroke-width="2.6"/>'
+            + daire(*pts[-1], 2.2))
+
+
+def maori_koru():
+    """Maori koru deseni (Yeni Zelanda): açılan eğrelti filizinden doğan sarmallar yeni başlangıcı ve büyümeyi anlatır.
+    Ortada büyük iki koru, köşelerde küçükleri; üstte ve altta köpekbalığı dişi (niho) üçgen bandı."""
+    o = '<rect x="24" y="52" width="162" height="218" rx="4"/>'
+    bant = ''
+    for y0, yon in ((52, 1), (258, -1)):
+        bant += f'<rect x="24" y="{y0}" width="162" height="12"/>'
+        for k in range(18):
+            x = 24 + k * 9
+            yy = y0 + (12 if yon > 0 else 0)
+            bant += f'<path d="M{x},{yy} L{x + 4.5},{yy - 12 * yon} L{x + 9},{yy} Z"/>'
+    ic = '<rect x="32" y="72" width="146" height="178" rx="6"/>'
+    k = (_koru(88, 128, 26, 90, 70, 1) + _koru(124, 192, 24, -90, 66, -1)
+         + _koru(52, 92, 10, 45, 18, 1) + _koru(158, 92, 10, 135, 18, -1)
+         + _koru(52, 230, 10, -45, 18, -1) + _koru(158, 230, 10, -135, 18, 1))
+    return boyama(g(o + ic, kal=1.0) + g(bant, kal=0.8) + g(k, kal=1.0, dolgu='none'))
+
+
+def bogolan():
+    """Bogolan (Mali çamur kumaşı): pamuklu kumaş çamur ve yaprak boyalarıyla boyanır; desenler kare panellere ayrılır.
+    3×4 panel: noktalar, zikzak, artılar, iç içe baklava, çizgiler, dama, küçük daireler ve kıvrımlar."""
+    o = '<rect x="24" y="52" width="162" height="218"/>'
+    p_ = ''
+    w, h = 54, 54.5
+    for i in range(3):
+        for j in range(4):
+            x, y = 24 + i * w, 52 + j * h
+            p_ += f'<rect x="{f(x)}" y="{f(y)}" width="{f(w)}" height="{f(h)}"/>'
+            m = (i + j * 3) % 6
+            cx, cy = x + w / 2, y + h / 2
+            if m == 0:
+                p_ += ''.join(daire(x + 9 + a * 12, y + 9 + b * 12, 2.2) for a in range(4) for b in range(4))
+            elif m == 1:
+                for b in range(4):
+                    yy = y + 10 + b * 12
+                    p_ += f'<path d="M{f(x + 5)},{f(yy)} ' + ' '.join(f'L{f(x + 5 + a * 7.4)},{f(yy + (5 if a % 2 else -3))}' for a in range(1, 7)) + '" fill="none"/>'
+            elif m == 2:
+                p_ += ''.join(f'<path d="M{f(x + 10 + a * 17)},{f(y + 12 + b * 15)} l0,10 M{f(x + 5 + a * 17)},{f(y + 17 + b * 15)} l10,0" fill="none"/>' for a in range(3) for b in range(3))
+            elif m == 3:
+                for s in (22, 15, 8):
+                    p_ += f'<path d="M{f(cx)},{f(cy - s)} L{f(cx + s)},{f(cy)} L{f(cx)},{f(cy + s)} L{f(cx - s)},{f(cy)} Z"/>'
+            elif m == 4:
+                p_ += ''.join(f'<rect x="{f(x + 6 + a * 11)}" y="{f(y + 6)}" width="5" height="{f(h - 12)}"/>' for a in range(4))
+            else:
+                p_ += ''.join(f'<path d="M{f(x + 6)},{f(y + 12 + b * 10)} C{f(x + 18)},{f(y + 4 + b * 10)} {f(x + 30)},{f(y + 20 + b * 10)} {f(x + 48)},{f(y + 12 + b * 10)}" fill="none"/>' for b in range(4))
+    return boyama(g(o + p_, kal=0.9))
+
+
+def renk_ritmi():
+    """Renk ritmi: renkleri sırayla tekrarlayınca desen oluşur. Her sırada ilk birkaç şekil örnek olarak boyalı;
+    çocuk kalıbı (AB, AAB, ABC) devam ettirir. Daireler, kareler, üçgenler, tırtıl ve boncuklu kolye."""
+    o = ''
+    nok = ''
+    sira = [((KIRMIZI, SARI), 'daire', 80), ((MAVI, MAVI, YESIL), 'kare', 116), ((TURUNCU, MOR, YESIL), 'ucgen', 152)]
+    for renkler, sekil, y in sira:
+        for k in range(8):
+            x = 36 + k * 20
+            r_ = renkler[k % len(renkler)] if k < len(renkler) * 2 else None
+            ek = _renkli(r_) if r_ else ''
+            if sekil == 'daire':
+                o += daire(x, y, 8, ek)
+            elif sekil == 'kare':
+                o += f'<rect x="{x - 8}" y="{y - 8}" width="16" height="16" rx="2"{ek}/>'
+            else:
+                o += f'<path d="M{x},{y - 9} L{x + 9},{y + 7} L{x - 9},{y + 7} Z"{ek}/>'
+    # tırtıl
+    tir = ''
+    for k in range(9):
+        x = 160 - k * 15
+        ek = _renkli((YESIL, SARI)[k % 2]) if 1 <= k <= 4 else ''
+        tir += daire(x, 200, 9, ek)
+    tir += daire(176, 194, 11) + daire(172, 191, 1.6, ' fill="#222"') + daire(180, 191, 1.6, ' fill="#222"')
+    tir += '<path d="M170,184 l-4,-8 M182,184 l4,-8" fill="none"/>'
+    tir += ''.join(f'<path d="M{160 - k * 15},209 l0,5" fill="none"/>' for k in range(9))
+    # kolye
+    kol = '<path d="M40,226 C60,270 150,270 170,226" fill="none"/>'
+    for k in range(11):
+        t = k / 10
+        x = (1 - t) ** 3 * 40 + 3 * (1 - t) ** 2 * t * 60 + 3 * (1 - t) * t ** 2 * 150 + t ** 3 * 170
+        y = (1 - t) ** 3 * 226 + 3 * (1 - t) ** 2 * t * 270 + 3 * (1 - t) * t ** 2 * 270 + t ** 3 * 226
+        ek = _renkli((KIRMIZI, MAVI, SARI)[k % 3]) if k < 3 else ''
+        kol += daire(x, y - 2, 5.2, ek)
+    cer = '<rect x="24" y="60" width="162" height="208" rx="5" fill="none"/>'
+    return boyama(g(cer, kal=0.9) + g(o + tir + kol, kal=0.9) + g(nok, kal=0.5))
+
+
+def ten_renkleri():
+    """Ten renkleri: her insanın teni farklı renktedir. Üstte karıştırma örnekleri (sarı + kahverengi + kırmızı + beyaz),
+    altta boyanacak altı farklı yüz; her yüzün yanında karıştırılan rengi denemek için boş daire."""
+    o = ''
+    orn = ('#F3D3B5', '#E2B48C', '#C68E5E', '#A26B3F', '#7A4A27', '#4E2E17')
+    kat = ((SARI, '#fff'), (TURUNCU, '#fff'), (TURUNCU, '#8B5A2B'), ('#8B5A2B', KIRMIZI), ('#8B5A2B', '#5A3A1E'), ('#5A3A1E', '#222'))
+    for k, r_ in enumerate(orn):
+        x = 34 + k * 26
+        a, b = kat[k]
+        o += daire(x + 4, 64, 4, _renkli(a)) + daire(x + 14, 64, 4, _renkli(b))
+        o += f'<path d="M{x + 9},70 l0,6" fill="none"/>' + daire(x + 9, 84, 7, _renkli(r_))
+    yuz = ''
+    for k in range(6):
+        cx = 54 + (k % 3) * 52
+        cy = 132 + (k // 3) * 84
+        yuz += f'<path d="M{cx - 22},{cy + 52} C{cx - 22},{cy + 26} {cx + 22},{cy + 26} {cx + 22},{cy + 52} Z"/>'
+        yuz += f'<rect x="{cx - 5}" y="{cy + 16}" width="10" height="18"/>'
+        yuz += f'<ellipse cx="{cx}" cy="{cy}" rx="17" ry="20"/>'
+        sac = (f'<path d="M{cx - 17},{cy - 2} C{cx - 18},{cy - 26} {cx + 18},{cy - 26} {cx + 17},{cy - 2} C{cx + 10},{cy - 12} {cx - 10},{cy - 12} {cx - 17},{cy - 2} Z"/>',
+               ''.join(daire(cx + dx, cy - 18 + dy, 5) for dx, dy in ((-12, 6), (-6, -1), (2, -3), (9, 0), (14, 7))),
+               f'<path d="M{cx - 18},{cy} C{cx - 22},{cy - 30} {cx + 22},{cy - 30} {cx + 18},{cy} L{cx + 20},{cy + 24} L{cx + 14},{cy + 6} C{cx + 8},{cy - 10} {cx - 8},{cy - 10} {cx - 14},{cy + 6} L{cx - 20},{cy + 24} Z"/>')[k % 3]
+        yuz += sac
+        yuz += daire(cx - 6, cy, 1.8, ' fill="#222"') + daire(cx + 6, cy, 1.8, ' fill="#222"')
+        yuz += f'<path d="M{cx - 6},{cy + 9} C{cx - 2},{cy + 13} {cx + 2},{cy + 13} {cx + 6},{cy + 9}" fill="none"/>'
+        yuz += daire(cx + 24, cy - 16, 5)
+    return boyama(g(o, kal=0.6) + g(yuz, kal=1.0))
+
+
+def cezanne_elmalar():
+    """Elmalar ve Portakallar (Paul Cézanne, yaklaşık 1899) esinli yeniden çizim: kıvrımlı beyaz örtü üzerinde ayaklı
+    meyve tabağı, çiçek desenli sürahi, tabakta ve örtüde elmalar ile portakallar; arkada desenli perde."""
+    o = '<rect x="24" y="50" width="162" height="220"/>'
+    perde = ('<path d="M24,50 L96,50 C90,90 100,120 86,160 L24,170 Z"/>'
+             + ''.join(f'<path d="M{x},{y} c3,-6 9,-6 10,0 c-2,5 -8,6 -10,0 Z"/>' for x, y in ((36, 72), (60, 92), (40, 120), (70, 136), (48, 150))))
+    masa = '<path d="M24,176 L186,160 L186,270 L24,270 Z"/>'
+    ortu = ('<path d="M30,196 C60,180 90,186 120,176 C150,168 170,176 186,172 L186,270 L60,270 C50,240 40,220 30,196 Z"/>'
+            '<path d="M70,200 C80,220 76,246 84,268 M120,184 C126,210 118,236 130,266 M160,180 C156,206 166,232 160,262" fill="none"/>')
+    tabak = ('<path d="M120,156 L114,182 L142,182 L136,156 Z"/>'
+             '<ellipse cx="128" cy="150" rx="34" ry="8"/>')
+    surahi = ('<path d="M54,182 C44,170 46,140 56,128 L54,112 L76,112 L74,128 C84,140 86,170 76,182 Z"/>'
+              '<path d="M76,124 C88,124 90,150 78,156" fill="none"/>'
+              + ''.join(f'<path d="M{x},{y} c2,-4 6,-4 7,0 c-1,4 -5,4 -7,0 Z"/>' for x, y in ((58, 146), (66, 160), (60, 170))))
+    meyve = (''.join(daire(x, y, r_) for x, y, r_ in ((112, 140, 9), (128, 136, 10), (144, 140, 9), (120, 128, 8), (138, 126, 8)))
+             + ''.join(daire(x, y, r_) for x, y, r_ in ((96, 214, 10), (116, 222, 9), (150, 206, 10), (170, 230, 9), (76, 238, 9), (140, 248, 10))))
+    saplar = ''.join(f'<path d="M{x},{y - r_} l1,-4" fill="none"/>' for x, y, r_ in ((128, 136, 10), (96, 214, 10), (150, 206, 10)))
+    return boyama(g(o, kal=0.9) + g(perde, kal=0.8) + g(masa, kal=0.9) + g(ortu, kal=0.9)
+                  + g(surahi + tabak, kal=1.0) + g(meyve + saplar, kal=1.0))
+
+
+def cassatt_koltuk():
+    """Mavi Koltukta Küçük Kız (Mary Cassatt, 1878) esinli yeniden çizim: geniş bir odada iri desenli koltuğa yayılmış
+    sıkılmış bir kız çocuğu, yandaki koltukta uyuyan küçük köpek, arkada pencereler ve kanepeler."""
+    o = '<rect x="24" y="50" width="162" height="220"/>'
+    oda = ('<path d="M24,150 L186,128" fill="none"/>'
+           '<rect x="104" y="62" width="30" height="50"/><rect x="146" y="58" width="30" height="48"/>'
+           '<path d="M119,62 L119,112 M161,58 L161,106" fill="none"/>')
+    arka = ('<path d="M112,150 C112,132 150,128 160,134 C176,128 186,134 186,140 L186,176 L114,180 Z"/>'
+            '<path d="M120,180 L118,192 M180,176 L182,188" fill="none"/>')
+    koltuk = ('<path d="M30,262 L28,200 C26,172 40,160 60,164 C76,152 100,156 104,176 L106,262 Z"/>'
+              '<path d="M24,212 C20,196 36,190 42,204 L44,262 L28,262 Z"/>'
+              '<path d="M104,206 C112,194 124,200 120,214 L116,262 L102,262 Z"/>'
+              + ''.join(f'<path d="M{x},{y} c3,-5 8,-5 9,0 c-1,5 -7,5 -9,0 Z"/>' for x, y in ((46, 182), (72, 176), (92, 190), (54, 214), (84, 228), (64, 246))))
+    kiz = ('<path d="M50,212 C52,196 66,188 80,194 C92,200 96,216 90,228 L56,230 Z"/>'
+           '<path d="M62,228 L56,262 M84,226 L98,258" fill="none" stroke-width="3"/>'
+           + daire(60, 188, 9) + '<path d="M50,184 C52,174 68,172 70,182" fill="none"/>'
+           '<path d="M52,206 C40,200 36,190 40,184 M84,204 C96,196 104,198 108,204" fill="none" stroke-width="2.4"/>')
+    kopek = ('<path d="M132,176 C130,166 146,162 152,168 C160,164 168,168 166,176 Z"/>'
+             + daire(140, 166, 5) + '<path d="M136,162 l-2,-4 M144,162 l2,-4" fill="none"/>')
+    return boyama(g(o, kal=0.9) + g(oda, kal=0.8) + g(arka, kal=0.9) + g(koltuk, kal=1.0) + g(kopek, kal=0.9) + g(kiz, kal=1.0))
+
+
+def origami_tekne():
+    """Origami tekne (kâğıttan gemi): dikdörtgen kâğıttan altı adım. İkiye katla; üst köşeleri ortaya indir; alt
+    kenarları yukarı kıvır; şapkayı aç ve kare yap; alt köşeleri kaldır; iki yandan çekip tekneyi aç. Altta suda tekne."""
+    o = ''
+    kutular = [(22, 50), (84, 50), (146, 50), (22, 152), (84, 152), (146, 152)]
+    for i, (x, y) in enumerate(kutular):
+        o += f'<rect x="{x}" y="{y}" width="56" height="92" rx="4" fill="none" stroke="#ccc" stroke-width="0.6"/>'
+        o += f'<circle cx="{x + 7}" cy="{y + 7}" r="4.2" fill="#C8553D" stroke="none"/>'
+        o += f'<text x="{x + 7}" y="{y + 9.2}" text-anchor="middle" font-family="\'Baloo 2\', sans-serif" font-weight="800" font-size="6" fill="#fff">{i + 1}</text>'
+    K_ = '#CFE3F5'
+    a = []
+    a.append(f'<rect x="32" y="74" width="36" height="28" fill="{K_}"/>' + katla('M32,88 L68,88'))
+    a.append(f'<rect x="94" y="80" width="36" height="20" fill="{K_}"/>' + katla('M112,80 L94,94 M112,80 L130,94'))
+    a.append(f'<path d="M156,100 L156,94 L174,78 L192,94 L192,100 Z" fill="{K_}"/>' + katla('M156,94 L192,94'))
+    a.append(f'<path d="M32,198 L50,180 L68,198 L50,216 Z" fill="{K_}"/>' + katla('M32,198 L68,198'))
+    a.append(f'<path d="M98,192 L112,178 L126,192 Z" fill="{K_}"/><path d="M98,192 L112,206 L126,192 Z" fill="#fff"/>')
+    a.append(f'<path d="M152,196 L196,196 L186,208 L162,208 Z" fill="{K_}"/><path d="M174,196 L174,178 L184,196 Z" fill="{K_}"/>'
+             '<path d="M154,214 c6,-4 12,-4 18,0 c6,4 12,4 18,0" fill="none" stroke="#3D7FE0"/>')
+    oklar = ''.join(S._ok(x, y, 5) for x, y in ((79.5, 96), (141.5, 96), (79.5, 198), (141.5, 198)))
+    buyuk = ('<path d="M78,260 L132,260 L124,270 L86,270 Z"/><path d="M105,260 L105,248 L118,260 Z"/><path d="M105,260 L105,250 L94,260 Z"/>'
+             '<path d="M64,273 c8,-3 16,-3 24,0 c8,3 16,3 24,0 c8,-3 16,-3 24,0 c8,3 16,3 16,0" fill="none"/>')
+    return S.kagit(S.isaret('adim_adim'), g(o + ''.join(a), kal=0.9) + oklar + g(buyuk, kal=0.9))
+
+
+def rulo_baykus():
+    """Rulo baykuş: kâğıt havlu rulosuna sarılacak gövde şeridi (tüy deseni, göz yerleri) ile ayrı kesilecek iki kanat,
+    iki göz ve gaga. Boya, kes, gövdeyi ruloya sar, parçaları yapıştır. Sağ altta bitmiş baykuş."""
+    serit = '<rect x="26" y="56" width="158" height="64" rx="2"/>'
+    for j in range(4):
+        for k in range(10):
+            x = 34 + k * 15 + (j % 2) * 7
+            y = 72 + j * 12
+            if x < 180:
+                serit += f'<path d="M{x - 6},{y} C{x - 6},{y + 8} {x + 6},{y + 8} {x + 6},{y}" fill="none"/>'
+    serit_kes = kesik('M24,54 L186,54 L186,122 L24,122 Z')
+    parca = (''.join(daire(x, 150, 16) + daire(x, 150, 7) for x in (48, 90))
+             + '<path d="M120,138 L136,138 L128,158 Z"/>'
+             + '<path d="M150,136 C172,140 182,170 170,200 C160,190 150,166 150,136 Z"/>'
+             + '<path d="M60,180 C38,184 28,214 40,244 C50,234 60,210 60,180 Z"/>'
+             + '<path d="M90,190 L96,176 L102,190 Z M114,190 L120,176 L126,190 Z"/>')
+    parca += ''.join(f'<path d="M{158 + k * 3},{152 + k * 12} c4,2 6,6 4,10" fill="none"/>' for k in range(3))
+    parca_kes = (''.join(kesik(f'M{x - 19},150 A19,19 0 1 0 {x + 19},150 A19,19 0 1 0 {x - 19},150') for x in (48, 90))
+                 + kesik('M116,135 L140,135 L128,162 Z')
+                 + kesik('M147,132 C176,136 188,172 172,206 C156,194 146,166 147,132 Z')
+                 + kesik('M63,176 C34,180 22,216 38,250 C54,238 64,210 63,176 Z')
+                 + kesik('M86,193 L96,170 L106,193 Z M110,193 L120,170 L130,193 Z'))
+    bitmis = ('<rect x="130" y="216" width="36" height="52" rx="4"/>'
+              + daire(141, 230, 7) + daire(155, 230, 7) + daire(141, 230, 2.6, ' fill="#222"') + daire(155, 230, 2.6, ' fill="#222"')
+              + '<path d="M145,238 L151,238 L148,244 Z"/><path d="M130,224 L134,212 L138,218 M166,224 L162,212 L158,218" fill="none"/>'
+              + '<path d="M130,236 C122,244 124,256 130,260 M166,236 C174,244 172,256 166,260" fill="none"/>')
+    return kes_kagit(g(serit + parca, kal=0.9) + serit_kes + parca_kes + S._ok(112, 240, 6) + g(bitmis, kal=0.9))
+
+
 KAGITLAR = {
     'rangoli': rangoli, 'alpana': alpana, 'papel-picado': papel_picado, 'cini': cini, 'geometrik-yildiz': geometrik,
     'hohloma': hohloma, 'azulejo': azulejo, 'cin-kagit-kesme': jianzhi,
@@ -2758,4 +2988,7 @@ KAGITLAR = {
     'ndebele': ndebele, 'ebru-lale': ebru_lale, 'mevsim-renkleri': mevsim_renkleri, 'uzak-yakin': uzak_yakin,
     'gelincikler': monet_gelincik, 'balon': vallotton_balon, 'kagit-dokuma': kagit_dokuma,
     'origami-bardak': origami_bardak,
+    'maori-koru': maori_koru, 'bogolan': bogolan, 'renk-ritmi': renk_ritmi, 'ten-renkleri': ten_renkleri,
+    'elmalar-ve-portakallar': cezanne_elmalar, 'mavi-koltukta-kiz': cassatt_koltuk, 'origami-tekne': origami_tekne,
+    'rulo-baykus': rulo_baykus,
 }
