@@ -57,6 +57,10 @@ IKON = {
     'zil': '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
     'indir': '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
     'yol': '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H16"/>',
+    'balik': '<path d="M3 12c3-4.5 7-6 11-6 3 0 5.5 2.5 7 6-1.5 3.5-4 6-7 6-4 0-8-1.5-11-6z"/><path d="M3 12l-1-3.5M3 12l-1 3.5"/><circle cx="16" cy="11" r="1"/>',
+    'takvim': '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/>',
+    'makas': '<circle cx="6" cy="6.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><path d="M8 8l12 9M8 16l12-9"/>',
+    'yedek': '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10 18.5h4"/>',
     'play': '<path d="M5 3.8l11.2 8.2L5 20.2V3.8z" fill="currentColor" stroke="none"/><path d="M5 3.8l9.2 9.5M5 20.2l9.2-6.9" stroke="#fff" stroke-width="1"/>',
 }
 
@@ -165,10 +169,10 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     adimlar = '\n'.join(f'        <li style="--r: {c}"><h3>{e(m[f"adim{i}_h"])}</h3><p>{e(m[f"adim{i}_p"])}</p></li>'
                         for i, c in [(1, 'var(--sulu)'), (2, 'var(--okr)'), (3, 'var(--gul)')])
     T = TV.METIN[dil]
-    one_cikan = '\n'.join(f'        <article class="belir" style="--r: {c}"><span class="simge">{ikon(ik)}</span><h3>{e(T["oc"][k][0])}</h3><p>{e(T["oc"][k][1])}</p></article>'
-                           for k, ik, c in TV.ONE_CIKAN)
-    ebeveyn = '\n'.join(f'        <article class="belir" style="--r: {c}"><span class="simge">{ikon(ik)}</span><h3>{e(T["eb"][k][0])}</h3><p>{e(T["eb"][k][1])}</p></article>'
-                         for k, ik, c in TV.EBEVEYN)
+    one_cikan = '\n'.join(f'        <article class="belir" style="--r: {c}"><span class="simge">{ikon(ik)}</span><h3>{e(TV.metin(dil, kn, k)[0])}</h3><p>{e(TV.metin(dil, kn, k)[1])}</p></article>'
+                           for k, ik, c, kn in TV.one_cikan())
+    ebeveyn = '\n'.join(f'        <article class="belir" style="--r: {c}"><span class="simge">{ikon(ik)}</span><h3>{e(TV.metin(dil, kn, k)[0])}</h3><p>{e(TV.metin(dil, kn, k)[1])}</p></article>'
+                         for k, ik, c, kn in TV.ebeveyn())
     S = TV.SAYILAR
     sss = '\n'.join(f'        <details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in m['sss'])
     import ozellik

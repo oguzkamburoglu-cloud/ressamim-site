@@ -378,3 +378,90 @@ METIN = {
         },
     },
 }
+
+# ---- 1.2 yenilikleri (cizim-ogretmenim main'de, mağazaya 1.1.6 derlemesiyle gelecek) ----
+# Oguz/koordinatör kararı: mağazadaki sürümde olmayan özellik sitede yazılmaz. Yeni sürüm App Store ve
+# Google Play'de YAYINA GİRİNCE SURUM_12_YAYINDA = True yapıp `python3 arac/uret.py` çalıştırın:
+# Öne çıkanlar'a 4 kart eklenir (16 kart), ebeveyn bölümünde "PDF" kartının yerine "Telefon değişince" gelir.
+# Uzay, dinozor vadisi vb. yeni dünyalar (PR #91) henüz main'de değil; yayına girince 'akvaryum' metnine eklenebilir.
+SURUM_12_YAYINDA = False
+ONE_CIKAN_12 = [('akvaryum', 'balik', 'var(--sulu)'), ('mucadele', 'takvim', 'var(--okr)'),
+                ('ucrenk', 'aile', 'var(--gul)'), ('elisi', 'makas', 'var(--sogut)')]
+EBEVEYN_12 = {'pdf': ('yedek', 'yedek', '#8BBF85')}  # değiştirilen kart → yeni kart
+
+METIN_12 = {
+    'tr': {'akvaryum': ('Resim Akvaryumu ve Ormanı', 'Çizdiğin balık akvaryumda yüzer, kuşun ormanda uçar. Orman çizdikçe renklenir.'),
+           'mucadele': ('30 Gün Çizim Mücadelesi', 'Her gün bir ders; 10. ve 30. günde çıkartma. Bir gün kaçırmak sorun değil.'),
+           'ucrenk': ('3 renkle boya: iki kişilik', 'Aynı telefonda iki ressam, aynı resim, yalnız 3 renk. Sonra resimler yan yana.'),
+           'elisi': ('Yazdır, kes, yapıştır', 'Maske, taç ve parmak kuklası kâğıtları: yazdırın, boyayın, kesin, takın.'),
+           'yedek': ('Telefon değişince', 'İlerlemeyi ve çizimleri bir dosyaya yedekleyin, yeni telefonda geri yükleyin. Hesap gerekmez.')},
+    'en': {'akvaryum': ('Picture Aquarium and Forest', 'The fish you draw swims in the aquarium, your bird flies in the forest. The forest fills with color as you draw.'),
+           'mucadele': ('30-Day Drawing Challenge', 'One lesson a day, with stickers on day 10 and day 30. Missing a day is fine.'),
+           'ucrenk': ('Paint with 3 colors: for two', 'Two artists on one phone, the same picture, only 3 colors. Then the pictures side by side.'),
+           'elisi': ('Print, cut, stick', 'Mask, crown and finger puppet sheets: print, color, cut out and wear.'),
+           'yedek': ('New phone?', 'Back up progress and drawings to a file and restore them on the new phone. No account needed.')},
+    'es': {'akvaryum': ('Acuario y Bosque de dibujos', 'El pez que dibujas nada en el acuario y tu pájaro vuela en el bosque. El bosque se llena de color mientras dibujas.'),
+           'mucadele': ('Reto de dibujo de 30 días', 'Una clase al día, con pegatinas el día 10 y el 30. No pasa nada si faltas un día.'),
+           'ucrenk': ('Pinta con 3 colores: para dos', 'Dos artistas en un teléfono, el mismo dibujo, solo 3 colores. Luego los dibujos, uno al lado del otro.'),
+           'elisi': ('Imprime, recorta, pega', 'Máscaras, coronas y títeres de dedo: imprime, colorea, recorta y póntelos.'),
+           'yedek': ('¿Teléfono nuevo?', 'Guarda el progreso y los dibujos en un archivo y recupéralos en el nuevo teléfono. Sin cuenta.')},
+    'fr': {'akvaryum': ('Aquarium et Forêt de dessins', 'Le poisson que tu dessines nage dans l’aquarium, ton oiseau vole dans la forêt. La forêt se colore à mesure que tu dessines.'),
+           'mucadele': ('Défi dessin de 30 jours', 'Une leçon par jour, des autocollants au 10e et au 30e jour. Sauter un jour n’est pas grave.'),
+           'ucrenk': ('Colorier avec 3 couleurs : à deux', 'Deux artistes sur un téléphone, le même dessin, seulement 3 couleurs. Puis les dessins côte à côte.'),
+           'elisi': ('Imprimer, découper, coller', 'Masques, couronnes et marionnettes à doigt : imprimez, coloriez, découpez et portez-les.'),
+           'yedek': ('Nouveau téléphone ?', 'Sauvegardez progrès et dessins dans un fichier et restaurez-les sur le nouveau téléphone. Sans compte.')},
+    'pt': {'akvaryum': ('Aquário e Floresta de desenhos', 'O peixe que você desenha nada no aquário e o seu pássaro voa na floresta. A floresta ganha cor enquanto você desenha.'),
+           'mucadele': ('Desafio de desenho de 30 dias', 'Uma aula por dia, com adesivos no 10º e no 30º dia. Pular um dia não tem problema.'),
+           'ucrenk': ('Pinte com 3 cores: para dois', 'Dois artistas num celular, o mesmo desenho, só 3 cores. Depois os desenhos lado a lado.'),
+           'elisi': ('Imprima, recorte, cole', 'Máscaras, coroas e fantoches de dedo: imprima, pinte, recorte e use.'),
+           'yedek': ('Celular novo?', 'Faça backup do progresso e dos desenhos num arquivo e restaure no celular novo. Sem conta.')},
+    'ru': {'akvaryum': ('Аквариум и Лес рисунков', 'Нарисованная рыбка плавает в аквариуме, а птица летает в лесу. Лес становится цветным, пока ты рисуешь.'),
+           'mucadele': ('30-дневный марафон рисования', 'Один урок в день, наклейки на 10-й и 30-й день. Пропустить день — не страшно.'),
+           'ucrenk': ('Раскрась тремя цветами: вдвоём', 'Два художника на одном телефоне, одна картинка, всего 3 цвета. Потом рисунки рядом.'),
+           'elisi': ('Распечатай, вырежи, склей', 'Маски, короны и пальчиковые куклы: распечатайте, раскрасьте, вырежьте и наденьте.'),
+           'yedek': ('Новый телефон?', 'Сохраните успехи и рисунки в файл и восстановите их на новом телефоне. Без аккаунта.')},
+    'zh': {'akvaryum': ('图画水族馆和森林', '你画的鱼在水族馆里游，你画的鸟在森林里飞。你画得越多，森林越多彩。'),
+           'mucadele': ('30 天绘画挑战', '每天一节课，第 10 天和第 30 天得贴纸。漏一天也没关系。'),
+           'ucrenk': ('三色涂画：双人玩', '两个小画家用同一部手机，同一幅画，只用 3 种颜色。最后把两幅画并排比一比。'),
+           'elisi': ('打印、剪、贴', '面具、王冠和手指木偶纸：打印、涂色、剪下、戴上。'),
+           'yedek': ('换新手机？', '把进度和作品备份到一个文件，在新手机上恢复。无需账号。')},
+    'hi': {'akvaryum': ('चित्र एक्वेरियम और जंगल', 'तुम्हारी बनाई मछली एक्वेरियम में तैरती है, चिड़िया जंगल में उड़ती है। जैसे-जैसे तुम बनाते हो, जंगल रंगीन होता जाता है।'),
+           'mucadele': ('30 दिन की ड्रॉइंग चुनौती', 'रोज़ एक पाठ, 10वें और 30वें दिन स्टिकर। एक दिन छूट जाए तो कोई बात नहीं।'),
+           'ucrenk': ('3 रंगों से रंगो: दो लोगों के लिए', 'एक फ़ोन पर दो कलाकार, एक ही चित्र, सिर्फ़ 3 रंग। फिर दोनों चित्र साथ-साथ।'),
+           'elisi': ('छापो, काटो, चिपकाओ', 'मुखौटे, ताज और उँगली की कठपुतलियाँ: छापें, रंगें, काटें और पहनें।'),
+           'yedek': ('नया फ़ोन?', 'प्रगति और चित्रों का एक फ़ाइल में बैकअप लें और नए फ़ोन में वापस लाएँ। खाते की ज़रूरत नहीं।')},
+    'bn': {'akvaryum': ('ছবির অ্যাকোয়ারিয়াম ও বন', 'তোমার আঁকা মাছ অ্যাকোয়ারিয়ামে সাঁতরায়, পাখি বনে ওড়ে। যত আঁকো, বন তত রঙিন হয়।'),
+           'mucadele': ('৩০ দিনের আঁকার চ্যালেঞ্জ', 'প্রতিদিন একটি পাঠ, ১০ম ও ৩০তম দিনে স্টিকার। একদিন বাদ গেলেও সমস্যা নেই।'),
+           'ucrenk': ('৩ রঙে রং করো: দুজনে', 'এক ফোনে দুই শিল্পী, একই ছবি, মাত্র ৩টি রং। তারপর ছবি দুটি পাশাপাশি।'),
+           'elisi': ('ছাপো, কাটো, লাগাও', 'মুখোশ, মুকুট আর আঙুলের পুতুল: ছাপুন, রং করুন, কাটুন, পরুন।'),
+           'yedek': ('নতুন ফোন?', 'অগ্রগতি ও ছবি একটি ফাইলে ব্যাকআপ করুন, নতুন ফোনে ফিরিয়ে আনুন। অ্যাকাউন্ট লাগে না।')},
+    'ar': {'akvaryum': ('حوض الرسومات والغابة', 'السمكة التي ترسمها تسبح في الحوض، وعصفورك يطير في الغابة. وتمتلئ الغابة بالألوان كلما رسمت.'),
+           'mucadele': ('تحدّي الرسم 30 يومًا', 'درس كل يوم، وملصقات في اليوم العاشر والثلاثين. لا بأس إن فاتك يوم.'),
+           'ucrenk': ('لوّن بثلاثة ألوان: لشخصين', 'رسّامان على هاتف واحد، الرسمة نفسها، 3 ألوان فقط. ثم الرسمتان جنبًا إلى جنب.'),
+           'elisi': ('اطبع، قصّ، الصق', 'أقنعة وتيجان ودمى أصابع: اطبع ولوّن وقصّ والبس.'),
+           'yedek': ('هاتف جديد؟', 'احفظ التقدّم والرسومات في ملف واستعدها على الهاتف الجديد. بلا حساب.')},
+    'ur': {'akvaryum': ('تصویری ایکویریم اور جنگل', 'تمہاری بنائی مچھلی ایکویریم میں تیرتی ہے، چڑیا جنگل میں اڑتی ہے۔ جتنا بناؤ، جنگل اتنا رنگین ہوتا ہے۔'),
+           'mucadele': ('30 دن کا ڈرائنگ چیلنج', 'روز ایک سبق، 10ویں اور 30ویں دن اسٹیکر۔ ایک دن رہ جائے تو کوئی بات نہیں۔'),
+           'ucrenk': ('3 رنگوں سے رنگو: دو افراد کے لیے', 'ایک فون پر دو مصور، ایک ہی تصویر، صرف 3 رنگ۔ پھر دونوں تصویریں ساتھ ساتھ۔'),
+           'elisi': ('چھاپو، کاٹو، چپکاؤ', 'ماسک، تاج اور انگلی کی کٹھ پتلیاں: چھاپیں، رنگیں، کاٹیں اور پہنیں۔'),
+           'yedek': ('نیا فون؟', 'پیش رفت اور تصویروں کا ایک فائل میں بیک اپ لیں اور نئے فون پر واپس لائیں۔ اکاؤنٹ کی ضرورت نہیں۔')},
+}
+
+
+def one_cikan():
+    """(anahtar, simge, renk, başlık/metin sözlüğü adı) listesi: yayındaki sürüme göre."""
+    return [(k, i, c, 'oc') for k, i, c in ONE_CIKAN] + ([(k, i, c, '12') for k, i, c in ONE_CIKAN_12] if SURUM_12_YAYINDA else [])
+
+
+def ebeveyn():
+    out = []
+    for k, i, c in EBEVEYN:
+        if SURUM_12_YAYINDA and k in EBEVEYN_12:
+            out.append((*EBEVEYN_12[k], '12'))
+        else:
+            out.append((k, i, c, 'eb'))
+    return out
+
+
+def metin(dil, kaynak, k):
+    return METIN_12[dil][k] if kaynak == '12' else METIN[dil][kaynak][k]
