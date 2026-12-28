@@ -384,7 +384,7 @@ METIN = {
 # Google Play'de YAYINA GİRİNCE SURUM_12_YAYINDA = True yapıp `python3 arac/uret.py` çalıştırın:
 # Öne çıkanlar'a 4 kart eklenir (16 kart), ebeveyn bölümünde "PDF" kartının yerine "Telefon değişince" gelir.
 # Uzay, dinozor vadisi vb. yeni dünyalar (PR #91) henüz main'de değil; yayına girince 'akvaryum' metnine eklenebilir.
-SURUM_12_YAYINDA = False
+SURUM_12_YAYINDA = True
 ONE_CIKAN_12 = [('akvaryum', 'balik', 'var(--sulu)'), ('mucadele', 'takvim', 'var(--okr)'),
                 ('ucrenk', 'aile', 'var(--gul)'), ('elisi', 'makas', 'var(--sogut)')]
 EBEVEYN_12 = {'pdf': ('yedek', 'yedek', '#8BBF85')}  # değiştirilen kart → yeni kart
