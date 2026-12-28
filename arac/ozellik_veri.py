@@ -15,8 +15,10 @@ KOK = {'tr': 'ozellikler', 'en': 'features', 'zh': 'features', 'hi': 'features',
 OZELLIKLER = [
     ('ders', 'var(--sulu)'), ('yolculuk', 'var(--sogut)'), ('arama', 'var(--okr)'), ('tarif', 'var(--gul)'),
     ('atolye', 'var(--gul)'), ('sihirli', 'var(--sulu)'), ('canlandir', 'var(--okr)'), ('cizimlerim', 'var(--sogut)'),
-    ('oyun', 'var(--okr)'), ('dergi', 'var(--sogut)'), ('cikartma', 'var(--gul)'), ('ebeveyn', 'var(--sulu)'),
+    ('akvaryum', 'var(--sulu)'), ('oyun', 'var(--okr)'), ('ucrenk', 'var(--gul)'), ('elisi', 'var(--okr)'), ('dergi', 'var(--sogut)'),
+    ('mucadele', 'var(--gul)'), ('cikartma', 'var(--gul)'), ('ebeveyn', 'var(--sulu)'), ('yedek', 'var(--sogut)'),
 ]
+# Ana sayfa bandı değişmedi: 1.1.6 yenilikleri ana sayfada kendi kartlarıyla (tanitim_veri.py) var, burada yalnız Özellikler sayfasında.
 YENI = ['yolculuk', 'arama', 'tarif', 'sihirli', 'canlandir', 'cizimlerim', 'cikartma', 'ebeveyn']
 
 # Her dilde: arayüz metinleri + her sahne için (ad, açıklama).
@@ -39,6 +41,11 @@ METIN = {
         'dergi': ('Dergi', 'Her sayıda bir ressam, kısa ve basit anlatımla. Haftanın görevi atölyede çizilir.'),
         'cikartma': ('Çıkartma ve diploma', 'Çalıştıkça çıkartmalar kazanılır. Bir düzey bitince perdeli bir diploma töreni yapılır.'),
         'ebeveyn': ('Ebeveyn alanı', 'Haftalık çizim süresi, günlük süre sınırı, çocuk profilleri ve paylaşılabilir ilerleme kartı.'),
+        'akvaryum': ('Resim akvaryumu ve ormanı', 'Çizdiğin balık akvaryumda yüzer, kelebek ormanda uçar. Ad ver, yem at.'),
+        'ucrenk': ('3 renkle boya', 'İki kişilik oyun: aynı resmi aynı üç renkle sırayla boyayın, sonra yan yana bakın.'),
+        'elisi': ('Yazdır, kes, yapıştır', 'Maske, taç ve parmak kuklası kâğıtları. Yazdır, boya, kes ve oyna.'),
+        'mucadele': ('30 gün çizim mücadelesi', 'Otuz günde otuz resim, her gün bir kutu. Bir gün kaçırmak sorun değil.'),
+        'yedek': ('Telefon değişince', 'Çizimler ve ilerleme tek dosyaya yedeklenir. Yeni telefonda kaldığınız yerden devam edersiniz; hesap ya da sunucu yok.'),
     },
     'en': {
         'menu': 'Features', 'h1': 'What’s inside DrawTeach?',
@@ -58,6 +65,11 @@ METIN = {
         'dergi': ('Magazine', 'One artist in each issue, told in short, simple words. The weekly challenge is drawn in the studio.'),
         'cikartma': ('Stickers and diplomas', 'Stickers are earned along the way. Finishing a level brings a diploma ceremony with curtains.'),
         'ebeveyn': ('Parent area', 'Weekly drawing time, a daily time limit, child profiles and a shareable progress card.'),
+        'akvaryum': ('Drawing aquarium and forest', 'Your fish swims in the aquarium, your butterfly flies in the forest. Name them and feed them.'),
+        'ucrenk': ('Paint with 3 colors', 'A game for two: paint the same picture with the same three colors, then compare.'),
+        'elisi': ('Print, cut, stick', 'Masks, crowns and finger puppets to print. Color, cut out and play.'),
+        'mucadele': ('30-day drawing challenge', 'Thirty drawings in thirty days, one box a day. Missing a day is fine.'),
+        'yedek': ('When you change phones', 'Drawings and progress are saved to one file. Continue where you left off on the new phone; no account, no server.'),
     },
     'zh': {
         'menu': '功能', 'h1': 'DrawTeach 里有什么？',
@@ -77,6 +89,11 @@ METIN = {
         'dergi': ('杂志', '每期介绍一位画家，语言简短易懂。每周任务在画室里完成。'),
         'cikartma': ('贴纸和证书', '边学边赢贴纸。完成一个级别，就有拉开幕布的颁证典礼。'),
         'ebeveyn': ('家长区', '每周画画时间、每日时长限制、孩子档案和可分享的进步卡。'),
+        'akvaryum': ('图画水族箱和森林', '你画的鱼在水族箱里游，蝴蝶在森林里飞。给它们起名字、喂食。'),
+        'ucrenk': ('三色涂鸦', '双人游戏：用同样的三种颜色轮流涂同一幅画，然后放在一起看。'),
+        'elisi': ('打印、剪下、贴好', '可打印的面具、皇冠和手指木偶。涂色、剪下，玩起来。'),
+        'mucadele': ('30天画画挑战', '三十天画三十幅，每天一个格子。漏掉一天也没关系。'),
+        'yedek': ('换手机时', '画作和进度备份到一个文件里。在新手机上接着继续，无需账号，也没有服务器。'),
     },
     'hi': {
         'menu': 'खूबियाँ', 'h1': 'DrawTeach में क्या-क्या है?',
@@ -96,6 +113,11 @@ METIN = {
         'dergi': ('पत्रिका', 'हर अंक में एक चित्रकार, छोटे और आसान शब्दों में। हफ़्ते का काम स्टूडियो में बनता है।'),
         'cikartma': ('स्टिकर और डिप्लोमा', 'सीखते-सीखते स्टिकर मिलते हैं। एक स्तर पूरा होने पर पर्दे वाला डिप्लोमा समारोह होता है।'),
         'ebeveyn': ('माता-पिता का हिस्सा', 'हफ़्ते का ड्रॉइंग समय, रोज़ की समय सीमा, बच्चों की प्रोफ़ाइल और साझा करने लायक प्रगति कार्ड।'),
+        'akvaryum': ('चित्र एक्वेरियम और जंगल', 'तुम्हारी मछली एक्वेरियम में तैरती है, तितली जंगल में उड़ती है। नाम रखो, दाना डालो।'),
+        'ucrenk': ('3 रंगों से रंगो', 'दो लोगों का खेल: एक ही चित्र को उन्हीं तीन रंगों से बारी-बारी रंगो, फिर साथ देखो।'),
+        'elisi': ('छापो, काटो, चिपकाओ', 'मुखौटे, मुकुट और उँगली की कठपुतलियाँ छापो। रंग भरो, काटो और खेलो।'),
+        'mucadele': ('30 दिन का चित्र चैलेंज', 'तीस दिनों में तीस चित्र, हर दिन एक डिब्बा। एक दिन छूटे तो कोई बात नहीं।'),
+        'yedek': ('फ़ोन बदलते समय', 'चित्र और प्रगति एक फ़ाइल में सहेजे जाते हैं। नए फ़ोन पर वहीं से आगे बढ़ें; न खाता, न सर्वर।'),
     },
     'es': {
         'menu': 'Funciones', 'h1': '¿Qué hay en DrawTeach?',
@@ -115,6 +137,11 @@ METIN = {
         'dergi': ('Revista', 'Un pintor en cada número, contado con palabras cortas y sencillas. El reto semanal se dibuja en el taller.'),
         'cikartma': ('Pegatinas y diplomas', 'Se ganan pegatinas por el camino. Al terminar un nivel hay una ceremonia de diploma con telón.'),
         'ebeveyn': ('Área para padres', 'Tiempo de dibujo semanal, límite diario, perfiles de niños y una tarjeta de progreso para compartir.'),
+        'akvaryum': ('Acuario y bosque de dibujos', 'Tu pez nada en el acuario y tu mariposa vuela en el bosque. Ponles nombre y dales de comer.'),
+        'ucrenk': ('Pinta con 3 colores', 'Juego para dos: pinten el mismo dibujo con los mismos tres colores y compárenlos.'),
+        'elisi': ('Imprime, recorta, pega', 'Máscaras, coronas y títeres de dedo para imprimir. Pinta, recorta y juega.'),
+        'mucadele': ('Reto de 30 días', 'Treinta dibujos en treinta días, una casilla al día. Saltarse un día no pasa nada.'),
+        'yedek': ('Al cambiar de teléfono', 'Dibujos y progreso se guardan en un archivo. Sigue donde lo dejaste en el teléfono nuevo, sin cuenta ni servidor.'),
     },
     'ar': {
         'menu': 'الميزات', 'h1': 'ماذا يوجد في DrawTeach؟',
@@ -134,6 +161,11 @@ METIN = {
         'dergi': ('المجلة', 'رسّام في كل عدد بكلمات قصيرة وبسيطة. مهمة الأسبوع تُرسم في المرسم.'),
         'cikartma': ('ملصقات وشهادات', 'تُربح الملصقات أثناء التعلّم. وعند إنهاء مستوى يُقام حفل شهادة بستارة.'),
         'ebeveyn': ('مساحة الوالدين', 'وقت الرسم الأسبوعي، حدّ يومي للوقت، ملفات الأطفال وبطاقة تقدّم قابلة للمشاركة.'),
+        'akvaryum': ('حوض الرسومات والغابة', 'سمكتك تسبح في الحوض وفراشتك تطير في الغابة. سمِّها وأطعمها.'),
+        'ucrenk': ('لوّن بثلاثة ألوان', 'لعبة لشخصين: لوّنا الرسمة نفسها بالألوان الثلاثة نفسها بالتناوب، ثم قارنا.'),
+        'elisi': ('اطبع، قص، الصق', 'أقنعة وتيجان ودمى أصابع للطباعة. لوّن وقص والعب.'),
+        'mucadele': ('تحدي الرسم 30 يومًا', 'ثلاثون رسمة في ثلاثين يومًا، مربع كل يوم. لا بأس إن فاتك يوم.'),
+        'yedek': ('عند تغيير الهاتف', 'تُحفظ الرسومات والتقدم في ملف واحد. تابع من حيث توقفت على الهاتف الجديد، بلا حساب ولا خادم.'),
     },
     'bn': {
         'menu': 'বৈশিষ্ট্য', 'h1': 'DrawTeach-এ কী কী আছে?',
@@ -153,6 +185,11 @@ METIN = {
         'dergi': ('পত্রিকা', 'প্রতি সংখ্যায় একজন শিল্পী, ছোট ও সহজ কথায়। সপ্তাহের কাজ স্টুডিওতে আঁকা হয়।'),
         'cikartma': ('স্টিকার আর ডিপ্লোমা', 'শিখতে শিখতে স্টিকার পাওয়া যায়। একটি স্তর শেষ হলে পর্দা খোলা ডিপ্লোমা অনুষ্ঠান হয়।'),
         'ebeveyn': ('অভিভাবকের অংশ', 'সাপ্তাহিক আঁকার সময়, দৈনিক সময়সীমা, শিশুদের প্রোফাইল আর শেয়ার করার মতো অগ্রগতি কার্ড।'),
+        'akvaryum': ('ছবির অ্যাকোয়ারিয়াম আর বন', 'তোমার মাছ অ্যাকোয়ারিয়ামে সাঁতার কাটে, প্রজাপতি বনে ওড়ে। নাম দাও, খাবার দাও।'),
+        'ucrenk': ('৩ রঙে রং করো', 'দুজনের খেলা: একই ছবি একই তিন রঙে পালা করে রং করো, তারপর পাশাপাশি দেখো।'),
+        'elisi': ('ছাপো, কাটো, লাগাও', 'মুখোশ, মুকুট আর আঙুলের পুতুল ছাপো। রং করো, কাটো আর খেলো।'),
+        'mucadele': ('৩০ দিনের আঁকার চ্যালেঞ্জ', 'তিরিশ দিনে তিরিশটা ছবি, প্রতিদিন একটা বাক্স। একদিন বাদ গেলে সমস্যা নেই।'),
+        'yedek': ('ফোন বদলালে', 'ছবি আর অগ্রগতি একটা ফাইলে রাখা হয়। নতুন ফোনে যেখানে ছিলেন সেখান থেকে চালিয়ে যান; অ্যাকাউন্ট বা সার্ভার লাগে না।'),
     },
     'fr': {
         'menu': 'Fonctionnalités', 'h1': 'Que trouve-t-on dans DrawTeach ?',
@@ -172,6 +209,11 @@ METIN = {
         'dergi': ('Magazine', 'Un peintre dans chaque numéro, en phrases courtes et simples. Le défi de la semaine se dessine dans l’atelier.'),
         'cikartma': ('Autocollants et diplômes', 'On gagne des autocollants en chemin. Un niveau terminé donne droit à une cérémonie de diplôme avec rideau.'),
         'ebeveyn': ('Espace parents', 'Temps de dessin de la semaine, limite quotidienne, profils des enfants et carte de progrès à partager.'),
+        'akvaryum': ('Aquarium et forêt de dessins', 'Ton poisson nage dans l’aquarium, ton papillon vole dans la forêt. Donne-leur un nom et à manger.'),
+        'ucrenk': ('Colorie avec 3 couleurs', 'Un jeu à deux : coloriez le même dessin avec les trois mêmes couleurs, puis comparez.'),
+        'elisi': ('Imprime, découpe, colle', 'Masques, couronnes et marionnettes à doigt à imprimer. Colorie, découpe et joue.'),
+        'mucadele': ('Défi dessin de 30 jours', 'Trente dessins en trente jours, une case par jour. Un jour manqué, ce n’est pas grave.'),
+        'yedek': ('En changeant de téléphone', 'Dessins et progrès sont sauvegardés dans un fichier. Reprenez sur le nouveau téléphone, sans compte ni serveur.'),
     },
     'ru': {
         'menu': 'Возможности', 'h1': 'Что есть в DrawTeach?',
@@ -191,6 +233,11 @@ METIN = {
         'dergi': ('Журнал', 'В каждом номере один художник, коротко и просто. Задание недели рисуют в мастерской.'),
         'cikartma': ('Наклейки и дипломы', 'Наклейки зарабатываются по пути. После уровня — церемония вручения диплома с занавесом.'),
         'ebeveyn': ('Раздел для родителей', 'Время рисования за неделю, дневной лимит, профили детей и карточка успехов, которой можно поделиться.'),
+        'akvaryum': ('Аквариум и лес рисунков', 'Твоя рыбка плавает в аквариуме, бабочка летает в лесу. Дай им имена и покорми.'),
+        'ucrenk': ('Раскрась тремя цветами', 'Игра для двоих: раскрасьте одну картинку теми же тремя цветами по очереди и сравните.'),
+        'elisi': ('Распечатай, вырежи, склей', 'Маски, короны и пальчиковые куклы для печати. Раскрась, вырежи и играй.'),
+        'mucadele': ('Челлендж на 30 дней', 'Тридцать рисунков за тридцать дней, по клетке в день. Пропустить день не страшно.'),
+        'yedek': ('При смене телефона', 'Рисунки и успехи сохраняются в один файл. Продолжайте на новом телефоне — без аккаунта и сервера.'),
     },
     'pt': {
         'menu': 'Recursos', 'h1': 'O que há no DrawTeach?',
@@ -210,6 +257,11 @@ METIN = {
         'dergi': ('Revista', 'Um pintor em cada edição, em palavras curtas e simples. O desafio da semana é desenhado no ateliê.'),
         'cikartma': ('Adesivos e diplomas', 'Adesivos são ganhos pelo caminho. Ao terminar um nível, há uma cerimônia de diploma com cortina.'),
         'ebeveyn': ('Área dos pais', 'Tempo de desenho da semana, limite diário, perfis das crianças e um cartão de progresso para compartilhar.'),
+        'akvaryum': ('Aquário e floresta de desenhos', 'Seu peixe nada no aquário e sua borboleta voa na floresta. Dê nome e comida.'),
+        'ucrenk': ('Pinte com 3 cores', 'Jogo para dois: pintem o mesmo desenho com as mesmas três cores e comparem.'),
+        'elisi': ('Imprima, recorte, cole', 'Máscaras, coroas e fantoches de dedo para imprimir. Pinte, recorte e brinque.'),
+        'mucadele': ('Desafio de 30 dias', 'Trinta desenhos em trinta dias, uma casinha por dia. Perder um dia não tem problema.'),
+        'yedek': ('Ao trocar de celular', 'Desenhos e progresso ficam salvos em um arquivo. Continue no celular novo, sem conta e sem servidor.'),
     },
     'ur': {
         'menu': 'خصوصیات', 'h1': 'DrawTeach میں کیا کیا ہے؟',
@@ -229,6 +281,11 @@ METIN = {
         'dergi': ('رسالہ', 'ہر شمارے میں ایک مصور، مختصر اور آسان الفاظ میں۔ ہفتے کا کام اسٹوڈیو میں بنتا ہے۔'),
         'cikartma': ('اسٹیکر اور ڈپلوما', 'سیکھتے سیکھتے اسٹیکر ملتے ہیں۔ ایک درجہ مکمل ہونے پر پردے والی ڈپلوما تقریب ہوتی ہے۔'),
         'ebeveyn': ('والدین کا حصہ', 'ہفتے کا ڈرائنگ وقت، روزانہ وقت کی حد، بچوں کے پروفائل اور شیئر کرنے کے قابل ترقی کارڈ۔'),
+        'akvaryum': ('تصویری ایکویریم اور جنگل', 'تمہاری مچھلی ایکویریم میں تیرتی ہے، تتلی جنگل میں اڑتی ہے۔ نام رکھو، دانہ ڈالو۔'),
+        'ucrenk': ('3 رنگوں سے رنگو', 'دو لوگوں کا کھیل: ایک ہی تصویر انہی تین رنگوں سے باری باری رنگو، پھر ساتھ دیکھو۔'),
+        'elisi': ('چھاپو، کاٹو، چپکاؤ', 'ماسک، تاج اور انگلی کی کٹھ پتلیاں چھاپو۔ رنگ بھرو، کاٹو اور کھیلو۔'),
+        'mucadele': ('30 دن کا ڈرائنگ چیلنج', 'تیس دنوں میں تیس تصویریں، ہر روز ایک خانہ۔ ایک دن رہ جائے تو کوئی بات نہیں۔'),
+        'yedek': ('فون بدلتے وقت', 'تصویریں اور ترقی ایک فائل میں محفوظ ہوتی ہیں۔ نئے فون پر وہیں سے جاری رکھیں؛ نہ اکاؤنٹ، نہ سرور۔'),
     },
 }
 
