@@ -72,6 +72,9 @@ PAKETLER = [
     {'slug': 'hayvan-atolyesi-7-12', 'en': 'animal-studio-ages-7-12', 'yas': 2, 'tarif': [
         ('hayvan-boyama', 'vahsi', 3, 40), ('simetri-tamamlama', 't-hayvan', 5, 10), ('adim-adim-cizim', 't-hayvan', 5, 30),
         ('sayilarla-boyama', 't-hayvan', 4, 14), ('noktalari-birlestir', 't-hayvan', 3, 26)]},
+    {'slug': 'meyve-sebze-atolyesi-5-7', 'en': 'fruit-and-vegetable-studio-ages-5-7', 'yas': 1, 'tarif': [
+        ('meyve-sebze-boyama', 'meyveler', 5, 20), ('meyve-sebze-boyama', 'sebzeler', 4, 8), ('adim-adim-cizim', 't-meyve', 4, 6),
+        ('simetri-tamamlama', 't-meyve', 3, 5), ('noktalari-birlestir', 't-meyve', 2, 10), ('sayilarla-boyama', 't-meyve', 2, 6)]},
 ]
 
 _SIRA = DILLER
@@ -100,6 +103,21 @@ def _k(*konular):
 
 
 METIN = {
+    'meyve-sebze-atolyesi-5-7': (
+        _d('Meyve ve sebze atölyesi', 'Fruit and Vegetable Studio', 'Taller de frutas y verduras', 'Atelier fruits et légumes',
+           'Oficina de frutas e legumes', 'Мастерская фруктов и овощей', '水果蔬菜画室', 'फल और सब्ज़ी कार्यशाला',
+           'ফল আর সবজির কর্মশালা', 'ورشة الفواكه والخضروات', 'پھلوں اور سبزیوں کی ورکشاپ'),
+        _d('Meyve ve sebze boyamaları, adım adım meyve çizimi, meyve simetrisi, noktaları birleştir ve sayılarla boyama.',
+           'Fruit and vegetable pictures to color, step-by-step fruit drawing, fruit symmetry, dot-to-dots and color by number.',
+           'Frutas y verduras para colorear, dibujo paso a paso de frutas, simetría de frutas, unir puntos y colorear por números.',
+           'Coloriages de fruits et légumes, dessin de fruits étape par étape, symétrie, points à relier et coloriages magiques.',
+           'Frutas e legumes para colorir, desenho passo a passo de frutas, simetria de frutas, ligar pontos e pintura por números.',
+           'Раскраски с фруктами и овощами, пошаговое рисование фруктов, симметрия, соединение точек и раскраски по номерам.',
+           '水果蔬菜涂色，分步画水果，水果对称补画，连点成画和数字涂色。',
+           'फल और सब्ज़ियों के चित्र रंगो, क़दम-दर-क़दम फल बनाओ, फलों की समरूपता, बिंदु जोड़ो और संख्या से रंग।',
+           'ফল আর সবজির ছবি রং করো, ধাপে ধাপে ফল আঁকো, ফলের প্রতিসাম্য, বিন্দু মেলাও আর সংখ্যা দেখে রং।',
+           'فواكه وخضروات للتلوين، ورسم الفواكه خطوة بخطوة، وتماثل الفواكه، وتوصيل النقاط والتلوين بالأرقام.',
+           'پھل اور سبزیاں رنگو، قدم بہ قدم پھل بناؤ، پھلوں کی تشاکل، نقطے ملاؤ اور نمبر سے رنگ۔')),
     'hayvan-atolyesi-7-12': (
         _d('Hayvan atölyesi', 'Animal Studio', 'Taller de animales', 'Atelier des animaux', 'Oficina de animais',
            'Мастерская животных', '动物画室', 'जानवरों की कार्यशाला', 'প্রাণীদের কর্মশালা', 'ورشة الحيوانات', 'جانوروں کی ورکشاپ'),

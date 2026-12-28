@@ -384,7 +384,7 @@ METIN = {
 # Google Play'de YAYINA GİRİNCE SURUM_12_YAYINDA = True yapıp `python3 arac/uret.py` çalıştırın:
 # Öne çıkanlar'a 4 kart eklenir (16 kart), ebeveyn bölümünde "PDF" kartının yerine "Telefon değişince" gelir.
 # Uzay, dinozor vadisi vb. yeni dünyalar (PR #91) henüz main'de değil; yayına girince 'akvaryum' metnine eklenebilir.
-SURUM_12_YAYINDA = False
+SURUM_12_YAYINDA = True
 ONE_CIKAN_12 = [('akvaryum', 'balik', 'var(--sulu)'), ('mucadele', 'takvim', 'var(--okr)'),
                 ('ucrenk', 'aile', 'var(--gul)'), ('elisi', 'makas', 'var(--sogut)')]
 EBEVEYN_12 = {'pdf': ('yedek', 'yedek', '#8BBF85')}  # değiştirilen kart → yeni kart
@@ -447,6 +447,24 @@ METIN_12 = {
            'yedek': ('نیا فون؟', 'پیش رفت اور تصویروں کا ایک فائل میں بیک اپ لیں اور نئے فون پر واپس لائیں۔ اکاؤنٹ کی ضرورت نہیں۔')},
 }
 
+
+
+# Ebeveyn bölümündeki 1 dakikalık film (video/<dil>/ebeveyn-film.mp4, öğretmen sesiyle; cizim-ogretmenim
+# tool/tanitim_anlatim_metin.py A['ebeveyn-film']). Filmde telefon değişince yedek de anlatıldığı için
+# yalnız SURUM_12_YAYINDA = True olunca sayfaya girer. (başlık, açıklama)
+EB_FILM = {
+    'tr': ('1 dakikada ebeveyn alanı', 'Öğretmenin sesiyle: ebeveyn kapısı, haftalık özet, süre sınırı, göz molası, profiller ve daha fazlası.'),
+    'en': ('The parent area in 1 minute', 'Narrated by the teacher: the parent gate, weekly summary, time limit, eye breaks, profiles and more.'),
+    'zh': ('1分钟了解家长专区', '老师亲自讲解：家长门、每周总结、时间限制、护眼休息、孩子档案等。'),
+    'hi': ('1 मिनट में अभिभावक क्षेत्र', 'शिक्षक की आवाज़ में: अभिभावक द्वार, साप्ताहिक सारांश, समय सीमा, आँखों का विराम, प्रोफ़ाइल और बहुत कुछ।'),
+    'es': ('La zona para padres en 1 minuto', 'Con la voz del profesor: control parental, resumen semanal, límite de tiempo, descansos visuales, perfiles y más.'),
+    'ar': ('ركن الوالدين في دقيقة واحدة', 'بصوت المعلّم: بوابة الوالدين، والملخص الأسبوعي، وحدّ الوقت، واستراحة العين، والملفات الشخصية والمزيد.'),
+    'bn': ('১ মিনিটে অভিভাবক অংশ', 'শিক্ষকের কণ্ঠে: অভিভাবক দরজা, সাপ্তাহিক সারাংশ, সময়সীমা, চোখের বিরতি, প্রোফাইল এবং আরও অনেক কিছু।'),
+    'fr': ("L'espace parents en 1 minute", "Avec la voix du professeur : contrôle parental, bilan de la semaine, limite de temps, pauses pour les yeux, profils et plus encore."),
+    'ru': ('Раздел для родителей за 1 минуту', 'Голосом учителя: родительский вход, недельный отчёт, лимит времени, перерывы для глаз, профили и многое другое.'),
+    'pt': ('A área dos pais em 1 minuto', 'Com a voz do professor: controle parental, resumo semanal, limite de tempo, pausas para os olhos, perfis e muito mais.'),
+    'ur': ('1 منٹ میں والدین کا حصہ', 'استاد کی آواز میں: والدین کا دروازہ، ہفتہ وار خلاصہ، وقت کی حد، آنکھوں کا وقفہ، پروفائل اور بہت کچھ۔'),
+}
 
 def one_cikan():
     """(anahtar, simge, renk, başlık/metin sözlüğü adı) listesi: yayındaki sürüme göre."""
