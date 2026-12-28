@@ -715,13 +715,13 @@ def bas(dil, baslik, aciklama, yol_fn, resim, jsonld, tur='website', ek=''):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(baslik + ek)} · Ressamım</title>
+<title>{e(baslik + ek)} · {ortak.marka(dil)}</title>
 <meta name="description" content="{e(aciklama)}">
 <meta name="theme-color" content="#FAF6EE">
 <link rel="canonical" href="{adres}">
 {alt}
 <link rel="icon" href="/simge.png">
-<meta property="og:type" content="{tur}"><meta property="og:site_name" content="Ressamım"><meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(aciklama)}"><meta property="og:url" content="{adres}"><meta property="og:image" content="{resim}"><meta property="og:locale" content="{HREFLANG.get(dil, dil).replace('-', '_')}">
+<meta property="og:type" content="{tur}"><meta property="og:site_name" content="{ortak.marka(dil)}"><meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(aciklama)}"><meta property="og:url" content="{adres}"><meta property="og:image" content="{resim}"><meta property="og:locale" content="{HREFLANG.get(dil, dil).replace('-', '_')}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/stil.css">
 <link rel="stylesheet" href="/{KLASOR}/etkinlik.css">
@@ -924,13 +924,13 @@ def oge_sayfasi(dil, tur, oge) -> str:
     h1 = m['h1']
     yas_b = tyas[0].upper() + tyas[1:]
     aciklama = U['aciklama_oge'].format(h1=h1, kisa=m['kisa'], yas=tyas, yas_b=yas_b)
-    yi, yld = yol_izi([('Ressamım', ana_adres(dil)), (U['kok_ad'], kok_yol(dil=dil)), (tad, kok_yol(tur, dil=dil)),
+    yi, yld = yol_izi([(ortak.marka(dil), ana_adres(dil)), (U['kok_ad'], kok_yol(dil=dil)), (tad, kok_yol(tur, dil=dil)),
                        (m['ad'], None)])
     png, pdf = SITE + dosya_yolu(tur, oge, '.png'), dosya_yolu(tur, oge, '.pdf')
     ld = {'@context': 'https://schema.org', '@type': 'ImageObject', 'name': h1, 'description': aciklama,
           'contentUrl': png, 'thumbnailUrl': SITE + dosya_yolu(tur, oge, '-kucuk.jpg'), 'inLanguage': HREFLANG.get(dil, dil),
-          'isAccessibleForFree': True, 'creator': {'@type': 'Organization', 'name': 'Ressamım', 'url': SITE + '/'},
-          'copyrightNotice': 'Ressamım', 'license': SITE + kok_yol(dil=dil), 'acquireLicensePage': SITE + kok_yol(dil=dil)}
+          'isAccessibleForFree': True, 'creator': {'@type': 'Organization', 'name': ortak.marka(dil), 'url': SITE + '/'},
+          'copyrightNotice': ortak.marka(dil), 'license': SITE + kok_yol(dil=dil), 'acquireLicensePage': SITE + kok_yol(dil=dil)}
     ogeler = tur['ogeler']
     i = next(k for k, o in enumerate(ogeler) if o[0] == oge[0])
     digerleri = [ogeler[(i + k) % len(ogeler)] for k in range(1, min(KOMSU, len(ogeler) - 1) + 1)]
@@ -981,7 +981,7 @@ def tur_sayfasi(dil, tur) -> str:
     adres = SITE + yol_fn(dil)
     tad, th1, tyas, tacik, tgiris, tipucu = tur_metni(dil, tur)
     ilk = tur['ogeler'][0]
-    yi, yld = yol_izi([('Ressamım', ana_adres(dil)), (U['kok_ad'], kok_yol(dil=dil)), (tad, None)])
+    yi, yld = yol_izi([(ortak.marka(dil), ana_adres(dil)), (U['kok_ad'], kok_yol(dil=dil)), (tad, None)])
     sh, sld = sss_html_ld(dil)
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': th1, 'description': tacik,
           'url': adres, 'inLanguage': HREFLANG.get(dil, dil), 'hasPart': [
@@ -1028,7 +1028,7 @@ def ana_sayfa(dil) -> str:
     toplam = sum(len(t['ogeler']) for t in TURLER)
     baslik = U['ana_baslik']
     aciklama = U['ana_aciklama'].format(n=toplam)
-    yi, yld = yol_izi([('Ressamım', ana_adres(dil)), (U['kok_ad'], None)])
+    yi, yld = yol_izi([(ortak.marka(dil), ana_adres(dil)), (U['kok_ad'], None)])
     sh, sld = sss_html_ld(dil)
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': baslik, 'description': aciklama,
           'url': adres, 'inLanguage': HREFLANG.get(dil, dil),

@@ -80,7 +80,7 @@ def sayfa(dil):
     resim = f'{SITE}/video/{video_dili(dil, "sihirli")}/sihirli.jpg'
     ld = [
         {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': 'Ressamım', 'item': SITE + ana},
+            {'@type': 'ListItem', 'position': 1, 'name': ortak.marka(dil), 'item': SITE + ana},
             {'@type': 'ListItem', 'position': 2, 'name': U['menu']}]},
         {'@context': 'https://schema.org', '@type': 'ItemList', 'name': U['h1'], 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'item': {
@@ -98,14 +98,14 @@ def sayfa(dil):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(U['h1'])} · Ressamım</title>
+<title>{e(U['h1'])} · {ortak.marka(dil)}</title>
 <meta name="description" content="{e(U['aciklama'])}">
 <meta name="theme-color" content="#FAF6EE">
 <link rel="canonical" href="{adres}">
 {alt}
 <link rel="icon" href="/simge.png">
 <link rel="apple-touch-icon" href="/simge.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Ressamım"><meta property="og:title" content="{e(U['h1'])}"><meta property="og:description" content="{e(U['aciklama'])}"><meta property="og:url" content="{adres}"><meta property="og:image" content="{resim}"><meta property="og:locale" content="{HREFLANG.get(dil, dil).replace('-', '_')}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{ortak.marka(dil)}"><meta property="og:title" content="{e(U['h1'])}"><meta property="og:description" content="{e(U['aciklama'])}"><meta property="og:url" content="{adres}"><meta property="og:image" content="{resim}"><meta property="og:locale" content="{HREFLANG.get(dil, dil).replace('-', '_')}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/stil.css">
 {lds}<script src="/ga-onay.js" data-ga="G-V70ME7F98S" data-gizlilik="/gizlilik/" defer></script>
@@ -115,7 +115,7 @@ def sayfa(dil):
 <main>
   <section class="oz-giris">
     <div class="kap">
-      <nav class="yol" aria-label="breadcrumb"><a href="{ana}">Ressamım</a><span aria-hidden="true">›</span><span aria-current="page">{e(U['menu'])}</span></nav>
+      <nav class="yol" aria-label="breadcrumb"><a href="{ana}">{ortak.marka(dil)}</a><span aria-hidden="true">›</span><span aria-current="page">{e(U['menu'])}</span></nav>
       <div class="bolum-basi orta">
         <span class="ust-baslik">{e(U['menu'])}</span>
         <h1>{e(U['h1'])}</h1>

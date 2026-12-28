@@ -58,7 +58,7 @@ METIN = {
         },
     },
     'en': {
-        'oc_ust': 'Highlights', 'oc_h2': 'What makes Ressamım different?', 'oc_p': 'The best-loved features of the app at a glance.',
+        'oc_ust': 'Highlights', 'oc_h2': 'What makes DrawTeach different?', 'oc_p': 'The best-loved features of the app at a glance.',
         'eb_p': 'The parent area sits behind a question a child can’t solve. Here is what’s waiting for you inside:',
         'oc': {
             'ogretmen': ('A teacher who talks', 'He explains every step in his own voice and draws it first. Children who can’t read yet can follow along.'),
@@ -90,7 +90,7 @@ METIN = {
         },
     },
     'es': {
-        'oc_ust': 'Lo más destacado', 'oc_h2': '¿Qué hace diferente a Ressamım?', 'oc_p': 'Las funciones favoritas de la app, de un vistazo.',
+        'oc_ust': 'Lo más destacado', 'oc_h2': '¿Qué hace diferente a DrawTeach?', 'oc_p': 'Las funciones favoritas de la app, de un vistazo.',
         'eb_p': 'La zona para adultos está detrás de una pregunta que un niño no sabe responder. Dentro te espera esto:',
         'oc': {
             'ogretmen': ('Un profesor que habla', 'Explica cada paso con su propia voz y lo dibuja primero. Hasta los niños que aún no leen pueden seguirlo.'),
@@ -122,7 +122,7 @@ METIN = {
         },
     },
     'fr': {
-        'oc_ust': 'Points forts', 'oc_h2': 'Qu’est-ce qui rend Ressamım différent ?', 'oc_p': 'Les fonctions préférées de l’app, en un coup d’œil.',
+        'oc_ust': 'Points forts', 'oc_h2': 'Qu’est-ce qui rend DrawTeach différent ?', 'oc_p': 'Les fonctions préférées de l’app, en un coup d’œil.',
         'eb_p': 'L’espace parents se trouve derrière une question qu’un enfant ne sait pas résoudre. Voici ce qui vous y attend :',
         'oc': {
             'ogretmen': ('Un professeur qui parle', 'Il explique chaque étape de sa propre voix et la dessine d’abord. Même les enfants qui ne lisent pas encore suivent.'),
@@ -154,7 +154,7 @@ METIN = {
         },
     },
     'pt': {
-        'oc_ust': 'Destaques', 'oc_h2': 'O que torna o Ressamım diferente?', 'oc_p': 'Os recursos favoritos do app, num relance.',
+        'oc_ust': 'Destaques', 'oc_h2': 'O que torna o DrawTeach diferente?', 'oc_p': 'Os recursos favoritos do app, num relance.',
         'eb_p': 'A área dos pais fica atrás de uma pergunta que a criança não sabe responder. Lá dentro você encontra:',
         'oc': {
             'ogretmen': ('Um professor que fala', 'Ele explica cada passo com a própria voz e desenha primeiro. Até quem ainda não lê consegue acompanhar.'),
@@ -186,7 +186,7 @@ METIN = {
         },
     },
     'ru': {
-        'oc_ust': 'Главное', 'oc_h2': 'Чем Ressamım отличается?', 'oc_p': 'Самые любимые возможности приложения — коротко.',
+        'oc_ust': 'Главное', 'oc_h2': 'Чем DrawTeach отличается?', 'oc_p': 'Самые любимые возможности приложения — коротко.',
         'eb_p': 'Раздел для родителей закрыт вопросом, который ребёнок не решит. Внутри вас ждёт:',
         'oc': {
             'ogretmen': ('Говорящий учитель-художник', 'Он объясняет каждый шаг своим голосом и сначала рисует сам. Даже ребёнок, который ещё не читает, всё поймёт.'),
@@ -218,7 +218,7 @@ METIN = {
         },
     },
     'zh': {
-        'oc_ust': '亮点', 'oc_h2': 'Ressamım 有什么不同？', 'oc_p': '一眼看懂最受欢迎的功能。',
+        'oc_ust': '亮点', 'oc_h2': 'DrawTeach 有什么不同？', 'oc_p': '一眼看懂最受欢迎的功能。',
         'eb_p': '家长区藏在一道孩子答不出的题后面。里面有这些：',
         'oc': {
             'ogretmen': ('会说话的画家老师', '老师用自己的声音讲解每一步，并先画给孩子看。还不识字的孩子也能跟上。'),
@@ -250,7 +250,7 @@ METIN = {
         },
     },
     'hi': {
-        'oc_ust': 'ख़ास बातें', 'oc_h2': 'Ressamım को अलग क्या बनाता है?', 'oc_p': 'ऐप की सबसे पसंदीदा ख़ूबियाँ, एक नज़र में।',
+        'oc_ust': 'ख़ास बातें', 'oc_h2': 'DrawTeach को अलग क्या बनाता है?', 'oc_p': 'ऐप की सबसे पसंदीदा ख़ूबियाँ, एक नज़र में।',
         'eb_p': 'माता-पिता वाला हिस्सा एक ऐसे सवाल के पीछे है जिसे बच्चा हल नहीं कर सकता। उसके अंदर:',
         'oc': {
             'ogretmen': ('बोलने वाले चित्रकार शिक्षक', 'हर कदम अपनी आवाज़ में समझाते हैं और पहले ख़ुद बनाते हैं। जो बच्चा अभी पढ़ नहीं सकता, वह भी साथ चल लेता है।'),
@@ -282,7 +282,7 @@ METIN = {
         },
     },
     'bn': {
-        'oc_ust': 'বিশেষ দিক', 'oc_h2': 'Ressamım কেন আলাদা?', 'oc_p': 'অ্যাপের সবচেয়ে প্রিয় সুবিধাগুলো, এক নজরে।',
+        'oc_ust': 'বিশেষ দিক', 'oc_h2': 'DrawTeach কেন আলাদা?', 'oc_p': 'অ্যাপের সবচেয়ে প্রিয় সুবিধাগুলো, এক নজরে।',
         'eb_p': 'অভিভাবক অংশটি এমন একটি প্রশ্নের পেছনে, যা শিশু সমাধান করতে পারে না। ভেতরে যা আছে:',
         'oc': {
             'ogretmen': ('কথা বলা চিত্রশিল্পী শিক্ষক', 'প্রতিটি ধাপ নিজের কণ্ঠে বোঝান, আগে নিজে আঁকেন। যে শিশু এখনো পড়তে পারে না, সে-ও সহজে অনুসরণ করে।'),
@@ -314,7 +314,7 @@ METIN = {
         },
     },
     'ar': {
-        'oc_ust': 'أبرز المزايا', 'oc_h2': 'ما الذي يميّز Ressamım؟', 'oc_p': 'أكثر مزايا التطبيق محبةً، في لمحة.',
+        'oc_ust': 'أبرز المزايا', 'oc_h2': 'ما الذي يميّز DrawTeach؟', 'oc_p': 'أكثر مزايا التطبيق محبةً، في لمحة.',
         'eb_p': 'قسم الوالدين خلف سؤال لا يستطيع الطفل حلّه. وفي داخله:',
         'oc': {
             'ogretmen': ('معلّم رسّام يتكلّم', 'يشرح كل خطوة بصوته ويرسمها أولًا. حتى الطفل الذي لا يقرأ بعد يتابع بسهولة.'),
@@ -346,7 +346,7 @@ METIN = {
         },
     },
     'ur': {
-        'oc_ust': 'نمایاں خوبیاں', 'oc_h2': 'Ressamım کو کیا چیز منفرد بناتی ہے؟', 'oc_p': 'ایپ کی سب سے پسندیدہ خوبیاں، ایک نظر میں۔',
+        'oc_ust': 'نمایاں خوبیاں', 'oc_h2': 'DrawTeach کو کیا چیز منفرد بناتی ہے؟', 'oc_p': 'ایپ کی سب سے پسندیدہ خوبیاں، ایک نظر میں۔',
         'eb_p': 'والدین والا حصہ ایک ایسے سوال کے پیچھے ہے جسے بچہ حل نہیں کر سکتا۔ اس کے اندر:',
         'oc': {
             'ogretmen': ('بولنے والے مصور استاد', 'ہر قدم اپنی آواز میں سمجھاتے ہیں اور پہلے خود بناتے ہیں۔ جو بچہ ابھی پڑھ نہیں سکتا وہ بھی ساتھ چلتا ہے۔'),

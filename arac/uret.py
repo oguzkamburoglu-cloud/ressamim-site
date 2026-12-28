@@ -95,6 +95,7 @@ DERS_ADLARI = json.loads((KOK / 'arac' / 'ders_adlari.json').read_text(encoding=
 
 
 def sayfa(dil: str, m: dict, adlar: dict) -> str:
+    import ortak
     e = html.escape
     r = yol(dil)
     hd = HTML_DIL.get(dil, dil)
@@ -207,7 +208,7 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
 {alternatifler}
 <link rel="alternate" hreflang="x-default" href="{adres("en")}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Ressamım">
+<meta property="og:site_name" content="{ortak.marka(dil)}">
 <meta property="og:title" content="{e(m["baslik"])}">
 <meta property="og:description" content="{e(m["og_aciklama"])}">
 <meta property="og:image" content="{SITE}/video/{video(dil, "ders")}/ders.jpg">
