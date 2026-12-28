@@ -18,8 +18,8 @@ OZELLIKLER = [
     ('akvaryum', 'var(--sulu)'), ('oyun', 'var(--okr)'), ('ucrenk', 'var(--gul)'), ('elisi', 'var(--okr)'), ('dergi', 'var(--sogut)'),
     ('mucadele', 'var(--gul)'), ('cikartma', 'var(--gul)'), ('ebeveyn', 'var(--sulu)'), ('yedek', 'var(--sogut)'),
 ]
-# 1.2 yenilikleri (27 Ara 2026) önde; ana sayfada 8 kart.
-YENI = ['akvaryum', 'ucrenk', 'elisi', 'mucadele', 'canlandir', 'sihirli', 'arama', 'cikartma']
+# Ana sayfa bandı değişmedi: 1.1.6 yenilikleri ana sayfada kendi kartlarıyla (tanitim_veri.py) var, burada yalnız Özellikler sayfasında.
+YENI = ['yolculuk', 'arama', 'tarif', 'sihirli', 'canlandir', 'cizimlerim', 'cikartma', 'ebeveyn']
 
 # Her dilde: arayüz metinleri + her sahne için (ad, açıklama).
 METIN = {
