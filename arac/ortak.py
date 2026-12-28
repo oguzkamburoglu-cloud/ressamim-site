@@ -43,6 +43,16 @@ def ikon_dosyasi_yaz():
     (KOK / 'ikon.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg">{semboller}</svg>\n', encoding='utf-8')
 
 
+MARKA_TR = 'Ressamım'
+MARKA = 'DrawTeach'
+
+
+def marka(dil):
+    """Sitede görünen marka adı: Türkçede Ressamım, diğer dillerde DrawTeach (Oguz, 26 Aralık 2026).
+    Alan adı (ressamim.com), adresler ve kodlar değişmez."""
+    return MARKA_TR if dil == 'tr' else MARKA
+
+
 def ana(dil):
     return '/' if dil == 'tr' else f'/{dil}/'
 
@@ -136,7 +146,7 @@ def ust_cubuk(dil, aktif=None, dil_adresi=None, serit=True):
     serit = ''
     return f'''<header class="cubuk">
   <div class="kap">
-    <a class="marka" href="{ana(dil)}"><img src="/simge.png" alt="" width="38" height="38">Ressamım</a>
+    <a class="marka" href="{ana(dil)}"><img src="/simge.png" alt="" width="38" height="38">{marka(dil)}</a>
     <nav class="menu" aria-label="{e(m["menu_ac"])}">{menu}</nav>
     <details class="dil">
       <summary aria-label="{e(m["dil_etiket"])}">{ikon("dunya")}{dil.upper()}</summary>
@@ -171,7 +181,7 @@ def alt_bilgi(dil, turler, dil_adresi=None, dil_satiri=True):
   <div class="kap">
     <div class="sutunlar">
       <div class="tanit">
-        <a class="marka" href="{a}"><img src="/simge.png" alt="" width="38" height="38" loading="lazy">Ressamım</a>
+        <a class="marka" href="{a}"><img src="/simge.png" alt="" width="38" height="38" loading="lazy">{marka(dil)}</a>
         <p>{e(m["og_aciklama"])}</p>
         {magaza_dugmeleri(dil)}
       </div>
@@ -180,7 +190,7 @@ def alt_bilgi(dil, turler, dil_adresi=None, dil_satiri=True):
       <nav aria-label="{e(m["alt_destek"])}"><h2>{e(m["alt_destek"])}</h2><ul><li><a href="mailto:destek@ressamim.com">destek@ressamim.com</a></li><li><a href="{gizlilik}">{e(m["alt_gizlilik"])}</a></li></ul></nav>
     </div>
     <div class="taban">
-      <span>© 2026 Ressamım</span>
+      <span>© 2026 {marka(dil)}</span>
       {f'<nav class="diller" aria-label="{e(m["dil_etiket"])}">{diller}</nav>' if dil_satiri else ''}
     </div>
   </div>

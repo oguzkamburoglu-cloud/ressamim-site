@@ -59,7 +59,7 @@ def main() -> None:
 </head>
 <body>
 <main class="y404">
-<a href="/"><img src="/simge.png" alt="Ressamım"></a>
+<a href="/"><img src="/simge.png" alt=""></a>
 <h1 id="b">{e(tr[0])}</h1>
 <p id="a">{e(tr[1])}</p>
 <form id="f" action="/boyama-sayfalari/" method="get"><input id="q" name="q" type="search" placeholder="{e(tr[5])}"><button class="dugme ana" id="d" type="submit">{e(tr[2])}</button></form>
@@ -74,7 +74,7 @@ def main() -> None:
   var v = V[d], m = v.m;
   document.documentElement.lang = d;
   if (v.rtl) document.documentElement.dir = 'rtl';
-  document.title = m[0] + ' · Ressamım';
+  document.title = m[0] + ' · ' + (d === 'tr' ? 'Ressamım' : 'DrawTeach');
   document.getElementById('b').textContent = m[0];
   document.getElementById('a').textContent = m[1];
   document.getElementById('d').textContent = m[2];

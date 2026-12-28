@@ -100,54 +100,54 @@ SLUG = {
 
 UI = {
     'en': {'h1': 'For parents: a guide to children’s drawing', 'kok_ad': 'For parents',
-           'aciklama': 'What to say about your child’s drawing, what to expect at each age, drawing games at home: practical guides from Ressamım.',
+           'aciklama': 'What to say about your child’s drawing, what to expect at each age, drawing games at home: practical guides from DrawTeach.',
            'giris': 'Simple ways to support your child while they draw: what to say, what to expect at each age, what to draw at home. Short, practical articles.',
-           'not_ceviri': 'This article was translated from Turkish.', 'uyg_b': 'Ressamım: step-by-step drawing lessons',
+           'not_ceviri': 'This article was translated from Turkish.', 'uyg_b': 'DrawTeach: step-by-step drawing lessons',
            'uyg_p': 'A talking teacher for ages 4–12, ad-free, no personal data collected.', 'etk': 'Free printable coloring pages and activities'},
     'es': {'h1': 'Para familias: guía del dibujo infantil', 'kok_ad': 'Para familias',
-           'aciklama': 'Qué decir del dibujo de tu hijo, qué esperar a cada edad y juegos de dibujo en casa: guías prácticas de Ressamım.',
+           'aciklama': 'Qué decir del dibujo de tu hijo, qué esperar a cada edad y juegos de dibujo en casa: guías prácticas de DrawTeach.',
            'giris': 'Formas sencillas de acompañar a tu hijo mientras dibuja: qué decir, qué esperar a cada edad, qué dibujar en casa. Artículos breves y prácticos.',
-           'not_ceviri': 'Este artículo fue traducido del turco.', 'uyg_b': 'Ressamım: clases de dibujo paso a paso',
+           'not_ceviri': 'Este artículo fue traducido del turco.', 'uyg_b': 'DrawTeach: clases de dibujo paso a paso',
            'uyg_p': 'Un profesor que habla, para 4 a 12 años, sin anuncios y sin recopilar datos personales.', 'etk': 'Dibujos para colorear y actividades gratis'},
     'fr': {'h1': 'Pour les parents : guide du dessin de l’enfant', 'kok_ad': 'Pour les parents',
-           'aciklama': 'Que dire du dessin de votre enfant, à quoi s’attendre à chaque âge, jeux de dessin à la maison : les guides pratiques de Ressamım.',
+           'aciklama': 'Que dire du dessin de votre enfant, à quoi s’attendre à chaque âge, jeux de dessin à la maison : les guides pratiques de DrawTeach.',
            'giris': 'Des façons simples d’accompagner votre enfant quand il dessine : quoi dire, à quoi s’attendre à chaque âge, quoi dessiner à la maison. Des articles courts et pratiques.',
-           'not_ceviri': 'Cet article a été traduit du turc.', 'uyg_b': 'Ressamım : des leçons de dessin pas à pas',
+           'not_ceviri': 'Cet article a été traduit du turc.', 'uyg_b': 'DrawTeach : des leçons de dessin pas à pas',
            'uyg_p': 'Un professeur qui parle, de 4 à 12 ans, sans publicité, sans collecte de données personnelles.', 'etk': 'Coloriages et activités gratuits à imprimer'},
     'pt': {'h1': 'Para pais: guia do desenho infantil', 'kok_ad': 'Para pais',
-           'aciklama': 'O que dizer sobre o desenho do seu filho, o que esperar em cada idade e jogos de desenho em casa: guias práticos do Ressamım.',
+           'aciklama': 'O que dizer sobre o desenho do seu filho, o que esperar em cada idade e jogos de desenho em casa: guias práticos do DrawTeach.',
            'giris': 'Formas simples de acompanhar seu filho enquanto ele desenha: o que dizer, o que esperar em cada idade, o que desenhar em casa. Artigos curtos e práticos.',
-           'not_ceviri': 'Este artigo foi traduzido do turco.', 'uyg_b': 'Ressamım: aulas de desenho passo a passo',
+           'not_ceviri': 'Este artigo foi traduzido do turco.', 'uyg_b': 'DrawTeach: aulas de desenho passo a passo',
            'uyg_p': 'Um professor que fala, para 4 a 12 anos, sem anúncios e sem coletar dados pessoais.', 'etk': 'Desenhos para colorir e atividades grátis'},
     'ru': {'h1': 'Родителям: всё о детском рисунке', 'kok_ad': 'Родителям',
-           'aciklama': 'Что сказать о рисунке ребёнка, чего ждать в каждом возрасте, игры с рисованием дома: практические советы от Ressamım.',
+           'aciklama': 'Что сказать о рисунке ребёнка, чего ждать в каждом возрасте, игры с рисованием дома: практические советы от DrawTeach.',
            'giris': 'Простые способы поддержать ребёнка, когда он рисует: что сказать, чего ждать в каждом возрасте, что рисовать дома. Короткие практичные статьи.',
-           'not_ceviri': 'Статья переведена с турецкого.', 'uyg_b': 'Ressamım: уроки рисования шаг за шагом',
+           'not_ceviri': 'Статья переведена с турецкого.', 'uyg_b': 'DrawTeach: уроки рисования шаг за шагом',
            'uyg_p': 'Говорящий учитель для детей 4–12 лет, без рекламы, без сбора личных данных.', 'etk': 'Бесплатные раскраски и задания для печати'},
     'zh': {'h1': '家长指南：孩子的绘画', 'kok_ad': '家长指南',
-           'aciklama': '如何评价孩子的画、各年龄段的特点、在家玩的绘画游戏：Ressamım 为家长准备的实用指南。',
+           'aciklama': '如何评价孩子的画、各年龄段的特点、在家玩的绘画游戏：DrawTeach 为家长准备的实用指南。',
            'giris': '孩子画画时，家长可以怎样陪伴：说什么、每个年龄会看到什么、在家画什么。简短实用的文章。',
-           'not_ceviri': '本文译自土耳其语。', 'uyg_b': 'Ressamım：一步一步学画画',
+           'not_ceviri': '本文译自土耳其语。', 'uyg_b': 'DrawTeach：一步一步学画画',
            'uyg_p': '会说话的老师，适合4–12岁，无广告，不收集个人数据。', 'etk': '免费可打印涂色页和活动'},
     'hi': {'h1': 'माता-पिता के लिए: बच्चों की ड्रॉइंग गाइड', 'kok_ad': 'माता-पिता के लिए',
-           'aciklama': 'बच्चे की ड्रॉइंग पर क्या कहें, हर उम्र में क्या उम्मीद करें, घर पर ड्रॉइंग खेल: Ressamım की व्यावहारिक गाइड।',
+           'aciklama': 'बच्चे की ड्रॉइंग पर क्या कहें, हर उम्र में क्या उम्मीद करें, घर पर ड्रॉइंग खेल: DrawTeach की व्यावहारिक गाइड।',
            'giris': 'बच्चा जब चित्र बनाए तो साथ देने के आसान तरीके: क्या कहें, हर उम्र में क्या दिखता है, घर पर क्या बनाएँ। छोटे, काम के लेख।',
-           'not_ceviri': 'यह लेख तुर्की से अनुवादित है।', 'uyg_b': 'Ressamım: चरण-दर-चरण ड्रॉइंग पाठ',
+           'not_ceviri': 'यह लेख तुर्की से अनुवादित है।', 'uyg_b': 'DrawTeach: चरण-दर-चरण ड्रॉइंग पाठ',
            'uyg_p': '4–12 वर्ष के लिए बोलने वाले शिक्षक, विज्ञापन नहीं, निजी डेटा नहीं लिया जाता।', 'etk': 'मुफ़्त प्रिंट करने योग्य रंग भरने के पेज और गतिविधियाँ'},
     'bn': {'h1': 'অভিভাবকদের জন্য: শিশুর আঁকা নিয়ে গাইড', 'kok_ad': 'অভিভাবকদের জন্য',
-           'aciklama': 'শিশুর আঁকা দেখে কী বলবেন, কোন বয়সে কী আশা করবেন, ঘরে আঁকার খেলা: Ressamım-এর কাজের গাইড।',
+           'aciklama': 'শিশুর আঁকা দেখে কী বলবেন, কোন বয়সে কী আশা করবেন, ঘরে আঁকার খেলা: DrawTeach-এর কাজের গাইড।',
            'giris': 'শিশু যখন আঁকে, পাশে থাকার সহজ উপায়: কী বলবেন, কোন বয়সে কী দেখবেন, ঘরে কী আঁকবেন। ছোট, কাজের লেখা।',
-           'not_ceviri': 'এই লেখাটি তুর্কি থেকে অনূদিত।', 'uyg_b': 'Ressamım: ধাপে ধাপে আঁকার পাঠ',
+           'not_ceviri': 'এই লেখাটি তুর্কি থেকে অনূদিত।', 'uyg_b': 'DrawTeach: ধাপে ধাপে আঁকার পাঠ',
            'uyg_p': '৪–১২ বছরের জন্য কথা-বলা শিক্ষক, বিজ্ঞাপন নেই, ব্যক্তিগত তথ্য নেওয়া হয় না।', 'etk': 'বিনামূল্যে ছাপার উপযোগী রং করার পাতা ও কাজ'},
     'ar': {'h1': 'للوالدين: دليل رسم الأطفال', 'kok_ad': 'للوالدين',
-           'aciklama': 'ماذا تقول عن رسم طفلك، وماذا تتوقع في كل عمر، وألعاب رسم في البيت: أدلة عملية من Ressamım.',
+           'aciklama': 'ماذا تقول عن رسم طفلك، وماذا تتوقع في كل عمر، وألعاب رسم في البيت: أدلة عملية من DrawTeach.',
            'giris': 'طرق بسيطة لمرافقة طفلك وهو يرسم: ماذا تقول، وماذا تتوقع في كل عمر، وماذا يرسم في البيت. مقالات قصيرة وعملية.',
-           'not_ceviri': 'هذه المقالة مترجمة عن التركية.', 'uyg_b': 'Ressamım: دروس رسم خطوة بخطوة',
+           'not_ceviri': 'هذه المقالة مترجمة عن التركية.', 'uyg_b': 'DrawTeach: دروس رسم خطوة بخطوة',
            'uyg_p': 'معلّم يتكلم للأعمار 4–12، بلا إعلانات، ولا يجمع بيانات شخصية.', 'etk': 'صفحات تلوين وأنشطة مجانية للطباعة'},
     'ur': {'h1': 'والدین کے لیے: بچوں کی ڈرائنگ گائیڈ', 'kok_ad': 'والدین کے لیے',
-           'aciklama': 'بچے کی ڈرائنگ پر کیا کہیں، ہر عمر میں کیا توقع کریں، گھر پر ڈرائنگ کے کھیل: Ressamım کی عملی گائیڈ۔',
+           'aciklama': 'بچے کی ڈرائنگ پر کیا کہیں، ہر عمر میں کیا توقع کریں، گھر پر ڈرائنگ کے کھیل: DrawTeach کی عملی گائیڈ۔',
            'giris': 'بچہ جب ڈرائنگ کرے تو ساتھ دینے کے آسان طریقے: کیا کہیں، ہر عمر میں کیا نظر آتا ہے، گھر پر کیا بنائیں۔ مختصر، کام کے مضامین۔',
-           'not_ceviri': 'یہ مضمون ترکی سے ترجمہ کیا گیا ہے۔', 'uyg_b': 'Ressamım: قدم بہ قدم ڈرائنگ کے اسباق',
+           'not_ceviri': 'یہ مضمون ترکی سے ترجمہ کیا گیا ہے۔', 'uyg_b': 'DrawTeach: قدم بہ قدم ڈرائنگ کے اسباق',
            'uyg_p': '4–12 سال کے لیے بولنے والا استاد، اشتہار نہیں، ذاتی ڈیٹا جمع نہیں کیا جاتا۔', 'etk': 'مفت پرنٹ ہونے والے رنگ بھرنے کے صفحات اور سرگرمیاں'},
 }
 
@@ -269,7 +269,7 @@ def son(dil):
     import etkinlik as E
     U = UI[dil]
     return f'''<div class="yazi-son">
-<aside class="uyg"><img src="/simge.png" alt="Ressamım" width="72" height="72" loading="lazy"><div><p><b>{html.escape(U["uyg_b"])}</b>{html.escape(U["uyg_p"])}</p>{ortak.app_store_dugme(dil)}</div></aside>
+<aside class="uyg"><img src="/simge.png" alt="{ortak.marka(dil)}" width="72" height="72" loading="lazy"><div><p><b>{html.escape(U["uyg_b"])}</b>{html.escape(U["uyg_p"])}</p>{ortak.app_store_dugme(dil)}</div></aside>
 <aside class="etk"><p>{html.escape(U["etk"])}</p><a href="{E.kok_yol(dil=dil)}">{html.escape(E.ui(dil)["hepsi"])} →</a></aside>
 </div>
 </main>
@@ -287,12 +287,12 @@ def bas(dil, baslik, aciklama, adres, alternatifler, ek_head='', tur='article', 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(baslik)} · Ressamım</title>
+<title>{e(baslik)} · {ortak.marka(dil)}</title>
 <meta name="description" content="{e(aciklama)}">
 <meta name="theme-color" content="#FAF6EE">
 <link rel="canonical" href="{SITE}{adres}">
 {alternatifler}<link rel="icon" href="/simge.png">
-<meta property="og:type" content="{tur}"><meta property="og:site_name" content="Ressamım"><meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(aciklama)}"><meta property="og:url" content="{SITE}{adres}">{og}
+<meta property="og:type" content="{tur}"><meta property="og:site_name" content="{ortak.marka(dil)}"><meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(aciklama)}"><meta property="og:url" content="{SITE}{adres}">{og}
 <link rel="stylesheet" href="/stil.css">
 <link rel="stylesheet" href="/veliler/yazi.css">
 {ek_head}{lds}<script src="/ga-onay.js" data-ga="G-V70ME7F98S" data-gizlilik="/gizlilik/" defer></script>
@@ -301,7 +301,7 @@ def bas(dil, baslik, aciklama, adres, alternatifler, ek_head='', tur='article', 
 
 
 def yol_izi(dil, baslik=None):
-    a = f'<nav class="yol" aria-label="breadcrumb"><a href="{ortak.ana(dil)}">Ressamım</a><span aria-hidden="true">›</span>'
+    a = f'<nav class="yol" aria-label="breadcrumb"><a href="{ortak.ana(dil)}">{ortak.marka(dil)}</a><span aria-hidden="true">›</span>'
     if baslik:
         return a + (f'<a href="{hub_yol(dil)}">{html.escape(UI[dil]["kok_ad"])}</a><span aria-hidden="true">›</span>'
                     f'<span aria-current="page">{html.escape(baslik)}</span></nav>')
@@ -320,13 +320,13 @@ def yazi_sayfasi(dil, tr_slug, mevcut):
     kapak = KOK_DIZIN / 'veliler' / tr_slug / 'kapak.webp'
     resim = f'{SITE}/veliler/{tr_slug}/kapak.webp' if kapak.exists() else None
     ld = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-              {'@type': 'ListItem', 'position': 1, 'name': 'Ressamım', 'item': SITE + ortak.ana(dil)},
+              {'@type': 'ListItem', 'position': 1, 'name': ortak.marka(dil), 'item': SITE + ortak.ana(dil)},
               {'@type': 'ListItem', 'position': 2, 'name': UI[dil]['kok_ad'], 'item': SITE + hub_yol(dil)},
               {'@type': 'ListItem', 'position': 3, 'name': baslik, 'item': SITE + adres}]},
           {'@context': 'https://schema.org', '@type': 'Article', 'headline': baslik, 'description': aciklama,
            'inLanguage': HREFLANG.get(dil, dil), 'mainEntityOfPage': SITE + adres,
-           'author': {'@type': 'Organization', 'name': 'Ressamım', 'url': SITE + '/'},
-           'publisher': {'@type': 'Organization', 'name': 'Ressamım', 'logo': SITE + '/simge.png'},
+           'author': {'@type': 'Organization', 'name': ortak.marka(dil), 'url': SITE + '/'},
+           'publisher': {'@type': 'Organization', 'name': ortak.marka(dil), 'logo': SITE + '/simge.png'},
            'translationOfWork': {'@type': 'Article', 'url': f'{SITE}/veliler/{tr_slug}/', 'inLanguage': 'tr'},
            **({'image': resim} if resim else {})}]
     return (bas(dil, baslik, aciklama, adres, alt + '\n', tr_stil(tr_slug), 'article', resim, ld) + '<body>\n'

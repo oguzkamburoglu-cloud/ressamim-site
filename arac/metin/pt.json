@@ -1,8 +1,8 @@
 {
   "ad": "Português",
   "yon": "ltr",
-  "baslik": "Ressamım · Aulas de desenho passo a passo para crianças",
-  "aciklama": "Ressamım ensina crianças de 4 a 12 anos a desenhar passo a passo, com um professor simpático. Sem anúncios e sem dados pessoais. Veja em vídeo as partes gratuitas do app.",
+  "baslik": "DrawTeach · Aulas de desenho passo a passo para crianças",
+  "aciklama": "DrawTeach ensina crianças de 4 a 12 anos a desenhar passo a passo, com um professor simpático. Sem anúncios e sem dados pessoais. Veja em vídeo as partes gratuitas do app.",
   "og_aciklama": "O professor desenha primeiro e depois a criança desenha. De 4 a 12 anos, 14 idiomas, sem anúncios.",
   "menu_ucretsiz": "Grátis",
   "menu_nasil": "Como funciona",
@@ -11,7 +11,7 @@
   "menu_sss": "Perguntas",
   "dil_etiket": "Idioma",
   "hero_h1": "Seu filho aprende a desenhar <em>passo a passo</em>",
-  "hero_metin": "No Ressamım, o professor desenha cada traço primeiro e dá uma pequena dica. Depois é a vez da criança. Das formas simples à aquarela, no ritmo dela.",
+  "hero_metin": "No DrawTeach, o professor desenha cada traço primeiro e dá uma pequena dica. Depois é a vez da criança. Das formas simples à aquarela, no ritmo dela.",
   "rozet_yas": "De 4 a 12 anos",
   "rozet_dil": "14 idiomas",
   "rozet_reklam": "Sem anúncios",
@@ -92,7 +92,7 @@
     ["Quais idiomas?", "14 idiomas: turco, inglês, alemão, chinês, hindi, espanhol, árabe, bengali, francês, russo, português, urdu, polonês e sueco. O app segue o idioma do celular, e você pode mudar na área dos pais."],
     ["Como cancelo a assinatura?", "Quando quiser, nos ajustes da sua conta da App Store ou do Google Play."]
   ],
-  "son_h2": "Ressamım já está na App Store e no Google Play",
+  "son_h2": "DrawTeach já está na App Store e no Google Play",
   "son_metin": "Baixe agora no iPhone, iPad e em celulares ou tablets Android, pela App Store ou pelo Google Play.",
   "son_yaz": "Fale conosco",
   "alt_gizlilik": "Política de privacidade (em inglês)",
@@ -106,7 +106,7 @@
   "menu_ac": "Menu",
   "etk_ust": "Grátis · Sem cadastro",
   "etk_h2": "Desenhe também no papel",
-  "etk_p": "Desenhos para colorir, mandalas, labirintos, ligar os pontos e mais: {n} páginas para imprimir. Cada uma é um PDF A4, desenhado para o Ressamım.",
+  "etk_p": "Desenhos para colorir, mandalas, labirintos, ligar os pontos e mais: {n} páginas para imprimir. Cada uma é um PDF A4, desenhado para o DrawTeach.",
   "etk_dugme": "Todas as atividades",
   "yeni_etk": "Novo: {n} desenhos para colorir grátis",
   "alt_uygulama": "O app"

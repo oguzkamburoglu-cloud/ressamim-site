@@ -76,13 +76,13 @@ def bas(dil, baslik, aciklama, yol_fn, diller, resim, jsonld, tur='website'):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(baslik)} · Ressamım</title>
+<title>{e(baslik)} · {ortak.marka(dil)}</title>
 <meta name="description" content="{e(aciklama)}">
 <meta name="theme-color" content="#FAF6EE">
 <link rel="canonical" href="{adres}">
 {alt}
 <link rel="icon" href="/simge.png">
-<meta property="og:type" content="{tur}"><meta property="og:site_name" content="Ressamım"><meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(aciklama)}"><meta property="og:url" content="{adres}"><meta property="og:image" content="{resim}"><meta property="og:locale" content="{HREFLANG.get(dil, dil).replace('-', '_')}">
+<meta property="og:type" content="{tur}"><meta property="og:site_name" content="{ortak.marka(dil)}"><meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(aciklama)}"><meta property="og:url" content="{adres}"><meta property="og:image" content="{resim}"><meta property="og:locale" content="{HREFLANG.get(dil, dil).replace('-', '_')}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/stil.css">
 <link rel="stylesheet" href="/{E.KLASOR}/etkinlik.css">
@@ -113,7 +113,7 @@ def gun_sayfasi(dil, gun) -> str:
     m = gun['metin'][dil]
     diller = V.diller(gun)
     yol_fn = lambda d: V.gun_yol(gun, d)  # noqa: E731
-    yi, yld = E.yol_izi([('Ressamım', E.ana_adres(dil)), (U['kok_ad'], V.hub_yol(dil)), (m['ad'], None)])
+    yi, yld = E.yol_izi([(ortak.marka(dil), E.ana_adres(dil)), (U['kok_ad'], V.hub_yol(dil)), (m['ad'], None)])
     png = SITE + V.dosya_yolu(gun, 'boyama', '.png')
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': m['h1'], 'description': m['aciklama'],
           'url': SITE + yol_fn(dil), 'inLanguage': HREFLANG.get(dil, dil), 'isAccessibleForFree': True,
@@ -156,7 +156,7 @@ def hub_sayfasi(dil) -> str:
     diller = V.tum_diller()
     yol_fn = V.hub_yol
     gunler = [g for g in V.sirali() if dil in g['metin']]
-    yi, yld = E.yol_izi([('Ressamım', E.ana_adres(dil)), (U['kok_ad'], None)])
+    yi, yld = E.yol_izi([(ortak.marka(dil), E.ana_adres(dil)), (U['kok_ad'], None)])
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': U['h1'], 'description': U['aciklama'],
           'url': SITE + yol_fn(dil), 'inLanguage': HREFLANG.get(dil, dil),
           'hasPart': [{'@type': 'CollectionPage', 'name': g['metin'][dil]['h1'], 'url': SITE + V.gun_yol(g, dil)}

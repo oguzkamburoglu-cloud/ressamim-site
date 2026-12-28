@@ -1,8 +1,8 @@
 {
   "ad": "English",
   "yon": "ltr",
-  "baslik": "Ressamım · Step-by-step drawing lessons for kids",
-  "aciklama": "Ressamım teaches children aged 4–12 to draw, step by step, with a friendly teacher. No ads, no personal data. Watch the free parts of the app in short videos.",
+  "baslik": "DrawTeach · Step-by-step drawing lessons for kids",
+  "aciklama": "DrawTeach teaches children aged 4–12 to draw, step by step, with a friendly teacher. No ads, no personal data. Watch the free parts of the app in short videos.",
   "og_aciklama": "The teacher draws first, then the child draws. Ages 4–12, 14 languages, no ads.",
   "menu_ucretsiz": "Free",
   "menu_nasil": "How it works",
@@ -11,7 +11,7 @@
   "menu_sss": "FAQ",
   "dil_etiket": "Language",
   "hero_h1": "Your child learns to draw, <em>step by step</em>",
-  "hero_metin": "In Ressamım, the teacher draws every line first and gives a small tip. Then it is the child's turn. From simple shapes to watercolor, at their own pace.",
+  "hero_metin": "In DrawTeach, the teacher draws every line first and gives a small tip. Then it is the child's turn. From simple shapes to watercolor, at their own pace.",
   "rozet_yas": "Ages 4–12",
   "rozet_dil": "14 languages",
   "rozet_reklam": "No ads",
@@ -92,7 +92,7 @@
     ["Which languages are supported?", "14 languages: Turkish, English, German, Chinese, Hindi, Spanish, Arabic, Bengali, French, Russian, Portuguese, Urdu, Polish and Swedish. The app follows the phone's language, and you can change it in the parents' area."],
     ["How do I cancel the membership?", "At any time, in your App Store or Google Play account settings."]
   ],
-  "son_h2": "Ressamım is on the App Store and Google Play",
+  "son_h2": "DrawTeach is on the App Store and Google Play",
   "son_metin": "Download it now on iPhone, iPad and Android phones or tablets, from the App Store or Google Play.",
   "son_yaz": "Write to us",
   "alt_gizlilik": "Privacy Policy",
@@ -106,7 +106,7 @@
   "menu_ac": "Menu",
   "etk_ust": "Free · No sign-up",
   "etk_h2": "Draw on paper too",
-  "etk_p": "Coloring pages, mandalas, mazes, connect the dots and more: {n} printable pages. Every one is a single A4 PDF, drawn just for Ressamım.",
+  "etk_p": "Coloring pages, mandalas, mazes, connect the dots and more: {n} printable pages. Every one is a single A4 PDF, drawn just for DrawTeach.",
   "etk_dugme": "All activities",
   "yeni_etk": "New: {n} free coloring pages",
   "alt_uygulama": "The app"

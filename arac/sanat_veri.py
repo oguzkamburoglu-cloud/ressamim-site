@@ -48,7 +48,7 @@ UI = {
         'nasil_h2': 'How to do it', 'diger_h2': 'More printables in this area', 'alan_diger_h2': 'Other art areas',
         'kagitlar_h2': 'Printables', 'hepsi_pdf': 'Download all printables as one PDF',
         'bant_p': 'World patterns, color and paint, famous paintings and paper crafts: one step beyond coloring.',
-        'telif': 'This page was redrawn for Ressamım in simple lines, inspired by a painting that is in the public domain.',
+        'telif': 'This page was redrawn for DrawTeach in simple lines, inspired by a painting that is in the public domain.',
         'sss_h2': 'Frequently asked questions',
         'sss': [('Are the printables free?', 'Yes. Every printable is free to print and use at home, in class and in '
                  'libraries. Selling them or publishing them on another website is not allowed.'),

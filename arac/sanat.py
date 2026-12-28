@@ -50,13 +50,13 @@ def bas(dil, baslik, aciklama, yol_fn, diller, resim, jsonld, tur='website'):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(baslik)} · Ressamım</title>
+<title>{e(baslik)} · {ortak.marka(dil)}</title>
 <meta name="description" content="{e(aciklama)}">
 <meta name="theme-color" content="#FAF6EE">
 <link rel="canonical" href="{adres}">
 {alt}
 <link rel="icon" href="/simge.png">
-<meta property="og:type" content="{tur}"><meta property="og:site_name" content="Ressamım"><meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(aciklama)}"><meta property="og:url" content="{adres}"><meta property="og:image" content="{resim}"><meta property="og:locale" content="{HREFLANG.get(dil, dil).replace('-', '_')}">
+<meta property="og:type" content="{tur}"><meta property="og:site_name" content="{ortak.marka(dil)}"><meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(aciklama)}"><meta property="og:url" content="{adres}"><meta property="og:image" content="{resim}"><meta property="og:locale" content="{HREFLANG.get(dil, dil).replace('-', '_')}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/stil.css">
 <link rel="stylesheet" href="/{E.KLASOR}/etkinlik.css">
@@ -104,7 +104,7 @@ def oge_sayfasi(dil, alan, oge) -> str:
     m, am = oge['metin'][dil], alan['metin'][dil]
     diller = V.oge_diller(alan, oge)
     yol_fn = lambda d: V.oge_yol(alan, oge, d)  # noqa: E731
-    yi, yld = E.yol_izi([('Ressamım', E.ana_adres(dil)), (U['kok_ad'], V.hub_yol(dil)),
+    yi, yld = E.yol_izi([(ortak.marka(dil), E.ana_adres(dil)), (U['kok_ad'], V.hub_yol(dil)),
                          (am['ad'], V.alan_yol(alan, dil)), (m['ad'], None)])
     png, pdf, jpg = (V.dosya_yolu(alan, oge, u) for u in ('.png', '.pdf', '-kucuk.jpg'))
     yas = alan['yas']
@@ -114,7 +114,7 @@ def oge_sayfasi(dil, alan, oge) -> str:
           'learningResourceType': 'worksheet', 'typicalAgeRange': yas.replace('–', '-'), 'educationalUse': 'activity',
           'about': am['ad'], 'image': SITE + png, 'thumbnailUrl': SITE + jpg,
           'encoding': {'@type': 'MediaObject', 'contentUrl': SITE + pdf, 'encodingFormat': 'application/pdf'},
-          'creator': {'@type': 'Organization', 'name': 'Ressamım', 'url': SITE + '/'}}
+          'creator': {'@type': 'Organization', 'name': ortak.marka(dil), 'url': SITE + '/'}}
     adim = ''.join(f'<li>{e(x)}</li>' for x in m['adimlar'])
     telif = f'<p class="sanat-telif">{e(U["telif"])}</p>' if oge.get('eser') else ''
     digerleri = [o for o in alan['ogeler'] if o is not oge and dil in o['metin']]
@@ -151,7 +151,7 @@ def alan_sayfasi(dil, alan) -> str:
     diller = V.alan_diller(alan)
     yol_fn = lambda d: V.alan_yol(alan, d)  # noqa: E731
     ogs = [o for o in alan['ogeler'] if dil in o['metin']]
-    yi, yld = E.yol_izi([('Ressamım', E.ana_adres(dil)), (U['kok_ad'], V.hub_yol(dil)), (am['ad'], None)])
+    yi, yld = E.yol_izi([(ortak.marka(dil), E.ana_adres(dil)), (U['kok_ad'], V.hub_yol(dil)), (am['ad'], None)])
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': am['h1'], 'description': am['aciklama'],
           'url': SITE + yol_fn(dil), 'inLanguage': HREFLANG.get(dil, dil), 'isAccessibleForFree': True,
           'hasPart': [{'@type': 'LearningResource', 'name': o['metin'][dil]['h1'], 'url': SITE + V.oge_yol(alan, o, dil),
@@ -180,7 +180,7 @@ def hub_sayfasi(dil) -> str:
     diller = V.tum_diller()
     yol_fn = V.hub_yol
     alanlar = [a for a in V.ALANLAR if dil in V.alan_diller(a)]
-    yi, yld = E.yol_izi([('Ressamım', E.ana_adres(dil)), (U['kok_ad'], None)])
+    yi, yld = E.yol_izi([(ortak.marka(dil), E.ana_adres(dil)), (U['kok_ad'], None)])
     sh, sld = sss(dil)
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': U['h1'], 'description': U['aciklama'],
           'url': SITE + yol_fn(dil), 'inLanguage': HREFLANG.get(dil, dil), 'isAccessibleForFree': True,
