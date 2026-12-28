@@ -29,17 +29,17 @@ UI['en'] = {
     'ana_aciklama': '{n} free printable pages for kids: animal, winter, vehicle, fruit, dinosaur and flower coloring, '
                     'mandalas, connect the dots, color by number, mazes, symmetry and how to draw. A4 PDF.',
     'ana_giris': 'At home, in class or on the road: {n} free pages. Each one is a single A4 sheet with bold lines that '
-                 'prints well in black and white. Every drawing is original, made for Ressamım.',
+                 'prints well in black and white. Every drawing is original, made for DrawTeach.',
     'ana_boyama_h2': 'Coloring pages', 'ana_bulmaca_h2': 'Puzzles and drawing activities',
     'ana_bulmaca_p': 'More than coloring: numbers, focus and drawing practice.',
     'yas_h2': 'Which activity for which age?',
     'yas': ['<b>Ages 3–5:</b> animal, fruit and vehicle coloring, the first mazes, easy connect the dots, balloon color by number.',
             '<b>Ages 5–7:</b> dinosaur and flower coloring, easy mandalas, connect the dots up to 20, how to draw.',
             '<b>Ages 7–12:</b> detailed mandalas, hard mazes, symmetry drawing.'],
-    'app_p': '<b>Finished on paper? Keep going on screen!</b> In the Ressamım app, the Drawing Teacher shows how to draw '
+    'app_p': '<b>Finished on paper? Keep going on screen!</b> In the DrawTeach app, the Drawing Teacher shows how to draw '
              'animals, vehicles, flowers and more, step by step, with voice. Ages 4–12, no ads.',
-    'play': 'Google Play coming soon', 'app_alt': 'Ressamım app icon',
-    'lisans': 'All drawings are original, made for Ressamım. You may copy and use them for free at home, in class and in '
+    'play': 'Google Play coming soon', 'app_alt': 'DrawTeach app icon',
+    'lisans': 'All drawings are original, made for DrawTeach. You may copy and use them for free at home, in class and in '
               'workshops; do not sell them or publish them on another site as your own.',
     'ana_sayfa': 'Home', 'hepsi': 'All activities', 'gizlilik': 'Privacy Policy',
     'pdf': 'Download PDF (A4)', 'png': 'Download PNG', 'yazdir': 'Print now',
@@ -55,7 +55,7 @@ UI['en'] = {
                                                            'key on color by number pages is in color.'),
             ('Can I use them at school or in a workshop?', 'Yes, you can copy them for class and workshops. Do not sell '
                                                             'them or publish them on another site as your own.'),
-            ('Where do the drawings come from?', 'All of them were drawn for Ressamım. There are no cartoon or brand '
+            ('Where do the drawings come from?', 'All of them were drawn for DrawTeach. There are no cartoon or brand '
                                                  'characters.')],
     'aciklama_oge': '{h1}: free printable. {kisa} One A4 page, {yas}; download as PDF or PNG and print.',
     'onizleme': '{x} preview', 'alt_kagit': '{h1}: printable A4 page', 'sayfa_n': '{n} pages', 'bu_sayfada': 'What to do:',
@@ -116,7 +116,7 @@ TURLER['en'] = {
     'adim-adim-cizim': ('How to draw', 'How to draw: easy step-by-step drawing pages for kids', 'Ages 5–10',
                         'How to draw a cat, dog, snowman, fish or car? Easy step-by-step drawing pages for kids: the new line is black in every step. Free A4 PDF.',
                         'Each box is one step. The new line is black, earlier lines are gray. Follow the boxes in order, then draw it yourself in the big space below.',
-                        'Big shapes first, details later: this is also how the lessons in the Ressamım app work. Erasers are allowed!'),
+                        'Big shapes first, details later: this is also how the lessons in the DrawTeach app work. Erasers are allowed!'),
 }
 
 # ---------------------------------------------------------------- Español
@@ -126,17 +126,17 @@ UI['es'] = {
     'ana_aciklama': '{n} páginas gratis para imprimir: animales, invierno, vehículos, frutas, dinosaurios y flores para '
                     'colorear, mandalas, unir puntos, colorear por números, laberintos, simetría y cómo dibujar. PDF A4.',
     'ana_giris': 'En casa, en clase o de viaje: {n} páginas gratis. Cada una es una hoja A4 con líneas gruesas que se '
-                 'imprime bien en blanco y negro. Todos los dibujos son originales, hechos para Ressamım.',
+                 'imprime bien en blanco y negro. Todos los dibujos son originales, hechos para DrawTeach.',
     'ana_boyama_h2': 'Dibujos para colorear', 'ana_bulmaca_h2': 'Pasatiempos y actividades de dibujo',
     'ana_bulmaca_p': 'Más que colorear: números, atención y práctica de dibujo.',
     'yas_h2': '¿Qué actividad para qué edad?',
     'yas': ['<b>3–5 años:</b> animales, frutas y vehículos para colorear, los primeros laberintos, unir puntos fáciles, globos por números.',
             '<b>5–7 años:</b> dinosaurios y flores, mandalas fáciles, unir puntos hasta 20, cómo dibujar.',
             '<b>7–12 años:</b> mandalas detallados, laberintos difíciles, dibujo simétrico.'],
-    'app_p': '<b>¿Terminaste en papel? ¡Sigue en la pantalla!</b> En la app Ressamım, el Profesor de Dibujo enseña a dibujar '
+    'app_p': '<b>¿Terminaste en papel? ¡Sigue en la pantalla!</b> En la app DrawTeach, el Profesor de Dibujo enseña a dibujar '
              'animales, vehículos, flores y más, paso a paso y con voz. De 4 a 12 años, sin anuncios.',
-    'play': 'Google Play muy pronto', 'app_alt': 'Icono de la app Ressamım',
-    'lisans': 'Todos los dibujos son originales, hechos para Ressamım. Puedes copiarlos y usarlos gratis en casa, en clase y '
+    'play': 'Google Play muy pronto', 'app_alt': 'Icono de la app DrawTeach',
+    'lisans': 'Todos los dibujos son originales, hechos para DrawTeach. Puedes copiarlos y usarlos gratis en casa, en clase y '
               'en talleres; no los vendas ni los publiques en otro sitio como propios.',
     'ana_sayfa': 'Inicio', 'hepsi': 'Todas las actividades', 'gizlilik': 'Política de privacidad',
     'pdf': 'Descargar PDF (A4)', 'png': 'Descargar PNG', 'yazdir': 'Imprimir ahora',
@@ -152,7 +152,7 @@ UI['es'] = {
                                                               'clave de colores de colorear por números es en color.'),
             ('¿Puedo usarlas en el colegio o en un taller?', 'Sí, puedes copiarlas para clase y talleres. No las vendas '
                                                             'ni las publiques en otro sitio como propias.'),
-            ('¿De dónde vienen los dibujos?', 'Todos se dibujaron para Ressamım. No hay personajes de dibujos animados ni '
+            ('¿De dónde vienen los dibujos?', 'Todos se dibujaron para DrawTeach. No hay personajes de dibujos animados ni '
                                               'de marcas.')],
     'aciklama_oge': '{h1}: gratis para imprimir. {kisa} Una hoja A4, {yas}; descarga en PDF o PNG e imprime.',
     'onizleme': 'Vista previa: {x}', 'alt_kagit': '{h1}: hoja A4 para imprimir', 'sayfa_n': '{n} páginas', 'bu_sayfada': 'Qué hacer:',
@@ -213,7 +213,7 @@ TURLER['es'] = {
     'adim-adim-cizim': ('Cómo dibujar', 'Cómo dibujar: dibujos fáciles paso a paso para niños', '5–10 años',
                         '¿Cómo dibujar un gato, un perro, un muñeco de nieve, un pez o un coche? Fichas de dibujo fácil paso a paso: la línea nueva es negra en cada paso. PDF A4 gratis.',
                         'Cada cuadro es un paso. La línea nueva es negra; las anteriores, grises. Sigue los cuadros en orden y luego dibújalo tú en el espacio grande de abajo.',
-                        'Primero las formas grandes, después los detalles: así son también las clases de la app Ressamım. ¡Se vale borrar!'),
+                        'Primero las formas grandes, después los detalles: así son también las clases de la app DrawTeach. ¡Se vale borrar!'),
 }
 
 # ---------------------------------------------------------------- Français
@@ -223,17 +223,17 @@ UI['fr'] = {
     'ana_aciklama': '{n} pages gratuites à imprimer : coloriages d\'animaux, d\'hiver, de véhicules, de fruits, de '
                     'dinosaures et de fleurs, mandalas, points à relier, coloriages magiques, labyrinthes, symétrie et dessin. PDF A4.',
     'ana_giris': 'À la maison, en classe ou en voyage : {n} pages gratuites. Chacune tient sur une feuille A4, avec des '
-                 'traits épais qui s\'impriment bien en noir et blanc. Tous les dessins sont originaux, faits pour Ressamım.',
+                 'traits épais qui s\'impriment bien en noir et blanc. Tous les dessins sont originaux, faits pour DrawTeach.',
     'ana_boyama_h2': 'Coloriages', 'ana_bulmaca_h2': 'Jeux et activités de dessin',
     'ana_bulmaca_p': 'Plus que du coloriage : chiffres, attention et dessin.',
     'yas_h2': 'Quelle activité pour quel âge ?',
     'yas': ['<b>3–5 ans :</b> coloriages d\'animaux, de fruits et de véhicules, premiers labyrinthes, points à relier faciles, ballons en coloriage magique.',
             '<b>5–7 ans :</b> dinosaures et fleurs, mandalas faciles, points à relier jusqu\'à 20, dessin étape par étape.',
             '<b>7–12 ans :</b> mandalas détaillés, labyrinthes difficiles, dessin symétrique.'],
-    'app_p': '<b>Fini sur papier ? Continue sur l\'écran !</b> Dans l\'appli Ressamım, le Professeur de dessin montre comment '
+    'app_p': '<b>Fini sur papier ? Continue sur l\'écran !</b> Dans l\'appli DrawTeach, le Professeur de dessin montre comment '
              'dessiner des animaux, des véhicules, des fleurs et plus encore, étape par étape, à voix haute. 4–12 ans, sans pub.',
-    'play': 'Google Play bientôt', 'app_alt': 'Icône de l\'appli Ressamım',
-    'lisans': 'Tous les dessins sont originaux, faits pour Ressamım. Vous pouvez les copier et les utiliser gratuitement à la '
+    'play': 'Google Play bientôt', 'app_alt': 'Icône de l\'appli DrawTeach',
+    'lisans': 'Tous les dessins sont originaux, faits pour DrawTeach. Vous pouvez les copier et les utiliser gratuitement à la '
               'maison, en classe et en atelier ; ne les vendez pas et ne les publiez pas ailleurs comme les vôtres.',
     'ana_sayfa': 'Accueil', 'hepsi': 'Toutes les activités', 'gizlilik': 'Politique de confidentialité',
     'pdf': 'Télécharger le PDF (A4)', 'png': 'Télécharger le PNG', 'yazdir': 'Imprimer',
@@ -249,7 +249,7 @@ UI['fr'] = {
                                                               'Seule la légende des coloriages magiques est en couleur.'),
             ('Puis-je les utiliser en classe ou en atelier ?', 'Oui, vous pouvez les photocopier pour la classe et les '
                                                               'ateliers. Ne les vendez pas et ne les publiez pas ailleurs comme les vôtres.'),
-            ('D\'où viennent les dessins ?', 'Tous ont été dessinés pour Ressamım. Aucun personnage de dessin animé ni de marque.')],
+            ('D\'où viennent les dessins ?', 'Tous ont été dessinés pour DrawTeach. Aucun personnage de dessin animé ni de marque.')],
     'aciklama_oge': '{h1} : à imprimer gratuitement. {kisa} Une page A4, {yas} ; téléchargez en PDF ou PNG et imprimez.',
     'onizleme': 'Aperçu : {x}', 'alt_kagit': '{h1} : page A4 à imprimer', 'sayfa_n': '{n} pages', 'bu_sayfada': 'Consigne :',
     't_boyama': 'Coloriage {adk}', 't_nokta': 'Points à relier : {adk}', 'h_nokta': 'Points à relier : {adk} (de 1 à {n})',
@@ -309,7 +309,7 @@ TURLER['fr'] = {
     'adim-adim-cizim': ('Dessin étape par étape', 'Comment dessiner : dessins faciles étape par étape pour enfants', '5–10 ans',
                         'Comment dessiner un chat, un chien, un bonhomme de neige, un poisson ou une voiture ? Fiches de dessin facile étape par étape : le nouveau trait est noir. PDF A4 gratuit.',
                         'Chaque case est une étape. Le nouveau trait est noir, les anciens sont gris. Suis les cases dans l\'ordre, puis dessine toi-même dans le grand espace en bas.',
-                        'D\'abord les grandes formes, ensuite les détails : c\'est aussi la méthode des leçons de l\'appli Ressamım. La gomme est permise !'),
+                        'D\'abord les grandes formes, ensuite les détails : c\'est aussi la méthode des leçons de l\'appli DrawTeach. La gomme est permise !'),
 }
 
 # ---------------------------------------------------------------- Português
@@ -319,17 +319,17 @@ UI['pt'] = {
     'ana_aciklama': '{n} páginas grátis para imprimir: animais, inverno, veículos, frutas, dinossauros e flores para colorir, '
                     'mandalas, ligue os pontos, pinte por números, labirintos, simetria e como desenhar. PDF A4.',
     'ana_giris': 'Em casa, na escola ou em viagem: {n} páginas grátis. Cada uma é uma folha A4 com traços grossos que '
-                 'imprime bem em preto e branco. Todos os desenhos são originais, feitos para o Ressamım.',
+                 'imprime bem em preto e branco. Todos os desenhos são originais, feitos para o DrawTeach.',
     'ana_boyama_h2': 'Desenhos para colorir', 'ana_bulmaca_h2': 'Passatempos e atividades de desenho',
     'ana_bulmaca_p': 'Mais do que colorir: números, atenção e prática de desenho.',
     'yas_h2': 'Que atividade para que idade?',
     'yas': ['<b>3–5 anos:</b> animais, frutas e veículos para colorir, os primeiros labirintos, ligue os pontos fáceis, balões por números.',
             '<b>5–7 anos:</b> dinossauros e flores, mandalas fáceis, ligue os pontos até 20, como desenhar.',
             '<b>7–12 anos:</b> mandalas detalhadas, labirintos difíceis, desenho simétrico.'],
-    'app_p': '<b>Acabou no papel? Continue na tela!</b> No app Ressamım, o Professor de Desenho ensina a desenhar animais, '
+    'app_p': '<b>Acabou no papel? Continue na tela!</b> No app DrawTeach, o Professor de Desenho ensina a desenhar animais, '
              'veículos, flores e muito mais, passo a passo e com voz. De 4 a 12 anos, sem anúncios.',
-    'play': 'Google Play em breve', 'app_alt': 'Ícone do app Ressamım',
-    'lisans': 'Todos os desenhos são originais, feitos para o Ressamım. Você pode copiá-los e usá-los de graça em casa, na '
+    'play': 'Google Play em breve', 'app_alt': 'Ícone do app DrawTeach',
+    'lisans': 'Todos os desenhos são originais, feitos para o DrawTeach. Você pode copiá-los e usá-los de graça em casa, na '
               'escola e em oficinas; não os venda nem publique em outro site como seus.',
     'ana_sayfa': 'Início', 'hepsi': 'Todas as atividades', 'gizlilik': 'Política de Privacidade',
     'pdf': 'Baixar PDF (A4)', 'png': 'Baixar PNG', 'yazdir': 'Imprimir agora',
@@ -345,7 +345,7 @@ UI['pt'] = {
                                                         'cores do pinte por números é colorida.'),
             ('Posso usar na escola ou numa oficina?', 'Sim, pode copiar para a turma e oficinas. Não venda nem publique '
                                                       'em outro site como seus.'),
-            ('De onde vêm os desenhos?', 'Todos foram desenhados para o Ressamım. Não há personagens de desenho animado '
+            ('De onde vêm os desenhos?', 'Todos foram desenhados para o DrawTeach. Não há personagens de desenho animado '
                                          'nem de marcas.')],
     'aciklama_oge': '{h1}: grátis para imprimir. {kisa} Uma folha A4, {yas}; baixe em PDF ou PNG e imprima.',
     'onizleme': 'Prévia: {x}', 'alt_kagit': '{h1}: folha A4 para imprimir', 'sayfa_n': '{n} páginas', 'bu_sayfada': 'O que fazer:',
@@ -406,7 +406,7 @@ TURLER['pt'] = {
     'adim-adim-cizim': ('Como desenhar', 'Como desenhar: desenhos fáceis passo a passo para crianças', '5–10 anos',
                         'Como desenhar um gato, um cachorro, um boneco de neve, um peixe ou um carro? Atividades de desenho fácil passo a passo: o traço novo é preto. PDF A4 grátis.',
                         'Cada quadro é um passo. O traço novo é preto, os anteriores são cinza. Siga os quadros em ordem e depois desenhe você mesmo no espaço grande embaixo.',
-                        'Primeiro as formas grandes, depois os detalhes: é assim também nas aulas do app Ressamım. Pode apagar!'),
+                        'Primeiro as formas grandes, depois os detalhes: é assim também nas aulas do app DrawTeach. Pode apagar!'),
 }
 
 # ---------------------------------------------------------------- Русский
@@ -416,17 +416,17 @@ UI['ru'] = {
     'ana_aciklama': '{n} бесплатных страниц для печати: раскраски с животными, зимой, транспортом, фруктами, динозаврами и '
                     'цветами, мандалы, соедини точки, раскраски по номерам, лабиринты, симметрия и как нарисовать. PDF A4.',
     'ana_giris': 'Дома, в классе или в дороге: {n} бесплатных страниц. Каждая — один лист A4 с толстыми линиями, хорошо '
-                 'печатается в чёрно-белом цвете. Все рисунки оригинальные, нарисованы для Ressamım.',
+                 'печатается в чёрно-белом цвете. Все рисунки оригинальные, нарисованы для DrawTeach.',
     'ana_boyama_h2': 'Раскраски', 'ana_bulmaca_h2': 'Головоломки и задания на рисование',
     'ana_bulmaca_p': 'Больше, чем раскраска: цифры, внимание и рисование.',
     'yas_h2': 'Какое задание для какого возраста?',
     'yas': ['<b>3–5 лет:</b> раскраски с животными, фруктами и транспортом, первые лабиринты, лёгкие «соедини точки», шарики по номерам.',
             '<b>5–7 лет:</b> динозавры и цветы, лёгкие мандалы, «соедини точки» до 20, как нарисовать.',
             '<b>7–12 лет:</b> подробные мандалы, сложные лабиринты, симметричный рисунок.'],
-    'app_p': '<b>Закончил на бумаге? Продолжай на экране!</b> В приложении Ressamım Учитель рисования показывает, как '
+    'app_p': '<b>Закончил на бумаге? Продолжай на экране!</b> В приложении DrawTeach Учитель рисования показывает, как '
              'рисовать животных, транспорт, цветы и многое другое, шаг за шагом и с голосом. 4–12 лет, без рекламы.',
-    'play': 'Google Play скоро', 'app_alt': 'Значок приложения Ressamım',
-    'lisans': 'Все рисунки оригинальные, нарисованы для Ressamım. Их можно бесплатно копировать и использовать дома, в '
+    'play': 'Google Play скоро', 'app_alt': 'Значок приложения DrawTeach',
+    'lisans': 'Все рисунки оригинальные, нарисованы для DrawTeach. Их можно бесплатно копировать и использовать дома, в '
               'классе и в кружке; не продавайте их и не публикуйте на другом сайте как свои.',
     'ana_sayfa': 'Главная', 'hepsi': 'Все задания', 'gizlilik': 'Политика конфиденциальности',
     'pdf': 'Скачать PDF (A4)', 'png': 'Скачать PNG', 'yazdir': 'Распечатать',
@@ -442,7 +442,7 @@ UI['ru'] = {
                                               'подсказка в раскрасках по номерам.'),
             ('Можно использовать в школе или кружке?', 'Да, их можно копировать для класса и кружка. Не продавайте их и '
                                                        'не публикуйте на другом сайте как свои.'),
-            ('Откуда рисунки?', 'Все нарисованы для Ressamım. Здесь нет мультипликационных или брендовых персонажей.')],
+            ('Откуда рисунки?', 'Все нарисованы для DrawTeach. Здесь нет мультипликационных или брендовых персонажей.')],
     'aciklama_oge': '{h1}: распечатать бесплатно. {kisa} Один лист A4, {yas}; скачайте PDF или PNG и распечатайте.',
     'onizleme': 'Превью: {x}', 'alt_kagit': '{h1}: страница A4 для печати', 'sayfa_n': 'страниц: {n}', 'bu_sayfada': 'Задание:',
     't_boyama': 'Раскраска «{ad}»', 't_nokta': 'Соедини точки: {adk}', 'h_nokta': 'Соедини точки: {adk} (от 1 до {n})',
@@ -502,7 +502,7 @@ TURLER['ru'] = {
     'adim-adim-cizim': ('Как нарисовать', 'Как нарисовать: лёгкие поэтапные рисунки для детей', '5–10 лет',
                         'Как нарисовать кошку, собаку, снеговика, рыбку или машину? Лёгкие поэтапные рисунки для детей: новая линия на каждом шаге чёрная. Бесплатный PDF A4.',
                         'Каждое окошко — один шаг. Новая линия чёрная, прежние серые. Смотри окошки по порядку, а потом нарисуй сам на большом месте внизу.',
-                        'Сначала большие формы, потом детали: так устроены и уроки в приложении Ressamım. Стирать можно!'),
+                        'Сначала большие формы, потом детали: так устроены и уроки в приложении DrawTeach. Стирать можно!'),
 }
 
 # ---------------------------------------------------------------- 中文
@@ -510,16 +510,16 @@ UI['zh'] = {
     'kok': 'coloring-pages', 'kok_ad': '涂色页',
     'ana_baslik': '儿童涂色页和活动：免费打印',
     'ana_aciklama': '{n} 张免费打印页：动物、冬季、交通工具、水果、恐龙和花朵涂色，曼陀罗，连点成画，数字填色，迷宫，对称画和分步画画。A4 PDF。',
-    'ana_giris': '在家、在课堂或在路上：{n} 张免费页面。每张都是一页 A4，线条粗，黑白打印也很清楚。所有图画都是为 Ressamım 原创的。',
+    'ana_giris': '在家、在课堂或在路上：{n} 张免费页面。每张都是一页 A4，线条粗，黑白打印也很清楚。所有图画都是为 DrawTeach 原创的。',
     'ana_boyama_h2': '涂色页', 'ana_bulmaca_h2': '益智和画画活动',
     'ana_bulmaca_p': '不只是涂色：数字、专注力和画画练习。',
     'yas_h2': '哪个年龄适合哪种活动？',
     'yas': ['<b>3–5 岁：</b>动物、水果和交通工具涂色，最简单的迷宫，简单的连点成画，气球数字填色。',
             '<b>5–7 岁：</b>恐龙和花朵涂色，简单的曼陀罗，20 以内的连点成画，分步画画。',
             '<b>7–12 岁：</b>精细的曼陀罗，难的迷宫，对称画。'],
-    'app_p': '<b>纸上画完了？到屏幕上继续！</b>在 Ressamım 应用里，绘画老师用声音一步一步教你画动物、交通工具、花朵等等。4–12 岁，无广告。',
-    'play': 'Google Play 即将上线', 'app_alt': 'Ressamım 应用图标',
-    'lisans': '所有图画都是为 Ressamım 原创的。可以在家、课堂和兴趣班免费复印使用；请勿出售，也不要当作自己的作品发布在其他网站。',
+    'app_p': '<b>纸上画完了？到屏幕上继续！</b>在 DrawTeach 应用里，绘画老师用声音一步一步教你画动物、交通工具、花朵等等。4–12 岁，无广告。',
+    'play': 'Google Play 即将上线', 'app_alt': 'DrawTeach 应用图标',
+    'lisans': '所有图画都是为 DrawTeach 原创的。可以在家、课堂和兴趣班免费复印使用；请勿出售，也不要当作自己的作品发布在其他网站。',
     'ana_sayfa': '首页', 'hepsi': '全部活动', 'gizlilik': '隐私政策',
     'pdf': '下载 PDF（A4）', 'png': '下载 PNG', 'yazdir': '立即打印',
     'not_oge': '免费，无需注册 · {yas} · 一页 A4，黑白打印机也可以用。',
@@ -531,7 +531,7 @@ UI['zh'] = {
             ('怎么打印？', '打开页面，点“下载 PDF”，用 A4 纸打印。手机也可以打印：打开 PDF，在分享菜单里选“打印”。'),
             ('黑白打印机可以用吗？', '可以。所有页面都为黑白打印设计，只有数字填色的颜色提示是彩色的。'),
             ('可以在学校或兴趣班用吗？', '可以，可以复印给班级和兴趣班使用。请勿出售，也不要当作自己的作品发布在其他网站。'),
-            ('图画是从哪里来的？', '全部是为 Ressamım 画的，没有卡通或品牌角色。')],
+            ('图画是从哪里来的？', '全部是为 DrawTeach 画的，没有卡通或品牌角色。')],
     'aciklama_oge': '{h1}：免费打印。{kisa} 一页 A4，{yas}；下载 PDF 或 PNG 打印。',
     'onizleme': '{x} 预览', 'alt_kagit': '{h1}：可打印的 A4 页面', 'sayfa_n': '{n} 页', 'bu_sayfada': '怎么做：',
     't_boyama': '{ad}涂色页', 't_nokta': '连点成画：{ad}', 'h_nokta': '连点成画：{ad}（1 到 {n}）',
@@ -591,7 +591,7 @@ TURLER['zh'] = {
     'adim-adim-cizim': ('分步画画', '怎么画：儿童简单分步画画页', '5–10 岁',
                         '怎么画猫、狗、雪人、小鱼或汽车？儿童简单分步画画页：每一步的新线条是黑色的。免费 A4 PDF。',
                         '每一格是一步。新线条是黑色，之前的线条是灰色。按顺序看每一格，然后在下面的大空白处自己画。',
-                        '先画大形状，再画细节：Ressamım 应用里的课程也是这样教的。可以用橡皮！'),
+                        '先画大形状，再画细节：DrawTeach 应用里的课程也是这样教的。可以用橡皮！'),
 }
 
 # ---------------------------------------------------------------- हिन्दी
@@ -601,17 +601,17 @@ UI['hi'] = {
     'ana_aciklama': 'बच्चों के लिए {n} मुफ़्त प्रिंट करने लायक पेज: जानवर, सर्दी, गाड़ियाँ, फल, डायनासोर और फूल, मंडला, '
                     'बिंदु जोड़ो, नंबर से रंग भरो, भूलभुलैया, समरूपता और चित्र बनाना सीखें। A4 PDF।',
     'ana_giris': 'घर पर, कक्षा में या सफ़र में: {n} मुफ़्त पेज। हर पेज एक A4 शीट है, मोटी रेखाओं वाला, और ब्लैक-एंड-व्हाइट में '
-                 'भी अच्छा छपता है। सभी चित्र Ressamım के लिए नए बनाए गए हैं।',
+                 'भी अच्छा छपता है। सभी चित्र DrawTeach के लिए नए बनाए गए हैं।',
     'ana_boyama_h2': 'रंग भरने वाले पेज', 'ana_bulmaca_h2': 'पहेलियाँ और ड्रॉइंग गतिविधियाँ',
     'ana_bulmaca_p': 'रंग भरने से ज़्यादा: गिनती, ध्यान और ड्रॉइंग का अभ्यास।',
     'yas_h2': 'किस उम्र के लिए कौन-सी गतिविधि?',
     'yas': ['<b>3–5 साल:</b> जानवर, फल और गाड़ियों में रंग, पहली भूलभुलैया, आसान बिंदु जोड़ो, गुब्बारे नंबर से रंग भरो।',
             '<b>5–7 साल:</b> डायनासोर और फूल, आसान मंडला, 20 तक बिंदु जोड़ो, चित्र बनाना सीखें।',
             '<b>7–12 साल:</b> बारीक मंडला, कठिन भूलभुलैया, समरूपता चित्र।'],
-    'app_p': '<b>काग़ज़ पर पूरा हुआ? स्क्रीन पर जारी रखो!</b> Ressamım ऐप में ड्रॉइंग टीचर आवाज़ के साथ, कदम-दर-कदम जानवर, '
+    'app_p': '<b>काग़ज़ पर पूरा हुआ? स्क्रीन पर जारी रखो!</b> DrawTeach ऐप में ड्रॉइंग टीचर आवाज़ के साथ, कदम-दर-कदम जानवर, '
              'गाड़ियाँ, फूल और बहुत कुछ बनाना सिखाते हैं। 4–12 साल, बिना विज्ञापन।',
-    'play': 'Google Play जल्द आ रहा है', 'app_alt': 'Ressamım ऐप आइकन',
-    'lisans': 'सभी चित्र Ressamım के लिए नए बनाए गए हैं। आप इन्हें घर, कक्षा और वर्कशॉप में मुफ़्त कॉपी करके इस्तेमाल कर सकते '
+    'play': 'Google Play जल्द आ रहा है', 'app_alt': 'DrawTeach ऐप आइकन',
+    'lisans': 'सभी चित्र DrawTeach के लिए नए बनाए गए हैं। आप इन्हें घर, कक्षा और वर्कशॉप में मुफ़्त कॉपी करके इस्तेमाल कर सकते '
               'हैं; इन्हें बेचें नहीं और किसी दूसरी साइट पर अपना बताकर न छापें।',
     'ana_sayfa': 'होम', 'hepsi': 'सभी गतिविधियाँ', 'gizlilik': 'गोपनीयता नीति',
     'pdf': 'PDF डाउनलोड करें (A4)', 'png': 'PNG डाउनलोड करें', 'yazdir': 'अभी प्रिंट करें',
@@ -627,7 +627,7 @@ UI['hi'] = {
                                                          'वाले पेज का रंग-संकेत रंगीन है।'),
             ('क्या मैं इन्हें स्कूल या वर्कशॉप में इस्तेमाल कर सकता हूँ?', 'हाँ, कक्षा और वर्कशॉप के लिए कॉपी कर सकते हैं। '
                                                                           'इन्हें बेचें नहीं और दूसरी साइट पर अपना बताकर न छापें।'),
-            ('चित्र कहाँ से आए हैं?', 'सभी Ressamım के लिए बनाए गए हैं। कोई कार्टून या ब्रांड का किरदार नहीं है।')],
+            ('चित्र कहाँ से आए हैं?', 'सभी DrawTeach के लिए बनाए गए हैं। कोई कार्टून या ब्रांड का किरदार नहीं है।')],
     'aciklama_oge': '{h1}: मुफ़्त प्रिंट करें। {kisa} एक A4 पेज, {yas}; PDF या PNG डाउनलोड करें और प्रिंट करें।',
     'onizleme': '{x} की झलक', 'alt_kagit': '{h1}: प्रिंट करने लायक A4 पेज', 'sayfa_n': '{n} पेज', 'bu_sayfada': 'क्या करना है:',
     't_boyama': '{ad} रंग भरने वाला पेज', 't_nokta': 'बिंदु जोड़ो: {ad}', 'h_nokta': 'बिंदु जोड़ो: {ad} (1 से {n} तक)',
@@ -687,7 +687,7 @@ TURLER['hi'] = {
     'adim-adim-cizim': ('चित्र बनाना सीखें', 'चित्र कैसे बनाएँ: बच्चों के लिए आसान, कदम-दर-कदम पेज', '5–10 साल',
                         'बिल्ली, कुत्ता, स्नोमैन, मछली या कार कैसे बनाएँ? बच्चों के लिए आसान कदम-दर-कदम ड्रॉइंग पेज: हर कदम में नई रेखा काली है। मुफ़्त A4 PDF।',
                         'हर डिब्बा एक कदम है। नई रेखा काली, पुरानी रेखाएँ धूसर। डिब्बों को क्रम से देखो, फिर नीचे की बड़ी जगह में ख़ुद बनाओ।',
-                        'पहले बड़ी आकृतियाँ, फिर बारीकियाँ: Ressamım ऐप के पाठ भी ऐसे ही हैं। रबर इस्तेमाल करना मना नहीं!'),
+                        'पहले बड़ी आकृतियाँ, फिर बारीकियाँ: DrawTeach ऐप के पाठ भी ऐसे ही हैं। रबर इस्तेमाल करना मना नहीं!'),
 }
 
 # ---------------------------------------------------------------- বাংলা
@@ -697,17 +697,17 @@ UI['bn'] = {
     'ana_aciklama': 'শিশুদের জন্য {n}টি বিনামূল্যের প্রিন্টযোগ্য পাতা: প্রাণী, শীত, যানবাহন, ফল, ডাইনোসর ও ফুল, মণ্ডলা, '
                     'বিন্দু মেলাও, সংখ্যা দেখে রং করো, গোলকধাঁধা, প্রতিসাম্য ও আঁকা শেখা। A4 PDF।',
     'ana_giris': 'বাড়িতে, ক্লাসে বা ভ্রমণে: {n}টি বিনামূল্যের পাতা। প্রতিটি একটি A4 পাতা, মোটা রেখায় আঁকা, সাদা-কালো '
-                 'প্রিন্টেও পরিষ্কার আসে। সব ছবি Ressamım-এর জন্য নতুন করে আঁকা।',
+                 'প্রিন্টেও পরিষ্কার আসে। সব ছবি DrawTeach-এর জন্য নতুন করে আঁকা।',
     'ana_boyama_h2': 'রং করার পাতা', 'ana_bulmaca_h2': 'ধাঁধা ও আঁকার কাজ',
     'ana_bulmaca_p': 'রং করার চেয়েও বেশি: গোনা, মনোযোগ আর আঁকার অনুশীলন।',
     'yas_h2': 'কোন বয়সে কোন কাজ?',
     'yas': ['<b>৩–৫ বছর:</b> প্রাণী, ফল ও যানবাহনে রং, প্রথম গোলকধাঁধা, সহজ বিন্দু মেলাও, বেলুনে সংখ্যা দেখে রং।',
             '<b>৫–৭ বছর:</b> ডাইনোসর ও ফুল, সহজ মণ্ডলা, ২০ পর্যন্ত বিন্দু মেলাও, আঁকা শেখা।',
             '<b>৭–১২ বছর:</b> খুঁটিনাটি মণ্ডলা, কঠিন গোলকধাঁধা, প্রতিসাম্য আঁকা।'],
-    'app_p': '<b>কাগজে শেষ? স্ক্রিনে চালিয়ে যাও!</b> Ressamım অ্যাপে আঁকার শিক্ষক কণ্ঠস্বরে, ধাপে ধাপে প্রাণী, যানবাহন, '
+    'app_p': '<b>কাগজে শেষ? স্ক্রিনে চালিয়ে যাও!</b> DrawTeach অ্যাপে আঁকার শিক্ষক কণ্ঠস্বরে, ধাপে ধাপে প্রাণী, যানবাহন, '
              'ফুল আর আরও অনেক কিছু আঁকা শেখান। ৪–১২ বছর, বিজ্ঞাপন নেই।',
-    'play': 'Google Play শিগগিরই আসছে', 'app_alt': 'Ressamım অ্যাপের আইকন',
-    'lisans': 'সব ছবি Ressamım-এর জন্য নতুন করে আঁকা। বাড়িতে, ক্লাসে ও কর্মশালায় বিনামূল্যে কপি করে ব্যবহার করতে পারেন; '
+    'play': 'Google Play শিগগিরই আসছে', 'app_alt': 'DrawTeach অ্যাপের আইকন',
+    'lisans': 'সব ছবি DrawTeach-এর জন্য নতুন করে আঁকা। বাড়িতে, ক্লাসে ও কর্মশালায় বিনামূল্যে কপি করে ব্যবহার করতে পারেন; '
               'বিক্রি করবেন না বা অন্য সাইটে নিজের বলে প্রকাশ করবেন না।',
     'ana_sayfa': 'হোম', 'hepsi': 'সব কাজ', 'gizlilik': 'গোপনীয়তা নীতি',
     'pdf': 'PDF ডাউনলোড (A4)', 'png': 'PNG ডাউনলোড', 'yazdir': 'এখনই প্রিন্ট',
@@ -722,7 +722,7 @@ UI['bn'] = {
             ('সাদা-কালো প্রিন্টারে চলবে?', 'হ্যাঁ। সব পাতা সাদা-কালোর জন্য তৈরি। শুধু সংখ্যা দেখে রং করার রঙের সংকেত রঙিন।'),
             ('স্কুল বা কর্মশালায় ব্যবহার করতে পারি?', 'হ্যাঁ, ক্লাস ও কর্মশালার জন্য কপি করতে পারেন। বিক্রি করবেন না বা অন্য '
                                                       'সাইটে নিজের বলে প্রকাশ করবেন না।'),
-            ('ছবিগুলো কোথা থেকে এসেছে?', 'সবই Ressamım-এর জন্য আঁকা। কোনো কার্টুন বা ব্র্যান্ডের চরিত্র নেই।')],
+            ('ছবিগুলো কোথা থেকে এসেছে?', 'সবই DrawTeach-এর জন্য আঁকা। কোনো কার্টুন বা ব্র্যান্ডের চরিত্র নেই।')],
     'aciklama_oge': '{h1}: বিনামূল্যে প্রিন্ট করুন। {kisa} একটি A4 পাতা, {yas}; PDF বা PNG ডাউনলোড করে প্রিন্ট করুন।',
     'onizleme': '{x}-এর ঝলক', 'alt_kagit': '{h1}: প্রিন্টযোগ্য A4 পাতা', 'sayfa_n': '{n}টি পাতা', 'bu_sayfada': 'কী করতে হবে:',
     't_boyama': '{ad} রং করার পাতা', 't_nokta': 'বিন্দু মেলাও: {ad}', 'h_nokta': 'বিন্দু মেলাও: {ad} (১ থেকে {n})',
@@ -782,7 +782,7 @@ TURLER['bn'] = {
     'adim-adim-cizim': ('আঁকা শেখা', 'কীভাবে আঁকবে: শিশুদের জন্য সহজ, ধাপে ধাপে আঁকার পাতা', '৫–১০ বছর',
                         'বিড়াল, কুকুর, তুষারমানব, মাছ বা গাড়ি কীভাবে আঁকবে? শিশুদের জন্য সহজ ধাপে ধাপে আঁকার পাতা: প্রতি ধাপে নতুন রেখা কালো। বিনামূল্যের A4 PDF।',
                         'প্রতিটি বাক্স একটি ধাপ। নতুন রেখা কালো, আগের রেখা ধূসর। বাক্সগুলো ক্রমে দেখো, তারপর নিচের বড় জায়গায় নিজে আঁকো।',
-                        'আগে বড় আকার, পরে খুঁটিনাটি: Ressamım অ্যাপের পাঠও এভাবেই চলে। রাবার ব্যবহার করা যাবে!'),
+                        'আগে বড় আকার, পরে খুঁটিনাটি: DrawTeach অ্যাপের পাঠও এভাবেই চলে। রাবার ব্যবহার করা যাবে!'),
 }
 
 # ---------------------------------------------------------------- العربية
@@ -792,17 +792,17 @@ UI['ar'] = {
     'ana_aciklama': '{n} صفحة مجانية للطباعة للأطفال: تلوين الحيوانات والشتاء ووسائل النقل والفواكه والديناصورات والزهور، '
                     'ماندالا، وصّل النقاط، التلوين بالأرقام، متاهات، التماثل وتعلّم الرسم. PDF بحجم A4.',
     'ana_giris': 'في البيت أو الصف أو السفر: {n} صفحة مجانية. كل صفحة ورقة A4 واحدة بخطوط عريضة، وتُطبع جيدًا بالأبيض '
-                 'والأسود. كل الرسومات أصلية، رُسمت من أجل Ressamım.',
+                 'والأسود. كل الرسومات أصلية، رُسمت من أجل DrawTeach.',
     'ana_boyama_h2': 'صفحات التلوين', 'ana_bulmaca_h2': 'ألغاز وأنشطة رسم',
     'ana_bulmaca_p': 'أكثر من التلوين: أرقام وتركيز وتمرين على الرسم.',
     'yas_h2': 'أي نشاط لأي عمر؟',
     'yas': ['<b>3–5 سنوات:</b> تلوين الحيوانات والفواكه ووسائل النقل، أول المتاهات، وصّل النقاط السهلة، البالونات بالأرقام.',
             '<b>5–7 سنوات:</b> الديناصورات والزهور، ماندالا سهلة، وصّل النقاط حتى 20، تعلّم الرسم.',
             '<b>7–12 سنة:</b> ماندالا مفصلة، متاهات صعبة، رسم التماثل.'],
-    'app_p': '<b>انتهيت على الورق؟ تابع على الشاشة!</b> في تطبيق Ressamım يعلّمك معلم الرسم بالصوت، خطوة بخطوة، رسم '
+    'app_p': '<b>انتهيت على الورق؟ تابع على الشاشة!</b> في تطبيق DrawTeach يعلّمك معلم الرسم بالصوت، خطوة بخطوة، رسم '
              'الحيوانات ووسائل النقل والزهور وغيرها. من 4 إلى 12 سنة، بلا إعلانات.',
-    'play': 'Google Play قريبًا', 'app_alt': 'أيقونة تطبيق Ressamım',
-    'lisans': 'كل الرسومات أصلية، رُسمت من أجل Ressamım. يمكنك نسخها واستخدامها مجانًا في البيت والصف والورشة؛ لا تبعها ولا '
+    'play': 'Google Play قريبًا', 'app_alt': 'أيقونة تطبيق DrawTeach',
+    'lisans': 'كل الرسومات أصلية، رُسمت من أجل DrawTeach. يمكنك نسخها واستخدامها مجانًا في البيت والصف والورشة؛ لا تبعها ولا '
               'تنشرها على موقع آخر على أنها لك.',
     'ana_sayfa': 'الرئيسية', 'hepsi': 'كل الأنشطة', 'gizlilik': 'سياسة الخصوصية',
     'pdf': 'تنزيل PDF (A4)', 'png': 'تنزيل PNG', 'yazdir': 'اطبع الآن',
@@ -818,7 +818,7 @@ UI['ar'] = {
                                                    'بالأرقام ملوّن.'),
             ('هل يمكنني استخدامها في المدرسة أو الورشة؟', 'نعم، يمكنك نسخها للصف والورشة. لا تبعها ولا تنشرها على موقع آخر '
                                                          'على أنها لك.'),
-            ('من أين تأتي الرسومات؟', 'كلها رُسمت من أجل Ressamım. لا توجد شخصيات كرتونية أو تجارية.')],
+            ('من أين تأتي الرسومات؟', 'كلها رُسمت من أجل DrawTeach. لا توجد شخصيات كرتونية أو تجارية.')],
     'aciklama_oge': '{h1}: اطبعها مجانًا. {kisa} صفحة A4 واحدة، {yas}؛ نزّلها PDF أو PNG واطبعها.',
     'onizleme': 'معاينة {x}', 'alt_kagit': '{h1}: صفحة A4 للطباعة', 'sayfa_n': '{n} صفحة', 'bu_sayfada': 'ماذا تفعل:',
     't_boyama': 'صفحة تلوين {ad}', 't_nokta': 'وصّل النقاط: {ad}', 'h_nokta': 'وصّل النقاط: {ad} (من 1 إلى {n})',
@@ -878,7 +878,7 @@ TURLER['ar'] = {
     'adim-adim-cizim': ('تعلّم الرسم', 'كيف ترسم: صفحات رسم سهلة خطوة بخطوة للأطفال', '5–10 سنوات',
                         'كيف ترسم قطة أو كلبًا أو رجل ثلج أو سمكة أو سيارة؟ صفحات رسم سهلة خطوة بخطوة للأطفال: الخط الجديد أسود في كل خطوة. PDF مجاني بحجم A4.',
                         'كل مربع خطوة. الخط الجديد أسود والخطوط السابقة رمادية. اتبع المربعات بالترتيب ثم ارسم بنفسك في المساحة الكبيرة في الأسفل.',
-                        'الأشكال الكبيرة أولًا ثم التفاصيل: هكذا تسير دروس تطبيق Ressamım أيضًا. الممحاة مسموحة!'),
+                        'الأشكال الكبيرة أولًا ثم التفاصيل: هكذا تسير دروس تطبيق DrawTeach أيضًا. الممحاة مسموحة!'),
 }
 
 # ---------------------------------------------------------------- اردو
@@ -888,17 +888,17 @@ UI['ur'] = {
     'ana_aciklama': 'بچوں کے لیے {n} مفت پرنٹ ہونے والے صفحات: جانور، سردی، گاڑیاں، پھل، ڈائنوسار اور پھول، منڈلا، نقطے '
                     'ملاؤ، نمبر سے رنگ بھرو، بھول بھلیاں، تشاکل اور ڈرائنگ سیکھیں۔ A4 PDF۔',
     'ana_giris': 'گھر میں، کلاس میں یا سفر میں: {n} مفت صفحات۔ ہر صفحہ ایک A4 شیٹ ہے، موٹی لکیروں والا، اور بلیک اینڈ '
-                 'وائٹ میں بھی اچھا چھپتا ہے۔ تمام تصویریں Ressamım کے لیے نئی بنائی گئی ہیں۔',
+                 'وائٹ میں بھی اچھا چھپتا ہے۔ تمام تصویریں DrawTeach کے لیے نئی بنائی گئی ہیں۔',
     'ana_boyama_h2': 'رنگ بھرنے والے صفحات', 'ana_bulmaca_h2': 'پہیلیاں اور ڈرائنگ سرگرمیاں',
     'ana_bulmaca_p': 'رنگ بھرنے سے زیادہ: گنتی، توجہ اور ڈرائنگ کی مشق۔',
     'yas_h2': 'کس عمر کے لیے کون سی سرگرمی؟',
     'yas': ['<b>3–5 سال:</b> جانوروں، پھلوں اور گاڑیوں میں رنگ، پہلی بھول بھلیاں، آسان نقطے ملاؤ، غباروں میں نمبر سے رنگ۔',
             '<b>5–7 سال:</b> ڈائنوسار اور پھول، آسان منڈلا، 20 تک نقطے ملاؤ، ڈرائنگ سیکھیں۔',
             '<b>7–12 سال:</b> باریک منڈلا، مشکل بھول بھلیاں، تشاکل ڈرائنگ۔'],
-    'app_p': '<b>کاغذ پر مکمل؟ اسکرین پر جاری رکھو!</b> Ressamım ایپ میں ڈرائنگ ٹیچر آواز کے ساتھ، قدم بہ قدم جانور، گاڑیاں، '
+    'app_p': '<b>کاغذ پر مکمل؟ اسکرین پر جاری رکھو!</b> DrawTeach ایپ میں ڈرائنگ ٹیچر آواز کے ساتھ، قدم بہ قدم جانور، گاڑیاں، '
              'پھول اور بہت کچھ بنانا سکھاتے ہیں۔ 4–12 سال، بغیر اشتہار۔',
-    'play': 'Google Play جلد آ رہا ہے', 'app_alt': 'Ressamım ایپ کا آئیکن',
-    'lisans': 'تمام تصویریں Ressamım کے لیے نئی بنائی گئی ہیں۔ آپ انہیں گھر، کلاس اور ورکشاپ میں مفت کاپی کر کے استعمال کر '
+    'play': 'Google Play جلد آ رہا ہے', 'app_alt': 'DrawTeach ایپ کا آئیکن',
+    'lisans': 'تمام تصویریں DrawTeach کے لیے نئی بنائی گئی ہیں۔ آپ انہیں گھر، کلاس اور ورکشاپ میں مفت کاپی کر کے استعمال کر '
               'سکتے ہیں؛ انہیں بیچیں نہیں اور کسی دوسری سائٹ پر اپنا بتا کر شائع نہ کریں۔',
     'ana_sayfa': 'ہوم', 'hepsi': 'تمام سرگرمیاں', 'gizlilik': 'رازداری کی پالیسی',
     'pdf': 'PDF ڈاؤن لوڈ کریں (A4)', 'png': 'PNG ڈاؤن لوڈ کریں', 'yazdir': 'ابھی پرنٹ کریں',
@@ -914,7 +914,7 @@ UI['ur'] = {
                                                    'صفحے کا رنگوں کا اشارہ رنگین ہے۔'),
             ('کیا میں انہیں اسکول یا ورکشاپ میں استعمال کر سکتا ہوں؟', 'جی ہاں، کلاس اور ورکشاپ کے لیے کاپی کر سکتے ہیں۔ انہیں '
                                                                       'بیچیں نہیں اور دوسری سائٹ پر اپنا بتا کر شائع نہ کریں۔'),
-            ('تصویریں کہاں سے آئی ہیں؟', 'سب Ressamım کے لیے بنائی گئی ہیں۔ کوئی کارٹون یا برانڈ کا کردار نہیں ہے۔')],
+            ('تصویریں کہاں سے آئی ہیں؟', 'سب DrawTeach کے لیے بنائی گئی ہیں۔ کوئی کارٹون یا برانڈ کا کردار نہیں ہے۔')],
     'aciklama_oge': '{h1}: مفت پرنٹ کریں۔ {kisa} ایک A4 صفحہ، {yas}؛ PDF یا PNG ڈاؤن لوڈ کریں اور پرنٹ کریں۔',
     'onizleme': '{x} کی جھلک', 'alt_kagit': '{h1}: پرنٹ ہونے والا A4 صفحہ', 'sayfa_n': '{n} صفحات', 'bu_sayfada': 'کیا کرنا ہے:',
     't_boyama': '{ad} رنگ بھرنے والا صفحہ', 't_nokta': 'نقطے ملاؤ: {ad}', 'h_nokta': 'نقطے ملاؤ: {ad} (1 سے {n} تک)',
@@ -974,5 +974,5 @@ TURLER['ur'] = {
     'adim-adim-cizim': ('ڈرائنگ سیکھیں', 'کیسے بنائیں: بچوں کے لیے آسان، قدم بہ قدم ڈرائنگ صفحات', '5–10 سال',
                         'بلی، کتا، برف کا آدمی، مچھلی یا کار کیسے بنائیں؟ بچوں کے لیے آسان قدم بہ قدم ڈرائنگ صفحات: ہر قدم میں نئی لکیر کالی ہے۔ مفت A4 PDF۔',
                         'ہر ڈبہ ایک قدم ہے۔ نئی لکیر کالی، پرانی لکیریں سرمئی۔ ڈبوں کو ترتیب سے دیکھو، پھر نیچے کی بڑی جگہ میں خود بناؤ۔',
-                        'پہلے بڑی شکلیں، پھر تفصیلات: Ressamım ایپ کے اسباق بھی ایسے ہی ہیں۔ ربڑ استعمال کرنا منع نہیں!'),
+                        'پہلے بڑی شکلیں، پھر تفصیلات: DrawTeach ایپ کے اسباق بھی ایسے ہی ہیں۔ ربڑ استعمال کرنا منع نہیں!'),
 }

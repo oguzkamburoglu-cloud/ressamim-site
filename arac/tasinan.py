@@ -133,7 +133,7 @@ def sayfa(dil, tr_slug):
     kapak = KOK / 'veliler' / tr_slug / 'kapak.webp'
     resim = f'{SITE}/veliler/{tr_slug}/kapak.webp' if kapak.exists() else None
     U = E.ui(dil)
-    parcalar = [('Ressamım', ortak.ana(dil)), (U['kok_ad'], E.kok_yol(dil=dil))]
+    parcalar = [(ortak.marka(dil), ortak.ana(dil)), (U['kok_ad'], E.kok_yol(dil=dil))]
     if TASINAN[tr_slug]:
         parcalar.append(_tur_ad(dil, TASINAN[tr_slug]))
     parcalar.append((baslik, None))
@@ -141,8 +141,8 @@ def sayfa(dil, tr_slug):
     ek = ek_head(tr_slug) if dil == 'tr' else stil(tr_slug)
     makale = {'@context': 'https://schema.org', '@type': 'Article', 'headline': baslik, 'description': aciklama,
               'inLanguage': HREFLANG.get(dil, dil), 'mainEntityOfPage': SITE + adres,
-              'author': {'@type': 'Organization', 'name': 'Ressamım', 'url': SITE + '/'},
-              'publisher': {'@type': 'Organization', 'name': 'Ressamım', 'logo': SITE + '/simge.png'},
+              'author': {'@type': 'Organization', 'name': ortak.marka(dil), 'url': SITE + '/'},
+              'publisher': {'@type': 'Organization', 'name': ortak.marka(dil), 'logo': SITE + '/simge.png'},
               **({'image': resim} if resim else {})}
     if dil != 'tr':
         makale['translationOfWork'] = {'@type': 'Article', 'url': SITE + yol('tr', tr_slug), 'inLanguage': 'tr'}
@@ -167,13 +167,13 @@ def sayfa(dil, tr_slug):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(baslik)} · Ressamım</title>
+<title>{e(baslik)} · {ortak.marka(dil)}</title>
 <meta name="description" content="{e(aciklama)}">
 <meta name="theme-color" content="#FAF6EE">
 <link rel="canonical" href="{SITE}{adres}">
 {alt}
 <link rel="icon" href="/simge.png">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Ressamım"><meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(aciklama)}"><meta property="og:url" content="{SITE}{adres}">{og}
+<meta property="og:type" content="article"><meta property="og:site_name" content="{ortak.marka(dil)}"><meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(aciklama)}"><meta property="og:url" content="{SITE}{adres}">{og}
 <link rel="stylesheet" href="/stil.css">
 <link rel="stylesheet" href="/veliler/yazi.css">
 {ek}{lds}<script src="/ga-onay.js" data-ga="G-V70ME7F98S" data-gizlilik="/gizlilik/" defer></script>

@@ -6,6 +6,7 @@ Gruplar kâğıdı çizen işleve göre seçilir (oge[3][0]): boyama, mandala, n
 sayili, labirent, simetri, adim_adim. Metinler 11 dilde; eksik dil QA hatasıdır.
 """
 import html
+import ortak  # noqa: E402
 import re
 
 DILLER = ['tr', 'en', 'es', 'fr', 'pt', 'ru', 'zh', 'hi', 'bn', 'ar', 'ur']
@@ -300,7 +301,7 @@ def ld(dil, oge, ad, adres, resim, yas, dil_kodu) -> dict:
          'inLanguage': dil_kodu, 'learningResourceType': 'worksheet', 'isAccessibleForFree': True,
          'teaches': beceriler(dil, oge), 'timeRequired': f'PT{b}M',
          'audience': {'@type': 'EducationalAudience', 'educationalRole': 'student'},
-         'provider': {'@type': 'Organization', 'name': 'Ressamım', 'url': 'https://ressamim.com/'}}
+         'provider': {'@type': 'Organization', 'name': ortak.marka(dil), 'url': 'https://ressamim.com/'}}
     ya = yas_araligi(yas)
     if ya:
         j['typicalAgeRange'] = ya

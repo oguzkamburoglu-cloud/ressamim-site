@@ -45,13 +45,13 @@ def bas(dil, baslik, aciklama, yol_fn, resim, jsonld, tur='website'):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(baslik)} · Ressamım</title>
+<title>{e(baslik)} · {ortak.marka(dil)}</title>
 <meta name="description" content="{e(aciklama)}">
 <meta name="theme-color" content="#FAF6EE">
 <link rel="canonical" href="{adres}">
 {alt}
 <link rel="icon" href="/simge.png">
-<meta property="og:type" content="{tur}"><meta property="og:site_name" content="Ressamım"><meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(aciklama)}"><meta property="og:url" content="{adres}"><meta property="og:image" content="{resim}"><meta property="og:locale" content="{HREFLANG.get(dil, dil).replace('-', '_')}">
+<meta property="og:type" content="{tur}"><meta property="og:site_name" content="{ortak.marka(dil)}"><meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(aciklama)}"><meta property="og:url" content="{adres}"><meta property="og:image" content="{resim}"><meta property="og:locale" content="{HREFLANG.get(dil, dil).replace('-', '_')}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/stil.css">
 <link rel="stylesheet" href="/{E.KLASOR}/etkinlik.css">
@@ -83,7 +83,7 @@ def paket_sayfasi(dil, p, i) -> str:
     sec = V.secim(p, E.TURLER, E.EG.gruplar)
     baslik = f'{ad} · {yas}'
     aciklama = f'{kisa} {U["kart"]}.'
-    yi, yld = E.yol_izi([('Ressamım', E.ana_adres(dil)), (U['menu'], V.hub_yol(dil)), (ad, None)])
+    yi, yld = E.yol_izi([(ortak.marka(dil), E.ana_adres(dil)), (U['menu'], V.hub_yol(dil)), (ad, None)])
     png = SITE + E.dosya_yolu(*sec[0], '.png')
     yas_aralik = p['slug'].rsplit('-', 2)[-2:]
     ld = {'@context': 'https://schema.org', '@type': 'LearningResource', 'name': baslik, 'description': kisa,
@@ -91,7 +91,7 @@ def paket_sayfasi(dil, p, i) -> str:
           'learningResourceType': 'worksheet', 'educationalUse': 'classroom', 'typicalAgeRange': '-'.join(yas_aralik),
           'audience': {'@type': 'EducationalAudience', 'educationalRole': 'teacher'},
           'encoding': {'@type': 'MediaObject', 'contentUrl': SITE + V.pdf_yol(p), 'encodingFormat': 'application/pdf'},
-          'image': png, 'provider': {'@type': 'Organization', 'name': 'Ressamım', 'url': SITE + '/'},
+          'image': png, 'provider': {'@type': 'Organization', 'name': ortak.marka(dil), 'url': SITE + '/'},
           'hasPart': [{'@type': 'CreativeWork', 'name': E.oge_metni(dil, t, o)['h1'], 'url': SITE + E.kok_yol(t, o, dil)}
                       for t, o in sec]}
     resimler = [E.dosya_yolu(t, o, '-kucuk.jpg') for t, o in (sec[0], sec[len(sec) // 2], sec[-1])]
@@ -121,7 +121,7 @@ def hub_sayfasi(dil) -> str:
     e = html.escape
     U = V.UI[dil]
     yol_fn = V.hub_yol
-    yi, yld = E.yol_izi([('Ressamım', E.ana_adres(dil)), (U['menu'], None)])
+    yi, yld = E.yol_izi([(ortak.marka(dil), E.ana_adres(dil)), (U['menu'], None)])
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': U['h1'], 'description': U['aciklama'],
           'url': SITE + yol_fn(dil), 'inLanguage': HREFLANG.get(dil, dil),
           'hasPart': [{'@type': 'LearningResource', 'name': V.ad(p, dil), 'url': SITE + V.paket_yol(p, dil)}

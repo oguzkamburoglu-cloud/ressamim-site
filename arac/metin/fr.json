@@ -1,8 +1,8 @@
 {
   "ad": "Français",
   "yon": "ltr",
-  "baslik": "Ressamım · Leçons de dessin pas à pas pour les enfants",
-  "aciklama": "Ressamım apprend aux enfants de 4 à 12 ans à dessiner pas à pas, avec un professeur bienveillant. Sans publicité, sans données personnelles. Découvrez en vidéo les parties gratuites de l'application.",
+  "baslik": "DrawTeach · Leçons de dessin pas à pas pour les enfants",
+  "aciklama": "DrawTeach apprend aux enfants de 4 à 12 ans à dessiner pas à pas, avec un professeur bienveillant. Sans publicité, sans données personnelles. Découvrez en vidéo les parties gratuites de l'application.",
   "og_aciklama": "Le professeur dessine d'abord, puis l'enfant dessine. De 4 à 12 ans, 14 langues, sans publicité.",
   "menu_ucretsiz": "Gratuit",
   "menu_nasil": "Comment ça marche",
@@ -11,7 +11,7 @@
   "menu_sss": "Questions",
   "dil_etiket": "Langue",
   "hero_h1": "Votre enfant apprend à dessiner <em>pas à pas</em>",
-  "hero_metin": "Dans Ressamım, le professeur dessine d'abord chaque trait et donne une petite astuce. Ensuite, c'est au tour de l'enfant. Des formes simples à l'aquarelle, à son rythme.",
+  "hero_metin": "Dans DrawTeach, le professeur dessine d'abord chaque trait et donne une petite astuce. Ensuite, c'est au tour de l'enfant. Des formes simples à l'aquarelle, à son rythme.",
   "rozet_yas": "De 4 à 12 ans",
   "rozet_dil": "14 langues",
   "rozet_reklam": "Sans publicité",
@@ -92,7 +92,7 @@
     ["Quelles langues ?", "14 langues : turc, anglais, allemand, chinois, hindi, espagnol, arabe, bengali, français, russe, portugais, ourdou, polonais et suédois. L'application suit la langue du téléphone, et vous pouvez la changer dans l'espace parents."],
     ["Comment résilier l'abonnement ?", "À tout moment, dans les réglages de votre compte App Store ou Google Play."]
   ],
-  "son_h2": "Ressamım est sur l'App Store et Google Play",
+  "son_h2": "DrawTeach est sur l'App Store et Google Play",
   "son_metin": "Téléchargez-la dès maintenant sur iPhone, iPad et téléphones ou tablettes Android, depuis l'App Store ou Google Play.",
   "son_yaz": "Nous écrire",
   "alt_gizlilik": "Politique de confidentialité (en anglais)",
@@ -106,7 +106,7 @@
   "menu_ac": "Menu",
   "etk_ust": "Gratuit · Sans inscription",
   "etk_h2": "Dessiner aussi sur papier",
-  "etk_p": "Coloriages, mandalas, labyrinthes, points à relier et plus : {n} pages à imprimer. Chacune est un PDF A4, dessiné pour Ressamım.",
+  "etk_p": "Coloriages, mandalas, labyrinthes, points à relier et plus : {n} pages à imprimer. Chacune est un PDF A4, dessiné pour DrawTeach.",
   "etk_dugme": "Toutes les activités",
   "yeni_etk": "Nouveau : {n} coloriages gratuits",
   "alt_uygulama": "L'appli"
