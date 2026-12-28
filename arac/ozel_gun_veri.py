@@ -1858,6 +1858,200 @@ GUNLER = [
  'slug': 'penguen-gunu',
  'tarih': '2027-01-20',
  'ulkeler': []},
+ {'metin': {'ar': {'aciklama': 'أوراق مجانية ليوم الطيور: صفحة تلوين فيها طيور على الأغصان وعش فيه بيض وبيت للطيور '
+                               'ووعاء للحبوب، وقالب ملصق، وقطع كولاج، وورقة واجب للرسم والكتابة.',
+                   'ad': 'يوم الطيور (5 يناير)',
+                   'fikirler': ['كولاج: قصّ بيت الطيور والغصن والعش ووعاء الحبوب والطيور والريش والصقها على ورق مقوى '
+                                'أزرق فاتح لتصنع حديقة طيورك.',
+                                'ملصق: اكتب على الشريط «هيا نحمي الطيور» وارسم في الوسط الطيور التي تزور نافذتك.',
+                                'تلوين: لوّن الطيور بالأحمر أو الأزرق أو الأخضر، مع أجنحة بنية وصدر فاتح. لوّن البيض '
+                                'بالأزرق الفاتح وبيت الطيور بالأصفر.'],
+                   'giris': 'يحتفل بيوم الطيور كل عام في 5 يناير للتعرف إلى الطيور وحمايتها، وقد بدأ في الولايات '
+                            'المتحدة. في الشتاء يصعب على الطيور أن تجد طعامًا. وعاء حبوب صغير عند النافذة وقليل من '
+                            'الماء النظيف يساعدانها كثيرًا.',
+                   'h1': 'أنشطة يوم الطيور: أوراق مجانية للطيور والعش وبيت الطيور',
+                   'ipucu': 'لا توجد في الأوراق كلمات ولا أرقام. قبل التلوين عدّوا الطيور في الرسم وابحثوا عن العش. ثم '
+                            'تحدثوا عن الطيور التي رأيتموها من النافذة أو في الحديقة: ما لونها وماذا كانت تأكل؟',
+                   'slug': 'national-bird-day',
+                   'tarih_metni': '5 يناير 2027'},
+            'bn': {'aciklama': 'পাখি দিবসের বিনামূল্যে পাতা: ডালে পাখি, ডিমসহ বাসা, পাখির ঘর আর দানার পাত্র নিয়ে রং '
+                               'করার পাতা, পোস্টার টেমপ্লেট, কোলাজের টুকরো আর আঁকো-লেখো হোমওয়ার্ক পাতা।',
+                   'ad': 'পাখি দিবস (৫ জানুয়ারি)',
+                   'fikirler': ['কোলাজ: পাখির ঘর, ডাল, বাসা, দানার পাত্র, পাখি আর পালক কেটে হালকা নীল কার্ডে আঠা দিয়ে '
+                                'লাগাও; নিজের পাখির বাগান বানাও।',
+                                'পোস্টার: ফিতায় “চলো পাখি বাঁচাই” লেখো আর মাঝখানে তোমার জানালায় আসা পাখিদের আঁকো।',
+                                'রং করা: পাখিদের লাল, নীল বা সবুজ করো, ডানা বাদামি আর বুক হালকা রাখো। ডিম হালকা নীল আর '
+                                'পাখির ঘর হলুদ করো।'],
+                   'giris': 'পাখি দিবস প্রতি বছর ৫ জানুয়ারি পালিত হয়, পাখি চেনা আর রক্ষা করার জন্য; এর শুরু '
+                            'যুক্তরাষ্ট্রে। শীতে পাখিদের খাবার খুঁজে পাওয়া কঠিন। জানালায় ঝোলানো ছোট একটা দানার পাত্র '
+                            'আর পরিষ্কার পানি তাদের অনেক সাহায্য করে।',
+                   'h1': 'পাখি দিবসের কাজ: পাখি, বাসা আর পাখির ঘরের বিনামূল্যে পাতা',
+                   'ipucu': 'পাতাগুলোতে কোনো শব্দ বা সংখ্যা নেই। রং করার আগে ছবির পাখিগুলো গুনুন আর বাসাটা খুঁজুন। '
+                            'তারপর জানালা দিয়ে বা পার্কে দেখা পাখিদের কথা বলুন: সেগুলো কোন রঙের ছিল আর কী খাচ্ছিল?',
+                   'slug': 'national-bird-day',
+                   'tarih_metni': '৫ জানুয়ারি ২০২৭'},
+            'en': {'aciklama': 'Free pages for Bird Day: a coloring page with birds on branches, a nest with eggs, a '
+                               'birdhouse and a feeder, a poster template, collage pieces and a draw-and-write homework '
+                               'page.',
+                   'ad': 'National Bird Day (5 January)',
+                   'fikirler': ['Collage: Cut out the birdhouse, the branch, the nest, the feeder, the birds and the '
+                                'feathers and glue them on light blue card to make your own bird garden.',
+                                'Poster: Write “Let’s protect birds” on the ribbon and draw the birds that visit your '
+                                'window in the middle.',
+                                'Coloring: Make the birds red, blue or green, with brown wings and light chests. Color '
+                                'the eggs light blue and the birdhouse yellow.'],
+                   'giris': 'Bird Day is celebrated every year on 5 January to learn about birds and protect them; it '
+                            'began in the United States. In winter birds find it hard to get food. A small feeder by '
+                            'the window and some clean water help them a lot.',
+                   'h1': 'Bird Day activities: free bird, nest and birdhouse pages',
+                   'ipucu': 'The pages have no words or numbers. Before coloring, count the birds in the picture and '
+                            'find the nest. Then talk about birds you have seen from the window or in the park: what '
+                            'color were they and what were they eating?',
+                   'slug': 'national-bird-day',
+                   'tarih_metni': '5 January 2027'},
+            'es': {'aciklama': 'Hojas gratis para el Día de las Aves: dibujo para colorear con pájaros en ramas, un '
+                               'nido con huevos, una casita y un comedero, plantilla de cartel, piezas de collage y '
+                               'hoja de tarea para dibujar y escribir.',
+                   'ad': 'Día de las Aves (5 de enero)',
+                   'fikirler': ['Collage: Recorta la casita, la rama, el nido, el comedero, los pájaros y las plumas y '
+                                'pégalos en una cartulina celeste para crear tu propio jardín de pájaros.',
+                                'Cartel: Escribe “Cuidemos a los pájaros” en la cinta y dibuja en el centro los pájaros '
+                                'que visitan tu ventana.',
+                                'Colorear: Pinta los pájaros de rojo, azul o verde, con alas marrones y pecho claro. '
+                                'Pinta los huevos de celeste y la casita de amarillo.'],
+                   'giris': 'El Día de las Aves se celebra cada año el 5 de enero para conocer y proteger a los '
+                            'pájaros; empezó en Estados Unidos. En invierno a los pájaros les cuesta encontrar comida. '
+                            'Un pequeño comedero junto a la ventana y agua limpia los ayudan mucho.',
+                   'h1': 'Actividades del Día de las Aves: hojas gratis de pájaros, nidos y casitas',
+                   'ipucu': 'Las hojas no tienen palabras ni números. Antes de colorear, cuenten los pájaros del dibujo '
+                            'y busquen el nido. Luego hablen de los pájaros que han visto desde la ventana o en el '
+                            'parque: ¿de qué color eran y qué comían?',
+                   'slug': 'dia-de-las-aves',
+                   'tarih_metni': '5 de enero de 2027'},
+            'fr': {'aciklama': 'Fiches gratuites pour la Journée des oiseaux : coloriage avec des oiseaux sur des '
+                               'branches, un nid avec des œufs, un nichoir et une mangeoire, modèle d’affiche, pièces '
+                               'de collage et fiche de devoir à dessiner et écrire.',
+                   'ad': 'Journée des oiseaux (5 janvier)',
+                   'fikirler': ['Collage : découpe le nichoir, la branche, le nid, la mangeoire, les oiseaux et les '
+                                'plumes et colle-les sur un carton bleu clair pour créer ton jardin d’oiseaux.',
+                                'Affiche : écris « Protégeons les oiseaux » sur le ruban et dessine au milieu les '
+                                'oiseaux qui viennent à ta fenêtre.',
+                                'Coloriage : colorie les oiseaux en rouge, bleu ou vert, avec des ailes marron et un '
+                                'ventre clair. Mets du bleu clair sur les œufs et du jaune sur le nichoir.'],
+                   'giris': 'La Journée des oiseaux est célébrée chaque année le 5 janvier pour découvrir et protéger '
+                            'les oiseaux ; elle est née aux États-Unis. En hiver, les oiseaux ont du mal à trouver à '
+                            'manger. Une petite mangeoire près de la fenêtre et de l’eau propre les aident beaucoup.',
+                   'h1': 'Journée des oiseaux : fiches gratuites oiseaux, nid et nichoir',
+                   'ipucu': 'Les fiches n’ont ni mots ni chiffres. Avant de colorier, comptez les oiseaux du dessin et '
+                            'trouvez le nid. Parlez ensuite des oiseaux que vous avez vus par la fenêtre ou au parc : '
+                            'de quelle couleur étaient-ils et que mangeaient-ils ?',
+                   'slug': 'journee-des-oiseaux',
+                   'tarih_metni': '5 janvier 2027'},
+            'hi': {'aciklama': 'पक्षी दिवस के मुफ़्त पन्ने: डालियों पर चिड़ियाँ, अंडों वाला घोंसला, चिड़िया का घर और '
+                               'दाना-पात्र वाला रंग भरने का पन्ना, पोस्टर टेम्पलेट, कोलाज के टुकड़े और बनाओ-लिखो '
+                               'होमवर्क पन्ना।',
+                   'ad': 'पक्षी दिवस (5 जनवरी)',
+                   'fikirler': ['कोलाज: चिड़िया का घर, डाली, घोंसला, दाना-पात्र, चिड़ियाँ और पंख काटकर हल्के नीले कार्ड '
+                                'पर चिपकाओ और अपना पक्षी बगीचा बनाओ।',
+                                'पोस्टर: पट्टी पर “चलो पक्षियों को बचाएँ” लिखो और बीच में अपनी खिड़की पर आने वाली '
+                                'चिड़ियाँ बनाओ।',
+                                'रंग भरना: चिड़ियों को लाल, नीला या हरा करो, पंख भूरे और सीना हल्का रखो। अंडे हल्के '
+                                'नीले और चिड़िया का घर पीला करो।'],
+                   'giris': 'पक्षी दिवस हर साल 5 जनवरी को पक्षियों को जानने और बचाने के लिए मनाया जाता है; इसकी शुरुआत '
+                            'अमेरिका में हुई। सर्दियों में पक्षियों को खाना ढूँढना मुश्किल होता है। खिड़की पर टँगा छोटा '
+                            'दाना-पात्र और साफ़ पानी उनकी बहुत मदद करता है।',
+                   'h1': 'पक्षी दिवस गतिविधियाँ: चिड़िया, घोंसले और पक्षी-घर के मुफ़्त पन्ने',
+                   'ipucu': 'पन्नों पर कोई शब्द या अंक नहीं है। रंग भरने से पहले चित्र में चिड़ियाँ गिनें और घोंसला '
+                            'ढूँढें। फिर उन पक्षियों के बारे में बात करें जो आपने खिड़की से या पार्क में देखे: वे किस '
+                            'रंग के थे और क्या खा रहे थे?',
+                   'slug': 'national-bird-day',
+                   'tarih_metni': '5 जनवरी 2027'},
+            'pt': {'aciklama': 'Folhas grátis para o Dia das Aves: desenho para colorir com pássaros nos galhos, um '
+                               'ninho com ovos, uma casinha e um comedouro, modelo de cartaz, peças de colagem e folha '
+                               'de tarefa para desenhar e escrever.',
+                   'ad': 'Dia das Aves (5 de janeiro)',
+                   'fikirler': ['Colagem: Recorte a casinha, o galho, o ninho, o comedouro, os pássaros e as penas e '
+                                'cole numa cartolina azul-clara para montar o seu jardim de pássaros.',
+                                'Cartaz: Escreva “Vamos proteger os pássaros” na faixa e desenhe no meio os pássaros '
+                                'que visitam a sua janela.',
+                                'Colorir: Pinte os pássaros de vermelho, azul ou verde, com asas marrons e peito claro. '
+                                'Pinte os ovos de azul-claro e a casinha de amarelo.'],
+                   'giris': 'O Dia das Aves é celebrado todo ano em 5 de janeiro para conhecer e proteger os pássaros; '
+                            'começou nos Estados Unidos. No inverno os pássaros têm dificuldade para achar comida. Um '
+                            'pequeno comedouro perto da janela e água limpa ajudam muito.',
+                   'h1': 'Atividades do Dia das Aves: folhas grátis de pássaros, ninho e casinha',
+                   'ipucu': 'As folhas não têm palavras nem números. Antes de colorir, contem os pássaros do desenho e '
+                            'encontrem o ninho. Depois conversem sobre os pássaros que vocês viram da janela ou no '
+                            'parque: de que cor eram e o que comiam?',
+                   'slug': 'dia-das-aves',
+                   'tarih_metni': '5 de janeiro de 2027'},
+            'ru': {'aciklama': 'Бесплатные листы ко Дню птиц: раскраска с птичками на ветках, гнездом с яйцами, '
+                               'скворечником и кормушкой, шаблон плаката, детали для коллажа и лист для задания '
+                               '«нарисуй и напиши».',
+                   'ad': 'День птиц (5 января)',
+                   'fikirler': ['Коллаж: вырежи скворечник, ветку, гнездо, кормушку, птичек и перья и наклей на голубой '
+                                'картон — получится твой птичий сад.',
+                                'Плакат: напиши на ленте «Давай беречь птиц» и нарисуй в центре птиц, которые прилетают '
+                                'к твоему окну.',
+                                'Раскраска: птичек сделай красными, синими или зелёными, крылья — коричневыми, грудку — '
+                                'светлой. Яйца раскрась голубым, скворечник — жёлтым.'],
+                   'giris': 'День птиц отмечают каждый год 5 января, чтобы узнать больше о птицах и беречь их; праздник '
+                            'появился в США. Зимой птицам трудно найти еду. Маленькая кормушка у окна и чистая вода '
+                            'очень им помогают.',
+                   'h1': 'День птиц: бесплатные листы с птичками, гнездом и скворечником',
+                   'ipucu': 'На листах нет слов и цифр. Перед раскрашиванием посчитайте птиц на рисунке и найдите '
+                            'гнездо. Потом поговорите о птицах, которых вы видели из окна или в парке: какого они были '
+                            'цвета и что ели?',
+                   'slug': 'national-bird-day',
+                   'tarih_metni': '5 января 2027'},
+            'tr': {'aciklama': 'Kuş Günü için ücretsiz kâğıtlar: dallarda kuşlar, yumurtalı yuva, kuş evi ve yem '
+                               'kabıyla boyama sayfası, afiş şablonu, kolaj parçaları ve çiz-yaz ödev kâğıdı.',
+                   'ad': 'Kuş Günü (5 Ocak)',
+                   'fikirler': ['Kolaj: Kuş evini, dalı, yuvayı, yem kabını, kuşları ve tüyleri kesip açık mavi bir '
+                                'kartona yapıştır; kendi kuş bahçeni kur.',
+                                'Afiş: Üst şeride “Kuşları koruyalım” yaz, ortaya penceren önüne gelen kuşları çiz.',
+                                'Boyama: Kuşlara kırmızı, mavi ya da yeşil ver; kanatları kahverengi, göğüsleri açık '
+                                'bırak. Yumurtaları açık maviye, kuş evini sarıya boya.'],
+                   'giris': 'Kuş Günü, kuşları tanımak ve korumak için her yıl 5 Ocak’ta kutlanır; ilk olarak ABD’de '
+                            'başladı. Kışın kuşlar yiyecek bulmakta zorlanır. Pencereye asılan küçük bir yem kabı ve '
+                            'temiz su onlara çok yardım eder.',
+                   'h1': 'Kuş Günü etkinlikleri: kuş, yuva ve kuş evi kâğıtları (ücretsiz)',
+                   'ipucu': 'Kâğıtlarda yazı ve rakam yok. Boyamadan önce resimdeki kuşları sayın ve yuvayı bulun. '
+                            'Sonra pencereden ya da parkta gördüğünüz kuşları konuşun: hangi renkteydiler, ne '
+                            'yiyorlardı?',
+                   'slug': 'kus-gunu',
+                   'tarih_metni': '5 Ocak 2027'},
+            'ur': {'aciklama': 'پرندوں کے دن کے مفت صفحات: شاخوں پر چڑیاں، انڈوں والا گھونسلا، پرندوں کا گھر اور دانے '
+                               'کا برتن والا رنگ بھرنے کا صفحہ، پوسٹر ٹیمپلیٹ، کولاژ کے ٹکڑے اور بناؤ-لکھو ہوم ورک '
+                               'صفحہ۔',
+                   'ad': 'پرندوں کا دن (5 جنوری)',
+                   'fikirler': ['کولاژ: پرندوں کا گھر، شاخ، گھونسلا، دانے کا برتن، چڑیاں اور پر کاٹ کر ہلکے نیلے کارڈ '
+                                'پر چپکائیں اور اپنا پرندوں کا باغ بنائیں۔',
+                                'پوسٹر: پٹی پر “آؤ پرندے بچائیں” لکھیں اور بیچ میں اپنی کھڑکی پر آنے والی چڑیاں بنائیں۔',
+                                'رنگ بھرنا: چڑیوں کو سرخ، نیلا یا سبز کریں، پر بھورے اور سینہ ہلکا رکھیں۔ انڈے ہلکے '
+                                'نیلے اور پرندوں کا گھر پیلا کریں۔'],
+                   'giris': 'پرندوں کا دن ہر سال 5 جنوری کو پرندوں کو جاننے اور بچانے کے لیے منایا جاتا ہے؛ اس کی '
+                            'شروعات امریکہ میں ہوئی۔ سردیوں میں پرندوں کو کھانا ڈھونڈنا مشکل ہوتا ہے۔ کھڑکی پر لٹکا '
+                            'چھوٹا سا دانے کا برتن اور صاف پانی ان کی بہت مدد کرتا ہے۔',
+                   'h1': 'پرندوں کے دن کی سرگرمیاں: چڑیا، گھونسلے اور پرندوں کے گھر کے مفت صفحے',
+                   'ipucu': 'صفحات پر کوئی لفظ یا عدد نہیں۔ رنگ بھرنے سے پہلے تصویر میں چڑیاں گنیں اور گھونسلا ڈھونڈیں۔ '
+                            'پھر ان پرندوں کی بات کریں جو آپ نے کھڑکی سے یا پارک میں دیکھے: وہ کس رنگ کے تھے اور کیا '
+                            'کھا رہے تھے؟',
+                   'slug': 'national-bird-day',
+                   'tarih_metni': '5 جنوری 2027'},
+            'zh': {'aciklama': '爱鸟日免费练习纸：有树枝上的小鸟、装着鸟蛋的鸟巢、鸟屋和喂鸟器的涂色页、海报模板、拼贴素材和画一画写一写作业纸。',
+                   'ad': '爱鸟日（1月5日）',
+                   'fikirler': ['拼贴：剪下鸟屋、树枝、鸟巢、喂鸟器、小鸟和羽毛，贴在浅蓝色卡纸上，做一个你自己的小鸟花园。',
+                                '海报：在彩带上写“一起保护小鸟”，在中间画出飞到你窗前的小鸟。',
+                                '涂色：小鸟涂红色、蓝色或绿色，翅膀涂棕色，胸口留浅色。鸟蛋涂浅蓝色，鸟屋涂黄色。'],
+                   'giris': '美国的全国爱鸟日在每年1月5日，让大家认识和保护鸟类。冬天鸟儿很难找到食物。在窗边挂一个小小的喂鸟器，再放一点干净的水，就能帮上大忙。',
+                   'h1': '爱鸟日手工：免费小鸟、鸟巢和鸟屋涂色与拼贴纸',
+                   'ipucu': '纸上没有文字和数字。涂色前，一起数一数画里有几只小鸟，再找找鸟巢。然后聊聊你们在窗外或公园里见过的小鸟：它们是什么颜色？在吃什么？',
+                   'slug': 'national-bird-day',
+                   'tarih_metni': '2027年1月5日'}},
+  'slug': 'kus-gunu',
+  'tarih': '2027-01-05',
+  'ulkeler': []},
 ]
 
 # Eski günlere ödev kâğıdı fikri (4. kâğıt)
