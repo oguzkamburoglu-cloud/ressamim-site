@@ -75,6 +75,9 @@ PAKETLER = [
     {'slug': 'meyve-sebze-atolyesi-5-7', 'en': 'fruit-and-vegetable-studio-ages-5-7', 'yas': 1, 'tarif': [
         ('meyve-sebze-boyama', 'meyveler', 5, 20), ('meyve-sebze-boyama', 'sebzeler', 4, 8), ('adim-adim-cizim', 't-meyve', 4, 6),
         ('simetri-tamamlama', 't-meyve', 3, 5), ('noktalari-birlestir', 't-meyve', 2, 10), ('sayilarla-boyama', 't-meyve', 2, 6)]},
+    {'slug': 'deniz-hayvanlari-3-5', 'en': 'sea-animals-ages-3-5', 'yas': 0, 'tarif': [
+        ('hayvan-boyama', 'deniz', 8, 11), ('tasit-boyama', 'denizde', 4, 6), ('labirent', 'kolay', 4, 15),
+        ('mandala-boyama', 'kolay', 4, 9)]},
 ]
 
 _SIRA = DILLER
@@ -103,6 +106,20 @@ def _k(*konular):
 
 
 METIN = {
+    'deniz-hayvanlari-3-5': (
+        _d('Deniz hayvanları', 'Sea Animals', 'Animales del mar', 'Animaux de la mer', 'Animais do mar',
+           'Морские животные', '海洋动物', 'समुद्री जानवर', 'সমুদ্রের প্রাণী', 'حيوانات البحر', 'سمندری جانور'),
+        _d('Büyük ve kolay deniz hayvanı boyamaları, denizdeki tekneler, kolay labirentler ve kolay mandalalar.',
+           'Big, easy sea animal pictures to color, boats at sea, easy mazes and easy mandalas.',
+           'Animales del mar grandes y fáciles para colorear, barcos en el mar, laberintos fáciles y mandalas fáciles.',
+           'Grands coloriages faciles d’animaux marins, bateaux en mer, labyrinthes faciles et mandalas faciles.',
+           'Animais do mar grandes e fáceis para colorir, barcos no mar, labirintos fáceis e mandalas fáceis.',
+           'Большие простые раскраски с морскими животными, лодки в море, лёгкие лабиринты и простые мандалы.',
+           '大而简单的海洋动物涂色、海上的小船、简单迷宫和简单曼陀罗。',
+           'बड़े और आसान समुद्री जानवरों के चित्र रंगो, समुद्र में नावें, आसान भूलभुलैया और आसान मंडला।',
+           'বড় আর সহজ সমুদ্রের প্রাণীর ছবি রং করো, সমুদ্রে নৌকা, সহজ গোলকধাঁধা আর সহজ মণ্ডলা।',
+           'حيوانات بحرية كبيرة وسهلة للتلوين، وقوارب في البحر، ومتاهات سهلة وماندالا سهلة.',
+           'بڑے اور آسان سمندری جانور رنگو، سمندر میں کشتیاں، آسان بھول بھلیاں اور آسان منڈلا۔')),
     'meyve-sebze-atolyesi-5-7': (
         _d('Meyve ve sebze atölyesi', 'Fruit and Vegetable Studio', 'Taller de frutas y verduras', 'Atelier fruits et légumes',
            'Oficina de frutas e legumes', 'Мастерская фруктов и овощей', '水果蔬菜画室', 'फल और सब्ज़ी कार्यशाला',

@@ -2052,6 +2052,214 @@ GUNLER = [
   'slug': 'kus-gunu',
   'tarih': '2027-01-05',
   'ulkeler': []},
+ {'metin': {'ar': {'aciklama': 'أوراق مجانية ليوم دوران الأرض: صفحة تلوين لليل والنهار فيها الأرض وهي تدور والشمس '
+                               'والقمر البدر والنجوم، وقالب ملصق، وقطع كولاج فيها بندول، وورقة واجب للرسم والكتابة.',
+                   'ad': 'يوم دوران الأرض (8 يناير)',
+                   'fikirler': ['كولاج: قص الأرض والشمس والقمر والنجوم والبيوت، ولوّن نصف كرتونة زرقاء داكنة بالأصفر، '
+                                'وكوّن جهة للنهار وجهة لليل.',
+                                'ملصق: اكتب على الشريط «الأرض تدور» وارسم في الوسط الأرض مقابل الشمس مع جهة الليل.',
+                                'تلوين: لوّن جهة النهار بالأزرق الفاتح والأصفر وجهة الليل بالأزرق الداكن. اترك النوافذ '
+                                'زرقاء فاتحة نهارًا وصفراء ليلًا.'],
+                   'giris': 'يُحتفى بيوم دوران الأرض كل عام في 8 يناير. في هذا اليوم من عام 1851 أظهر العالم الفرنسي '
+                            'ليون فوكو للجميع، باستخدام بندول طويل، أن الأرض تدور حول نفسها. تدور الأرض دورة واحدة كل '
+                            'يوم: يكون النهار في الجهة المقابلة للشمس ويكون الليل في الجهة الأخرى.',
+                   'h1': 'أنشطة يوم دوران الأرض: أوراق مجانية عن الليل والنهار والأرض والبندول',
+                   'ipucu': 'لا توجد كلمات أو أرقام في الأوراق. قبل التلوين مثّلوا الليل والنهار بمصباح يدوي وكرة: '
+                            'أديروا الكرة ببطء وانظروا أين يقع الضوء. ثم ابحثوا معًا عن جهة النهار وجهة الليل في '
+                            'الرسم.',
+                   'slug': 'earths-rotation-day',
+                   'tarih_metni': '8 يناير 2027'},
+            'bn': {'aciklama': 'পৃথিবীর আবর্তন দিবসের বিনামূল্যের পাতা: ঘুরন্ত পৃথিবী, সূর্য, পূর্ণিমার চাঁদ আর তারা '
+                               'দিয়ে দিন-রাতের রং করার পাতা, পোস্টার টেমপ্লেট, দোলকসহ কোলাজের টুকরো আর আঁকো-লেখো '
+                               'হোমওয়ার্ক পাতা।',
+                   'ad': 'পৃথিবীর আবর্তন দিবস (৮ জানুয়ারি)',
+                   'fikirler': ['কোলাজ: পৃথিবী, সূর্য, চাঁদ, তারা আর বাড়িগুলো কাটো; গাঢ় নীল কার্ডের অর্ধেক হলুদ রং '
+                                'করে দিনের দিক আর রাতের দিক সাজাও।',
+                                'পোস্টার: ফিতায় “পৃথিবী ঘুরছে” লেখো আর মাঝে সূর্যের দিকে মুখ করা পৃথিবী আর তার রাতের '
+                                'দিক আঁকো।',
+                                'রং করা: দিনের দিক হালকা নীল আর হলুদ, রাতের দিক গাঢ় নীল রং করো। জানালা দিনে হালকা নীল '
+                                'আর রাতে হলুদ রাখো।'],
+                   'giris': 'পৃথিবীর আবর্তন দিবস প্রতি বছর ৮ জানুয়ারি পালিত হয়। ১৮৫১ সালের এই দিনে ফরাসি বিজ্ঞানী '
+                            'লেওঁ ফুকো একটি লম্বা দোলক দিয়ে সবাইকে দেখান যে পৃথিবী নিজের চারপাশে ঘোরে। পৃথিবী এক দিনে '
+                            'একবার ঘোরে: সূর্যের দিকে থাকা পাশে দিন আর অন্য পাশে রাত হয়।',
+                   'h1': 'পৃথিবীর আবর্তন দিবসের কাজ: দিন-রাত, পৃথিবী আর দোলকের বিনামূল্যের পাতা',
+                   'ipucu': 'পাতাগুলোতে কোনো লেখা বা সংখ্যা নেই। রং করার আগে একটি টর্চ আর বল দিয়ে দিন-রাতের খেলা '
+                            'করুন: বলটা আস্তে ঘোরান আর দেখুন আলো কোথায় পড়ে। তারপর ছবিতে দিনের দিক আর রাতের দিক '
+                            'একসঙ্গে খুঁজে বের করুন।',
+                   'slug': 'earths-rotation-day',
+                   'tarih_metni': '৮ জানুয়ারি ২০২৭'},
+            'en': {'aciklama': 'Free sheets for Earth’s Rotation Day: a day-and-night coloring page with the spinning '
+                               'Earth, the Sun, a full moon and stars, a poster template, collage pieces with a '
+                               'pendulum and a draw-and-write homework page.',
+                   'ad': 'Earth’s Rotation Day (January 8)',
+                   'fikirler': ['Collage: Cut out the Earth, the Sun, the Moon, the stars and the houses; paint half '
+                                'of a dark blue card yellow and build a day side and a night side.',
+                                'Poster: Write “The Earth is spinning” on the banner and draw the Earth facing the '
+                                'Sun, with its night side, in the middle.',
+                                'Coloring: Color the day side light blue and yellow and the night side dark blue. '
+                                'Leave the windows light blue by day and yellow by night.'],
+                   'giris': 'Earth’s Rotation Day is marked every year on January 8. On this day in 1851, the French '
+                            'scientist Léon Foucault used a long pendulum to show everyone that the Earth spins around '
+                            'itself. The Earth turns once a day: it is day on the side facing the Sun and night on the '
+                            'other side.',
+                   'h1': 'Earth’s Rotation Day activities: free day-and-night, Earth and pendulum sheets',
+                   'ipucu': 'The sheets have no words or numbers. Before coloring, act out day and night with a '
+                            'flashlight and a ball: turn the ball slowly and watch where the light falls. Then find '
+                            'the day side and the night side in the picture together.',
+                   'slug': 'earths-rotation-day',
+                   'tarih_metni': 'January 8, 2027'},
+            'es': {'aciklama': 'Láminas gratis para el Día de la Rotación de la Tierra: página para colorear del día y '
+                               'la noche con la Tierra girando, el Sol, la luna llena y estrellas, plantilla de '
+                               'cartel, piezas de collage con un péndulo y hoja de tarea para dibujar y escribir.',
+                   'ad': 'Día de la Rotación de la Tierra (8 de enero)',
+                   'fikirler': ['Collage: Recorta la Tierra, el Sol, la Luna, las estrellas y las casas; pinta de '
+                                'amarillo la mitad de una cartulina azul oscuro y arma el lado del día y el de la '
+                                'noche.',
+                                'Cartel: Escribe “La Tierra gira” en la cinta y dibuja en el centro la Tierra mirando '
+                                'al Sol con su lado de noche.',
+                                'Colorear: Pinta el lado del día de azul claro y amarillo, y el de la noche de azul '
+                                'oscuro. Deja las ventanas azul claro de día y amarillas de noche.'],
+                   'giris': 'El Día de la Rotación de la Tierra se recuerda cada 8 de enero. Ese día de 1851, el '
+                            'científico francés Léon Foucault mostró con un péndulo largo que la Tierra gira sobre sí '
+                            'misma. La Tierra da una vuelta al día: es de día en el lado que mira al Sol y de noche en '
+                            'el otro.',
+                   'h1': 'Día de la Rotación de la Tierra: láminas gratis del día y la noche, la Tierra y el péndulo',
+                   'ipucu': 'Las láminas no tienen palabras ni números. Antes de colorear, representad el día y la '
+                            'noche con una linterna y una pelota: girad la pelota despacio y mirad dónde cae la luz. '
+                            'Luego buscad juntos el lado del día y el de la noche en el dibujo.',
+                   'slug': 'dia-de-la-rotacion-de-la-tierra',
+                   'tarih_metni': '8 de enero de 2027'},
+            'fr': {'aciklama': 'Fiches gratuites pour la Journée de la rotation de la Terre : coloriage du jour et de '
+                               'la nuit avec la Terre qui tourne, le Soleil, la pleine lune et des étoiles, modèle '
+                               'd’affiche, pièces de collage avec un pendule et fiche de devoir dessiner-écrire.',
+                   'ad': 'Journée de la rotation de la Terre (8 janvier)',
+                   'fikirler': ['Collage : Découpe la Terre, le Soleil, la Lune, les étoiles et les maisons ; peins en '
+                                'jaune la moitié d’un carton bleu foncé et construis un côté jour et un côté nuit.',
+                                'Affiche : Écris « La Terre tourne » sur la banderole et dessine au milieu la Terre '
+                                'face au Soleil, avec son côté nuit.',
+                                'Coloriage : Colorie le côté jour en bleu clair et jaune, le côté nuit en bleu foncé. '
+                                'Laisse les fenêtres bleu clair le jour et jaunes la nuit.'],
+                   'giris': 'La Journée de la rotation de la Terre a lieu chaque année le 8 janvier. Ce jour-là, en '
+                            '1851, le savant français Léon Foucault a montré à tous, grâce à un long pendule, que la '
+                            'Terre tourne sur elle-même. La Terre fait un tour par jour : il fait jour du côté tourné '
+                            'vers le Soleil et nuit de l’autre côté.',
+                   'h1': 'Journée de la rotation de la Terre : fiches gratuites sur le jour et la nuit, la Terre et le '
+                         'pendule',
+                   'ipucu': 'Les fiches n’ont ni mots ni chiffres. Avant de colorier, jouez le jour et la nuit avec '
+                            'une lampe de poche et un ballon : tournez le ballon doucement et regardez où tombe la '
+                            'lumière. Puis cherchez ensemble le côté jour et le côté nuit sur le dessin.',
+                   'slug': 'journee-de-la-rotation-de-la-terre',
+                   'tarih_metni': '8 janvier 2027'},
+            'hi': {'aciklama': 'पृथ्वी घूर्णन दिवस के मुफ़्त पन्ने: घूमती पृथ्वी, सूरज, पूरे चाँद और तारों वाला '
+                               'दिन-रात का रंग भरने का पन्ना, पोस्टर टेम्पलेट, लोलक वाले कोलाज के टुकड़े और बनाओ-लिखो '
+                               'होमवर्क पन्ना।',
+                   'ad': 'पृथ्वी घूर्णन दिवस (8 जनवरी)',
+                   'fikirler': ['कोलाज: पृथ्वी, सूरज, चाँद, तारे और घर काटो; गहरे नीले कार्ड के आधे हिस्से को पीला '
+                                'रंगो और दिन और रात की ओर बनाओ।',
+                                'पोस्टर: पट्टी पर “पृथ्वी घूम रही है” लिखो और बीच में सूरज की ओर देखती पृथ्वी और उसकी '
+                                'रात वाली ओर बनाओ।',
+                                'रंग भरना: दिन वाली ओर हल्का नीला और पीला, रात वाली ओर गहरा नीला रंगो। खिड़कियाँ दिन '
+                                'में हल्की नीली और रात में पीली रखो।'],
+                   'giris': 'पृथ्वी घूर्णन दिवस हर साल 8 जनवरी को मनाया जाता है। 1851 में इसी दिन फ़्रांसीसी वैज्ञानिक '
+                            'लियों फ़ूको ने एक लंबे लोलक से सबको दिखाया कि पृथ्वी अपने चारों ओर घूमती है। पृथ्वी एक '
+                            'दिन में एक चक्कर लगाती है: सूरज की ओर वाले हिस्से में दिन और दूसरी ओर रात होती है।',
+                   'h1': 'पृथ्वी घूर्णन दिवस गतिविधियाँ: दिन-रात, पृथ्वी और लोलक के मुफ़्त पन्ने',
+                   'ipucu': 'पन्नों पर कोई शब्द या अंक नहीं है। रंग भरने से पहले टॉर्च और गेंद से दिन और रात का खेल '
+                            'करें: गेंद को धीरे-धीरे घुमाएँ और देखें कि रोशनी कहाँ पड़ती है। फिर चित्र में दिन और रात '
+                            'वाला हिस्सा साथ मिलकर ढूँढें।',
+                   'slug': 'earths-rotation-day',
+                   'tarih_metni': '8 जनवरी 2027'},
+            'pt': {'aciklama': 'Folhas grátis para o Dia da Rotação da Terra: página para colorir do dia e da noite '
+                               'com a Terra girando, o Sol, a lua cheia e estrelas, modelo de cartaz, peças de colagem '
+                               'com um pêndulo e folha de tarefa de desenhar e escrever.',
+                   'ad': 'Dia da Rotação da Terra (8 de janeiro)',
+                   'fikirler': ['Colagem: Recorte a Terra, o Sol, a Lua, as estrelas e as casas; pinte de amarelo '
+                                'metade de uma cartolina azul-escura e monte o lado do dia e o lado da noite.',
+                                'Cartaz: Escreva “A Terra gira” na faixa e desenhe no meio a Terra virada para o Sol, '
+                                'com seu lado da noite.',
+                                'Colorir: Pinte o lado do dia de azul-claro e amarelo, e o da noite de azul-escuro. '
+                                'Deixe as janelas azul-claras de dia e amarelas à noite.'],
+                   'giris': 'O Dia da Rotação da Terra é lembrado todo ano em 8 de janeiro. Nesse dia, em 1851, o '
+                            'cientista francês Léon Foucault mostrou com um pêndulo comprido que a Terra gira em torno '
+                            'de si mesma. A Terra dá uma volta por dia: é dia no lado virado para o Sol e noite no '
+                            'outro lado.',
+                   'h1': 'Dia da Rotação da Terra: folhas grátis do dia e da noite, da Terra e do pêndulo',
+                   'ipucu': 'As folhas não têm palavras nem números. Antes de colorir, encenem o dia e a noite com uma '
+                            'lanterna e uma bola: girem a bola devagar e vejam onde a luz bate. Depois encontrem '
+                            'juntos o lado do dia e o lado da noite no desenho.',
+                   'slug': 'dia-da-rotacao-da-terra',
+                   'tarih_metni': '8 de janeiro de 2027'},
+            'ru': {'aciklama': 'Бесплатные листы ко Дню вращения Земли: раскраска «день и ночь» с вращающейся Землёй, '
+                               'Солнцем, полной луной и звёздами, шаблон плаката, детали для коллажа с маятником и '
+                               'лист задания «нарисуй и напиши».',
+                   'ad': 'День вращения Земли (8 января)',
+                   'fikirler': ['Коллаж: вырежи Землю, Солнце, Луну, звёзды и домики; половину тёмно-синего картона '
+                                'закрась жёлтым и собери дневную и ночную сторону.',
+                                'Плакат: напиши на ленте «Земля вращается» и нарисуй в центре Землю, повёрнутую к '
+                                'Солнцу, и её ночную сторону.',
+                                'Раскраска: дневную сторону раскрась голубым и жёлтым, ночную — тёмно-синим. Окна днём '
+                                'оставь голубыми, а ночью — жёлтыми.'],
+                   'giris': 'День вращения Земли отмечают каждый год 8 января. В этот день в 1851 году французский '
+                            'учёный Леон Фуко с помощью длинного маятника показал всем, что Земля вращается вокруг '
+                            'себя. За сутки Земля делает один оборот: на стороне, обращённой к Солнцу, день, а на '
+                            'другой — ночь.',
+                   'h1': 'День вращения Земли: бесплатные листы про день и ночь, Землю и маятник',
+                   'ipucu': 'На листах нет слов и цифр. Перед раскрашиванием изобразите день и ночь фонариком и мячом: '
+                            'медленно поворачивайте мяч и смотрите, куда падает свет. Потом вместе найдите на рисунке '
+                            'дневную и ночную сторону.',
+                   'slug': 'earths-rotation-day',
+                   'tarih_metni': '8 января 2027'},
+            'tr': {'aciklama': 'Dünyanın Dönüşü Günü için ücretsiz kâğıtlar: dönen Dünya, Güneş, dolunay ve '
+                               'yıldızlarla gece-gündüz boyama sayfası, afiş şablonu, sarkaçlı kolaj parçaları ve '
+                               'çiz-yaz ödev kâğıdı.',
+                   'ad': 'Dünyanın Dönüşü Günü (8 Ocak)',
+                   'fikirler': ['Kolaj: Dünya’yı, Güneş’i, Ay’ı, yıldızları ve evleri kesin; koyu mavi kartonun bir '
+                                'yarısını sarıya boyayıp gece ve gündüz tarafını kurun.',
+                                'Afiş: Üst şeride “Dünya dönüyor” yazın, ortaya Güneş’e bakan Dünya’yı ve gece '
+                                'tarafını çizin.',
+                                'Boyama: Gündüz tarafını açık mavi ve sarıyla, gece tarafını lacivertle boyayın. '
+                                'Pencereleri gündüz açık mavi, gece sarı bırakın.'],
+                   'giris': 'Dünyanın Dönüşü Günü her yıl 8 Ocak’ta anılır. 1851’de bu gün Fransız bilim insanı Léon '
+                            'Foucault, uzun bir sarkaçla Dünya’nın kendi çevresinde döndüğünü herkese gösterdi. Dünya '
+                            'bir günde bir tur döner: Güneş’e bakan yüzümüzde gündüz, öbür yüzde gece olur.',
+                   'h1': 'Dünyanın Dönüşü Günü etkinlikleri: gece-gündüz, Dünya ve sarkaç kâğıtları (ücretsiz)',
+                   'ipucu': 'Kâğıtlarda yazı ve rakam yok. Boyamadan önce bir el feneri ve bir topla gece ile gündüzü '
+                            'canlandırın: topu yavaşça döndürün, ışığın nereye düştüğüne bakın. Sonra resimde gündüz '
+                            've gece tarafını birlikte bulun.',
+                   'slug': 'dunyanin-donusu-gunu',
+                   'tarih_metni': '8 Ocak 2027'},
+            'ur': {'aciklama': 'زمین کی گردش کے دن کے مفت صفحات: گھومتی زمین، سورج، پورے چاند اور ستاروں والا دن رات '
+                               'کا رنگ بھرنے کا صفحہ، پوسٹر ٹیمپلیٹ، پینڈولم والے کولاژ کے ٹکڑے اور بناؤ-لکھو ہوم ورک '
+                               'صفحہ۔',
+                   'ad': 'زمین کی گردش کا دن (8 جنوری)',
+                   'fikirler': ['کولاژ: زمین، سورج، چاند، ستارے اور گھر کاٹیں؛ گہرے نیلے کارڈ کا آدھا حصہ پیلا رنگ کر '
+                                'دن اور رات کی طرف بنائیں۔',
+                                'پوسٹر: پٹی پر “زمین گھوم رہی ہے” لکھیں اور بیچ میں سورج کی طرف دیکھتی زمین اور اس کی '
+                                'رات والی طرف بنائیں۔',
+                                'رنگ بھرنا: دن والی طرف ہلکا نیلا اور پیلا، رات والی طرف گہرا نیلا کریں۔ کھڑکیاں دن '
+                                'میں ہلکی نیلی اور رات میں پیلی رکھیں۔'],
+                   'giris': 'زمین کی گردش کا دن ہر سال 8 جنوری کو منایا جاتا ہے۔ 1851 میں اسی دن فرانسیسی سائنس دان '
+                            'لیون فوکو نے ایک لمبے پینڈولم سے سب کو دکھایا کہ زمین اپنے گرد گھومتی ہے۔ زمین ایک دن میں '
+                            'ایک چکر لگاتی ہے: سورج کی طرف والے حصے میں دن اور دوسری طرف رات ہوتی ہے۔',
+                   'h1': 'زمین کی گردش کے دن کی سرگرمیاں: دن رات، زمین اور پینڈولم کے مفت صفحے',
+                   'ipucu': 'صفحات پر کوئی لفظ یا عدد نہیں۔ رنگ بھرنے سے پہلے ٹارچ اور گیند سے دن اور رات کا کھیل '
+                            'کریں: گیند کو آہستہ آہستہ گھمائیں اور دیکھیں کہ روشنی کہاں پڑتی ہے۔ پھر تصویر میں دن اور '
+                            'رات والی طرف مل کر ڈھونڈیں۔',
+                   'slug': 'earths-rotation-day',
+                   'tarih_metni': '8 جنوری 2027'},
+            'zh': {'aciklama': '地球自转日免费练习纸：有转动的地球、太阳、满月和星星的白天黑夜涂色页、海报模板、带摆锤的拼贴素材和画一画写一写作业纸。',
+                   'ad': '地球自转日（1月8日）',
+                   'fikirler': ['拼贴：剪下地球、太阳、月亮、星星和小房子；把深蓝色卡纸的一半涂成黄色，摆出白天和黑夜两边。',
+                                '海报：在彩带上写“地球在转动”，在中间画出对着太阳的地球和它黑夜的一面。',
+                                '涂色：白天的一边涂浅蓝色和黄色，黑夜的一边涂深蓝色。白天的窗户留浅蓝色，晚上的窗户涂黄色。'],
+                   'giris': '每年1月8日是地球自转日。1851年的这一天，法国科学家莱昂·傅科用一个很长的摆锤，让大家看到了地球在自己转动。地球一天转一圈：对着太阳的一面是白天，另一面是黑夜。',
+                   'h1': '地球自转日手工：免费白天黑夜、地球和摆锤练习纸',
+                   'ipucu': '纸上没有文字和数字。涂色前，用手电筒和一个球演一演白天和黑夜：慢慢转动小球，看看光照在哪里。然后一起在画里找出白天的一边和黑夜的一边。',
+                   'slug': 'earths-rotation-day',
+                   'tarih_metni': '2027年1月8日'}},
+  'slug': 'dunyanin-donusu-gunu',
+  'tarih': '2027-01-08',
+  'ulkeler': []},
 ]
 
 # Eski günlere ödev kâğıdı fikri (4. kâğıt)
