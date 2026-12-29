@@ -438,3 +438,30 @@ section { padding: 96px 0; }
 .eb-film-yazi p { color: var(--soluk); margin: 0 0 20px; }
 .eb-film .ses { position: static; }
 @media (max-width: 680px) { .eb-film { flex-direction: column; text-align: center; gap: 24px; } .eb-film .ses { position: static; } }
+
+/* Alt mağaza şeridi (site.js ekler): iki mağaza düğmesi, Android'de Play, iPhone'da App Store önde. */
+.magaza-serit { position: fixed; inset-inline: 0; bottom: 0; z-index: 30; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 253, 248, .96); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-top: 1px solid var(--cizgi); box-shadow: 0 -6px 24px rgba(0,0,0,.08); transform: translateY(110%); transition: transform .3s ease; }
+.magaza-serit.acik { transform: none; }
+.magaza-serit .ic { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+.magaza-serit img { width: 44px; height: 44px; border-radius: 12px; flex: none; }
+.magaza-serit p { margin: 0; flex: 1 1 auto; min-width: 0; font: 800 1rem/1.25 var(--baslik); color: var(--grafit); }
+.magaza-serit .magaza-ikili { flex: none; flex-wrap: nowrap; gap: 8px; }
+.magaza-serit .app-store { padding: 6px 12px 6px 10px; box-shadow: none; }
+.magaza-serit .app-store svg { width: 22px; height: 22px; }
+.magaza-serit .app-store span { font-size: 1.05rem; }
+.magaza-serit .app-store small { font-size: .62rem; }
+.magaza-serit.android .google-play { order: -1; }
+.magaza-serit .kapat { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--kagit-2); color: var(--grafit-2); font: 700 1.3rem/1 var(--govde); cursor: pointer; }
+.magaza-serit.vurgu .magaza-ikili { animation: serit-vurgu .9s ease 2; }
+@keyframes serit-vurgu { 50% { transform: scale(1.06); } }
+html.serit-acik body { padding-bottom: 84px; }
+@media (max-width: 640px) {
+  .magaza-serit .ic { flex-wrap: wrap; gap: 8px 10px; }
+  .magaza-serit img { width: 34px; height: 34px; border-radius: 9px; }
+  .magaza-serit p { flex-basis: calc(100% - 90px); font-size: .9rem; }
+  .magaza-serit .magaza-ikili { width: 100%; justify-content: center; }
+  html.serit-acik body { padding-bottom: 128px; }
+  .magaza-serit .magaza-ikili { order: 3; }
+}
+@media (prefers-reduced-motion: reduce) { .magaza-serit { transition: none; } .magaza-serit.vurgu .magaza-ikili { animation: none; } }
+@media print { .magaza-serit { display: none !important; } html.serit-acik body { padding-bottom: 0; } }
