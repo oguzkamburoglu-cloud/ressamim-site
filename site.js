@@ -23,6 +23,77 @@
     d.querySelectorAll('a.indir[data-play]').forEach(function (a) { a.href = a.getAttribute('data-play'); });
   }
 
+  // Alt mağaza şeridi (Oguz, 29 Ara: "hem Play hem App Store öne çıkar sitede"): sayfa kaydırılınca ya da
+  // PDF/PNG indirilince ya da yazdırılınca altta iki mağaza düğmesi belirir. Android'de Google Play, iPhone'da
+  // App Store önde. Altbilgi görününce gizlenir; kapatılırsa o oturumda bir daha çıkmaz. Hiçbir veri gönderilmez.
+  // Play bağlantısında utm_medium=serit: Play Console'da şeritten gelenler ayrı görünür.
+  (function () {
+    var kaynak = d.querySelector('.alt .magaza-ikili') || d.querySelector('.magaza-ikili');
+    var KEY = 'ressamim-serit-kapali';
+    try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+    if (!kaynak) return;
+    var dil = (kok.getAttribute('lang') || 'tr').slice(0, 2).toLowerCase();
+    var Y = {
+      tr: ['Ressamım: sesli çizim öğretmeni, 4–12 yaş', 'Kapat'],
+      en: ['Ressamım: a drawing teacher that talks, ages 4–12', 'Close'],
+      es: ['Ressamım: un profe de dibujo que habla, de 4 a 12 años', 'Cerrar'],
+      pt: ['Ressamım: um professor de desenho que fala, 4 a 12 anos', 'Fechar'],
+      fr: ['Ressamım : un prof de dessin qui parle, 4 à 12 ans', 'Fermer'],
+      ru: ['Ressamım: говорящий учитель рисования, 4–12 лет', 'Закрыть'],
+      ar: ['Ressamım: معلّم رسم يتكلم، من 4 إلى 12 سنة', 'إغلاق'],
+      ur: ['Ressamım: بولنے والا ڈرائنگ استاد، 4 سے 12 سال', 'بند کریں'],
+      hi: ['Ressamım: बोलकर सिखाने वाला ड्रॉइंग टीचर, 4–12 साल', 'बंद करें'],
+      bn: ['Ressamım: কথা বলা আঁকার শিক্ষক, ৪–১২ বছর', 'বন্ধ করুন'],
+      zh: ['Ressamım：会说话的绘画老师，4–12 岁', '关闭']
+    }[dil] || null;
+    if (!Y) Y = ['Ressamım', 'Close'];
+    var serit = d.createElement('aside');
+    serit.className = 'magaza-serit';
+    serit.setAttribute('aria-label', Y[0]);
+    var ic = d.createElement('div'); ic.className = 'ic';
+    var simge = d.createElement('img'); simge.src = '/simge.png'; simge.alt = ''; simge.width = 44; simge.height = 44;
+    var yazi = d.createElement('p'); yazi.textContent = Y[0];
+    var dugmeler = kaynak.cloneNode(true);
+    dugmeler.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+      a.href = a.href.replace('utm_medium%3Dsite', 'utm_medium%3Dserit');
+    });
+    var android = /android/i.test(navigator.userAgent);
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && 'ontouchend' in d);
+    if (android) serit.classList.add('android');
+    if (ios) serit.classList.add('ios');
+    var kapat = d.createElement('button'); kapat.type = 'button'; kapat.className = 'kapat'; kapat.setAttribute('aria-label', Y[1]); kapat.textContent = '×';
+    ic.appendChild(simge); ic.appendChild(yazi); ic.appendChild(dugmeler); ic.appendChild(kapat);
+    serit.appendChild(ic);
+    d.body.appendChild(serit);
+    var istendi = false, altGorunur = false;
+    function guncelle() {
+      var ac = (istendi || window.scrollY > 500) && !altGorunur;
+      serit.classList.toggle('acik', ac);
+      kok.classList.toggle('serit-acik', ac);
+    }
+    window.addEventListener('scroll', guncelle, { passive: true });
+    // Sayfadaki öteki mağaza düğmeleri (giriş, uygulama kutusu, altbilgi) görünürken şerit çekilir: aynı düğme iki kez görünmesin.
+    var gorunen = 0, izlenen = d.querySelectorAll('footer.alt, .magaza-ikili:not(.magaza-serit *), .uyg-mini');
+    if (gozcu) {
+      var gz = new IntersectionObserver(function (g) {
+        g.forEach(function (e) { gorunen += e.isIntersecting ? 1 : (e.target._gorundu ? -1 : 0); e.target._gorundu = e.isIntersecting; });
+        altGorunur = gorunen > 0; guncelle();
+      });
+      izlenen.forEach(function (x) { if (!serit.contains(x)) gz.observe(x); });
+    }
+    d.querySelectorAll('.indirme a, .indirme button, a[download]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        istendi = true; guncelle();
+        serit.classList.remove('vurgu'); void serit.offsetWidth; serit.classList.add('vurgu');
+      });
+    });
+    kapat.addEventListener('click', function () {
+      serit.remove(); kok.classList.remove('serit-acik');
+      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    });
+    guncelle();
+  })();
+
   // Dar ekran menüsü ve dil listesi: bir bağlantıya basınca ya da dışarı tıklayınca kapanır.
   d.querySelectorAll('.mobil-menu a, .dil a').forEach(function (a) {
     a.addEventListener('click', function () { var m = a.closest('details'); if (m) m.open = false; });
