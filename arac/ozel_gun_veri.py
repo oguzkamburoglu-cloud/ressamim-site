@@ -2260,6 +2260,187 @@ GUNLER = [
   'slug': 'dunyanin-donusu-gunu',
   'tarih': '2027-01-08',
   'ulkeler': []},
+ {'metin': {'ar': {'aciklama': 'أوراق مجانية ليوم تقدير النباتات المنزلية: صفحة تلوين لحافة نافذة فيها صبار ونبات جلد النمر ونباتات عصارية، '
+                               'وقالب ملصق، وقطع كولاج للأصص والمرشّة، وورقة واجب للرسم والكتابة.',
+                   'ad': 'يوم تقدير النباتات المنزلية (10 يناير)',
+                   'fikirler': ['كولاج: قص النباتات والأصص والمرشّة، وارسم رفًا أسفل كرتونة وكوّن حديقة نافذتك الخاصة.',
+                                'ملصق: اكتب على الشريط «أحب نباتاتي» وارسم في الوسط نبتتك المفضلة في البيت.',
+                                'تلوين: لوّن الأوراق بدرجات مختلفة من الأخضر والأصص بالبرتقالي والبني. واجعل الزهرة فوق الصبار حمراء.',
+                                'ورقة الواجب: ارسم هذه المناسبة في الإطار واكتب عنها بضع جمل على السطور.'],
+                   'giris': 'يُحتفل بيوم تقدير النباتات المنزلية كل عام في 10 يناير. حتى عندما يكون الجو باردًا ورماديًا في الخارج شتاءً، '
+                            'تبقى نباتات الأصص في البيت خضراء. إنه يوم جميل لسقيها ومسح الغبار عن أوراقها ووضعها في مكان مضيء.',
+                   'h1': 'أنشطة يوم تقدير النباتات المنزلية: أوراق مجانية لنباتات الأصص والمرشّة وحافة النافذة',
+                   'ipucu': 'لا توجد كلمات أو أرقام في الأوراق. قبل التلوين انظروا معًا إلى نبتة في البيت: عدّوا أوراقها والمسوا التراب '
+                            'لتعرفوا هل هي عطشى. ثم لوّنوا نباتات الرسم لتشبهها.',
+                   'slug': 'houseplant-appreciation-day',
+                   'tarih_metni': '10 يناير 2027'},
+            'bn': {'aciklama': 'ঘরের গাছ সমাদর দিবসের বিনামূল্যের পাতা: ক্যাকটাস, স্নেক প্ল্যান্ট আর রসালো গাছসহ জানালার ধারের রং করার '
+                               'পাতা, পোস্টার টেমপ্লেট, টব আর ঝাঁঝরির কোলাজের টুকরো আর আঁকো-লেখো হোমওয়ার্ক পাতা।',
+                   'ad': 'ঘরের গাছ সমাদর দিবস (১০ জানুয়ারি)',
+                   'fikirler': ['কোলাজ: গাছ, টব আর ঝাঁঝরি কাটো; কার্ডের নিচে একটা তাক এঁকে নিজের জানালার বাগান সাজাও।',
+                                'পোস্টার: ফিতায় “আমি আমার গাছ ভালোবাসি” লেখো আর মাঝে ঘরের প্রিয় গাছটি আঁকো।',
+                                'রং করা: পাতাগুলো সবুজের নানা রঙে আর টবগুলো কমলা ও বাদামিতে রং করো। ক্যাকটাসের মাথার ফুলটি লাল করো।',
+                                'হোমওয়ার্ক পাতা: ফ্রেমে এই দিনের ছবি আঁকো আর লাইনে এ নিয়ে কয়েকটি বাক্য লেখো।'],
+                   'giris': 'ঘরের গাছ সমাদর দিবস প্রতি বছর ১০ জানুয়ারি পালিত হয়। শীতে বাইরে ঠান্ডা আর ধূসর থাকলেও ঘরের টবের গাছ সবুজ '
+                            'থাকে। এই দিনটি গাছে জল দেওয়া, পাতার ধুলো মোছা আর আলো আসে এমন জায়গায় রাখার জন্য দারুণ।',
+                   'h1': 'ঘরের গাছ সমাদর দিবসের কাজ: টবের গাছ, ঝাঁঝরি আর জানালার ধারের বিনামূল্যের পাতা',
+                   'ipucu': 'পাতাগুলোতে কোনো লেখা বা সংখ্যা নেই। রং করার আগে ঘরের একটি গাছ একসঙ্গে দেখুন: পাতা গুনুন, মাটি ছুঁয়ে দেখুন তার '
+                            'তেষ্টা পেয়েছে কি না। তারপর ছবির গাছগুলো তার মতো করে রং করুন।',
+                   'slug': 'houseplant-appreciation-day',
+                   'tarih_metni': '১০ জানুয়ারি ২০২৭'},
+            'en': {'aciklama': 'Free sheets for Houseplant Appreciation Day: a windowsill coloring page with a cactus, a snake plant and '
+                               'succulents, a poster template, pot and watering can collage pieces and a draw-and-write homework page.',
+                   'ad': 'Houseplant Appreciation Day (January 10)',
+                   'fikirler': ['Collage: Cut out the plants, the pots and the watering can; draw a shelf at the bottom of a card and build '
+                                'your own windowsill garden.',
+                                'Poster: Write “I love my plants” on the banner and draw your favorite plant at home in the middle.',
+                                'Coloring: Color the leaves with different shades of green and the pots orange and brown. Make the flower '
+                                'on top of the cactus red.',
+                                'Homework page: Draw the day in the frame and write a few sentences about it on the lines.'],
+                   'giris': 'Houseplant Appreciation Day is celebrated every year on January 10. Even when it is cold and gray outside in '
+                            'winter, the potted plants at home stay green. It is a nice day to water the plants, dust their leaves and move '
+                            'them to a bright spot.',
+                   'h1': 'Houseplant Appreciation Day activities: free potted plant, watering can and windowsill sheets',
+                   'ipucu': 'The sheets have no words or numbers. Before coloring, look at a plant at home together: count its leaves, '
+                            'touch the soil and check whether it is thirsty. Then color the plants in the picture to look like it.',
+                   'slug': 'houseplant-appreciation-day',
+                   'tarih_metni': 'January 10, 2027'},
+            'es': {'aciklama': 'Láminas gratis para el Día de las Plantas de Interior: página para colorear de una ventana con cactus, '
+                               'sansevieria y suculentas, plantilla de cartel, piezas de collage de macetas y regadera y hoja de tarea para '
+                               'dibujar y escribir.',
+                   'ad': 'Día de las Plantas de Interior (10 de enero)',
+                   'fikirler': ['Collage: Recorta las plantas, las macetas y la regadera; dibuja un estante abajo en una cartulina y arma '
+                                'tu propio jardín de ventana.',
+                                'Cartel: Escribe “Quiero a mis plantas” en la cinta y dibuja en el centro tu planta favorita de casa.',
+                                'Colorear: Pinta las hojas con distintos verdes y las macetas de naranja y marrón. Haz roja la flor de '
+                                'arriba del cactus.',
+                                'Hoja de tarea: Dibuja el día en el marco y escribe unas frases sobre él en las líneas.'],
+                   'giris': 'El Día de las Plantas de Interior se celebra cada año el 10 de enero. Aunque en invierno afuera haga frío y '
+                            'esté gris, las plantas en maceta de casa siguen verdes. Es un buen día para regarlas, quitar el polvo de sus '
+                            'hojas y ponerlas en un lugar con luz.',
+                   'h1': 'Día de las Plantas de Interior: láminas gratis de macetas, regadera y alféizar',
+                   'ipucu': 'Las láminas no tienen palabras ni números. Antes de colorear, mirad juntos una planta de casa: contad sus '
+                            'hojas, tocad la tierra y comprobad si tiene sed. Luego pintad las plantas del dibujo para que se le parezcan.',
+                   'slug': 'dia-de-las-plantas-de-interior',
+                   'tarih_metni': '10 de enero de 2027'},
+            'fr': {'aciklama': 'Fiches gratuites pour la Journée des plantes d’intérieur : coloriage d’un rebord de fenêtre avec un cactus, '
+                               'une sansevière et des succulentes, modèle d’affiche, pièces de collage pots et arrosoir et fiche de devoir '
+                               'dessiner-écrire.',
+                   'ad': 'Journée des plantes d’intérieur (10 janvier)',
+                   'fikirler': ['Collage : Découpe les plantes, les pots et l’arrosoir ; dessine une étagère en bas d’un carton et crée ton '
+                                'jardin de fenêtre.',
+                                'Affiche : Écris « J’aime mes plantes » sur la banderole et dessine au milieu ta plante préférée de la '
+                                'maison.',
+                                'Coloriage : Colorie les feuilles avec différents verts et les pots en orange et marron. Fais la fleur du '
+                                'cactus en rouge.',
+                                'Fiche de devoir : dessine ce jour dans le cadre et écris quelques phrases sur les lignes.'],
+                   'giris': 'La Journée des plantes d’intérieur a lieu chaque année le 10 janvier. Même quand il fait froid et gris dehors '
+                            'en hiver, les plantes en pot de la maison restent vertes. C’est une belle journée pour les arroser, '
+                            'dépoussiérer leurs feuilles et les mettre dans un endroit lumineux.',
+                   'h1': 'Journée des plantes d’intérieur : fiches gratuites de plantes en pot, arrosoir et rebord de fenêtre',
+                   'ipucu': 'Les fiches n’ont ni mots ni chiffres. Avant de colorier, regardez ensemble une plante de la maison : comptez '
+                            'ses feuilles, touchez la terre et vérifiez si elle a soif. Puis coloriez les plantes du dessin pour qu’elles '
+                            'lui ressemblent.',
+                   'slug': 'journee-des-plantes-d-interieur',
+                   'tarih_metni': '10 janvier 2027'},
+            'hi': {'aciklama': 'घरेलू पौधा सराहना दिवस के मुफ़्त पेज: कैक्टस, स्नेक प्लांट और रसीले पौधों वाली खिड़की का रंग भरने का पेज, '
+                               'पोस्टर टेम्पलेट, गमलों और झारे के कोलाज टुकड़े और बनाओ-लिखो होमवर्क पेज।',
+                   'ad': 'घरेलू पौधा सराहना दिवस (10 जनवरी)',
+                   'fikirler': ['कोलाज: पौधे, गमले और झारा काटो; कार्ड के नीचे एक शेल्फ़ बनाओ और अपना खिड़की वाला बगीचा सजाओ।',
+                                'पोस्टर: पट्टी पर “मुझे अपने पौधे पसंद हैं” लिखो और बीच में घर का अपना पसंदीदा पौधा बनाओ।',
+                                'रंग भरना: पत्तियों को हरे के अलग-अलग रंगों से और गमलों को नारंगी और भूरे से रंगो। कैक्टस के ऊपर का फूल लाल '
+                                'करो।',
+                                'होमवर्क पेज: फ़्रेम में इस दिन का चित्र बनाओ और लाइनों पर इसके बारे में कुछ वाक्य लिखो।'],
+                   'giris': 'घरेलू पौधा सराहना दिवस हर साल 10 जनवरी को मनाया जाता है। सर्दियों में बाहर ठंड और धुंधलापन हो, तब भी घर के '
+                            'गमलों के पौधे हरे रहते हैं। यह पौधों को पानी देने, पत्तियों की धूल साफ़ करने और उन्हें रोशनी वाली जगह रखने का '
+                            'अच्छा दिन है।',
+                   'h1': 'घरेलू पौधा सराहना दिवस की गतिविधियाँ: गमले के पौधे, पानी का झारा और खिड़की वाले मुफ़्त पेज',
+                   'ipucu': 'पेजों पर कोई शब्द या अंक नहीं है। रंगने से पहले घर के किसी पौधे को साथ में देखें: पत्तियाँ गिनें, मिट्टी छूकर '
+                            'देखें कि उसे प्यास तो नहीं लगी। फिर चित्र के पौधों को उसी जैसा रंगें।',
+                   'slug': 'houseplant-appreciation-day',
+                   'tarih_metni': '10 जनवरी 2027'},
+            'pt': {'aciklama': 'Folhas grátis para o Dia das Plantas de Interior: página para colorir de uma janela com cacto, '
+                               'espada-de-são-jorge e suculentas, modelo de cartaz, peças de colagem de vasos e regador e folha de tarefa '
+                               'para desenhar e escrever.',
+                   'ad': 'Dia das Plantas de Interior (10 de janeiro)',
+                   'fikirler': ['Colagem: Recorte as plantas, os vasos e o regador; desenhe uma prateleira embaixo numa cartolina e monte '
+                                'seu jardim de janela.',
+                                'Cartaz: Escreva “Eu amo minhas plantas” na faixa e desenhe no meio sua planta favorita de casa.',
+                                'Colorir: Pinte as folhas com verdes diferentes e os vasos de laranja e marrom. Faça a flor em cima do '
+                                'cacto vermelha.',
+                                'Folha de tarefa: Desenhe o dia na moldura e escreva algumas frases sobre ele nas linhas.'],
+                   'giris': 'O Dia das Plantas de Interior é comemorado todo ano em 10 de janeiro. Mesmo quando lá fora está frio e '
+                            'cinzento no inverno, as plantas de vaso de casa continuam verdes. É um bom dia para regá-las, tirar o pó das '
+                            'folhas e colocá-las num lugar com luz.',
+                   'h1': 'Dia das Plantas de Interior: folhas grátis de vasos, regador e parapeito da janela',
+                   'ipucu': 'As folhas não têm palavras nem números. Antes de colorir, olhem juntos uma planta de casa: contem as folhas, '
+                            'toquem a terra e vejam se ela está com sede. Depois pintem as plantas do desenho parecidas com ela.',
+                   'slug': 'dia-das-plantas-de-interior',
+                   'tarih_metni': '10 de janeiro de 2027'},
+            'ru': {'aciklama': 'Бесплатные листы ко Дню комнатных растений: раскраска с подоконником, кактусом, сансевиерией и '
+                               'суккулентами, шаблон плаката, детали для коллажа с горшками и лейкой и лист для домашнего задания «нарисуй '
+                               'и напиши».',
+                   'ad': 'День комнатных растений (10 января)',
+                   'fikirler': ['Коллаж: вырежи растения, горшки и лейку; нарисуй внизу картона полку и собери свой сад на подоконнике.',
+                                'Плакат: напиши на ленте «Я люблю свои растения» и нарисуй в центре своё любимое домашнее растение.',
+                                'Раскраска: раскрась листья разными оттенками зелёного, а горшки оранжевым и коричневым. Цветок на макушке '
+                                'кактуса сделай красным.',
+                                'Лист для домашнего задания: нарисуй этот день в рамке и напиши о нём несколько предложений на строчках.'],
+                   'giris': 'День комнатных растений отмечают каждый год 10 января. Даже когда зимой на улице холодно и серо, растения в '
+                            'горшках дома остаются зелёными. Это хороший день, чтобы полить их, протереть листья от пыли и поставить в '
+                            'светлое место.',
+                   'h1': 'День комнатных растений: бесплатные листы с цветами в горшках, лейкой и подоконником',
+                   'ipucu': 'На листах нет слов и цифр. Перед раскрашиванием вместе рассмотрите растение дома: посчитайте листья, '
+                            'потрогайте землю и проверьте, не хочет ли оно пить. Потом раскрасьте растения на рисунке похожими на него.',
+                   'slug': 'houseplant-appreciation-day',
+                   'tarih_metni': '10 января 2027'},
+            'tr': {'aciklama': 'Ev Bitkileri Günü için ücretsiz kâğıtlar: pencere kenarında kaktüs, paşa kılıcı ve sukulentli boyama '
+                               'sayfası, afiş şablonu, saksı ve sulama kabı kolaj parçaları ve çiz-yaz ödev kâğıdı.',
+                   'ad': 'Ev Bitkileri Günü (10 Ocak)',
+                   'fikirler': ['Kolaj: Bitkileri, saksıları ve sulama kabını kesin; bir kartonun altına raf çizip kendi pencere kenarı '
+                                'bahçenizi kurun.',
+                                'Afiş: Üst şeride “Bitkilerimi seviyorum” yazın, ortaya evdeki en sevdiğiniz bitkiyi çizin.',
+                                'Boyama: Yaprakları yeşilin farklı tonlarıyla, saksıları turuncu ve kahverengiyle boyayın. Kaktüsün '
+                                'tepesindeki çiçeği kırmızı yapın.',
+                                'Ödev kâğıdı: Üstteki çerçeveye günün resmini çizin, alt çizgilere bu günü birkaç cümleyle anlatın.'],
+                   'giris': 'Ev Bitkileri Günü her yıl 10 Ocak’ta kutlanır. Kışın dışarısı soğuk ve gri olsa da evdeki saksı bitkileri '
+                            'yeşil kalır. Bu gün bitkileri sulamak, yapraklarının tozunu almak ve onları ışık alan bir yere koymak için '
+                            'güzel bir fırsattır.',
+                   'h1': 'Ev Bitkileri Günü etkinlikleri: saksı bitkileri, sulama kabı ve pencere kenarı kâğıtları (ücretsiz)',
+                   'ipucu': 'Kâğıtlarda yazı ve rakam yok. Boyamadan önce evdeki bir bitkiye birlikte bakın: yapraklarını sayın, toprağına '
+                            'dokunun, susamış mı diye kontrol edin. Sonra resimdeki bitkileri ona benzeterek boyayın.',
+                   'slug': 'ev-bitkileri-gunu',
+                   'tarih_metni': '10 Ocak 2027'},
+            'ur': {'aciklama': 'گھریلو پودوں کی قدر کے دن کے مفت صفحے: کیکٹس، اسنیک پلانٹ اور رس دار پودوں والا کھڑکی کا رنگ بھرنے کا صفحہ، '
+                               'پوسٹر کا سانچہ، گملوں اور فوارے کے کولاج ٹکڑے اور بناؤ اور لکھو ہوم ورک صفحہ۔',
+                   'ad': 'گھریلو پودوں کی قدر کا دن (10 جنوری)',
+                   'fikirler': ['کولاج: پودے، گملے اور فوارہ کاٹو؛ کارڈ کے نیچے ایک شیلف بنا کر اپنا کھڑکی والا باغ سجاؤ۔',
+                                'پوسٹر: پٹی پر “مجھے اپنے پودے پسند ہیں” لکھو اور بیچ میں گھر کا اپنا پسندیدہ پودا بناؤ۔',
+                                'رنگ بھرنا: پتوں کو ہرے کے مختلف رنگوں سے اور گملوں کو نارنجی اور بھورے سے رنگو۔ کیکٹس کے اوپر والا پھول '
+                                'سرخ کرو۔',
+                                'ہوم ورک صفحہ: فریم میں اس دن کی تصویر بناؤ اور لائنوں پر اس کے بارے میں چند جملے لکھو۔'],
+                   'giris': 'گھریلو پودوں کی قدر کا دن ہر سال 10 جنوری کو منایا جاتا ہے۔ سردیوں میں باہر ٹھنڈ اور دھندلاہٹ ہو تب بھی گھر کے '
+                            'گملوں کے پودے ہرے رہتے ہیں۔ یہ پودوں کو پانی دینے، پتوں کی دھول صاف کرنے اور انہیں روشنی والی جگہ رکھنے کا '
+                            'اچھا دن ہے۔',
+                   'h1': 'گھریلو پودوں کی قدر کے دن کی سرگرمیاں: گملے کے پودوں، فوارے اور کھڑکی کے مفت صفحے',
+                   'ipucu': 'صفحوں پر کوئی لفظ یا ہندسہ نہیں ہے۔ رنگنے سے پہلے گھر کے کسی پودے کو ساتھ مل کر دیکھیں: پتے گنیں، مٹی چھو کر '
+                            'دیکھیں کہ اسے پیاس تو نہیں لگی۔ پھر تصویر کے پودوں کو اسی جیسا رنگیں۔',
+                   'slug': 'houseplant-appreciation-day',
+                   'tarih_metni': '10 جنوری 2027'},
+            'zh': {'aciklama': '室内植物欣赏日免费纸页：有仙人掌、虎尾兰和多肉植物的窗台涂色页、海报模板、花盆和洒水壶拼贴零件，以及画画写字作业纸。',
+                   'ad': '室内植物欣赏日（1月10日）',
+                   'fikirler': ['拼贴：剪下植物、花盆和洒水壶；在卡纸下方画一个架子，布置你自己的窗台花园。',
+                                '海报：在横幅上写“我爱我的植物”，在中间画出你家里最喜欢的植物。',
+                                '涂色：用深浅不同的绿色涂叶子，用橙色和棕色涂花盆。把仙人掌顶上的小花涂成红色。',
+                                '作业纸：在框里画出这一天，在横线上写几句话。'],
+                   'giris': '室内植物欣赏日在每年的1月10日。冬天外面又冷又灰，家里的盆栽却还是绿绿的。这一天很适合给植物浇浇水、擦擦叶子上的灰，再把它们放到明亮的地方。',
+                   'h1': '室内植物欣赏日活动：免费的盆栽、洒水壶和窗台纸页',
+                   'ipucu': '纸页上没有文字和数字。涂色前，一起看看家里的一盆植物：数数叶子，摸摸泥土，看看它渴不渴。然后照着它的样子给画里的植物涂色。',
+                   'slug': 'houseplant-appreciation-day',
+                   'tarih_metni': '2027年1月10日'}},
+  'slug': 'ev-bitkileri-gunu',
+  'tarih': '2027-01-10',
+  'ulkeler': []},
 ]
 
 # Eski günlere ödev kâğıdı fikri (4. kâğıt)
