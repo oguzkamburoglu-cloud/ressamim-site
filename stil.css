@@ -298,6 +298,7 @@ section { padding: 96px 0; }
 .kampanya .kod { white-space: nowrap; margin-inline-start: 6px; color: var(--metin); }
 .kampanya .kod b { letter-spacing: .08em; background: #fff; border: 1.5px dashed #E07A3F; border-radius: 8px; padding: 1px 8px; }
 .kampanya .dugme { padding: 9px 20px; font-size: 1.05rem; }
+.kampanya p.android { font-weight: 600; font-size: .98rem; color: var(--metin); }
 
 /* ---------- ortak üst çubuk: indir düğmesi ve dar ekran menüsü (arac/ortak.py) ---------- */
 .marka img { width: 44px; height: 44px; border-radius: 11px; box-shadow: var(--golge-1); }
