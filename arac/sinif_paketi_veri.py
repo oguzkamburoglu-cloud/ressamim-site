@@ -78,6 +78,9 @@ PAKETLER = [
     {'slug': 'deniz-hayvanlari-3-5', 'en': 'sea-animals-ages-3-5', 'yas': 0, 'tarif': [
         ('hayvan-boyama', 'deniz', 8, 11), ('tasit-boyama', 'denizde', 4, 6), ('labirent', 'kolay', 4, 15),
         ('mandala-boyama', 'kolay', 4, 9)]},
+    {'slug': 'dinozor-atolyesi-7-12', 'en': 'dinosaur-studio-ages-7-12', 'yas': 2, 'tarif': [
+        ('dinozor-boyama', 'dino-meslek', 8, 0), ('dinozor-boyama', 'dino-oyun', 4, 12),
+        ('adim-adim-cizim', 't-dinozor', 4, 3), ('labirent', 'zor', 4, 24)]},
 ]
 
 _SIRA = DILLER
@@ -106,6 +109,20 @@ def _k(*konular):
 
 
 METIN = {
+    'dinozor-atolyesi-7-12': (
+        _d('Dinozor atölyesi', 'Dinosaur Studio', 'Taller de dinosaurios', 'Atelier dinosaures', 'Oficina de dinossauros',
+           'Мастерская динозавров', '恐龙画室', 'डायनासोर कार्यशाला', 'ডাইনোসরের কর্মশালা', 'ورشة الديناصورات', 'ڈائنوسار ورکشاپ'),
+        _d('Meslek sahibi ve oyun oynayan dinozor boyamaları, adım adım dinozor çizimi ve zor labirentler.',
+           'Dinosaurs at work and at play to color, step-by-step dinosaur drawing and hard mazes.',
+           'Dinosaurios trabajando y jugando para colorear, dibujo de dinosaurios paso a paso y laberintos difíciles.',
+           'Coloriages de dinosaures au travail et au jeu, dessin de dinosaures étape par étape et labyrinthes difficiles.',
+           'Dinossauros trabalhando e brincando para colorir, desenho de dinossauros passo a passo e labirintos difíceis.',
+           'Раскраски с динозаврами за работой и в игре, пошаговое рисование динозавров и сложные лабиринты.',
+           '工作和玩耍的恐龙涂色、分步画恐龙和较难的迷宫。',
+           'काम करते और खेलते डायनासोर रंगो, क़दम-दर-क़दम डायनासोर बनाओ और कठिन भूलभुलैया।',
+           'কাজ করা আর খেলা করা ডাইনোসর রং করো, ধাপে ধাপে ডাইনোসর আঁকো আর কঠিন গোলকধাঁধা।',
+           'ديناصورات تعمل وتلعب للتلوين، ورسم الديناصورات خطوة بخطوة، ومتاهات صعبة.',
+           'کام کرتے اور کھیلتے ڈائنوسار رنگو، قدم بہ قدم ڈائنوسار بناؤ اور مشکل بھول بھلیاں۔')),
     'deniz-hayvanlari-3-5': (
         _d('Deniz hayvanları', 'Sea Animals', 'Animales del mar', 'Animaux de la mer', 'Animais do mar',
            'Морские животные', '海洋动物', 'समुद्री जानवर', 'সমুদ্রের প্রাণী', 'حيوانات البحر', 'سمندری جانور'),
