@@ -19,6 +19,7 @@ import tanitim_veri as TV  # noqa: E402
 SITE = 'https://ressamim.com'
 APP_STORE = 'https://apps.apple.com/app/id6835733111'
 # İndirim kampanyası (App Store teklif kodu, App Store Connect'te tanımlı: yıllık üyelik ilk yıl %50, 500 kullanım).
+# Android'de kod yok: Play'de yıllık plana yeni abone teklifi deneme-7-gun-ilk-yil-yari (7 gün ücretsiz + ilk yıl %50) kendiliğinden uygulanır.
 # Kod bitince ya da kampanya kapanınca KAMPANYA_KODU = '' yapıp yeniden üretin; şerit kalkar.
 KAMPANYA_KODU = 'RESSAM50'
 # Üyelik fiyatları (App Store mağaza sayfasından doğrulandı, 12 Aralık 2026). Fiyat ülkeye göre değişir:
@@ -106,7 +107,10 @@ def sayfa(dil: str, m: dict, adlar: dict) -> str:
     kampanya = (f'<aside class="kampanya"><div class="kap"><p>{e(m["kampanya_metin"])} '
                 f'<span class="kod">{e(m["kampanya_kod"])}: <b>{KAMPANYA_KODU}</b></span></p>'
                 f'<a class="dugme ana" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6835733111&amp;code={KAMPANYA_KODU}">'
-                f'{e(m["kampanya_dugme"])}</a></div></aside>\n') if KAMPANYA_KODU else ''
+                f'{e(m["kampanya_dugme"])}</a>'
+                f'<p class="android">{e(m["kampanya_android"])}</p>'
+                f'<a class="dugme" href="https://play.google.com/store/apps/details?id=app.cizimogretmenim.app">'
+                f'{e(m["kampanya_play"])}</a></div></aside>\n') if KAMPANYA_KODU else ''
     # Ana sayfa uygulama tanıtımı: ücretsiz etkinlikler menüde (her sayfada en önde) ve sayfanın sonunda tek bant.
     import etkinlik as ETK
     import ortak
