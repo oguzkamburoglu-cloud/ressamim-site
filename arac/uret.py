@@ -25,6 +25,7 @@ KAMPANYA_KODU = 'RESSAM50'
 # Üyelik fiyatları (App Store Connect'ten, 30 Aralık 2026 kararı; App Store'da 2 Ocak 2027'den geçerli). Fiyat ülkeye göre değişir:
 # Türkçe sayfa Türkiye fiyatını, diğer diller ABD fiyatını gösterir (metin fiyat_not bunu söyler).
 # App Store Connect'te fiyat değişirse burayı güncelleyip yeniden üretin.
+GECIS = (2027, 1, 2)  # yeni fiyatların sitede başladığı gün (yerel saat)
 FIYAT = {'tr': ('₺79,90', '₺699,90'), '*': ('$4.99', '$29.90')}
 # Ziyaretçinin ülkesine göre fiyat: arac/fiyatlar.json (ülke → [aylık, yıllık], App Store'un kendi yazımıyla;
 # AB ülkeleri yok çünkü uygulama orada satışta değil) ve arac/saat_dilimi.json (saat dilimi → ülke).
@@ -385,12 +386,24 @@ def fiyat_js_yaz() -> None:
     f = json.loads((KOK / 'arac' / 'fiyatlar.json').read_text(encoding='utf-8'))
     tz = {k: v for k, v in json.loads((KOK / 'arac' / 'saat_dilimi.json').read_text(encoding='utf-8')).items() if v in f}
     j = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))  # noqa: E731
+    # Geçiş: fiyatlar_eski.json varsa, GECIS tarihine (ziyaretçinin yerel saatiyle) kadar eski fiyatlar gösterilir.
+    # App Store'da yeni fiyat 2 Ocak 2027'de başlıyor; o tarihten sonra fiyatlar_eski.json ve GECIS silinebilir.
+    eski_yol = KOK / 'arac' / 'fiyatlar_eski.json'
+    gecis = ''
+    if eski_yol.exists():
+        o = json.loads(eski_yol.read_text(encoding='utf-8'))
+        gecis = (f'  var O = {j(o)};\n'
+                 f'  if (new Date() < new Date({GECIS[0]}, {GECIS[1] - 1}, {GECIS[2]})) {{\n'
+                 '    var o = (u && O[u]) || (document.documentElement.lang === \'tr\' ? O.tr : O.us);\n'
+                 '    if (o) document.querySelectorAll(\'[data-fiyat]\').forEach(function (el) { el.textContent = o[+el.getAttribute(\'data-fiyat\')]; });\n'
+                 '    return;\n  }\n')
     (KOK / 'fiyat.js').write_text(
         '// arac/uret.py üretir; elle düzenlemeyin. Fiyatı ziyaretçinin ülkesine göre gösterir.\n'
         f'(function () {{\n  var F = {j(f)};\n  var T = {j(tz)};\n'
         '  var u = null;\n'
         '  try { u = T[Intl.DateTimeFormat().resolvedOptions().timeZone]; } catch (e) {}\n'
         '  if (!u) { var b = /[-_]([A-Za-z]{2})\\b/.exec(navigator.language || \'\'); if (b && F[b[1].toLowerCase()]) u = b[1].toLowerCase(); }\n'
+        + gecis +
         '  if (!u || !F[u]) return;\n'
         '  document.querySelectorAll(\'[data-fiyat]\').forEach(function (el) { el.textContent = F[u][+el.getAttribute(\'data-fiyat\')]; });\n'
         '})();\n', encoding='utf-8')
