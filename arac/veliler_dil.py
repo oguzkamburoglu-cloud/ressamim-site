@@ -68,6 +68,7 @@ SLUG = {
     'pastel-boyaya-baslamak': 'getting-started-with-pastels',
     'cocukla-baski-resmi': 'printmaking-with-kids',
     'karakaleme-baslamak': 'getting-started-with-pencil-drawing',
+    'keceli-kalemle-cizim': 'drawing-with-markers',
     'yazdirilabilir-cizim-sayfalari': 'printable-drawing-pages',
     'yazdirilabilir-cizim-oyunlari': 'printable-drawing-games',
     'ceylan-boyama': 'gazelle-coloring-page',
