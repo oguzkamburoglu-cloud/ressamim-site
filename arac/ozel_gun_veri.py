@@ -2441,6 +2441,182 @@ GUNLER = [
   'slug': 'ev-bitkileri-gunu',
   'tarih': '2027-01-10',
   'ulkeler': []},
+ {'metin': {'ar': {'aciklama': 'أوراق مجانية ليوم القبعة: صفحة تلوين لواجهة محل قبعات، وقالب ملصق، وقطع كولاج لقبعة الصوف وقبعة القش والكاب '
+                               'وقبعة الحفلة، وورقة واجب للرسم والكتابة.',
+                   'ad': 'يوم القبعة (15 يناير)',
+                   'fikirler': ['كولاج: قص القبعات، وارسم على كرتونة وجوهًا أو حيوانات أو رجال ثلج والصق القبعات على رؤوسهم.',
+                                'ملصق: اكتب على الشريط «يوم القبعة» وارسم في الوسط قبعة غريبة صممتها بنفسك.',
+                                'تلوين: لوّن القبعات في الواجهة بألوان مختلفة؛ أضف خطوطًا إلى قبعة الصوف وزهورًا إلى قبعة القش.',
+                                'ورقة الواجب: ارسم هذه المناسبة في الإطار واكتب عنها بضع جمل على السطور.'],
+                   'giris': 'يُحتفل بيوم القبعة كل عام في 15 يناير. في هذا اليوم يمكنك أن تلبس قبعتك المفضلة أو تصمم قبعتك الخاصة. في '
+                            'الشتاء تدفئنا قبعة الصوف، وفي الصيف تحمينا قبعة القش من الشمس؛ لكل قبعة عمل وحكاية.',
+                   'h1': 'أنشطة يوم القبعة: أوراق مجانية لقبعة الصوف وقبعة القش والكاب ومحل القبعات',
+                   'ipucu': 'لا توجد كلمات أو أرقام في الأوراق. قبل التلوين انظروا معًا إلى القبعات في البيت: أيها للشتاء وأيها للصيف؟ ثم '
+                            'اصنعوا قبعة من الورق والبسوها والتقطوا صورة.',
+                   'slug': 'national-hat-day',
+                   'tarih_metni': '15 يناير 2027'},
+            'bn': {'aciklama': 'টুপি দিবসের বিনামূল্যের পাতা: টুপির দোকানের জানালার রং করার পাতা, পোস্টার টেমপ্লেট, উলের টুপি, খড়ের টুপি, '
+                               'ক্যাপ আর পার্টি টুপির কোলাজের টুকরো আর আঁকো-লেখো হোমওয়ার্ক পাতা।',
+                   'ad': 'টুপি দিবস (১৫ জানুয়ারি)',
+                   'fikirler': ['কোলাজ: টুপিগুলো কাটো; কার্ডে মুখ, প্রাণী বা স্নোম্যান এঁকে টুপিগুলো তাদের মাথায় লাগাও।',
+                                'পোস্টার: ফিতায় “টুপি দিবস” লেখো আর মাঝে নিজের বানানো একটি মজার টুপি আঁকো।',
+                                'রং করা: জানালার টুপিগুলো নানা রঙে রং করো; উলের টুপিতে ডোরা আর খড়ের টুপিতে ফুল যোগ করো।',
+                                'হোমওয়ার্ক পাতা: ফ্রেমে এই দিনের ছবি আঁকো আর লাইনে এ নিয়ে কয়েকটি বাক্য লেখো।'],
+                   'giris': 'টুপি দিবস প্রতি বছর ১৫ জানুয়ারি পালিত হয়। এই দিনে তুমি প্রিয় টুপিটি পরতে পারো বা নিজের টুপি বানাতে পারো। '
+                            'শীতে উলের টুপি গরম রাখে আর গরমে খড়ের টুপি রোদ থেকে বাঁচায়; প্রতিটি টুপির একটা কাজ আর একটা গল্প আছে।',
+                   'h1': 'টুপি দিবসের কাজ: উলের টুপি, খড়ের টুপি, ক্যাপ আর টুপির দোকানের বিনামূল্যের পাতা',
+                   'ipucu': 'পাতাগুলোতে কোনো লেখা বা সংখ্যা নেই। রং করার আগে ঘরের টুপিগুলো একসঙ্গে দেখুন: কোনগুলো শীতের আর কোনগুলো গরমের? '
+                            'তারপর কাগজের একটি টুপি বানিয়ে পরুন আর ছবি তুলুন।',
+                   'slug': 'national-hat-day',
+                   'tarih_metni': '১৫ জানুয়ারি ২০২৭'},
+            'en': {'aciklama': 'Free sheets for National Hat Day: a hat shop window coloring page, a poster template, beanie, straw hat, '
+                               'cap and party hat collage pieces and a draw-and-write homework page.',
+                   'ad': 'National Hat Day (January 15)',
+                   'fikirler': ['Collage: Cut out the hats; draw faces, animals or snowmen on a card and glue the hats on their heads.',
+                                'Poster: Write “Hat Day” on the banner and draw a wild hat you designed yourself in the middle.',
+                                'Coloring: Color the hats in the window with different colors; add stripes to the beanie and flowers to the '
+                                'straw hat.',
+                                'Homework page: Draw the day in the frame and write a few sentences about it on the lines.'],
+                   'giris': 'National Hat Day is celebrated every year on January 15. On this day you can wear your favorite hat or design '
+                            'your own. In winter a beanie keeps us warm and in summer a straw hat protects us from the sun; every hat has a '
+                            'job and a story.',
+                   'h1': 'National Hat Day activities: free beanie, straw hat, cap and hat shop sheets',
+                   'ipucu': 'The sheets have no words or numbers. Before coloring, look at the hats at home together: which ones are for '
+                            'winter and which for summer? Then make a paper hat, put it on and take a photo.',
+                   'slug': 'national-hat-day',
+                   'tarih_metni': 'January 15, 2027'},
+            'es': {'aciklama': 'Láminas gratis para el Día del Sombrero: página para colorear del escaparate de una sombrerería, plantilla '
+                               'de cartel, piezas de collage de gorro de lana, sombrero de paja, gorra y gorro de fiesta y hoja de tarea '
+                               'para dibujar y escribir.',
+                   'ad': 'Día del Sombrero (15 de enero)',
+                   'fikirler': ['Collage: Recorta los sombreros; dibuja caras, animales o muñecos de nieve en una cartulina y pégales los '
+                                'sombreros en la cabeza.',
+                                'Cartel: Escribe “Día del Sombrero” en la cinta y dibuja en el centro un sombrero loco que hayas diseñado '
+                                'tú.',
+                                'Colorear: Pinta los sombreros del escaparate de distintos colores; añade rayas al gorro de lana y flores '
+                                'al sombrero de paja.',
+                                'Hoja de tarea: Dibuja el día en el marco y escribe unas frases sobre él en las líneas.'],
+                   'giris': 'El Día del Sombrero se celebra cada año el 15 de enero. Ese día puedes ponerte tu sombrero favorito o diseñar '
+                            'el tuyo. En invierno el gorro de lana nos abriga y en verano el sombrero de paja nos protege del sol; cada '
+                            'sombrero tiene una función y una historia.',
+                   'h1': 'Día del Sombrero: láminas gratis de gorro de lana, sombrero de paja, gorra y tienda de sombreros',
+                   'ipucu': 'Las láminas no tienen palabras ni números. Antes de colorear, mirad juntos los sombreros de casa: ¿cuáles son '
+                            'de invierno y cuáles de verano? Luego haced un sombrero de papel, ponéoslo y sacad una foto.',
+                   'slug': 'dia-del-sombrero',
+                   'tarih_metni': '15 de enero de 2027'},
+            'fr': {'aciklama': 'Fiches gratuites pour la Journée du chapeau : coloriage de la vitrine d’une chapellerie, modèle d’affiche, '
+                               'pièces de collage bonnet, chapeau de paille, casquette et chapeau de fête et fiche de devoir '
+                               'dessiner-écrire.',
+                   'ad': 'Journée du chapeau (15 janvier)',
+                   'fikirler': ['Collage : Découpe les chapeaux ; dessine des visages, des animaux ou des bonshommes de neige sur un carton '
+                                'et colle-leur les chapeaux sur la tête.',
+                                'Affiche : Écris « Journée du chapeau » sur la banderole et dessine au milieu un chapeau fou que tu as '
+                                'inventé.',
+                                'Coloriage : Colorie les chapeaux de la vitrine de couleurs différentes ; ajoute des rayures au bonnet et '
+                                'des fleurs au chapeau de paille.',
+                                'Fiche de devoir : dessine ce jour dans le cadre et écris quelques phrases sur les lignes.'],
+                   'giris': 'La Journée du chapeau a lieu chaque année le 15 janvier. Ce jour-là, tu peux porter ton chapeau préféré ou '
+                            'inventer le tien. En hiver, le bonnet nous tient chaud et en été, le chapeau de paille nous protège du soleil '
+                            '; chaque chapeau a un rôle et une histoire.',
+                   'h1': 'Journée du chapeau : fiches gratuites de bonnet, chapeau de paille, casquette et boutique de chapeaux',
+                   'ipucu': 'Les fiches n’ont ni mots ni chiffres. Avant de colorier, regardez ensemble les chapeaux de la maison : '
+                            'lesquels sont pour l’hiver, lesquels pour l’été ? Puis fabriquez un chapeau en papier, mettez-le et prenez une '
+                            'photo.',
+                   'slug': 'journee-du-chapeau',
+                   'tarih_metni': '15 janvier 2027'},
+            'hi': {'aciklama': 'टोपी दिवस के मुफ़्त पेज: टोपी की दुकान की खिड़की का रंग भरने का पेज, पोस्टर टेम्पलेट, ऊनी टोपी, तिनके का '
+                               'हैट, कैप और पार्टी टोपी के कोलाज टुकड़े और बनाओ-लिखो होमवर्क पेज।',
+                   'ad': 'टोपी दिवस (15 जनवरी)',
+                   'fikirler': ['कोलाज: टोपियाँ काटो; कार्ड पर चेहरे, जानवर या स्नोमैन बनाकर टोपियाँ उनके सिर पर चिपकाओ।',
+                                'पोस्टर: पट्टी पर “टोपी दिवस” लिखो और बीच में अपनी बनाई एक मज़ेदार टोपी बनाओ।',
+                                'रंग भरना: खिड़की की टोपियों को अलग-अलग रंगों से भरो; ऊनी टोपी पर धारियाँ और तिनके के हैट पर फूल जोड़ो।',
+                                'होमवर्क पेज: फ़्रेम में इस दिन का चित्र बनाओ और लाइनों पर इसके बारे में कुछ वाक्य लिखो।'],
+                   'giris': 'टोपी दिवस हर साल 15 जनवरी को मनाया जाता है। इस दिन तुम अपनी पसंदीदा टोपी पहन सकते हो या अपनी खुद की टोपी बना '
+                            'सकते हो। सर्दी में ऊनी टोपी गर्म रखती है और गर्मी में तिनके का हैट धूप से बचाता है; हर टोपी का एक काम और एक '
+                            'कहानी होती है।',
+                   'h1': 'टोपी दिवस की गतिविधियाँ: ऊनी टोपी, तिनके का हैट, कैप और टोपी की दुकान वाले मुफ़्त पेज',
+                   'ipucu': 'पेजों पर कोई शब्द या अंक नहीं है। रंगने से पहले घर की टोपियाँ साथ में देखें: कौन-सी सर्दी की हैं और कौन-सी '
+                            'गर्मी की? फिर कागज़ की एक टोपी बनाकर पहनें और फ़ोटो लें।',
+                   'slug': 'national-hat-day',
+                   'tarih_metni': '15 जनवरी 2027'},
+            'pt': {'aciklama': 'Folhas grátis para o Dia do Chapéu: página para colorir da vitrine de uma chapelaria, modelo de cartaz, '
+                               'peças de colagem de gorro, chapéu de palha, boné e chapéu de festa e folha de tarefa para desenhar e '
+                               'escrever.',
+                   'ad': 'Dia do Chapéu (15 de janeiro)',
+                   'fikirler': ['Colagem: Recorte os chapéus; desenhe rostos, animais ou bonecos de neve numa cartolina e cole os chapéus '
+                                'na cabeça deles.',
+                                'Cartaz: Escreva “Dia do Chapéu” na faixa e desenhe no meio um chapéu maluco criado por você.',
+                                'Colorir: Pinte os chapéus da vitrine de cores diferentes; ponha listras no gorro e flores no chapéu de '
+                                'palha.',
+                                'Folha de tarefa: Desenhe o dia na moldura e escreva algumas frases sobre ele nas linhas.'],
+                   'giris': 'O Dia do Chapéu é comemorado todo ano em 15 de janeiro. Nesse dia você pode usar seu chapéu favorito ou criar '
+                            'o seu. No inverno o gorro nos aquece e no verão o chapéu de palha nos protege do sol; cada chapéu tem uma '
+                            'função e uma história.',
+                   'h1': 'Dia do Chapéu: folhas grátis de gorro, chapéu de palha, boné e loja de chapéus',
+                   'ipucu': 'As folhas não têm palavras nem números. Antes de colorir, olhem juntos os chapéus de casa: quais são de '
+                            'inverno e quais de verão? Depois façam um chapéu de papel, coloquem e tirem uma foto.',
+                   'slug': 'dia-do-chapeu',
+                   'tarih_metni': '15 de janeiro de 2027'},
+            'ru': {'aciklama': 'Бесплатные листы ко Дню шляпы: раскраска с витриной шляпного магазина, шаблон плаката, детали для коллажа — '
+                               'шапка, соломенная шляпа, кепка и праздничный колпак — и лист для домашнего задания «нарисуй и напиши».',
+                   'ad': 'День шляпы (15 января)',
+                   'fikirler': ['Коллаж: вырежи шляпы; нарисуй на картоне лица, зверей или снеговиков и приклей шляпы им на головы.',
+                                'Плакат: напиши на ленте «День шляпы» и нарисуй в центре необычную шляпу, которую придумал сам.',
+                                'Раскраска: раскрась шляпы на витрине разными цветами; добавь шапке полоски, а соломенной шляпе цветы.',
+                                'Лист для домашнего задания: нарисуй этот день в рамке и напиши о нём несколько предложений на строчках.'],
+                   'giris': 'День шляпы отмечают каждый год 15 января. В этот день можно надеть любимую шляпу или придумать свою. Зимой '
+                            'шапка греет, а летом соломенная шляпа защищает от солнца; у каждой шляпы есть своё дело и своя история.',
+                   'h1': 'День шляпы: бесплатные листы с шапкой, соломенной шляпой, кепкой и шляпным магазином',
+                   'ipucu': 'На листах нет слов и цифр. Перед раскрашиванием вместе рассмотрите шапки и шляпы дома: какие для зимы, а какие '
+                            'для лета? Потом сделайте шляпу из бумаги, наденьте её и сфотографируйтесь.',
+                   'slug': 'national-hat-day',
+                   'tarih_metni': '15 января 2027'},
+            'tr': {'aciklama': 'Şapka Günü için ücretsiz kâğıtlar: şapka dükkânı vitrini boyama sayfası, afiş şablonu, bere, hasır şapka, '
+                               'kep ve parti şapkası kolaj parçaları ve çiz-yaz ödev kâğıdı.',
+                   'ad': 'Şapka Günü (15 Ocak)',
+                   'fikirler': ['Kolaj: Şapkaları kesin; bir kartona yüzler, hayvanlar ya da kardan adamlar çizip şapkaları başlarına '
+                                'yapıştırın.',
+                                'Afiş: Üst şeride “Şapka Günü” yazın, ortaya kendi tasarladığınız çılgın bir şapka çizin.',
+                                'Boyama: Vitrindeki şapkaları farklı renklerle boyayın; bereye çizgili, hasır şapkaya çiçekli bir desen '
+                                'ekleyin.',
+                                'Ödev kâğıdı: Üstteki çerçeveye günün resmini çizin, alt çizgilere bu günü birkaç cümleyle anlatın.'],
+                   'giris': 'Şapka Günü her yıl 15 Ocak’ta kutlanır. Bu gün en sevdiğiniz şapkayı takabilir ya da kendi şapkanızı '
+                            'tasarlayabilirsiniz. Kışın bere bizi sıcak tutar, yazın hasır şapka güneşten korur; her şapkanın bir görevi ve '
+                            'bir hikâyesi vardır.',
+                   'h1': 'Şapka Günü etkinlikleri: bere, hasır şapka, kep ve şapka dükkânı kâğıtları (ücretsiz)',
+                   'ipucu': 'Kâğıtlarda yazı ve rakam yok. Boyamadan önce evdeki şapkalara birlikte bakın: hangisi kış, hangisi yaz için? '
+                            'Sonra kâğıttan bir şapka yapıp takın ve fotoğrafını çekin.',
+                   'slug': 'sapka-gunu',
+                   'tarih_metni': '15 Ocak 2027'},
+            'ur': {'aciklama': 'ٹوپی کے دن کے مفت صفحے: ٹوپیوں کی دکان کی کھڑکی کا رنگ بھرنے کا صفحہ، پوسٹر کا سانچہ، اونی ٹوپی، تنکوں کا '
+                               'ہیٹ، کیپ اور پارٹی ٹوپی کے کولاج ٹکڑے اور بناؤ اور لکھو ہوم ورک صفحہ۔',
+                   'ad': 'ٹوپی کا دن (15 جنوری)',
+                   'fikirler': ['کولاج: ٹوپیاں کاٹو؛ کارڈ پر چہرے، جانور یا برف کے پتلے بنا کر ٹوپیاں ان کے سروں پر چپکاؤ۔',
+                                'پوسٹر: پٹی پر “ٹوپی کا دن” لکھو اور بیچ میں اپنی بنائی ہوئی ایک مزے دار ٹوپی بناؤ۔',
+                                'رنگ بھرنا: کھڑکی کی ٹوپیوں کو مختلف رنگوں سے بھرو؛ اونی ٹوپی پر دھاریاں اور تنکوں کے ہیٹ پر پھول بناؤ۔',
+                                'ہوم ورک صفحہ: فریم میں اس دن کی تصویر بناؤ اور لائنوں پر اس کے بارے میں چند جملے لکھو۔'],
+                   'giris': 'ٹوپی کا دن ہر سال 15 جنوری کو منایا جاتا ہے۔ اس دن تم اپنی پسندیدہ ٹوپی پہن سکتے ہو یا اپنی ٹوپی خود بنا سکتے '
+                            'ہو۔ سردیوں میں اونی ٹوپی گرم رکھتی ہے اور گرمیوں میں تنکوں کا ہیٹ دھوپ سے بچاتا ہے؛ ہر ٹوپی کا ایک کام اور ایک '
+                            'کہانی ہوتی ہے۔',
+                   'h1': 'ٹوپی کے دن کی سرگرمیاں: اونی ٹوپی، تنکوں کا ہیٹ، کیپ اور ٹوپیوں کی دکان کے مفت صفحے',
+                   'ipucu': 'صفحوں پر کوئی لفظ یا ہندسہ نہیں ہے۔ رنگنے سے پہلے گھر کی ٹوپیاں ساتھ مل کر دیکھیں: کون سی سردی کی ہیں اور کون '
+                            'سی گرمی کی؟ پھر کاغذ کی ایک ٹوپی بنا کر پہنیں اور تصویر لیں۔',
+                   'slug': 'national-hat-day',
+                   'tarih_metni': '15 جنوری 2027'},
+            'zh': {'aciklama': '帽子日免费纸页：帽子店橱窗涂色页、海报模板、毛线帽、草帽、鸭舌帽和派对帽拼贴零件，以及画画写字作业纸。',
+                   'ad': '帽子日（1月15日）',
+                   'fikirler': ['拼贴：剪下帽子；在卡纸上画脸、小动物或雪人，再把帽子贴到它们头上。',
+                                '海报：在横幅上写“帽子日”，在中间画一顶你自己设计的奇特帽子。',
+                                '涂色：用不同颜色涂橱窗里的帽子；给毛线帽加条纹，给草帽加小花。',
+                                '作业纸：在框里画出这一天，在横线上写几句话。'],
+                   'giris': '帽子日在每年的1月15日。这一天你可以戴上最喜欢的帽子，或者自己设计一顶。冬天毛线帽让我们暖和，夏天草帽帮我们挡太阳；每顶帽子都有自己的用处和故事。',
+                   'h1': '帽子日活动：免费的毛线帽、草帽、鸭舌帽和帽子店纸页',
+                   'ipucu': '纸页上没有文字和数字。涂色前，一起看看家里的帽子：哪些是冬天戴的，哪些是夏天戴的？然后用纸做一顶帽子，戴上拍张照片。',
+                   'slug': 'national-hat-day',
+                   'tarih_metni': '2027年1月15日'}},
+  'slug': 'sapka-gunu',
+  'tarih': '2027-01-15',
+  'ulkeler': []},
 ]
 
 # Eski günlere ödev kâğıdı fikri (4. kâğıt)
