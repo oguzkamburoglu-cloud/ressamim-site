@@ -22,10 +22,10 @@ APP_STORE = 'https://apps.apple.com/app/id6835733111'
 # Android'de kod yok: Play'de yıllık plana yeni abone teklifi deneme-7-gun-ilk-yil-yari (7 gün ücretsiz + ilk yıl %50) kendiliğinden uygulanır.
 # Kod bitince ya da kampanya kapanınca KAMPANYA_KODU = '' yapıp yeniden üretin; şerit kalkar.
 KAMPANYA_KODU = 'RESSAM50'
-# Üyelik fiyatları (App Store mağaza sayfasından doğrulandı, 12 Aralık 2026). Fiyat ülkeye göre değişir:
+# Üyelik fiyatları (App Store Connect'ten, 30 Aralık 2026 kararı; App Store'da 2 Ocak 2027'den geçerli). Fiyat ülkeye göre değişir:
 # Türkçe sayfa Türkiye fiyatını, diğer diller ABD fiyatını gösterir (metin fiyat_not bunu söyler).
 # App Store Connect'te fiyat değişirse burayı güncelleyip yeniden üretin.
-FIYAT = {'tr': ('₺99,90', '₺900'), '*': ('$6.99', '$41.99')}
+FIYAT = {'tr': ('₺79,90', '₺699,90'), '*': ('$4.99', '$29.90')}
 # Ziyaretçinin ülkesine göre fiyat: arac/fiyatlar.json (ülke → [aylık, yıllık], App Store'un kendi yazımıyla;
 # AB ülkeleri yok çünkü uygulama orada satışta değil) ve arac/saat_dilimi.json (saat dilimi → ülke).
 # uret.py bunlardan /fiyat.js yazar; tarayıcı saat diliminden (yoksa dil bölgesinden) ülkeyi bulup fiyatı değiştirir.
