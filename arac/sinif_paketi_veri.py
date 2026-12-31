@@ -81,6 +81,9 @@ PAKETLER = [
     {'slug': 'dinozor-atolyesi-7-12', 'en': 'dinosaur-studio-ages-7-12', 'yas': 2, 'tarif': [
         ('dinozor-boyama', 'dino-meslek', 8, 0), ('dinozor-boyama', 'dino-oyun', 4, 12),
         ('adim-adim-cizim', 't-dinozor', 4, 3), ('labirent', 'zor', 4, 24)]},
+    {'slug': 'tasit-atolyesi-7-12', 'en': 'vehicle-studio-ages-7-12', 'yas': 2, 'tarif': [
+        ('tasit-boyama', 'is', 5, 20), ('tasit-boyama', 'denizde', 4, 20), ('tasit-boyama', 'havada', 3, 20),
+        ('adim-adim-cizim', 't-tasit', 4, 20), ('simetri-tamamlama', 't-tasit', 2, 10), ('labirent', 'zor', 2, 40)]},
 ]
 
 _SIRA = DILLER
@@ -109,6 +112,20 @@ def _k(*konular):
 
 
 METIN = {
+    'tasit-atolyesi-7-12': (
+        _d('Taşıt atölyesi', 'Vehicle Studio', 'Taller de vehículos', 'Atelier véhicules', 'Oficina de veículos',
+           'Мастерская транспорта', '交通工具画室', 'वाहन कार्यशाला', 'যানবাহনের কর্মশালা', 'ورشة المركبات', 'گاڑیوں کی ورکشاپ'),
+        _d('İş makineleri, gemiler ve uçan taşıt boyamaları, adım adım taşıt çizimi, taşıt simetrisi ve zor labirentler.',
+           'Work machines, ships and flying vehicles to color, step-by-step vehicle drawing, vehicle symmetry and hard mazes.',
+           'Máquinas de trabajo, barcos y vehículos voladores para colorear, dibujo de vehículos paso a paso, simetría de vehículos y laberintos difíciles.',
+           'Coloriages d’engins, de bateaux et de véhicules volants, dessin de véhicules étape par étape, symétrie de véhicules et labyrinthes difficiles.',
+           'Máquinas de trabalho, navios e veículos voadores para colorir, desenho de veículos passo a passo, simetria de veículos e labirintos difíceis.',
+           'Раскраски со строительной техникой, кораблями и летающим транспортом, пошаговое рисование транспорта, симметрия и сложные лабиринты.',
+           '工程车、船和飞行器涂色，分步画交通工具，交通工具对称补画和较难的迷宫。',
+           'काम की मशीनें, जहाज़ और उड़ने वाले वाहन रंगो, क़दम-दर-क़दम वाहन बनाओ, वाहन समरूपता और कठिन भूलभुलैया।',
+           'কাজের যন্ত্র, জাহাজ আর উড়ন্ত যান রং করো, ধাপে ধাপে যানবাহন আঁকো, যানবাহনের প্রতিসাম্য আর কঠিন গোলকধাঁধা।',
+           'آلات العمل والسفن والمركبات الطائرة للتلوين، ورسم المركبات خطوة بخطوة، وتماثل المركبات، ومتاهات صعبة.',
+           'کام کی مشینیں، جہاز اور اڑنے والی گاڑیاں رنگو، قدم بہ قدم گاڑیاں بناؤ، گاڑیوں کی ہم آہنگی اور مشکل بھول بھلیاں۔')),
     'dinozor-atolyesi-7-12': (
         _d('Dinozor atölyesi', 'Dinosaur Studio', 'Taller de dinosaurios', 'Atelier dinosaures', 'Oficina de dinossauros',
            'Мастерская динозавров', '恐龙画室', 'डायनासोर कार्यशाला', 'ডাইনোসরের কর্মশালা', 'ورشة الديناصورات', 'ڈائنوسار ورکشاپ'),
