@@ -84,6 +84,9 @@ PAKETLER = [
     {'slug': 'tasit-atolyesi-7-12', 'en': 'vehicle-studio-ages-7-12', 'yas': 2, 'tarif': [
         ('tasit-boyama', 'is', 5, 20), ('tasit-boyama', 'denizde', 4, 20), ('tasit-boyama', 'havada', 3, 20),
         ('adim-adim-cizim', 't-tasit', 4, 20), ('simetri-tamamlama', 't-tasit', 2, 10), ('labirent', 'zor', 2, 40)]},
+    {'slug': 'cicek-atolyesi-7-12', 'en': 'flower-studio-ages-7-12', 'yas': 2, 'tarif': [
+        ('cicek-boyama', 'cicekli', 5, 20), ('cicek-boyama', 'cicekler', 4, 40), ('adim-adim-cizim', 't-cicek', 4, 10),
+        ('simetri-tamamlama', 't-cicek', 3, 10), ('sayilarla-boyama', 't-cicek', 2, 10), ('mandala-boyama', 'zor', 2, 30)]},
 ]
 
 _SIRA = DILLER
@@ -112,6 +115,20 @@ def _k(*konular):
 
 
 METIN = {
+    'cicek-atolyesi-7-12': (
+        _d('Çiçek atölyesi', 'Flower Studio', 'Taller de flores', 'Atelier fleurs', 'Oficina de flores',
+           'Цветочная мастерская', '花朵画室', 'फूलों की कार्यशाला', 'ফুলের কর্মশালা', 'ورشة الزهور', 'پھولوں کی ورکشاپ'),
+        _d('Çiçekli hayvan ve taşıt boyamaları, çiçek çeşitleri, adım adım çiçek çizimi, çiçek simetrisi, sayılarla boyama ve zor mandalalar.',
+           'Flowery animals and vehicles and many kinds of flowers to color, step-by-step flower drawing, flower symmetry, color by number and hard mandalas.',
+           'Animales y vehículos con flores y muchas clases de flores para colorear, dibujo de flores paso a paso, simetría de flores, colorear por números y mandalas difíciles.',
+           'Coloriages d’animaux et de véhicules fleuris et de nombreuses fleurs, dessin de fleurs étape par étape, symétrie de fleurs, coloriages magiques et mandalas difficiles.',
+           'Animais e veículos floridos e muitos tipos de flores para colorir, desenho de flores passo a passo, simetria de flores, pintar por números e mandalas difíceis.',
+           'Раскраски с цветочными зверями и машинами и разными цветами, пошаговое рисование цветов, цветочная симметрия, раскраски по номерам и сложные мандалы.',
+           '带花的动物和交通工具、各种花朵涂色，分步画花，花朵对称补画，数字填色和较难的曼陀罗。',
+           'फूलों वाले जानवर और वाहन तथा कई तरह के फूल रंगो, क़दम-दर-क़दम फूल बनाओ, फूलों की समरूपता, संख्या से रंग भरो और कठिन मंडला।',
+           'ফুলেল প্রাণী আর যানবাহন ও নানা রকম ফুল রং করো, ধাপে ধাপে ফুল আঁকো, ফুলের প্রতিসাম্য, সংখ্যা দেখে রং আর কঠিন মণ্ডলা।',
+           'حيوانات ومركبات مزينة بالزهور وأنواع كثيرة من الزهور للتلوين، ورسم الزهور خطوة بخطوة، وتماثل الزهور، والتلوين بالأرقام، ومندالات صعبة.',
+           'پھولوں والے جانور اور گاڑیاں اور کئی طرح کے پھول رنگو، قدم بہ قدم پھول بناؤ، پھولوں کی ہم آہنگی، نمبر سے رنگ اور مشکل منڈلا۔')),
     'tasit-atolyesi-7-12': (
         _d('Taşıt atölyesi', 'Vehicle Studio', 'Taller de vehículos', 'Atelier véhicules', 'Oficina de veículos',
            'Мастерская транспорта', '交通工具画室', 'वाहन कार्यशाला', 'যানবাহনের কর্মশালা', 'ورشة المركبات', 'گاڑیوں کی ورکشاپ'),

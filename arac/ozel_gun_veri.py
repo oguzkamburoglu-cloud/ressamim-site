@@ -2617,6 +2617,192 @@ GUNLER = [
   'slug': 'sapka-gunu',
   'tarih': '2027-01-15',
   'ulkeler': []},
+ {'metin': {'ar': {'aciklama': 'أوراق مجانية ليوم البطة المطاطية: صفحة تلوين لعائلة بط في حوض مليء بالرغوة، وقالب ملصق، وقطع كولاج للبطة '
+                               'المطاطية والقارب والصابون والإسفنجة والفقاعات، وورقة واجب للرسم والكتابة.',
+                   'ad': 'يوم البطة المطاطية (13 يناير)',
+                   'fikirler': ['كولاج: قص البط والقارب والفقاعات، وارسم ماءً متموجًا على كرتونة زرقاء والصقها كلها فوق الماء.',
+                                'ملصق: اكتب على الشريط «يوم البطة المطاطية» وارسم في الوسط أطرف بطة لديك: بقبعة أو نظارة أو عباءة.',
+                                'تلوين: لوّن البط بالأصفر أو البرتقالي أو الوردي أو الأزرق، واترك فقاعات الحوض بيضاء ولوّن حوافها بالأزرق '
+                                'الفاتح.',
+                                'ورقة الواجب: ارسم أكثر ما تحب فعله وقت الاستحمام واكتب بضع جمل.'],
+                   'giris': 'يُحتفل بيوم البطة المطاطية كل عام في 13 يناير. البطة المطاطية الصفراء من أحب الألعاب التي تجعل وقت الاستحمام '
+                            'ممتعًا. في هذا اليوم يمكنك أن تلوّن بطتك أو تختار لها اسمًا أو تصمم عائلة بط خاصة بك.',
+                   'h1': 'أنشطة يوم البطة المطاطية: أوراق مجانية للحمّام والرغوة وعائلة البط والقارب اللعبة',
+                   'ipucu': 'لا توجد كلمات أو أرقام في الأوراق. ضعوا بطة مطاطية في ماء الحمّام: لماذا لا تغرق؟ الهواء في داخلها يجعلها '
+                            'تطفو. ثم حاولوا رسمها وأنتم تنظرون إليها.',
+                   'slug': 'national-rubber-ducky-day',
+                   'tarih_metni': '13 يناير 2027'},
+            'bn': {'aciklama': 'রাবারের হাঁস দিবসের বিনামূল্যের পাতা: ফেনাভরা বাথটাবে হাঁস পরিবারের রং করার পাতা, পোস্টার টেমপ্লেট, রাবারের '
+                               'হাঁস, নৌকা, সাবান, স্পঞ্জ আর বুদবুদের কোলাজ টুকরো আর আঁকা-লেখার বাড়ির কাজের পাতা।',
+                   'ad': 'রাবারের হাঁস দিবস (১৩ জানুয়ারি)',
+                   'fikirler': ['কোলাজ: হাঁস, নৌকা আর বুদবুদ কাটো; নীল কার্ডে ঢেউখেলানো পানি এঁকে সবগুলো পানির ওপর লাগাও।',
+                                'পোস্টার: পট্টিতে “রাবারের হাঁস দিবস” লেখো আর মাঝে তোমার সবচেয়ে মজার হাঁসটি আঁকো: টুপি, চশমা বা আলখাল্লা '
+                                'পরা।',
+                                'রং করা: হাঁসগুলো হলুদ, কমলা, গোলাপি বা নীল করো; টাবের বুদবুদ সাদা রেখে কিনারা হালকা নীল করো।',
+                                'বাড়ির কাজের পাতা: গোসলের সময় তোমার সবচেয়ে প্রিয় কাজটি এঁকে কয়েকটি বাক্য লেখো।'],
+                   'giris': 'রাবারের হাঁস দিবস প্রতি বছর ১৩ জানুয়ারি পালিত হয়। হলুদ রাবারের হাঁস গোসলের সময়কে মজার করে তোলা সবচেয়ে '
+                            'প্রিয় খেলনাগুলোর একটি। এই দিনে তুমি তোমার হাঁসে রং করতে পারো, তার নাম রাখতে পারো বা নিজের হাঁস পরিবার বানাতে '
+                            'পারো।',
+                   'h1': 'রাবারের হাঁস দিবসের কাজ: গোসল, ফেনা, হাঁস পরিবার আর খেলনা নৌকার বিনামূল্যের পাতা',
+                   'ipucu': 'পাতাগুলোতে কোনো লেখা বা সংখ্যা নেই। গোসলের পানিতে একটি রাবারের হাঁস ছাড়ুন: সেটি ডোবে না কেন? ভেতরের বাতাস '
+                            'তাকে ভাসিয়ে রাখে। তারপর হাঁসটি দেখে আঁকার চেষ্টা করুন।',
+                   'slug': 'national-rubber-ducky-day',
+                   'tarih_metni': '১৩ জানুয়ারি ২০২৭'},
+            'en': {'aciklama': 'Free sheets for National Rubber Ducky Day: a coloring page of a duck family in a bubbly bathtub, a poster '
+                               'template, rubber duck, boat, soap, sponge and bubble collage pieces and a draw-and-write homework page.',
+                   'ad': 'National Rubber Ducky Day (January 13)',
+                   'fikirler': ['Collage: Cut out the ducks, the boat and the bubbles; draw wavy water on a blue card and glue them all on '
+                                'top of the water.',
+                                'Poster: Write “Rubber Ducky Day” on the banner and draw your funniest duck in the middle: with a hat, '
+                                'glasses or a cape.',
+                                'Coloring: Make the ducks yellow, orange, pink or blue; leave the bubbles in the tub white and color their '
+                                'edges light blue.',
+                                'Homework page: Draw what you like doing most at bath time and write a few sentences about it.'],
+                   'giris': 'National Rubber Ducky Day is celebrated every year on January 13. The yellow rubber duck is one of the '
+                            'best-loved toys for turning bath time into fun. On this day you can color your duck, give it a name or design '
+                            'your own duck family.',
+                   'h1': 'National Rubber Ducky Day activities: free bath, bubbles, duck family and toy boat sheets',
+                   'ipucu': 'The sheets have no words or numbers. Put a rubber duck in the bath: why does it not sink? The air inside keeps '
+                            'it afloat. Then try drawing the duck while looking at it.',
+                   'slug': 'national-rubber-ducky-day',
+                   'tarih_metni': 'January 13, 2027'},
+            'es': {'aciklama': 'Láminas gratis para el Día del Patito de Goma: página para colorear de una familia de patos en una bañera '
+                               'con espuma, plantilla de cartel, piezas de collage de patito, barco, jabón, esponja y burbujas y hoja de '
+                               'tarea para dibujar y escribir.',
+                   'ad': 'Día del Patito de Goma (13 de enero)',
+                   'fikirler': ['Collage: Recorta los patos, el barco y las burbujas; dibuja agua ondulada en una cartulina azul y pégalo '
+                                'todo encima del agua.',
+                                'Cartel: Escribe “Día del Patito de Goma” en la cinta y dibuja en el centro tu pato más divertido: con '
+                                'sombrero, gafas o capa.',
+                                'Colorear: Pinta los patos de amarillo, naranja, rosa o azul; deja blancas las burbujas de la bañera y '
+                                'colorea sus bordes de azul claro.',
+                                'Hoja de tarea: Dibuja lo que más te gusta hacer a la hora del baño y escribe unas frases.'],
+                   'giris': 'El Día del Patito de Goma se celebra cada año el 13 de enero. El patito amarillo de goma es uno de los '
+                            'juguetes más queridos para convertir la hora del baño en diversión. Ese día puedes colorear tu patito, ponerle '
+                            'nombre o inventar tu propia familia de patos.',
+                   'h1': 'Día del Patito de Goma: láminas gratis de baño, burbujas, familia de patos y barquito de juguete',
+                   'ipucu': 'Las láminas no tienen palabras ni números. Poned un patito de goma en el agua del baño: ¿por qué no se hunde? '
+                            'El aire de dentro lo hace flotar. Luego intentad dibujarlo mirándolo.',
+                   'slug': 'dia-del-patito-de-goma',
+                   'tarih_metni': '13 de enero de 2027'},
+            'fr': {'aciklama': 'Fiches gratuites pour la Journée du canard en plastique : coloriage d’une famille de canards dans une '
+                               'baignoire pleine de mousse, modèle d’affiche, pièces de collage canard, bateau, savon, éponge et bulles et '
+                               'fiche de devoir à dessiner et écrire.',
+                   'ad': 'Journée du canard en plastique (13 janvier)',
+                   'fikirler': ['Collage : Découpe les canards, le bateau et les bulles ; dessine de l’eau ondulée sur un carton bleu et '
+                                'colle le tout sur l’eau.',
+                                'Affiche : Écris « Journée du canard » sur la bande et dessine au milieu ton canard le plus drôle : avec un '
+                                'chapeau, des lunettes ou une cape.',
+                                'Coloriage : Colorie les canards en jaune, orange, rose ou bleu ; laisse les bulles de la baignoire '
+                                'blanches et colorie leur bord en bleu clair.',
+                                'Fiche de devoir : Dessine ce que tu préfères faire au moment du bain et écris quelques phrases.'],
+                   'giris': 'La Journée du canard en plastique a lieu chaque année le 13 janvier. Le petit canard jaune est l’un des jouets '
+                            'préférés pour transformer l’heure du bain en jeu. Ce jour-là, tu peux colorier ton canard, lui donner un nom '
+                            'ou inventer ta propre famille de canards.',
+                   'h1': 'Journée du canard en plastique : fiches gratuites de bain, bulles, famille de canards et petit bateau',
+                   'ipucu': 'Les fiches n’ont ni mots ni chiffres. Posez un canard en plastique dans l’eau du bain : pourquoi ne coule-t-il '
+                            'pas ? L’air à l’intérieur le fait flotter. Puis essayez de le dessiner en le regardant.',
+                   'slug': 'journee-du-canard-en-plastique',
+                   'tarih_metni': '13 janvier 2027'},
+            'hi': {'aciklama': 'रबर डकी दिवस के मुफ़्त पेज: झाग भरे टब में बत्तख परिवार का रंग भरने का पेज, पोस्टर टेम्पलेट, रबर बत्तख, '
+                               'नाव, साबुन, स्पंज और बुलबुलों के कोलाज टुकड़े और चित्र बनाकर लिखने वाला होमवर्क पेज।',
+                   'ad': 'रबर डकी दिवस (13 जनवरी)',
+                   'fikirler': ['कोलाज: बत्तखें, नाव और बुलबुले काटो; नीले कार्ड पर लहरदार पानी बनाकर सबको पानी पर चिपकाओ।',
+                                'पोस्टर: पट्टी पर “रबर डकी दिवस” लिखो और बीच में अपनी सबसे मज़ेदार बत्तख बनाओ: टोपी, चश्मे या चोगे के साथ।',
+                                'रंग भरना: बत्तखों को पीला, नारंगी, गुलाबी या नीला रंगो; टब के बुलबुले सफ़ेद छोड़ो और उनके किनारे हल्के '
+                                'नीले रंग से रंगो।',
+                                'होमवर्क पेज: नहाते समय तुम्हें सबसे ज़्यादा क्या करना पसंद है, वह बनाओ और कुछ वाक्य लिखो।'],
+                   'giris': 'रबर डकी दिवस हर साल 13 जनवरी को मनाया जाता है। पीली रबर बत्तख नहाने के समय को मज़ेदार बनाने वाले सबसे पसंदीदा '
+                            'खिलौनों में से है। इस दिन तुम अपनी बत्तख को रंग सकते हो, उसका नाम रख सकते हो या अपना बत्तख परिवार बना सकते हो।',
+                   'h1': 'रबर डकी दिवस की गतिविधियाँ: नहाने, झाग, बत्तख परिवार और खिलौना नाव वाले मुफ़्त पेज',
+                   'ipucu': 'पेजों पर कोई शब्द या अंक नहीं है। नहाने के पानी में एक रबर बत्तख डालें: वह डूबती क्यों नहीं? अंदर की हवा उसे '
+                            'तैराती है। फिर बत्तख को देखकर उसे बनाने की कोशिश करें।',
+                   'slug': 'national-rubber-ducky-day',
+                   'tarih_metni': '13 जनवरी 2027'},
+            'pt': {'aciklama': 'Folhas grátis para o Dia do Patinho de Borracha: página para colorir de uma família de patos numa banheira '
+                               'com espuma, modelo de cartaz, peças de colagem de patinho, barco, sabonete, esponja e bolhas e folha de '
+                               'tarefa para desenhar e escrever.',
+                   'ad': 'Dia do Patinho de Borracha (13 de janeiro)',
+                   'fikirler': ['Colagem: Recorte os patos, o barco e as bolhas; desenhe água ondulada numa cartolina azul e cole tudo em '
+                                'cima da água.',
+                                'Cartaz: Escreva “Dia do Patinho” na faixa e desenhe no meio o seu pato mais engraçado: de chapéu, óculos '
+                                'ou capa.',
+                                'Pintura: Pinte os patos de amarelo, laranja, rosa ou azul; deixe as bolhas da banheira brancas e pinte as '
+                                'bordas de azul-claro.',
+                                'Folha de tarefa: Desenhe o que você mais gosta de fazer na hora do banho e escreva algumas frases.'],
+                   'giris': 'O Dia do Patinho de Borracha é comemorado todo ano em 13 de janeiro. O patinho amarelo de borracha é um dos '
+                            'brinquedos mais queridos para deixar a hora do banho divertida. Nesse dia você pode colorir seu patinho, dar '
+                            'um nome a ele ou criar sua própria família de patos.',
+                   'h1': 'Dia do Patinho de Borracha: folhas grátis de banho, bolhas, família de patos e barquinho de brinquedo',
+                   'ipucu': 'As folhas não têm palavras nem números. Coloquem um patinho de borracha na água do banho: por que ele não '
+                            'afunda? O ar lá dentro faz ele boiar. Depois tentem desenhá-lo olhando para ele.',
+                   'slug': 'dia-do-patinho-de-borracha',
+                   'tarih_metni': '13 de janeiro de 2027'},
+            'ru': {'aciklama': 'Бесплатные листы ко Дню резиновой уточки: раскраска с семьёй уточек в ванне с пеной, шаблон плаката, детали '
+                               'для коллажа — уточки, кораблик, мыло, губка и пузыри — и лист для рисования и письма.',
+                   'ad': 'День резиновой уточки (13 января)',
+                   'fikirler': ['Коллаж: вырежи уточек, кораблик и пузыри; нарисуй на синем картоне волны и наклей всё поверх воды.',
+                                'Плакат: напиши на ленте «День уточки», а в середине нарисуй самую смешную уточку — в шляпе, очках или '
+                                'плаще.',
+                                'Раскраска: сделай уточек жёлтыми, оранжевыми, розовыми или голубыми; пузыри в ванне оставь белыми, а их '
+                                'края раскрась светло-голубым.',
+                                'Лист для заданий: нарисуй, что ты больше всего любишь делать во время купания, и напиши пару предложений.'],
+                   'giris': 'День резиновой уточки отмечают каждый год 13 января. Жёлтая резиновая уточка — одна из самых любимых игрушек, '
+                            'с ней купание превращается в игру. В этот день можно раскрасить свою уточку, придумать ей имя или нарисовать '
+                            'целую семью уточек.',
+                   'h1': 'День резиновой уточки: бесплатные листы с ванной, пеной, семьёй уточек и игрушечным корабликом',
+                   'ipucu': 'На листах нет слов и цифр. Опустите резиновую уточку в воду: почему она не тонет? Её держит на плаву воздух '
+                            'внутри. Потом попробуйте нарисовать уточку, глядя на неё.',
+                   'slug': 'national-rubber-ducky-day',
+                   'tarih_metni': '13 января 2027'},
+            'tr': {'aciklama': 'Lastik Ördek Günü için ücretsiz kâğıtlar: köpüklü küvette ördek ailesi boyama sayfası, afiş şablonu, lastik '
+                               'ördek, tekne, sabun, sünger ve kabarcık kolaj parçaları ve çiz-yaz ödev kâğıdı.',
+                   'ad': 'Lastik Ördek Günü (13 Ocak)',
+                   'fikirler': ['Kolaj: Ördekleri, tekneyi ve kabarcıkları kesin; mavi bir kartona dalgalı bir su çizip hepsini suyun '
+                                'üstüne yapıştırın.',
+                                'Afiş: Üst şeride “Lastik Ördek Günü” yazın, ortaya en komik ördeğinizi çizin: şapkalı, gözlüklü ya da '
+                                'pelerinli.',
+                                'Boyama: Ördekleri sarı, turuncu, pembe ya da mavi yapın; küvetteki köpükleri beyaz bırakıp kenarlarını '
+                                'açık maviyle boyayın.',
+                                'Ödev kâğıdı: Banyo vaktinde en çok ne yapmayı sevdiğinizi çizin ve birkaç cümleyle anlatın.'],
+                   'giris': 'Lastik Ördek Günü her yıl 13 Ocak’ta kutlanır. Sarı lastik ördek, banyo vaktini eğlenceye çeviren en sevilen '
+                            'oyuncaklardan biridir. Bu gün ördeğinizi boyayabilir, ona bir isim verebilir ya da kendi ördek ailenizi '
+                            'tasarlayabilirsiniz.',
+                   'h1': 'Lastik Ördek Günü etkinlikleri: banyo, köpük, ördek ailesi ve oyuncak tekne kâğıtları (ücretsiz)',
+                   'ipucu': 'Kâğıtlarda yazı ve rakam yok. Banyoda bir lastik ördeği suya bırakın: neden batmıyor? İçindeki hava onu '
+                            'yüzdürür. Sonra ördeği kâğıda bakarak çizmeyi deneyin.',
+                   'slug': 'lastik-ordek-gunu',
+                   'tarih_metni': '13 Ocak 2027'},
+            'ur': {'aciklama': 'ربڑ کی بطخ کے دن کے مفت صفحے: جھاگ بھرے ٹب میں بطخ خاندان کا رنگ بھرنے کا صفحہ، پوسٹر کا سانچہ، ربڑ کی بطخ، '
+                               'کشتی، صابن، اسپنج اور بلبلوں کے کولاج ٹکڑے اور ڈرائنگ اور لکھنے کا ہوم ورک صفحہ۔',
+                   'ad': 'ربڑ کی بطخ کا دن (13 جنوری)',
+                   'fikirler': ['کولاج: بطخیں، کشتی اور بلبلے کاٹو؛ نیلے کارڈ پر لہردار پانی بنا کر سب کو پانی پر چپکاؤ۔',
+                                'پوسٹر: پٹی پر “ربڑ کی بطخ کا دن” لکھو اور بیچ میں اپنی سب سے مزے دار بطخ بناؤ: ٹوپی، عینک یا چوغے کے ساتھ۔',
+                                'رنگ بھرنا: بطخوں کو پیلا، نارنجی، گلابی یا نیلا رنگو؛ ٹب کے بلبلے سفید چھوڑو اور ان کے کنارے ہلکے نیلے رنگ '
+                                'سے رنگو۔',
+                                'ہوم ورک صفحہ: نہاتے وقت تمہیں سب سے زیادہ کیا کرنا پسند ہے، وہ بناؤ اور چند جملے لکھو۔'],
+                   'giris': 'ربڑ کی بطخ کا دن ہر سال 13 جنوری کو منایا جاتا ہے۔ پیلی ربڑ کی بطخ نہانے کے وقت کو مزے دار بنانے والے سب سے '
+                            'پسندیدہ کھلونوں میں سے ہے۔ اس دن تم اپنی بطخ کو رنگ سکتے ہو، اس کا نام رکھ سکتے ہو یا اپنا بطخ خاندان بنا سکتے '
+                            'ہو۔',
+                   'h1': 'ربڑ کی بطخ کے دن کی سرگرمیاں: نہانے، جھاگ، بطخ خاندان اور کھلونا کشتی کے مفت صفحے',
+                   'ipucu': 'صفحوں پر کوئی لفظ یا ہندسہ نہیں ہے۔ نہانے کے پانی میں ایک ربڑ کی بطخ ڈالیں: وہ ڈوبتی کیوں نہیں؟ اندر کی ہوا '
+                            'اسے تیراتی ہے۔ پھر بطخ کو دیکھ کر اسے بنانے کی کوشش کریں۔',
+                   'slug': 'national-rubber-ducky-day',
+                   'tarih_metni': '13 جنوری 2027'},
+            'zh': {'aciklama': '橡皮鸭日免费纸页：泡泡浴缸里的鸭子一家涂色页、海报模板、橡皮鸭、小船、肥皂、海绵和泡泡拼贴零件，以及画画写字作业纸。',
+                   'ad': '橡皮鸭日（1月13日）',
+                   'fikirler': ['拼贴：剪下小鸭、小船和泡泡；在蓝色卡纸上画出波浪水面，再把它们都贴在水面上。',
+                                '海报：在横幅上写“橡皮鸭日”，在中间画一只你最搞笑的小鸭：戴帽子、戴眼镜或披斗篷。',
+                                '涂色：把小鸭涂成黄色、橙色、粉色或蓝色；浴缸里的泡泡留白，边缘涂浅蓝色。',
+                                '作业纸：画出你洗澡时最喜欢做的事，再写几句话。'],
+                   'giris': '橡皮鸭日在每年的1月13日。黄色的橡皮鸭是最受喜爱的洗澡玩具之一，让洗澡时间变得很好玩。这一天你可以给小鸭涂色、给它起名字，或者设计一个自己的鸭子家庭。',
+                   'h1': '橡皮鸭日活动：免费的洗澡、泡泡、鸭子一家和玩具小船纸页',
+                   'ipucu': '纸页上没有文字和数字。把一只橡皮鸭放进洗澡水里：它为什么不会沉下去？是里面的空气让它浮起来。然后看着小鸭试着把它画下来。',
+                   'slug': 'national-rubber-ducky-day',
+                   'tarih_metni': '2027年1月13日'}},
+  'slug': 'lastik-ordek-gunu',
+  'tarih': '2027-01-13',
+  'ulkeler': []},
 ]
 
 # Eski günlere ödev kâğıdı fikri (4. kâğıt)
