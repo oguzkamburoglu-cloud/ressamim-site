@@ -85,6 +85,7 @@ SLUG = {
     'kolay-ayicik-cizimi': 'easy-teddy-bear-drawing',
     'kolay-kardan-adam-cizimi': 'easy-snowman-drawing',
     'kolay-ceylan-cizimi': 'easy-gazelle-drawing',
+    'kolay-zurafa-cizimi': 'easy-giraffe-drawing',
     'bakarak-cizen-cocuk': 'child-who-always-copies',
     'ne-cizeyim-diyen-cocuk': 'child-who-asks-what-to-draw',
     'aile-resmi': 'childs-family-drawing',
