@@ -87,6 +87,9 @@ PAKETLER = [
     {'slug': 'cicek-atolyesi-7-12', 'en': 'flower-studio-ages-7-12', 'yas': 2, 'tarif': [
         ('cicek-boyama', 'cicekli', 5, 20), ('cicek-boyama', 'cicekler', 4, 40), ('adim-adim-cizim', 't-cicek', 4, 10),
         ('simetri-tamamlama', 't-cicek', 3, 10), ('sayilarla-boyama', 't-cicek', 2, 10), ('mandala-boyama', 'zor', 2, 30)]},
+    {'slug': 'kus-bahcesi-3-5', 'en': 'bird-garden-ages-3-5', 'yas': 0, 'tarif': [
+        ('hayvan-boyama', 'kuslar', 11, 20), ('noktalari-birlestir', 't-hayvan', 3, 30), ('sayilarla-boyama', 't-hayvan', 3, 20),
+        ('labirent', 'kolay', 3, 20)]},
 ]
 
 _SIRA = DILLER
@@ -115,6 +118,13 @@ def _k(*konular):
 
 
 METIN = {
+    'kus-bahcesi-3-5': (
+        _d('Kuş bahçesi', 'Bird Garden', 'Jardín de pájaros', 'Jardin des oiseaux', 'Jardim dos pássaros',
+           'Птичий сад', '鸟儿花园', 'पक्षियों का बगीचा', 'পাখির বাগান', 'حديقة الطيور', 'پرندوں کا باغ'),
+        _k('Büyük ve kolay kuş boyamaları', 'Big, easy birds to color', 'Pájaros grandes y fáciles para colorear',
+           'Grands oiseaux faciles à colorier', 'Pássaros grandes e fáceis para colorir', 'Большие простые раскраски с птицами',
+           '大而简单的鸟儿涂色', 'बड़े और आसान पक्षी रंगो', 'বড় আর সহজ পাখি রং করো', 'طيور كبيرة وسهلة للتلوين',
+           'بڑے اور آسان پرندے رنگو')),
     'cicek-atolyesi-7-12': (
         _d('Çiçek atölyesi', 'Flower Studio', 'Taller de flores', 'Atelier fleurs', 'Oficina de flores',
            'Цветочная мастерская', '花朵画室', 'फूलों की कार्यशाला', 'ফুলের কর্মশালা', 'ورشة الزهور', 'پھولوں کی ورکشاپ'),

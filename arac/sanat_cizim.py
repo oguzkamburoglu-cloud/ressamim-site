@@ -4197,6 +4197,273 @@ def kagit_tabak_balik():
     return kes_kagit(g(kal, kal=1.0) + kes + mak + g(ornek, kal=0.7) + g(adim, kal=0.6) + oklar)
 
 
+def ekose():
+    """Ekose (tartan, İskoçya): yünlü kumaşta dikey ve yatay renkli şeritler birbirini keser; kesiştikleri yerde
+    karışık renkli kareler çıkar. Aynı şerit sırası hem enine hem boyuna tekrar eder. Burada geniş, orta ve ince
+    şeritlerle bir atkı; altta saçaklar."""
+    o = '<rect x="24" y="50" width="162" height="200"/>'
+    band = ''
+    # tekrar eden şerit düzeni (başlangıç, genişlik), 54 mm'de bir
+    dz = [(0, 16), (24, 7), (38, 4)]
+    for t in range(3):
+        for b, w in dz:
+            x = 24 + t * 54 + b
+            if x + w <= 186:
+                band += f'<rect x="{x}" y="50" width="{w}" height="200" fill="none"/>'
+    for t in range(4):
+        for b, w in dz:
+            y = 50 + t * 54 + b
+            if y + w <= 250:
+                band += f'<rect x="24" y="{y}" width="162" height="{w}" fill="none"/>'
+    ince = ''
+    for t in range(3):
+        x = 24 + t * 54 + 50
+        if x < 186:
+            ince += f'<path d="M{x},50 L{x},250" fill="none" stroke-dasharray="2 1.2"/>'
+    for t in range(4):
+        y = 50 + t * 54 + 50
+        if y < 250:
+            ince += f'<path d="M24,{y} L186,{y}" fill="none" stroke-dasharray="2 1.2"/>'
+    sac = ''.join(f'<path d="M{x},250 L{x - 1},266 M{x + 3},250 L{x + 4},266" fill="none"/>' for x in range(28, 184, 8))
+    return boyama(g(o, kal=1.1) + g(band, kal=0.8) + g(ince, kal=0.5) + g(sac, kal=0.6))
+
+
+def hawaii_yorgani():
+    """Hawaii yorganı (kapa kuiki): tek renk kumaştan kâğıt keser gibi katlanıp kesilen büyük bir desen, beyaz
+    zeminin üstüne dikilir. En sevilen motif ekmek ağacı (ulu) yaprağıdır. Ortada sekiz yapraklı madalyon,
+    kenarda yapraklı bir sarmaşık bordür; desenin çevresinde dalga dalga 'yankı' dikişleri."""
+    o = '<rect x="24" y="52" width="162" height="216" rx="3"/>' + '<rect x="32" y="60" width="146" height="200" rx="2" fill="none"/>'
+    cx, cy = 105, 160
+    sag = [(5, -12), (12, -20), (20, -18), (14, -30), (24, -38), (17, -46), (24, -56), (12, -60), (8, -70), (2, -74)]
+    pts = [(0, -8)] + sag + [(0, -78)] + [(-x, y) for x, y in reversed(sag)]
+    yap = ''
+    for k in range(8):
+        a = k * 45
+        yap += f'<g transform="translate({cx} {cy}) rotate({a}) scale(0.6 0.82)">' + poly(pts) + '</g>'
+        yap += f'<g transform="translate({cx} {cy}) rotate({a}) scale(0.6 0.82)"><path d="M0,-10 L0,-66" fill="none"/></g>'
+    orta = daire(cx, cy, 12) + daire(cx, cy, 5)
+    yanki = ''.join(daire(cx, cy, r, ' fill="none" stroke-dasharray="1.6 1.6"') for r in (68, 72))
+    bord = ''
+    for x0, y0, x1, y1 in ((40, 66, 170, 66), (40, 254, 170, 254)):
+        d = f'M{x0},{y0}'
+        for k in range(13):
+            d += f' q5,{-4 if k % 2 else 4} 10,0'
+        bord += f'<path d="{d}" fill="none"/>'
+        for k in range(13):
+            x = x0 + 5 + k * 10
+            bord += yaprak(x, y0, 0, 6, -60 if k % 2 else 60, 2.2) if y0 < 100 else yaprak(x, y0, 0, 6, 60 if k % 2 else -60, 2.2)
+    for x0 in (38, 172):
+        d = f'M{x0},74'
+        for k in range(17):
+            d += f' q{-4 if k % 2 else 4},5 0,10.4'
+        bord += f'<path d="{d}" fill="none"/>'
+    kose = ''.join(daire(x, y, 4) + ''.join(yaprak(x, y, 4, 9, a, 2.4) for a in range(0, 360, 90)) for x, y in ((40, 66), (170, 66), (40, 254), (170, 254)))
+    return boyama(g(o, kal=1.0) + g(bord, kal=0.7) + g(kose, kal=0.7) + g(yanki, kal=0.5) + g(yap, kal=1.0) + g(orta, kal=0.9))
+
+
+def pipetle_ufleme():
+    """Pipetle boya üfleme: kâğıda sulu boyadan bir damla koy, pipetle üfle; boya ince kollara ayrılarak dallanır.
+    Üstte pipet, damla ve üflenmiş renkli örnekler. Altta üflenen boyanın saç ve dal olacağı sahne: iki ağaç
+    gövdesi ve saçı olmayan iki gülen yüz. Üflenmiş dallar önce kesik çizgiyle gösterildi."""
+    def dal(x, y, a, L, n, renk=None):
+        if n == 0 or L < 3:
+            return ''
+        import math as _m
+        x2, y2 = x + L * _m.cos(_m.radians(a)), y + L * _m.sin(_m.radians(a))
+        st = f' stroke="{renk}"' if renk else ' stroke-dasharray="1.6 1.2"'
+        s_ = f'<path d="M{f(x)},{f(y)} L{f(x2)},{f(y2)}" fill="none"{st}/>'
+        return s_ + dal(x2, y2, a - 26, L * 0.68, n - 1, renk) + dal(x2, y2, a + 24, L * 0.7, n - 1, renk)
+    ust = '<rect x="24" y="50" width="162" height="50" rx="4" fill="none" stroke="#ccc" stroke-width="0.6"/>'
+    ust += ('<path d="M30,66 L66,80" fill="none" stroke="#E5484D" stroke-width="2.6" stroke-linecap="round"/>'
+            '<path d="M30,66 L66,80" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3"/>')
+    ust += f'<circle cx="76" cy="84" r="4" fill="{MAVI}" stroke="none"/>'
+    ust += ''.join(f'<path d="M{70 + k * 3},{74 - k * 2} q2,-2 4,0" fill="none" stroke="#999" stroke-width="0.5"/>' for k in range(3))
+    ust += S._ok(92, 76, 6)
+    ust += '<g stroke-width="0.9" stroke-linecap="round">' + dal(122, 96, -90, 18, 5, MAVI) + dal(164, 96, -95, 16, 5, MOR) + '</g>'
+    alt = '<rect x="24" y="106" width="162" height="162" rx="4"/>'
+    alt += '<path d="M24,240 C70,232 130,246 186,236 L186,268 L24,268 Z"/>'
+    govde = '<path d="M50,240 L54,196 L48,184 M54,196 L60,182 M54,196 L58,240" fill="none"/>'
+    govde += '<path d="M48,240 C52,226 52,210 52,196 L56,196 C56,212 58,228 60,240 Z"/>'
+    govde += '<path d="M152,238 C156,222 156,206 156,192 L160,192 C160,208 162,222 166,238 Z"/>'
+    yuz = ''
+    for x, y in ((92, 206), (124, 206)):
+        yuz += daire(x, y, 14) + daire(x - 5, y - 3, 1.6, ' fill="#222"') + daire(x + 5, y - 3, 1.6, ' fill="#222"')
+        yuz += f'<path d="M{x - 6},{y + 4} C{x - 3},{y + 9} {x + 3},{y + 9} {x + 6},{y + 4}" fill="none"/>'
+        yuz += f'<path d="M{x - 8},{y + 14} L{x - 12},{y + 34} L{x + 12},{y + 34} L{x + 8},{y + 14} Z"/>'
+    orn = '<g stroke="#888" stroke-width="0.6">' + dal(54, 196, -100, 22, 5) + dal(92, 192, -110, 14, 4) + dal(92, 192, -70, 14, 4) + '</g>'
+    return boyama(g(ust, kal=0.6) + g(alt, kal=1.0) + g(govde, kal=0.9) + g(yuz, kal=0.9) + orn)
+
+
+def ip_ile_boyama():
+    """İple boyama (ip çekme): bir ipi boyaya batırıp kâğıdın bir yarısına kıvrımlı koy, kâğıdı kapat, elinle
+    bastırırken ipi çek. Açınca iki yanı aynı, kelebek ya da çiçek gibi süslü bir şekil çıkar. Üstte adımlar ve
+    renkli bir örnek; altta ortadan katlanmış kâğıt üstünde boyanacak büyük aynalı ip desenleri."""
+    ust = ''
+    for i, x in enumerate((24, 80, 136)):
+        ust += f'<rect x="{x}" y="50" width="50" height="50" rx="4" fill="none" stroke="#ccc" stroke-width="0.6"/>'
+    ust += ('<rect x="34" y="60" width="30" height="34" fill="#fff" stroke="#222" stroke-width="0.6"/>'
+            '<path d="M49,60 L49,94" fill="none" stroke="#3D7FE0" stroke-width="0.6" stroke-dasharray="4 1.4 0.8 1.4"/>'
+            f'<path d="M50,90 C60,82 52,74 60,68 C56,64 58,60 62,56" fill="none" stroke="{MOR}" stroke-width="1.2"/>')
+    ust += ('<path d="M94,62 L120,62 L120,94 L94,94 Z" fill="#fff" stroke="#222" stroke-width="0.6"/>'
+            f'<path d="M120,60 C126,56 128,52 130,52" fill="none" stroke="{MOR}" stroke-width="1.2"/>'
+            + S._ok(124, 56, 5))
+    ust += f'<g fill="none" stroke-width="1.1"><path d="M161,94 C150,82 140,84 144,72 C148,62 156,70 161,60" stroke="{MOR}"/>'
+    ust += f'<path d="M161,94 C172,82 182,84 178,72 C174,62 166,70 161,60" stroke="{MOR}"/>'
+    ust += f'<path d="M161,90 C154,84 150,76 156,74" stroke="{KIRMIZI}"/><path d="M161,90 C168,84 172,76 166,74" stroke="{KIRMIZI}"/></g>'
+    ust += ''.join(S._ok(x, 75, 4) for x in (77, 133))
+    alt = '<rect x="24" y="106" width="162" height="162" rx="4"/>' + katla('M105,108 L105,266')
+
+    def ayna(d):
+        return f'<path d="{d}" fill="none"/><path d="{d}" fill="none" transform="translate(210 0) scale(-1 1)"/>'
+    desen = ''
+    desen += ayna('M105,250 C92,236 70,244 64,226 C58,208 86,206 90,220 C92,230 80,232 78,224')
+    desen += ayna('M105,228 C96,206 60,206 52,184 C44,160 74,150 84,166 C92,178 80,190 72,182')
+    desen += ayna('M105,196 C98,176 76,170 80,150 C84,130 104,138 98,152')
+    desen += ayna('M105,150 C96,140 88,124 96,114 C102,108 110,114 104,122')
+    desen += ayna('M105,236 C86,224 54,232 40,216 C30,204 40,188 52,196')
+    desen += ayna('M105,170 C80,170 60,132 42,138 C30,142 32,158 44,156')
+    return boyama(g(ust, kal=0.6) + g(alt, kal=1.0) + g(desen, kal=1.2))
+
+
+def van_gogh_sandalye():
+    """Vincent'in Sandalyesi (Vincent van Gogh, 1888) esinli yeniden çizim: kırmızı karo döşemede, hasır oturaklı
+    basit tahta bir sandalye; oturakta pipo ve tütün kesesi. Arkada köşede filizlenmiş soğanlarla dolu bir
+    kutu ve bir kapı. Van Gogh Arles'daki sarı evinde kendi sandalyesini çizdi."""
+    o = '<rect x="24" y="50" width="162" height="220"/>'
+    duvar = '<path d="M24,50 L186,50 L186,142 L24,150 Z"/>'
+    kapi = '<path d="M30,50 L30,149 L70,147 L70,50" fill="none"/><path d="M36,60 L64,60 L64,100 L36,100 Z M36,108 L64,108 L64,140 L36,141 Z" fill="none"/>'
+    kapi += daire(66, 122, 1.6)
+    yer = '<path d="M24,150 L186,142 L186,270 L24,270 Z"/>'
+    karo = ''
+    for k in range(-6, 14):
+        x0 = 24 + k * 16
+        karo += f'<path d="M{x0},150 L{x0 + 80},270" fill="none"/>'
+        karo += f'<path d="M{x0 + 110},145 L{x0 + 30},270" fill="none"/>'
+    karo = f'<g clip-path="url(#vgs)">{karo}</g>'
+    klip = '<defs><clipPath id="vgs"><path d="M24,150 L186,142 L186,270 L24,270 Z"/></clipPath></defs>'
+    kutu = '<path d="M140,128 L178,126 L180,150 L142,152 Z"/><path d="M140,128 L148,120 L184,118 L178,126" fill="#fff"/>'
+    sogan = ''
+    for x in (148, 158, 168):
+        sogan += f'<ellipse cx="{x}" cy="124" rx="5" ry="4"/>'
+        sogan += f'<path d="M{x},120 C{x - 2},112 {x - 1},106 {x - 3},100 M{x},120 C{x + 2},110 {x + 4},106 {x + 5},102" fill="none"/>'
+    bacak = ('<path d="M66,246 L70,186 L76,186 L72,248 Z"/>'
+             '<path d="M140,246 L134,186 L140,186 L146,248 Z"/>'
+             '<path d="M86,222 L90,180 L95,180 L91,224 Z"/>'
+             '<path d="M120,222 L116,180 L121,180 L125,224 Z"/>')
+    cap = '<path d="M72,228 L142,230 L142,234 L72,232 Z"/><path d="M90,210 L122,210 L122,213 L90,213 Z"/>'
+    arka = ('<path d="M86,180 L84,92 L90,92 L92,180 Z"/><path d="M120,180 L122,92 L128,92 L126,180 Z"/>'
+            '<path d="M86,110 L124,110 L124,116 L86,116 Z"/><path d="M86,134 L124,134 L124,140 L86,140 Z"/>')
+    oturak = '<path d="M68,186 L92,170 L124,170 L146,186 Z"/>'
+    hasir = ''.join(f'<path d="M{70 + k * 7.6},{185} L{92 + k * 3.2},{171}" fill="none"/>' for k in range(10))
+    pipo = ('<path d="M96,178 L118,174 L118,177 L98,181 Z"/><path d="M116,170 L124,169 L124,178 L117,179 Z"/>'
+            '<path d="M102,182 C100,176 108,174 112,178 C114,182 108,186 102,182 Z"/>')
+    imza = '<path d="M146,124 L150,118 L154,124 M156,118 L156,124" fill="none"/>'
+    return boyama(klip + g(o, kal=0.9) + g(duvar, kal=0.9) + g(kapi, kal=0.8) + g(yer, kal=0.9) + g(karo, kal=0.55)
+                  + g(kutu, kal=0.8) + g(sogan, kal=0.7) + g(bacak + cap, kal=0.95) + g(arka, kal=0.95) + g(oturak, kal=1.0)
+                  + g(hasir, kal=0.5) + g(pipo, kal=0.8) + g(imza, kal=0.4))
+
+
+def klee_senecio():
+    """Senecio (Paul Klee, 1922) esinli yeniden çizim: sayfayı dolduran yuvarlak bir yüz, içi dikey ve yatay
+    çizgilerle renkli yamalara bölünmüş. Bir kaş kocaman bir kemer, gözler daire ve içinde küçük kare, ağız
+    küçücük bir dikdörtgen. Arkada kareli bir zemin ve altta boyun."""
+    import math as _m
+    o = '<rect x="24" y="50" width="162" height="220"/>'
+    zem = ''
+    for x in (60, 150):
+        zem += f'<path d="M{x},50 L{x},270" fill="none"/>'
+    for y in (100, 240):
+        zem += f'<path d="M24,{y} L186,{y}" fill="none"/>'
+    cx, cy, r = 105, 150, 66
+    boyun = '<path d="M88,206 L86,270 L124,270 L122,206 Z"/><path d="M86,244 L124,244" fill="none"/>'
+    yuz = daire(cx, cy, r)
+    bol = ''
+    for x in (70, 105, 140):
+        h = _m.sqrt(r * r - (x - cx) ** 2)
+        bol += f'<path d="M{x},{f(cy - h)} L{x},{f(cy + h)}" fill="none"/>'
+    for y in (112, 178):
+        w = _m.sqrt(r * r - (y - cy) ** 2)
+        bol += f'<path d="M{f(cx - w)},{y} L{f(cx + w)},{y}" fill="none"/>'
+    kas = '<path d="M112,128 C114,104 138,98 150,112" fill="none"/>'
+    goz = daire(82, 136, 11) + daire(132, 136, 11)
+    goz += '<rect x="78" y="132" width="8" height="8"/>' + poly([(132, 130), (137, 140), (127, 140)])
+    burun = '<path d="M107,142 C110,152 110,160 104,166" fill="none"/>'
+    agiz = '<rect x="98" y="180" width="14" height="6"/>'
+    yanak = daire(72, 170, 6) + daire(140, 170, 6)
+    return boyama(g(o, kal=0.9) + g(zem, kal=0.7) + g(boyun, kal=1.0) + g(yuz, kal=1.2) + g(bol, kal=0.6)
+                  + g(kas, kal=1.1) + g(goz, kal=1.0) + g(burun + agiz + yanak, kal=0.9))
+
+
+def origami_penguen():
+    """Origami penguen: bir yüzü siyah, bir yüzü beyaz kare kâğıttan altı adımda. Kareyi baklava gibi koy, ortadan
+    katlayıp aç; iki yanı ortaya katla (beyaz göbek görünür); alt ucu yukarı katla; üst ucu aşağı katla (baş ve
+    gaga); ikiye katla ve çevir; göz çiz."""
+    o = ''
+    kutular = [(22, 50), (84, 50), (146, 50), (22, 152), (84, 152), (146, 152)]
+    for i, (x, y) in enumerate(kutular):
+        o += f'<rect x="{x}" y="{y}" width="56" height="92" rx="4" fill="none" stroke="#ccc" stroke-width="0.6"/>'
+        o += f'<circle cx="{x + 7}" cy="{y + 7}" r="4.2" fill="#C8553D" stroke="none"/>'
+        o += f'<text x="{x + 7}" y="{y + 9.2}" text-anchor="middle" font-family="\'Baloo 2\', sans-serif" font-weight="800" font-size="6" fill="#fff">{i + 1}</text>'
+    Sy, B = '#3A3F4B', '#fff'
+    a = []
+    a.append(f'<path d="M50,70 L70,96 L50,122 L30,96 Z" fill="{Sy}"/>' + katla('M50,70 L50,122'))
+    a.append(f'<path d="M112,70 L132,96 L112,122 L92,96 Z" fill="{B}"/>' + katla('M112,70 L104,96 L112,122') + katla('M112,70 L120,96 L112,122')
+             + '<path d="M95,104 C98,110 102,110 105,104" fill="none" stroke="#3D7FE0" stroke-width="0.7"/>'
+             + '<path d="M129,104 C126,110 122,110 119,104" fill="none" stroke="#3D7FE0" stroke-width="0.7"/>')
+    a.append(f'<path d="M174,70 L182,96 L174,122 L166,96 Z" fill="{B}"/><path d="M174,70 L166,96 L158,96 Z M174,70 L182,96 L190,96 Z" fill="{Sy}"/>'
+             + f'<path d="M166,96 L174,122 L158,96 Z M182,96 L174,122 L190,96 Z" fill="{Sy}"/>' + katla('M166,112 L182,112')
+             + '<path d="M174,124 C178,120 178,116 174,113" fill="none" stroke="#3D7FE0" stroke-width="0.7"/>')
+    a.append(f'<path d="M50,172 L58,198 L50,210 L42,198 Z" fill="{B}"/><path d="M50,172 L42,198 L34,198 L46,214 L50,210 Z M50,172 L58,198 L66,198 L54,214 L50,210 Z" fill="{Sy}"/>'
+             + '<path d="M44,212 L56,212 L50,220 Z" fill="#F28C28"/>' + katla('M44,184 L56,184')
+             + '<path d="M50,168 C46,172 46,178 50,182" fill="none" stroke="#3D7FE0" stroke-width="0.7"/>')
+    a.append(f'<path d="M104,184 L120,184 L122,198 L112,214 L102,198 Z" fill="{B}"/><path d="M104,184 L102,198 L94,198 L108,216 L112,214 L102,198 Z M120,184 L122,198 L130,198 L116,216 L112,214 L122,198 Z" fill="{Sy}"/>'
+             + f'<path d="M104,184 L120,184 L112,194 Z" fill="{Sy}"/><path d="M109,190 L115,190 L112,196 Z" fill="#F28C28"/>'
+             + '<path d="M108,218 L116,218 L112,224 Z" fill="#F28C28"/>')
+    a.append(f'<path d="M166,182 L182,182 L186,198 L174,218 L162,198 Z" fill="{Sy}"/><path d="M168,190 L180,190 L182,200 L174,214 L166,200 Z" fill="{B}"/>'
+             + '<path d="M171,188 L177,188 L174,194 Z" fill="#F28C28"/>' + daire(169, 185, 1.4, ' fill="#fff"') + daire(179, 185, 1.4, ' fill="#fff"')
+             + daire(169, 185, 0.6, ' fill="#222"') + daire(179, 185, 0.6, ' fill="#222"')
+             + '<path d="M166,218 L172,218 L169,222 Z M176,218 L182,218 L179,222 Z" fill="#F28C28"/>')
+    oklar = ''.join(S._ok(x, y, 5) for x, y in ((79.5, 96), (141.5, 96), (79.5, 198), (141.5, 198)))
+    alt = '<rect x="60" y="250" width="11" height="22" fill="#3A3F4B" stroke="#222" stroke-width="0.6"/><rect x="71" y="250" width="11" height="22" fill="#fff" stroke="#222" stroke-width="0.6"/>'
+    alt += '<g transform="translate(96 261)">' + S._ok(-6, 0, 6) + '</g>'
+    alt += '<g transform="translate(116 246)" stroke="#222" stroke-width="0.6"><path d="M11,0 L20,14 L11,28 L2,14 Z" fill="#3A3F4B"/><path d="M11,8 L15,16 L11,24 L7,16 Z" fill="#fff"/></g>'
+    return S.kagit(S.isaret('adim_adim'), g(o + ''.join(a), kal=0.9) + oklar + alt)
+
+
+def yirtma_kolaj():
+    """Yırtma kolaj: renkli kâğıtları makas kullanmadan elle yırtıp parçaları yapıştırarak resim yapmak. Yırtık
+    kenarlar tüylü ve yumuşak görünür. Üstte yırtılmış renkli şeritler; altta yırtık kenarlı bölgelerden oluşan
+    bir manzara kalıbı: gökyüzü, güneş, iki dağ, tepeler, deniz ve bir tekne."""
+    import random
+    rnd = random.Random(30)
+
+    def yirtik(x0, y0, x1, y1, n=16, s_=1.6):
+        pts = []
+        for k in range(n + 1):
+            t = k / n
+            pts.append((x0 + (x1 - x0) * t + (rnd.random() - .5) * s_, y0 + (y1 - y0) * t + (rnd.random() - .5) * s_))
+        return pts
+    ust = ''
+    for i, r in enumerate((KIRMIZI, SARI, MAVI, YESIL)):
+        x = 30 + i * 38
+        p = yirtik(x, 54, x + 30, 56, 10) + yirtik(x + 32, 74, x, 76, 10)
+        ust += poly(p, ek=f'{_renkli(r)} stroke="none" opacity="0.85"')
+    el = ('<path d="M170,60 C176,56 182,60 180,66 L176,76 L166,72 Z"/>'
+          '<path d="M166,72 L160,80" fill="none"/>')
+    cer = '<rect x="24" y="84" width="162" height="184" rx="4"/>'
+    gun = poly(yirtik(140, 100, 140, 100, 1, 0)) if False else ''
+    gun = poly([(150 + 16 * math.cos(math.radians(a)) + (rnd.random() - .5) * 2, 112 + 16 * math.sin(math.radians(a)) + (rnd.random() - .5) * 2) for a in range(0, 360, 15)])
+    dag = poly(yirtik(24, 190, 70, 118, 14) + yirtik(70, 118, 124, 190, 14), kapali=True)
+    dag2 = poly(yirtik(90, 190, 132, 140, 12) + yirtik(132, 140, 186, 184, 12) + [(186, 190)], kapali=True)
+    tepe = poly(yirtik(24, 196, 186, 188, 24) + [(186, 214)] + yirtik(186, 214, 24, 218, 24), kapali=True)
+    deniz = poly(yirtik(24, 222, 186, 218, 24) + [(186, 268), (24, 268)], kapali=True)
+    tekne = '<path d="M84,236 L124,236 L116,248 L92,248 Z"/><path d="M104,236 L104,206 L122,232 Z"/>'
+    dalga = ''.join(f'<path d="M{x},{y} q4,-3 8,0" fill="none"/>' for x, y in ((40, 252), (140, 246), (160, 258), (56, 262)))
+    bulut = poly(yirtik(40, 110, 76, 108, 10) + yirtik(76, 100, 40, 100, 10))
+    return kes_kagit(g(ust, kal=0.5) + g(el, kal=0.6) + g(cer, kal=1.0) + g(gun + bulut, kal=0.9) + g(dag + dag2, kal=0.9)
+                     + g(tepe, kal=0.9) + g(deniz, kal=0.9) + g(tekne + dalga, kal=0.9))
+
+
 KAGITLAR = {
     'rangoli': rangoli, 'alpana': alpana, 'papel-picado': papel_picado, 'cini': cini, 'geometrik-yildiz': geometrik,
     'hohloma': hohloma, 'azulejo': azulejo, 'cin-kagit-kesme': jianzhi,
@@ -4245,4 +4512,7 @@ KAGITLAR = {
     'sadu-dokuma': sadu_dokuma, 'kantha-nakisi': kantha_nakisi, 'tuzlu-suluboya': tuzlu_suluboya,
     'sunger-boyama': sunger_boyama, 'gece-kafe-terasi': van_gogh_kafe, 'kedi-ve-kus': klee_kedi_kus,
     'origami-kedi': origami_kedi, 'kagit-tabak-balik': kagit_tabak_balik,
+    'ekose': ekose, 'hawaii-yorgani': hawaii_yorgani, 'pipetle-ufleme': pipetle_ufleme,
+    'ip-ile-boyama': ip_ile_boyama, 'vincentin-sandalyesi': van_gogh_sandalye, 'senecio': klee_senecio,
+    'origami-penguen': origami_penguen, 'yirtma-kolaj': yirtma_kolaj,
 }

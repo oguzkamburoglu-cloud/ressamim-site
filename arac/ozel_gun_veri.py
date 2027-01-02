@@ -2803,6 +2803,191 @@ GUNLER = [
   'slug': 'lastik-ordek-gunu',
   'tarih': '2027-01-13',
   'ulkeler': []},
+ {'metin': {'ar': {'aciklama': 'أوراق مجانية ليوم السنجاب: صفحة تلوين لعائلة سناجب في حديقة مثلجة، وقالب ملصق، وقطع كولاج للسنجاب وثمرة '
+                               'البلوط وكوز الصنوبر والجوز والورقة، وورقة واجب للرسم والكتابة.',
+                   'ad': 'يوم السنجاب (21 يناير)',
+                   'fikirler': ['كولاج: قص السناجب وثمار البلوط والأوراق، وارسم جذع شجرة على كرتونة بنية والصقها كلها على الأغصان.',
+                                'ملصق: اكتب على الشريط «يوم السنجاب» وارسم في الوسط سنجابًا بذيل ضخم وأضف حوله ثمار البلوط.',
+                                'تلوين: لوّن السناجب بالبرتقالي أو البني أو الرمادي، واترك الأرض المثلجة بيضاء ولوّن السماء بالأزرق الفاتح.',
+                                'ورقة الواجب: ارسم المكان الذي يخبّئ فيه السنجاب طعامه للشتاء واكتب بضع جمل.'],
+                   'giris': 'يُحتفل بيوم السنجاب كل عام في 21 يناير. تخبّئ السناجب البلوط والجوز في الخريف استعدادًا للشتاء، وذيلها الكثيف '
+                            'يساعدها على التوازن. في هذا اليوم يمكنك أن تلوّن سنجابًا أو تختار له اسمًا أو تصمم غابتك الشتوية الخاصة.',
+                   'h1': 'أنشطة يوم السنجاب: أوراق مجانية لحديقة الشتاء والبلوط وكوز الصنوبر وعائلة السناجب',
+                   'ipucu': 'لا توجد كلمات أو أرقام في الأوراق. إذا رأيتم سنجابًا في الحديقة فانظروا إلى ذيله: يستخدمه للتوازن عندما يجري '
+                            'ويقفز. ثم حاولوا رسم الذيل مثل علامة استفهام كبيرة.',
+                   'slug': 'squirrel-appreciation-day',
+                   'tarih_metni': '21 يناير 2027'},
+            'bn': {'aciklama': 'কাঠবিড়ালি দিবসের বিনামূল্যের পাতা: বরফঢাকা পার্কে কাঠবিড়ালি পরিবারের রং করার পাতা, পোস্টারের ছাঁচ, '
+                               'কাঠবিড়ালি, ওক ফল, পাইন কোন, আখরোট আর পাতার কোলাজ টুকরো আর আঁকা-লেখার বাড়ির কাজের পাতা।',
+                   'ad': 'কাঠবিড়ালি দিবস (২১ জানুয়ারি)',
+                   'fikirler': ['কোলাজ: কাঠবিড়ালি, ওক ফল আর পাতা কাটো; বাদামি কার্ডে গাছের গুঁড়ি এঁকে সবগুলো ডালে আটকাও।',
+                                'পোস্টার: পট্টিতে “কাঠবিড়ালি দিবস” লেখো, মাঝে বিশাল লেজওয়ালা একটি কাঠবিড়ালি আঁকো আর চারপাশে ওক ফল দাও।',
+                                'রং করা: কাঠবিড়ালিদের কমলা, বাদামি বা ধূসর রং করো; বরফের মাটি সাদা রেখে আকাশ হালকা নীল করো।',
+                                'বাড়ির কাজের পাতা: কাঠবিড়ালি শীতের খাবার কোথায় লুকায় তা আঁকো আর কয়েকটি বাক্য লেখো।'],
+                   'giris': 'কাঠবিড়ালি দিবস প্রতি বছর ২১ জানুয়ারি পালিত হয়। শীতের প্রস্তুতির জন্য কাঠবিড়ালিরা শরতে ওক ফল আর বাদাম '
+                            'লুকিয়ে রাখে, আর তাদের ঝাঁকড়া লেজ ভারসাম্য রাখতে সাহায্য করে। এই দিনে তুমি একটি কাঠবিড়ালি রং করতে পারো, তার '
+                            'নাম দিতে পারো বা নিজের শীতের বন আঁকতে পারো।',
+                   'h1': 'কাঠবিড়ালি দিবসের কাজ: শীতের পার্ক, ওক ফল, পাইন কোন আর কাঠবিড়ালি পরিবারের বিনামূল্যের পাতা',
+                   'ipucu': 'পাতাগুলোতে কোনো শব্দ বা সংখ্যা নেই। পার্কে কাঠবিড়ালি দেখলে তার লেজ দেখুন: দৌড়ানো আর লাফানোর সময় সে লেজ '
+                            'দিয়ে ভারসাম্য রাখে। তারপর লেজটা একটা বড় প্রশ্নচিহ্নের মতো আঁকার চেষ্টা করুন।',
+                   'slug': 'squirrel-appreciation-day',
+                   'tarih_metni': '২১ জানুয়ারি ২০২৭'},
+            'en': {'aciklama': 'Free Squirrel Appreciation Day pages: a squirrel family coloring page in a snowy park, a poster template, '
+                               'squirrel, acorn, pine cone, walnut and leaf collage pieces, and a draw-and-write homework page.',
+                   'ad': 'Squirrel Appreciation Day (January 21)',
+                   'fikirler': ['Collage: Cut out the squirrels, acorns and leaves; draw a tree trunk on brown card and glue them all onto '
+                                'the branches.',
+                                'Poster: Write “Squirrel Day” on the top banner, draw a squirrel with a huge tail in the middle and add '
+                                'acorns around it.',
+                                'Coloring: Make the squirrels orange, brown or gray; leave the snowy ground white and color the sky light '
+                                'blue.',
+                                'Homework page: Draw where a squirrel hides its food for winter and write a few sentences about it.'],
+                   'giris': 'Squirrel Appreciation Day is celebrated every year on January 21. Squirrels hide acorns and nuts in autumn to '
+                            'get ready for winter, and their fluffy tails help them balance. Today you can color a squirrel, give it a name '
+                            'or design your own winter forest.',
+                   'h1': 'Squirrel Appreciation Day activities: free winter park, acorn, pine cone and squirrel family pages',
+                   'ipucu': 'The pages have no words or numbers. If you see a squirrel in the park, watch its tail: it uses it for balance '
+                            'when it runs and jumps. Then try drawing the tail like a big question mark.',
+                   'slug': 'squirrel-appreciation-day',
+                   'tarih_metni': 'January 21, 2027'},
+            'es': {'aciklama': 'Hojas gratis para el Día de la Ardilla: dibujo para colorear de una familia de ardillas en un parque '
+                               'nevado, plantilla de cartel, piezas de collage de ardilla, bellota, piña, nuez y hoja, y hoja de tarea para '
+                               'dibujar y escribir.',
+                   'ad': 'Día de la Ardilla (21 de enero)',
+                   'fikirler': ['Collage: Recorta las ardillas, las bellotas y las hojas; dibuja un tronco en una cartulina marrón y '
+                                'pégalas todas en las ramas.',
+                                'Cartel: Escribe “Día de la Ardilla” en la cinta de arriba, dibuja en el centro una ardilla con una cola '
+                                'enorme y añade bellotas alrededor.',
+                                'Colorear: Pinta las ardillas de naranja, marrón o gris; deja blanco el suelo nevado y colorea el cielo de '
+                                'azul claro.',
+                                'Hoja de tarea: Dibuja dónde esconde una ardilla su comida para el invierno y escribe unas frases.'],
+                   'giris': 'El Día de la Ardilla se celebra cada año el 21 de enero. Las ardillas esconden bellotas y nueces en otoño para '
+                            'prepararse para el invierno, y su cola esponjosa las ayuda a mantener el equilibrio. Hoy puedes colorear una '
+                            'ardilla, ponerle nombre o diseñar tu propio bosque de invierno.',
+                   'h1': 'Actividades del Día de la Ardilla: hojas gratis de parque invernal, bellotas, piñas y familia de ardillas',
+                   'ipucu': 'Las hojas no tienen palabras ni números. Si ves una ardilla en el parque, mira su cola: la usa para '
+                            'equilibrarse cuando corre y salta. Luego intenta dibujar la cola como un gran signo de interrogación.',
+                   'slug': 'squirrel-appreciation-day',
+                   'tarih_metni': '21 de enero de 2027'},
+            'fr': {'aciklama': 'Fiches gratuites pour la Journée de l’écureuil : coloriage d’une famille d’écureuils dans un parc enneigé, '
+                               'modèle d’affiche, pièces de collage écureuil, gland, pomme de pin, noix et feuille, et fiche de devoir '
+                               'dessin-écriture.',
+                   'ad': 'Journée de l’écureuil (21 janvier)',
+                   'fikirler': ['Collage : découpe les écureuils, les glands et les feuilles ; dessine un tronc sur un carton marron et '
+                                'colle-les tous sur les branches.',
+                                'Affiche : écris « Journée de l’écureuil » sur la bande du haut, dessine au milieu un écureuil avec une '
+                                'énorme queue et ajoute des glands autour.',
+                                'Coloriage : colorie les écureuils en orange, marron ou gris ; laisse le sol enneigé blanc et colorie le '
+                                'ciel en bleu clair.',
+                                'Fiche de devoir : dessine l’endroit où un écureuil cache sa nourriture pour l’hiver et écris quelques '
+                                'phrases.'],
+                   'giris': 'La Journée de l’écureuil est célébrée chaque année le 21 janvier. Les écureuils cachent des glands et des noix '
+                            'en automne pour se préparer à l’hiver, et leur queue touffue les aide à garder l’équilibre. Aujourd’hui, tu '
+                            'peux colorier un écureuil, lui donner un nom ou créer ta propre forêt d’hiver.',
+                   'h1': 'Activités de la Journée de l’écureuil : fiches gratuites parc d’hiver, glands, pommes de pin et famille '
+                         'd’écureuils',
+                   'ipucu': 'Les fiches n’ont ni mots ni chiffres. Si vous voyez un écureuil au parc, regardez sa queue : elle l’aide à '
+                            'garder l’équilibre quand il court et saute. Essayez ensuite de dessiner la queue comme un grand point '
+                            'd’interrogation.',
+                   'slug': 'squirrel-appreciation-day',
+                   'tarih_metni': '21 janvier 2027'},
+            'hi': {'aciklama': 'गिलहरी दिवस के मुफ़्त पन्ने: बर्फ़ीले पार्क में गिलहरी परिवार का रंग भरने का पन्ना, पोस्टर टेम्पलेट, '
+                               'गिलहरी, बलूत, चीड़ शंकु, अखरोट और पत्ती के कोलाज टुकड़े और चित्र बनाने व लिखने का होमवर्क पन्ना।',
+                   'ad': 'गिलहरी दिवस (21 जनवरी)',
+                   'fikirler': ['कोलाज: गिलहरियाँ, बलूत और पत्तियाँ काटो; भूरे कार्ड पर पेड़ का तना बनाकर सबको डालियों पर चिपकाओ।',
+                                'पोस्टर: पट्टी पर “गिलहरी दिवस” लिखो, बीच में बहुत बड़ी पूँछ वाली गिलहरी बनाओ और चारों ओर बलूत जोड़ो।',
+                                'रंग भरना: गिलहरियों को नारंगी, भूरा या सलेटी रंगो; बर्फ़ीली ज़मीन सफ़ेद छोड़ो और आसमान हल्का नीला रंगो।',
+                                'होमवर्क पन्ना: गिलहरी सर्दियों के लिए अपना खाना कहाँ छिपाती है, वह बनाओ और कुछ वाक्य लिखो।'],
+                   'giris': 'गिलहरी दिवस हर साल 21 जनवरी को मनाया जाता है। गिलहरियाँ सर्दी की तैयारी के लिए पतझड़ में बलूत और मेवे छिपाती '
+                            'हैं, और उनकी झबरी पूँछ संतुलन बनाने में मदद करती है। इस दिन तुम एक गिलहरी में रंग भर सकते हो, उसका नाम रख सकते '
+                            'हो या अपना सर्दियों का जंगल बना सकते हो।',
+                   'h1': 'गिलहरी दिवस गतिविधियाँ: सर्दियों का पार्क, बलूत, चीड़ शंकु और गिलहरी परिवार के मुफ़्त पन्ने',
+                   'ipucu': 'पन्नों पर कोई शब्द या अंक नहीं है। पार्क में गिलहरी दिखे तो उसकी पूँछ देखिए: दौड़ते और कूदते समय वह उसी से '
+                            'संतुलन बनाती है। फिर पूँछ को एक बड़े प्रश्नचिह्न की तरह बनाने की कोशिश कीजिए।',
+                   'slug': 'squirrel-appreciation-day',
+                   'tarih_metni': '21 जनवरी 2027'},
+            'pt': {'aciklama': 'Folhas grátis para o Dia do Esquilo: desenho para colorir de uma família de esquilos num parque com neve, '
+                               'modelo de cartaz, peças de colagem de esquilo, bolota, pinha, noz e folha, e folha de tarefa para desenhar '
+                               'e escrever.',
+                   'ad': 'Dia do Esquilo (21 de janeiro)',
+                   'fikirler': ['Colagem: recorte os esquilos, as bolotas e as folhas; desenhe um tronco num cartão marrom e cole tudo nos '
+                                'galhos.',
+                                'Cartaz: escreva “Dia do Esquilo” na faixa de cima, desenhe no meio um esquilo com uma cauda enorme e '
+                                'coloque bolotas em volta.',
+                                'Colorir: pinte os esquilos de laranja, marrom ou cinza; deixe o chão com neve branco e pinte o céu de '
+                                'azul-claro.',
+                                'Folha de tarefa: desenhe onde um esquilo esconde a comida para o inverno e escreva algumas frases.'],
+                   'giris': 'O Dia do Esquilo é comemorado todos os anos em 21 de janeiro. Os esquilos escondem bolotas e nozes no outono '
+                            'para se prepararem para o inverno, e a cauda fofa os ajuda a manter o equilíbrio. Hoje você pode colorir um '
+                            'esquilo, dar um nome a ele ou criar a sua própria floresta de inverno.',
+                   'h1': 'Atividades do Dia do Esquilo: folhas grátis de parque de inverno, bolotas, pinhas e família de esquilos',
+                   'ipucu': 'As folhas não têm palavras nem números. Se vir um esquilo no parque, olhe para a cauda: ele a usa para se '
+                            'equilibrar quando corre e pula. Depois tente desenhar a cauda como um grande ponto de interrogação.',
+                   'slug': 'squirrel-appreciation-day',
+                   'tarih_metni': '21 de janeiro de 2027'},
+            'ru': {'aciklama': 'Бесплатные листы ко Дню белки: раскраска с семьёй белок в заснеженном парке, шаблон плаката, детали для '
+                               'коллажа — белки, жёлуди, шишка, орех и листья — и лист для рисования и письма.',
+                   'ad': 'День белки (21 января)',
+                   'fikirler': ['Коллаж: вырежи белок, жёлуди и листья; нарисуй ствол дерева на коричневом картоне и наклей всё на ветки.',
+                                'Плакат: напиши на ленте «День белки», а в середине нарисуй белку с огромным хвостом и добавь вокруг '
+                                'жёлуди.',
+                                'Раскраска: сделай белок рыжими, коричневыми или серыми; снег оставь белым, а небо раскрась светло-голубым.',
+                                'Лист для заданий: нарисуй, где белка прячет еду на зиму, и напиши пару предложений.'],
+                   'giris': 'День белки отмечают каждый год 21 января. Осенью белки прячут жёлуди и орехи, чтобы подготовиться к зиме, а '
+                            'пушистый хвост помогает им держать равновесие. В этот день можно раскрасить белку, придумать ей имя или '
+                            'нарисовать свой зимний лес.',
+                   'h1': 'День белки: бесплатные листы с зимним парком, желудями, шишками и семьёй белок',
+                   'ipucu': 'На листах нет слов и цифр. Если увидите белку в парке, посмотрите на её хвост: он помогает ей держать '
+                            'равновесие, когда она бегает и прыгает. Потом попробуйте нарисовать хвост как большой вопросительный знак.',
+                   'slug': 'squirrel-appreciation-day',
+                   'tarih_metni': '21 января 2027'},
+            'tr': {'aciklama': 'Sincap Günü için ücretsiz kâğıtlar: karlı parkta sincap ailesi boyama sayfası, afiş şablonu, sincap, meşe '
+                               'palamudu, kozalak, ceviz ve yaprak kolaj parçaları ve çiz-yaz ödev kâğıdı.',
+                   'ad': 'Sincap Günü (21 Ocak)',
+                   'fikirler': ['Kolaj: Sincapları, palamutları ve yaprakları kesin; kahverengi bir kartona ağaç gövdesi çizip hepsini '
+                                'dallara yapıştırın.',
+                                'Afiş: Üst şeride “Sincap Günü” yazın, ortaya kocaman kuyruklu bir sincap çizin ve çevresine palamutlar '
+                                'ekleyin.',
+                                'Boyama: Sincapları turuncu, kahverengi ya da gri yapın; karlı zemini beyaz bırakıp gökyüzünü açık maviyle '
+                                'boyayın.',
+                                'Ödev kâğıdı: Bir sincabın kış için nereye yiyecek sakladığını çizin ve birkaç cümleyle anlatın.'],
+                   'giris': 'Sincap Günü her yıl 21 Ocak’ta kutlanır. Sincaplar kışa hazırlanmak için sonbaharda palamut ve ceviz saklar, '
+                            'kabarık kuyruklarıyla dengede durur. Bu gün bir sincap boyayabilir, ona bir isim verebilir ya da kendi kış '
+                            'ormanınızı tasarlayabilirsiniz.',
+                   'h1': 'Sincap Günü etkinlikleri: kış parkı, meşe palamudu, kozalak ve sincap ailesi kâğıtları (ücretsiz)',
+                   'ipucu': 'Kâğıtlarda yazı ve rakam yok. Parkta bir sincap görürseniz kuyruğuna bakın: koşarken ve zıplarken dengesini '
+                            'onunla sağlar. Sonra kuyruğu büyük bir soru işareti gibi çizmeyi deneyin.',
+                   'slug': 'sincap-gunu',
+                   'tarih_metni': '21 Ocak 2027'},
+            'ur': {'aciklama': 'گلہری کے دن کے مفت صفحے: برفیلے پارک میں گلہری خاندان کا رنگ بھرنے کا صفحہ، پوسٹر کا سانچہ، گلہری، بلوط، '
+                               'صنوبر کے کون، اخروٹ اور پتے کے کولاج ٹکڑے اور ڈرائنگ اور لکھنے کا ہوم ورک صفحہ۔',
+                   'ad': 'گلہری کا دن (21 جنوری)',
+                   'fikirler': ['کولاج: گلہریاں، بلوط اور پتے کاٹو؛ بھورے کارڈ پر درخت کا تنا بنا کر سب کو شاخوں پر چپکاؤ۔',
+                                'پوسٹر: پٹی پر “گلہری کا دن” لکھو، بیچ میں بہت بڑی دم والی گلہری بناؤ اور چاروں طرف بلوط لگاؤ۔',
+                                'رنگ بھرنا: گلہریوں کو نارنجی، بھورا یا سرمئی رنگو؛ برفیلی زمین سفید چھوڑو اور آسمان ہلکا نیلا رنگو۔',
+                                'ہوم ورک صفحہ: گلہری سردیوں کے لیے اپنا کھانا کہاں چھپاتی ہے، وہ بناؤ اور چند جملے لکھو۔'],
+                   'giris': 'گلہری کا دن ہر سال 21 جنوری کو منایا جاتا ہے۔ گلہریاں سردیوں کی تیاری کے لیے خزاں میں بلوط اور میوے چھپاتی '
+                            'ہیں، اور ان کی گھنی دم توازن رکھنے میں مدد کرتی ہے۔ اس دن تم ایک گلہری میں رنگ بھر سکتے ہو، اس کا نام رکھ سکتے '
+                            'ہو یا اپنا سردیوں کا جنگل بنا سکتے ہو۔',
+                   'h1': 'گلہری کے دن کی سرگرمیاں: سردیوں کے پارک، بلوط، صنوبر کے کون اور گلہری خاندان کے مفت صفحے',
+                   'ipucu': 'صفحوں پر کوئی لفظ یا ہندسہ نہیں ہے۔ پارک میں گلہری نظر آئے تو اس کی دم دیکھیں: دوڑتے اور کودتے وقت وہ اسی سے '
+                            'توازن رکھتی ہے۔ پھر دم کو ایک بڑے سوالیہ نشان کی طرح بنانے کی کوشش کریں۔',
+                   'slug': 'squirrel-appreciation-day',
+                   'tarih_metni': '21 جنوری 2027'},
+            'zh': {'aciklama': '松鼠节免费纸页：雪地公园里的松鼠一家涂色页、海报模板、松鼠、橡果、松果、核桃和树叶拼贴零件，以及画画写字作业纸。',
+                   'ad': '松鼠节（1月21日）',
+                   'fikirler': ['拼贴：剪下松鼠、橡果和树叶；在棕色卡纸上画一根树干，再把它们都贴在树枝上。',
+                                '海报：在横幅上写“松鼠节”，在中间画一只尾巴特别大的松鼠，再在周围加上橡果。',
+                                '涂色：把松鼠涂成橙色、棕色或灰色；雪地留白，天空涂浅蓝色。',
+                                '作业纸：画出松鼠把过冬的食物藏在哪里，再写几句话。'],
+                   'giris': '松鼠节在每年的1月21日。松鼠在秋天藏起橡果和坚果，为过冬做准备，蓬松的大尾巴帮助它们保持平衡。这一天你可以给松鼠涂色、给它起名字，或者设计一片自己的冬日森林。',
+                   'h1': '松鼠节活动：免费的冬日公园、橡果、松果和松鼠一家纸页',
+                   'ipucu': '纸页上没有文字和数字。如果在公园里看到松鼠，看看它的尾巴：奔跑和跳跃时它靠尾巴保持平衡。然后试着把尾巴画成一个大问号的样子。',
+                   'slug': 'squirrel-appreciation-day',
+                   'tarih_metni': '2027年1月21日'}},
+  'slug': 'sincap-gunu',
+  'tarih': '2027-01-21',
+  'ulkeler': []},
 ]
 
 # Eski günlere ödev kâğıdı fikri (4. kâğıt)
