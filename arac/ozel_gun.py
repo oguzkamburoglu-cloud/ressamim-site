@@ -32,6 +32,7 @@ import ozel_gun_cizim12  # noqa: E402
 import ozel_gun_cizim13  # noqa: E402
 import ozel_gun_cizim14  # noqa: E402
 import ozel_gun_cizim15  # noqa: E402
+import ozel_gun_cizim16  # noqa: E402
 import ozel_gun_veri as V  # noqa: E402
 
 ozel_gun_cizim2.kayit(Z.KAGITLAR)
@@ -48,6 +49,7 @@ ozel_gun_cizim12.kayit(Z.KAGITLAR)
 ozel_gun_cizim13.kayit(Z.KAGITLAR)
 ozel_gun_cizim14.kayit(Z.KAGITLAR)
 ozel_gun_cizim15.kayit(Z.KAGITLAR)
+ozel_gun_cizim16.kayit(Z.KAGITLAR)
 KOK = E.KOK
 SITE = E.SITE
 URETIM = KOK / 'arac' / 'ozel_gun_uretim.json'

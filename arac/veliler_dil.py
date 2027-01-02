@@ -70,6 +70,7 @@ SLUG = {
     'karakaleme-baslamak': 'getting-started-with-pencil-drawing',
     'keceli-kalemle-cizim': 'drawing-with-markers',
     'tebesirle-cizim': 'drawing-with-chalk',
+    'renkli-kalemle-cizim': 'drawing-with-colored-pencils',
     'yazdirilabilir-cizim-sayfalari': 'printable-drawing-pages',
     'yazdirilabilir-cizim-oyunlari': 'printable-drawing-games',
     'ceylan-boyama': 'gazelle-coloring-page',
